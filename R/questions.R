@@ -89,7 +89,7 @@ matched_questions <- function(id, queries) {
   if (length(rows)) lapply(rows, function(i) list(variable = table$variable[i], label = shorten(table$label[i], 160)))
 }
 
-#' Search the questions of the centrA's studies
+#' Search the questions of the CENTRA's studies
 #'
 #' @param query Words to search for in the variable names and labels.
 #' @param alternatives Other phrasings, searched and merged.

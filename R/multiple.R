@@ -1,7 +1,7 @@
 # Questions with several answers.
 #
 # "What are the main problems of Andalusia?" is stored as one variable for
-# each answer: P1001_1, P1001_2. The centrA publishes the share of people who
+# each answer: P1001_1, P1001_2. The CENTRA publishes the share of people who
 # named each problem in any of them. (From cis-mcp, where the example was the
 # CIS's PESPANNA1-3.) The first variable alone gives
 # much lower figures, and nothing in them shows that they are wrong.
@@ -40,7 +40,7 @@ multiple_answers_note <- function(ds, var) {
     variables = same,
     note = paste(
       "This variable is one of several answers to the same question. For the share of people who gave each answer, which",
-      "is what the centrA publishes, use centra_multiple_response with all these variables."
+      "is what the CENTRA publishes, use centra_multiple_response with all these variables."
     )
   )
 }

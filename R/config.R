@@ -10,10 +10,10 @@ ZENODO_HOST <- "zenodo.org"
 CENTRA_URL <- paste0("https://", CENTRA_HOST)
 ZENODO_API <- paste0("https://", ZENODO_HOST, "/api")
 
-# The centrA's communities on Zenodo: all its research data, and the Barómetro.
+# The CENTRA's communities on Zenodo: all its research data, and the Barómetro.
 ZENODO_COMMUNITIES <- c("fcentra", "fcentrabar")
 
-# Pages of the centrA website that list its studies.
+# Pages of the CENTRA website that list its studies.
 BAROMETER_LIST_PATH <- "barometro"
 SURVEY_CATEGORIES <- c(
   electorales = "Electorales",

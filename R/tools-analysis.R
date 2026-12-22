@@ -1,5 +1,5 @@
 # MCP tools that use the microdata. From cis-mcp (Jordi Muñoz), adapted from
-# ceo-mcp. The centrA's microdata are open: files are downloaded the first time
+# ceo-mcp. The CENTRA's microdata are open: files are downloaded the first time
 # a study is analysed.
 
 ANALYSIS_NOTE <- paste(
@@ -46,7 +46,7 @@ tool_describe_variables <- function(study, variables) {
   })
 }
 
-# Results about vote intention say where the centrA's own estimate is, if the
+# Results about vote intention say where the CENTRA's own estimate is, if the
 # study has one.
 add_vote_estimate <- function(result, ds) {
   variables <- result$vote_notice$variables
@@ -57,7 +57,7 @@ add_vote_estimate <- function(result, ds) {
   if (length(docs)) {
     result$vote_notice$centra_estimate <- list(
       documents = lapply(docs, function(d) d[c("name", "type", "url")]),
-      note = "The centrA published its own vote estimate for this study. Read it with centra_read_document (document=\"vote_estimate\")."
+      note = "The CENTRA published its own vote estimate for this study. Read it with centra_read_document (document=\"vote_estimate\")."
     )
   }
   result
@@ -123,7 +123,7 @@ tool_available_datasets <- function() {
       downloaded = downloaded,
       in_memory = unname(lapply(.datasets$items, function(ds) list(study = ds$code, cases = ds$n_rows))),
       cache_dir = cache_dir(),
-      note = "Other studies are downloaded from Zenodo or the centrA website the first time they are analysed."
+      note = "Other studies are downloaded from Zenodo or the CENTRA website the first time they are analysed."
     )
   })
 }
@@ -160,9 +160,9 @@ analysis_tools <- function() {
   }
   list(
     tool(
-      tool_list_variables, "centra_list_variables", "List the variables of a centrA study",
+      tool_list_variables, "centra_list_variables", "List the variables of a CENTRA study",
       paste(
-        "List or search the variables in the microdata of a centrA study, with its weight and design. The file is downloaded",
+        "List or search the variables in the microdata of a CENTRA study, with its weight and design. The file is downloaded",
         "the first time. Names change between studies, also between waves of the Bar\u00f3metro: never assume them.",
         "To know which studies asked something, use centra_search_questions."
       ),
@@ -174,17 +174,17 @@ analysis_tools <- function() {
       )
     ),
     tool(
-      tool_describe_variables, "centra_describe_variables", "Describe centrA variables",
+      tool_describe_variables, "centra_describe_variables", "Describe CENTRA variables",
       paste(
-        "Label, categories with their codes, missing values and range of variables in a centrA study. Use it before any analysis",
+        "Label, categories with their codes, missing values and range of variables in a CENTRA study. Use it before any analysis",
         "that needs codes. It says when a variable is one of several answers to the same question, and when it has a recoded version."
       ),
       list(study = shared$study, variables = strings("Names of variables, up to 30."))
     ),
     tool(
-      tool_frequencies, "centra_frequencies", "Frequencies of a centrA question",
+      tool_frequencies, "centra_frequencies", "Frequencies of a CENTRA question",
       paste(
-        "Weighted percentages of a variable of a centrA study, with confidence intervals. For questions with several answers,",
+        "Weighted percentages of a variable of a CENTRA study, with confidence intervals. For questions with several answers,",
         "such as the main problems of Andalusia, use centra_multiple_response.", ANALYSIS_NOTE
       ),
       c(shared["study"], list(variable = string("Name of the variable.")), options)
@@ -193,15 +193,15 @@ analysis_tools <- function() {
       tool_multiple_response, "centra_multiple_response", "Questions with several answers",
       paste(
         "Percentage of people who gave each answer in a question that allows several, such as the main problems of Andalusia,",
-        "stored as one variable for each answer (P1001_1, P1001_2). These are the figures the centrA publishes; they add up to",
+        "stored as one variable for each answer (P1001_1, P1001_2). These are the figures the CENTRA publishes; they add up to",
         "more than 100.", ANALYSIS_NOTE
       ),
       c(shared["study"], list(variables = strings("All the variables of the question, the first answer first.")), options)
     ),
     tool(
-      tool_crosstab, "centra_crosstab", "Crosstab of two centrA questions",
+      tool_crosstab, "centra_crosstab", "Crosstab of two CENTRA questions",
       paste(
-        "Weighted crosstab of two variables of a centrA study, with confidence intervals and a test of association. Put the",
+        "Weighted crosstab of two variables of a CENTRA study, with confidence intervals and a test of association. Put the",
         "explanatory variable (sex, age, province, past vote) in column. Prefer recoded versions, with fewer categories.", ANALYSIS_NOTE
       ),
       c(
@@ -213,9 +213,9 @@ analysis_tools <- function() {
       )
     ),
     tool(
-      tool_summarize, "centra_summarize", "Means of a centrA scale",
+      tool_summarize, "centra_summarize", "Means of a CENTRA scale",
       paste(
-        "Weighted mean of a scale of a centrA study, such as ideology or the rating of a leader, for everyone or by groups, or of",
+        "Weighted mean of a scale of a CENTRA study, such as ideology or the rating of a leader, for everyone or by groups, or of",
         "an index of several items. It stops if codes that are not points of the scale would enter the mean.", ANALYSIS_NOTE
       ),
       c(
@@ -230,9 +230,9 @@ analysis_tools <- function() {
       )
     ),
     tool(
-      tool_compare, "centra_compare", "Compare groups in a centrA study",
+      tool_compare, "centra_compare", "Compare groups in a CENTRA study",
       paste(
-        "Differences between groups of a centrA study in a percentage or a mean, with intervals and tests. Use it, and not",
+        "Differences between groups of a CENTRA study in a percentage or a mean, with intervals and tests. Use it, and not",
         "overlapping intervals, to say whether two groups differ.", ANALYSIS_NOTE
       ),
       c(
@@ -247,8 +247,8 @@ analysis_tools <- function() {
       )
     ),
     tool(
-      tool_available_datasets, "centra_available_datasets", "centrA microdata on this computer",
-      "The centrA microdata files already downloaded to this computer, and those loaded in memory."
+      tool_available_datasets, "centra_available_datasets", "CENTRA microdata on this computer",
+      "The CENTRA microdata files already downloaded to this computer, and those loaded in memory."
     )
   )
 }

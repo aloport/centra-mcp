@@ -1,13 +1,13 @@
-# The catalogue of the centrA's studies.
+# The catalogue of the CENTRA's studies.
 #
-# The centrA has no catalogue API. Its studies are described in two places,
+# The CENTRA has no catalogue API. Its studies are described in two places,
 # and the catalogue joins them:
 #
 # * Zenodo, communities "fcentra" and "fcentrabar": every Barómetro Andaluz
 #   since June 2019 and some other studies, with the microdata (.sav, .csv,
 #   .xlsx), the record layout ("Diseño de registro"), a README, the fieldwork
 #   dates, keywords, licence and DOI.
-# * The centrA website: a page for each Barómetro and for each study of the
+# * The CENTRA website: a page for each Barómetro and for each study of the
 #   series Electorales, Identidad de Andalucía and Tendencias sociales, with
 #   the technical details (fieldwork period, sample, universe, sampling design,
 #   sampling error, fieldwork firm, cost), a summary, the blocks of the
@@ -129,7 +129,7 @@ parse_documents <- function(html) {
     title <- strip_tags(m[7])
     list(
       name = file, title = if (nzchar(title)) title else file, centra_study = m[4], section = m[3],
-      url = static_document_url(m[3], file), source = "centrA"
+      url = static_document_url(m[3], file), source = "CENTRA"
     )
   })
   docs <- docs[!duplicated(vapply(docs, `[[`, "", "url"))]
@@ -300,7 +300,7 @@ read_website <- function(known = list()) {
     }
   }
   # A featured study that also has its own page is the same study. The
-  # centrA numbers its studies within each section: Barómetro 44 and survey 44
+  # CENTRA numbers its studies within each section: Barómetro 44 and survey 44
   # are different studies.
   key <- function(x) paste(x$section, x$centra_study)
   page_ids <- unlist(lapply(studies, function(x) if (!is.null(x$slug) && !is.null(x$centra_study)) key(x)))
@@ -418,7 +418,7 @@ build_record <- function(web = NULL, zenodo = NULL) {
   zenodo_files <- zenodo$files %||% list()
   microdata <- c(
     lapply(microdata_files(zenodo_files), function(f) c(f, list(format = file_format(f$name)))),
-    lapply(web_microdata, function(d) list(name = d$name, url = d$url, source = "centrA", format = d$format))
+    lapply(web_microdata, function(d) list(name = d$name, url = d$url, source = "CENTRA", format = d$format))
   )
   # The same file on Zenodo and on the website: Zenodo's copy is kept, and the
   # website's stays as the second choice of choose_microdata().
@@ -522,9 +522,9 @@ join_sources <- function(web, zenodo) {
   records[order(vapply(records, study_date, ""), decreasing = TRUE)]
 }
 
-#' Build or refresh the catalogue of the centrA's studies
+#' Build or refresh the catalogue of the CENTRA's studies
 #'
-#' Reads the Zenodo communities and the centrA website. With `full = TRUE`
+#' Reads the Zenodo communities and the CENTRA website. With `full = TRUE`
 #' every page is read again; otherwise only the pages of new studies.
 #'
 #' @param full Read every page again.
@@ -538,7 +538,7 @@ update_catalogue <- function(full = FALSE, base = NULL) {
   for (p in old$web_pages %||% list()) known[[p$web_url]] <- p
   zenodo <- lapply(zenodo_records(), parse_zenodo)
   web <- read_website(known)
-  if (!length(web) && !is.null(old)) stop("Could not read the centrA website.", call. = FALSE)
+  if (!length(web) && !is.null(old)) stop("Could not read the CENTRA website.", call. = FALSE)
   catalogue <- list(
     version = CATALOGUE_VERSION,
     built_at = format(Sys.time(), "%Y-%m-%dT%H:%M:%S%z"),
@@ -597,7 +597,7 @@ catalogue <- function() {
   if (!inherits(fresh, "error")) {
     return(fresh)
   }
-  if (is.null(current)) stop("Could not build the catalogue of the centrA: ", conditionMessage(fresh), call. = FALSE)
+  if (is.null(current)) stop("Could not build the catalogue of the CENTRA: ", conditionMessage(fresh), call. = FALSE)
   current$refresh_error <- conditionMessage(fresh)
   .catalogue$value <- current
   .catalogue$checked <- Sys.time()
@@ -608,7 +608,7 @@ studies <- function() catalogue()$studies
 
 # ------------------------------------------------------------------ lookups
 
-# A study by its id, its Zenodo record or DOI, or the centrA's own number.
+# A study by its id, its Zenodo record or DOI, or the CENTRA's own number.
 resolve_study <- function(code) {
   code <- trim(as.character(unlist(code))[1] %||% "")
   if (!nzchar(code)) blocked("Give a study id, such as \"barometro-2026-06\". Use centra_search_studies to find it.")
@@ -631,14 +631,14 @@ resolve_study <- function(code) {
   if (is.na(hit)) {
     similar <- tryCatch(vapply(utils::head(search_studies(code, limit = 5)$studies, 5), `[[`, "", "id"), error = function(e) character())
     blocked(
-      "'%s' is not a study in the catalogue of the centrA.%s Use centra_search_studies to find the id.", code,
+      "'%s' is not a study in the catalogue of the CENTRA.%s Use centra_search_studies to find the id.", code,
       if (length(similar)) paste0(" Similar: ", paste(similar, collapse = ", "), ".") else ""
     )
   }
   all[[hit]]
 }
 
-#' The record of a study of the centrA
+#' The record of a study of the CENTRA
 #'
 #' @param study The study's id, such as `"barometro-2026-06"`, or its Zenodo
 #'   record number or DOI.
@@ -660,7 +660,7 @@ get_study <- function(study) {
 license_note <- function(record) {
   if (identical(record$license, "cc-by-nc-nd-4.0")) {
     return(paste(
-      "Zenodo licence CC BY-NC-ND 4.0: cite the centrA, no commercial use, and no distribution of modified versions of",
+      "Zenodo licence CC BY-NC-ND 4.0: cite the CENTRA, no commercial use, and no distribution of modified versions of",
       "the data. Estimates computed from the data, with their source, are fine to report."
     ))
   }

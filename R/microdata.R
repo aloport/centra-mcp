@@ -2,7 +2,7 @@
 #
 # SPSS files are read lazily: the metadata come from the file header, and each
 # column is read the first time an analysis needs it. What is specific to the
-# centrA (weights, missing-value labels, vote variables, design) is in
+# CENTRA (weights, missing-value labels, vote variables, design) is in
 # conventions.R; finding and downloading files is in access.R.
 
 .datasets <- new.env(parent = emptyenv())
@@ -28,7 +28,7 @@ new_dataset <- function(code, title, url, meta, n_rows, reader = NULL, loaded = 
   ds
 }
 
-#' Use a data frame as a centrA dataset
+#' Use a data frame as a CENTRA dataset
 #'
 #' @param data Data frame read with haven, with `user_na = TRUE`.
 #' @param code Code of the study, or a name for a file that pools several.

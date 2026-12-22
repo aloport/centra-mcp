@@ -8,7 +8,7 @@
 \alias{svy_crosstab}
 \alias{svy_mean}
 \alias{svy_trend}
-\title{Weighted estimates from centrA microdata}
+\title{Weighted estimates from CENTRA microdata}
 \usage{
 svy_compare(
   ds,

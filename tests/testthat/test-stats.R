@@ -6,7 +6,7 @@ test_that("frequencies are weighted, stratified and carry their source", {
   expect_equal(r$rows[[1]]$percent, round(100 * sum(w[v == 1]) / sum(w), 2))
   expect_match(r$method$design, "strata: C1 x C2")
   expect_match(r$source_note, "Centro de Estudios Andaluces")
-  expect_match(r$vote_notice$notice, "not the centrA's vote estimate")
+  expect_match(r$vote_notice$notice, "not the CENTRA's vote estimate")
 })
 
 test_that("means refuse don't-know codes unless they are dropped", {

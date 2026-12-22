@@ -1,4 +1,4 @@
-# Compare the server's estimates with the frequency tables the centrA publishes.
+# Compare the server's estimates with the frequency tables the CENTRA publishes.
 #
 # As dev/published-tables in cis-mcp (Jordi Muñoz). For each study, the
 # frequency tables are read out of its PDF (the full report of a Barómetro, or
@@ -8,7 +8,7 @@
 # tables that match no variable, or two equally well, are left out. Then the
 # percentages of svy_frequencies() with the automatic weight, keeping don't
 # know and no answer, are compared answer by answer, by label. A question
-# agrees when every answer is within 0.1 points: the centrA rounds to one
+# agrees when every answer is within 0.1 points: the CENTRA rounds to one
 # decimal.
 #
 # Usage: Rscript dev/published-tables/compare.R [study ...]

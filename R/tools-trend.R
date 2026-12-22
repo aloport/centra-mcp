@@ -68,7 +68,7 @@ trend_tools <- function() {
       tool_trend,
       name = "centra_trend",
       description = paste(
-        "Evolution of an answer or a mean over several centrA studies, from the file of each, each with its own weight,",
+        "Evolution of an answer or a mean over several CENTRA studies, from the file of each, each with its own weight,",
         "design and confidence intervals: for example every Bar\u00f3metro Andaluz since 2019 (series=\"barometro\"). Names and",
         "codes can change between studies: find them with centra_search_questions first, and give the name of each study",
         "when they differ. The tool stops if a code means different things in two studies, and lists in comparability the",
@@ -92,7 +92,7 @@ trend_tools <- function() {
         limit = ellmer::type_integer("Most studies to return, the newest (default 40).", required = FALSE),
         max_categories = ellmer::type_integer("Most answers to show, if codes is not given (default 8).", required = FALSE)
       ),
-      annotations = do.call(ellmer::tool_annotations, c(list(title = "Trends over centrA studies"), READ_ONLY))
+      annotations = do.call(ellmer::tool_annotations, c(list(title = "Trends over CENTRA studies"), READ_ONLY))
     )
   )
 }

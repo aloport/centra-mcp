@@ -1,5 +1,5 @@
 # Reading the documents of a study: the technical sheet, questionnaire,
-# frequency tables, vote estimate, crosstabs and reports on the centrA website,
+# frequency tables, vote estimate, crosstabs and reports on the CENTRA website,
 # and the README and record layout ("Diseño de registro") on Zenodo. The
 # extraction of text is that of cis-mcp (Jordi Muñoz), with Word and text files
 # added.
@@ -107,7 +107,7 @@ fetch_document <- function(id, doc) {
     !grepl("^\\s*<(!doctype html|html)", bytes_to_text(readBin(tmp, "raw", min(size, 2000))), ignore.case = TRUE, perl = TRUE) || doc$format == "html"
   )
   if (status != 200 || size == 0 || !ok) {
-    blocked("Could not download '%s' (HTTP %s): the centrA links to it, but its server does not return the file.", doc$name, status)
+    blocked("Could not download '%s' (HTTP %s): the CENTRA links to it, but its server does not return the file.", doc$name, status)
   }
   if (size > max_download_bytes()) blocked("The document '%s' is over the size limit.", doc$name)
   if (!file.rename(tmp, path)) stop("Could not save the document in the cache.", call. = FALSE)

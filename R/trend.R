@@ -1,8 +1,8 @@
 # Trends: the same question in several studies, from the file of each. Each
 # wave is its own sample, estimated with its own weight and design. From
-# cis-mcp (Jordi Muñoz); the centrA has no file that pools its studies.
+# cis-mcp (Jordi Muñoz); the CENTRA has no file that pools its studies.
 
-# Changes in how the centrA works that can move a series, with their dates.
+# Changes in how the CENTRA works that can move a series, with their dates.
 TREND_BREAKS <- list(
   list(date = "2019-12-01", what = "The first Bar\u00f3metro (June 2019) has no weight variable: its estimates are unweighted, the later ones weighted.")
 )
@@ -13,7 +13,7 @@ svy_trend <- function(ds, variable, wave = NULL, statistic = c("proportion", "me
                       max_categories = Inf, conf_level = 0.95, filters = NULL, ...) {
   statistic <- match.arg(statistic)
   codes <- as_codes(codes, "codes")
-  if (inherits(ds, "centra_dataset")) blocked("Give two or more studies: the centrA publishes one file for each.")
+  if (inherits(ds, "centra_dataset")) blocked("Give two or more studies: the CENTRA publishes one file for each.")
   samples <- samples_of_studies(ds, variable, parse_codes(filters))
   if (statistic == "mean" && length(samples$waves) && length(samples$waves[[1]]$variables) > 1) {
     blocked("Give a single variable for a trend of means.")

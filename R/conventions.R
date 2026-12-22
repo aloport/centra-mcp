@@ -1,13 +1,13 @@
-# Everything that depends on how the centrA codes and labels its files.
+# Everything that depends on how the CENTRA codes and labels its files.
 #
 # The rest of the statistical core (stats.R, compare.R, microdata.R) is that
-# of cis-mcp by Jordi Muñoz. Rules about the centrA belong here and nowhere
+# of cis-mcp by Jordi Muñoz. Rules about the CENTRA belong here and nowhere
 # else. The guiding rule is his: stop rather than guess, since a wrong weight
 # or an unrecognised "NS/NC" gives a plausible figure that nobody will question.
 
 # -------------------------------------------------------------- missing values
 
-# The centrA labels don't-know and no-answer like the CIS: "No sabe",
+# The CENTRA labels don't-know and no-answer like the CIS: "No sabe",
 # "No contesta", "NS", "NC", "NS/NC", "No sabe/No contesta". They are recognised
 # by their label, compared in lower case, without accents, full stops or the
 # interviewer's "(NO LEER)".
@@ -18,7 +18,7 @@ DK_NA_PATTERN <- paste0(
 )
 
 # The question did not apply to the respondent: never an answer. Only the bare
-# label: the centrA counts "No procede, ya lo perdí" (the job) or "No procede
+# label: the CENTRA counts "No procede, ya lo perdí" (the job) or "No procede
 # porque no tiene móvil" as answers in its tables, and so does the server.
 STRUCTURAL_LABEL_PATTERN <- "^\\W*(no procede|np|no aplicable|pregunta no realizada|no se pregunta)\\W*$"
 
@@ -77,7 +77,7 @@ scale_answers <- function(labels) {
 
 # --------------------------------------------------------------------- weights
 
-# The centrA calls its weight Peso, PESO or C_PESOS, with the label
+# The CENTRA calls its weight Peso, PESO or C_PESOS, with the label
 # "Coeficiente de Ponderación" or "Coef_Pesos". Some studies have none
 # (the Barómetro of June 2019, Jóvenes andaluces 2021, the capitals of 2023).
 WEIGHT_NAME_PATTERN <- "^(peso|pesos|c_pesos|coef_pesos|pondera|ponderacion|pond|ponderador)(_?v?[0-9]+)?$"
@@ -183,7 +183,7 @@ weight_method <- function(ds, weight, weight_var, filters = list(), variables = 
   if (is.null(weight_var)) {
     return(if (automatic) {
       list(weight_note = paste(
-        "The file has no weight variable, so the estimates are unweighted. The centrA's samples give each province",
+        "The file has no weight variable, so the estimates are unweighted. The CENTRA's samples give each province",
         "a minimum number of interviews (often 200 or 300) and are weighted when published: check the technical sheet."
       ))
     })
@@ -201,7 +201,7 @@ weight_method <- function(ds, weight, weight_var, filters = list(), variables = 
 
 # ---------------------------------------------------------------------- design
 
-# The centrA's samples are stratified by province and size of municipality
+# The CENTRA's samples are stratified by province and size of municipality
 # (five groups), with quotas of sex and age, by telephone (CATI). There are no
 # clusters. The strata are rebuilt from the province and size variables when
 # the file has them, under this name, and used automatically; without them the
@@ -214,7 +214,7 @@ PROVINCES <- c("almeria", "cadiz", "cordoba", "granada", "huelva", "jaen", "mala
 
 NO_DESIGN_NOTE <- paste(
   "The file has no province or size of municipality to rebuild the strata, so standard errors take only the weights",
-  "into account. The centrA's samples are stratified with quotas of sex and age: intervals are approximate."
+  "into account. The CENTRA's samples are stratified with quotas of sex and age: intervals are approximate."
 )
 
 # Identifiers of the interview, not answers: refused as filters or groupings.
@@ -280,11 +280,11 @@ check_merged_studies <- function(ds, kept, variables, filters) invisible(TRUE)
 
 VOTE_NOTICES <- c(
   direct = paste(
-    "Direct vote intention, as declared by respondents. It is not the centrA's vote estimate (\"Estimaci\u00f3n de voto\"),",
+    "Direct vote intention, as declared by respondents. It is not the CENTRA's vote estimate (\"Estimaci\u00f3n de voto\"),",
     "which it publishes in the study's documents. Do not present these percentages as an estimate or forecast."
   ),
   closeness = paste(
-    "Party sympathy or closeness, not vote intention. It is not the centrA's vote estimate, which it publishes in the",
+    "Party sympathy or closeness, not vote intention. It is not the CENTRA's vote estimate, which it publishes in the",
     "study's documents."
   ),
   recall = paste(
@@ -337,9 +337,9 @@ source_note <- function(method, n = NULL) {
     sprintf("intervalos de confianza del %s%%", format(100 * method$confidence_level))
   }
   paste0(
-    "Fuente: Fundaci\u00f3n Centro de Estudios Andaluces (centrA), ", study,
+    "Fuente: Fundaci\u00f3n Centro de Estudios Andaluces (CENTRA), ", study,
     ". C\u00e1lculo propio a partir de los microdatos: ", paste(c(weight, n, ci), collapse = "; "),
-    ". No son cifras oficiales del centrA."
+    ". No son cifras oficiales del CENTRA."
   )
 }
 

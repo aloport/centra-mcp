@@ -2,7 +2,7 @@
 % Please edit documentation in R/microdata.R
 \name{as_centra_dataset}
 \alias{as_centra_dataset}
-\title{Use a data frame as a centrA dataset}
+\title{Use a data frame as a CENTRA dataset}
 \usage{
 as_centra_dataset(
   data,
@@ -28,5 +28,5 @@ as_centra_dataset(
 A dataset for [svy_frequencies()] and the other estimates.
 }
 \description{
-Use a data frame as a centrA dataset
+Use a data frame as a CENTRA dataset
 }

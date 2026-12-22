@@ -6,7 +6,7 @@
 
 WORKFLOW <- paste(
   "Workflow: find studies with centra_search_studies (Bar\u00f3metro Andaluz since 2019, electoral, identity and social trends",
-  "studies of the Fundaci\u00f3n Centro de Estudios Andaluces, centrA); find who asked a question with centra_search_questions;",
+  "studies of the Fundaci\u00f3n Centro de Estudios Andaluces, CENTRA); find who asked a question with centra_search_questions;",
   "centra_get_study gives a study's technical details, documents and microdata; centra_read_document reads the documents.",
   "For figures use the microdata: centra_list_variables and centra_describe_variables, then centra_frequencies,",
   "centra_multiple_response, centra_crosstab, centra_summarize or centra_compare; centra_trend for several studies.",
@@ -83,7 +83,7 @@ catalogue_tools <- function() {
       tool_search_studies,
       name = "centra_search_studies",
       description = paste(
-        "Search the surveys of the Fundaci\u00f3n Centro de Estudios Andaluces (centrA, Junta de Andaluc\u00eda): the quarterly",
+        "Search the surveys of the Fundaci\u00f3n Centro de Estudios Andaluces (CENTRA, Junta de Andaluc\u00eda): the quarterly",
         "Bar\u00f3metro Andaluz since June 2019, pre- and post-electoral studies, the yearly Identidad de Andaluc\u00eda survey, social",
         "trends studies and other research data on Zenodo. The search covers titles, summaries, the blocks of the questionnaire,",
         "keywords and, for studies already indexed, the labels of their questions (matched_questions). Without query, lists",
@@ -111,24 +111,24 @@ catalogue_tools <- function() {
           offset = ellmer::type_integer("Offset for paging.", required = FALSE)
         )
       ),
-      annotations = do.call(ellmer::tool_annotations, c(list(title = "Search centrA studies"), READ_ONLY))
+      annotations = do.call(ellmer::tool_annotations, c(list(title = "Search CENTRA studies"), READ_ONLY))
     ),
     ellmer::tool(
       tool_get_study,
       name = "centra_get_study",
       description = paste(
-        "Details of one centrA study: fieldwork dates, universe, sample size and design, sampling error, fieldwork firm and cost,",
+        "Details of one CENTRA study: fieldwork dates, universe, sample size and design, sampling error, fieldwork firm and cost,",
         "summary, the blocks of the questionnaire, the documents by type (technical_sheet, questionnaire, frequencies,",
         "vote_estimate, crosstabs, full_report, codebook, readme), the microdata files, the DOI, the licence and how to cite it."
       ),
       arguments = list(study = ellmer::type_string("Study id, e.g. \"barometro-2026-06\", or its Zenodo record number or DOI.")),
-      annotations = do.call(ellmer::tool_annotations, c(list(title = "centrA study details"), READ_ONLY))
+      annotations = do.call(ellmer::tool_annotations, c(list(title = "CENTRA study details"), READ_ONLY))
     ),
     ellmer::tool(
       tool_search_questions,
       name = "centra_search_questions",
       description = paste(
-        "Search the questions of the centrA's studies, by the labels of the variables in their SPSS files: which studies asked",
+        "Search the questions of the CENTRA's studies, by the labels of the variables in their SPSS files: which studies asked",
         "something, when, and under which variable name. With studies and no query, lists their questions. Labels can be",
         "shorter than the questionnaire: read it before quoting. Names and codes change between studies, also within the",
         "Bar\u00f3metro (P2008b, P2008A): check each study before a trend."
@@ -146,14 +146,14 @@ catalogue_tools <- function() {
           offset = ellmer::type_integer("Offset for paging.", required = FALSE)
         )
       ),
-      annotations = do.call(ellmer::tool_annotations, c(list(title = "Search centrA questions"), READ_ONLY))
+      annotations = do.call(ellmer::tool_annotations, c(list(title = "Search CENTRA questions"), READ_ONLY))
     ),
     ellmer::tool(
       tool_read_document,
       name = "centra_read_document",
       description = paste(
-        "Read a document of a centrA study, by pages or searching for words in it. Types: technical_sheet, questionnaire,",
-        "frequencies, vote_estimate (the centrA's estimate of the vote), crosstabs, full_report (each Bar\u00f3metro is one PDF with",
+        "Read a document of a CENTRA study, by pages or searching for words in it. Types: technical_sheet, questionnaire,",
+        "frequencies, vote_estimate (the CENTRA's estimate of the vote), crosstabs, full_report (each Bar\u00f3metro is one PDF with",
         "all of these), codebook (the record layout on Zenodo, with the text of every variable), readme, report. Use search",
         "with large documents, and call again with next_start_page to go on reading."
       ),
@@ -167,7 +167,7 @@ catalogue_tools <- function() {
         start_page = ellmer::type_integer("Page to start from (default 1).", required = FALSE),
         max_chars = ellmer::type_integer("Characters to return (default 12000, maximum 40000).", required = FALSE)
       ),
-      annotations = do.call(ellmer::tool_annotations, c(list(title = "Read a centrA document"), READ_ONLY))
+      annotations = do.call(ellmer::tool_annotations, c(list(title = "Read a CENTRA document"), READ_ONLY))
     )
   )
 }

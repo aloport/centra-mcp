@@ -61,7 +61,7 @@ jobs:
         run: |
           if ! gh release view catalogue > /dev/null 2>&1; then
             gh release create catalogue --prerelease --latest=false \
-              --title "Catálogo del centrA" --notes-file catalogue/release-notes.md
+              --title "Catálogo del CENTRA" --notes-file catalogue/release-notes.md
           fi
           gh release upload catalogue \
             catalogue/catalogue.json.gz catalogue/catalogue.json.gz.sha256 \

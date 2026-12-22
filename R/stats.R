@@ -395,7 +395,7 @@ proportion <- function(design, var, code, level) {
   )
 }
 
-#' Weighted estimates from centrA microdata
+#' Weighted estimates from CENTRA microdata
 #'
 #' Frequencies, crosstabs, means, trends and comparisons with the standard errors
 #' of the survey package. Every result has a `method` block with the weight, the

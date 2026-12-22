@@ -2,11 +2,11 @@
 
 **English** · [Español](README.es.md)
 
-An MCP server for the surveys of the Fundación Centro de Estudios Andaluces (centrA, Junta de Andalucía), in R. It lets an AI assistant search the Barómetro Andaluz since 2019 and the centrA's electoral, identity and social trends studies, find which studies asked a question, read questionnaires, technical sheets and frequency tables, and compute weighted estimates and trends from the microdata.
+An MCP server for the surveys of the Fundación Centro de Estudios Andaluces (CENTRA, Junta de Andalucía), in R. It lets an AI assistant search the Barómetro Andaluz since 2019 and the CENTRA's electoral, identity and social trends studies, find which studies asked a question, read questionnaires, technical sheets and frequency tables, and compute weighted estimates and trends from the microdata.
 
 **In development.** The tools and their names can still change.
 
-This is an independent project. It is not affiliated with or endorsed by the centrA.
+This is an independent project. It is not affiliated with or endorsed by the CENTRA.
 
 It is adapted from [cis-mcp](https://github.com/jordi-munoz/cis-mcp) by Jordi Muñoz, which gives it its statistical core, its reading of documents and the design of its tools. There is a [user guide in Spanish](docs/guia-de-uso.md), with examples of questions, how to read the results and solutions to common problems.
 
@@ -70,16 +70,16 @@ Good to know:
 
 ## Where the data come from
 
-The centrA has no catalogue API. The server joins two sources:
+The CENTRA has no catalogue API. The server joins two sources:
 
 - **Zenodo**, communities [`fcentra`](https://zenodo.org/communities/fcentra) and [`fcentrabar`](https://zenodo.org/communities/fcentrabar): every Barómetro with its microdata, record layout and README, fieldwork dates, licence and DOI, and some other studies.
-- **The centrA's website**, sections [Barómetro](https://www.centrodeestudiosandaluces.es/barometro) and [Encuestas](https://www.centrodeestudiosandaluces.es/encuestas): the technical details of each study, its summary, the blocks of its questionnaire and its documents. Electoral and identity studies keep their microdata there.
+- **The CENTRA's website**, sections [Barómetro](https://www.centrodeestudiosandaluces.es/barometro) and [Encuestas](https://www.centrodeestudiosandaluces.es/encuestas): the technical details of each study, its summary, the blocks of its questionnaire and its documents. Electoral and identity studies keep their microdata there.
 
 A page and a Zenodo record are the same study when the page cites the record's DOI or, for the Barómetro, when they have the same year and month. The pages link to their files through an address that answers with the page itself; the server uses the address where the website really keeps them, and checks that every download starts as its format does, because the website answers some missing files with its home page.
 
 A [GitHub workflow](.github/workflows/catalogue.yml) rebuilds the catalogue of studies and the index of questions every week and publishes them in the [`catalogue` release](https://github.com/aloport/centra-mcp/releases/tag/catalogue). The server downloads them on first use, checks their SHA-256 checksums, and then reads only the pages of newer studies, about five seconds once a day. It needs no registration and sends no information about you. Requests are sent as `centra-mcp`, one per second on average.
 
-The data on Zenodo are licensed CC BY-NC-ND 4.0: cite the centrA, no commercial use, and no distribution of modified versions of the data.
+The data on Zenodo are licensed CC BY-NC-ND 4.0: cite the CENTRA, no commercial use, and no distribution of modified versions of the data.
 
 ## Estimates
 
@@ -100,15 +100,15 @@ Every result has a `method` block with the weight, the cases excluded, the base 
 Things to know about the data:
 
 - **Weights** are found by themselves: `Peso`, `PESO` or `C_PESOS`, labelled "Coeficiente de Ponderación". Some files have none (the Barómetro of June 2019, Identidad 2026, the post-electoral study of 2026); estimates are then unweighted and say so. If a file seems to have a weight that cannot be used, the analysis stops instead of running unweighted.
-- **Design.** The centrA's samples are telephone surveys stratified by province and size of municipality, with quotas of sex and age. The server rebuilds the strata from the province and size variables of each file, which it recognises by their labels because the names change (`C1`, `PC1`, `P.C.1`), and uses them in the variance. There are no clusters.
-- **Don't know and no answer** are recognised by their labels and kept as categories unless `drop_dk_na` is set. Means refuse codes that are not answers on the scale. A bare "No procede" is always left out; "No procede, ya lo perdí" is an answer, as in the centrA's tables.
-- **Vote intention is not the centrA's estimate.** Results on intention, party sympathy and recall say so, and point to the study's "Estimación de voto".
+- **Design.** The CENTRA's samples are telephone surveys stratified by province and size of municipality, with quotas of sex and age. The server rebuilds the strata from the province and size variables of each file, which it recognises by their labels because the names change (`C1`, `PC1`, `P.C.1`), and uses them in the variance. There are no clusters.
+- **Don't know and no answer** are recognised by their labels and kept as categories unless `drop_dk_na` is set. Means refuse codes that are not answers on the scale. A bare "No procede" is always left out; "No procede, ya lo perdí" is an answer, as in the CENTRA's tables.
+- **Vote intention is not the CENTRA's estimate.** Results on intention, party sympathy and recall say so, and point to the study's "Estimación de voto".
 - **Trends** use the file of each wave, each with its own weight and design. Names change between waves, so they can be given per study. The trend stops if a code means different things in two studies: in June 2019 code 3 was Adelante Andalucía, in 2026 it is Vox.
 - **Only SPSS files are used** when a study has one. A CSV, without labels or missing values, is used only when there is nothing else. A study with one SPSS file for each place (the capitals of 2023) becomes one study for each file.
 
-Compared with the frequency tables the centrA publishes for 14 studies from 2023 to 2026, 472 of 482 questions agree within 0.1 points. The other ten are filtered questions where the centrA uses another base, categories grouped in the table, or tables laid out in a way the automatic reading gets wrong. `dev/published-tables/` repeats the check.
+Compared with the frequency tables the CENTRA publishes for 14 studies from 2023 to 2026, 472 of 482 questions agree within 0.1 points. The other ten are filtered questions where the CENTRA uses another base, categories grouped in the table, or tables laid out in a way the automatic reading gets wrong. `dev/published-tables/` repeats the check.
 
-## Known problems on the centrA's side
+## Known problems on the CENTRA's side
 
 - The SPSS file of Identidad de Andalucía 2023, and the questionnaires of 2021 and 2022, are linked from their pages but the server does not return them. The tools say so and offer the study's other documents.
 - Older pages do not give the universe or the sampling error: they are in the technical sheet.
@@ -131,7 +131,7 @@ They are optional environment variables, for the `env` block of the client's con
 
 | Path | Contents |
 |---|---|
-| `R/conventions.R` | Every rule that is specific to the centrA: weights, strata, missing values, vote variables, citation |
+| `R/conventions.R` | Every rule that is specific to the CENTRA: weights, strata, missing values, vote variables, citation |
 | `R/tools.R`, `R/tools-analysis.R`, `R/tools-trend.R`, `R/server.R` | The MCP tools and the server |
 | `R/catalogue.R`, `R/search.R`, `R/questions.R`, `R/documents.R` | The catalogue from Zenodo and the website, the searches, the index of questions and the documents |
 | `R/published.R` | The weekly catalogue published on GitHub |
@@ -139,10 +139,10 @@ They are optional environment variables, for the `env` block of the client's con
 | `R/access.R` | Finding and downloading microdata |
 | `R/microdata.R`, `R/stats.R`, `R/multiple.R`, `R/compare.R`, `R/trend.R` | Reading files and computing estimates, from cis-mcp |
 | `tests/` | Offline tests |
-| `dev/published-tables/` | Live check of the estimates against the tables published by the centrA |
+| `dev/published-tables/` | Live check of the estimates against the tables published by the CENTRA |
 | `.github/` | The weekly workflow that builds and publishes the catalogue |
 
-The tests never contact the centrA or Zenodo.
+The tests never contact the CENTRA or Zenodo.
 
 ## Credits and licence
 

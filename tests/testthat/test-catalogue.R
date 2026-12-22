@@ -1,4 +1,4 @@
-test_that("fieldwork periods are read in every form the centrA writes them", {
+test_that("fieldwork periods are read in every form the CENTRA writes them", {
   pp <- centramcp:::parse_period
   expect_equal(pp("Del 27 de marzo al 16 de abril de 2026")[c("start", "end")], list(start = "2026-03-27", end = "2026-04-16"))
   expect_equal(pp("Del 11 al 25 de septiembre de 2026")[c("start", "end")], list(start = "2026-09-11", end = "2026-09-25"))
@@ -47,8 +47,8 @@ test_that("the technical details and documents of a page are parsed", {
 
 test_that("a study with one SPSS file for each place is split", {
   rec <- list(id = "capitales-2023", title = "Capitales 2023", series = "electorales", has_microdata = TRUE, microdata = list(
-    list(name = "Capitales2023_Sevilla.sav", format = "sav", url = "u1", source = "centrA"),
-    list(name = "Capitales2023_Cadiz.sav", format = "sav", url = "u2", source = "centrA")
+    list(name = "Capitales2023_Sevilla.sav", format = "sav", url = "u1", source = "CENTRA"),
+    list(name = "Capitales2023_Cadiz.sav", format = "sav", url = "u2", source = "CENTRA")
   ))
   parts <- centramcp:::split_by_file(rec)
   expect_length(parts, 3)

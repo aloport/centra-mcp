@@ -2,7 +2,7 @@
 % Please edit documentation in R/search.R
 \name{search_studies}
 \alias{search_studies}
-\title{Search the catalogue of the centrA's studies}
+\title{Search the catalogue of the CENTRA's studies}
 \usage{
 search_studies(
   query = NULL,
@@ -35,5 +35,5 @@ search_studies(
 A list with the matching studies.
 }
 \description{
-Search the catalogue of the centrA's studies
+Search the catalogue of the CENTRA's studies
 }

@@ -4,7 +4,7 @@
 #
 # Usage: Rscript .github/scripts/build-catalogue.R <output-dir>
 #
-# Reads every page of the centrA website and the Zenodo communities again,
+# Reads every page of the CENTRA website and the Zenodo communities again,
 # downloads the microdata of every study (only new files, when the cache is
 # kept between runs), and refuses to export a catalogue that looks broken. It
 # writes catalogue.json.gz, questions.json.gz, their .sha256 files and
@@ -35,7 +35,7 @@ info <- centramcp:::export_published(out_dir)
 cat(sprintf("Exported %d studies and the questions of %d (%d labels) to %s\n", info$studies, info$indexed, info$labels, out_dir))
 
 writeLines(c(
-  "Catálogo de `centra-mcp`: los estudios de la Fundación Centro de Estudios Andaluces (centrA), de sus",
+  "Catálogo de `centra-mcp`: los estudios de la Fundación Centro de Estudios Andaluces (CENTRA), de sus",
   "comunidades en Zenodo y de su web, y las etiquetas de las variables de sus ficheros SPSS.",
   "",
   sprintf("* Generado: %s UTC", format(Sys.time(), "%Y-%m-%d %H:%M", tz = "UTC")),
@@ -44,6 +44,6 @@ writeLines(c(
   sprintf("* Etiquetas: %d", info$labels),
   if (length(failed)) sprintf("* Estudios que no se han podido indexar: %s", paste(failed, collapse = ", ")),
   "",
-  "Fuente: datos publicados por el centrA (Junta de Andalucía). Las etiquetas no son la redacción literal de los",
+  "Fuente: datos publicados por el CENTRA (Junta de Andalucía). Las etiquetas no son la redacción literal de los",
   "cuestionarios. Fichero generado automáticamente cada semana por el workflow `catalogue`."
 ), file.path(out_dir, "release-notes.md"))

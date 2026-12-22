@@ -2,7 +2,7 @@
 % Please edit documentation in R/access.R
 \name{load_study}
 \alias{load_study}
-\title{Load the microdata of a study of the centrA}
+\title{Load the microdata of a study of the CENTRA}
 \usage{
 load_study(code)
 }
@@ -13,5 +13,5 @@ load_study(code)
 A dataset for [svy_frequencies()] and the other estimates.
 }
 \description{
-Downloads the file the first time, from Zenodo or the centrA website.
+Downloads the file the first time, from Zenodo or the CENTRA website.
 }

@@ -1,6 +1,6 @@
 # Finding, downloading and loading microdata.
 #
-# The centrA publishes its microdata openly: the Barómetro and some studies on
+# The CENTRA publishes its microdata openly: the Barómetro and some studies on
 # Zenodo, the electoral and identity studies on its own website. No
 # registration is needed. The SPSS file is used when there is one, since only
 # it has the labels and the missing values; a CSV is the fallback.
@@ -19,7 +19,7 @@ choose_microdata <- function(record) {
   if (!length(usable)) {
     other <- vapply(files, `[[`, "", "name")
     blocked(
-      "The centrA publishes no usable microdata for %s (%s).%s Its documents can be read with centra_read_document.",
+      "The CENTRA publishes no usable microdata for %s (%s).%s Its documents can be read with centra_read_document.",
       record$id, record$title,
       if (length(other)) paste0(" Files it has: ", paste(other, collapse = ", "), ".") else ""
     )
@@ -87,14 +87,14 @@ locate_microdata <- function(record) {
     problems <- c(problems, problem)
   }
   blocked(
-    "Could not download the microdata of %s: %s. The file the centrA links to may be broken; the user can ask %s.",
+    "Could not download the microdata of %s: %s. The file the CENTRA links to may be broken; the user can ask %s.",
     record$id, paste(problems, collapse = "; "), "investigacion@fundacioncentra.es"
   )
 }
 
-#' Load the microdata of a study of the centrA
+#' Load the microdata of a study of the CENTRA
 #'
-#' Downloads the file the first time, from Zenodo or the centrA website.
+#' Downloads the file the first time, from Zenodo or the CENTRA website.
 #'
 #' @param code The study's id, such as `"barometro-2026-06"`.
 #' @return A dataset for [svy_frequencies()] and the other estimates.

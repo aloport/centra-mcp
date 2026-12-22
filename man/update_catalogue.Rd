@@ -2,7 +2,7 @@
 % Please edit documentation in R/catalogue.R
 \name{update_catalogue}
 \alias{update_catalogue}
-\title{Build or refresh the catalogue of the centrA's studies}
+\title{Build or refresh the catalogue of the CENTRA's studies}
 \usage{
 update_catalogue(full = FALSE, base = NULL)
 }
@@ -16,6 +16,6 @@ one in the cache.}
 The catalogue, invisibly.
 }
 \description{
-Reads the Zenodo communities and the centrA website. With `full = TRUE`
+Reads the Zenodo communities and the CENTRA website. With `full = TRUE`
 every page is read again; otherwise only the pages of new studies.
 }

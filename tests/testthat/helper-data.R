@@ -1,5 +1,5 @@
 # A small synthetic Barómetro: province, size of municipality, a weight saved
-# as the centrA does, a party question with "No sabe"/"No contesta", and a 1-10
+# as the CENTRA does, a party question with "No sabe"/"No contesta", and a 1-10
 # scale with 98/99.
 fake_barometer <- function(n = 800, seed = 1) {
   set.seed(seed)

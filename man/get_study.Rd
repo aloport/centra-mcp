@@ -2,7 +2,7 @@
 % Please edit documentation in R/catalogue.R
 \name{get_study}
 \alias{get_study}
-\title{The record of a study of the centrA}
+\title{The record of a study of the CENTRA}
 \usage{
 get_study(study)
 }
@@ -14,5 +14,5 @@ record number or DOI.}
 A list with the study's details, documents and microdata.
 }
 \description{
-The record of a study of the centrA
+The record of a study of the CENTRA
 }

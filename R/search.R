@@ -3,7 +3,7 @@
 # The way of searching is that of cis-mcp (Jordi Muñoz): every word of a query
 # is required, a word matches the words that start like it ("inmigrante" finds
 # "inmigración"), several phrasings are searched and merged, and matches in
-# titles count more. The centrA has no search API, so everything is local.
+# titles count more. The CENTRA has no search API, so everything is local.
 
 STOPWORDS <- c(
   "a", "al", "ante", "con", "de", "del", "desde", "e", "el", "en", "entre", "es", "esta", "este", "esto", "ha", "hacia",
@@ -114,7 +114,7 @@ NO_RESULTS_NOTE <- paste(
   "accents, through alternative_queries. centra_search_questions searches the wording of the questions in the microdata."
 )
 
-#' Search the catalogue of the centrA's studies
+#' Search the catalogue of the CENTRA's studies
 #'
 #' @param query Words to search for.
 #' @param alternatives Other phrasings, searched and merged.

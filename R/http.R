@@ -1,6 +1,6 @@
 # Network access, kept to four functions so that tests can replace them.
 #
-# Requests go to the centrA website and to Zenodo, at one per second on average,
+# Requests go to the CENTRA website and to Zenodo, at one per second on average,
 # with bursts of up to ten, under the server's own name. If a site answers with
 # a challenge or a refusal, the request stops there: the server never solves a
 # challenge or presents itself as a browser. If a site says that there are too
@@ -32,7 +32,7 @@ http_request <- function(url, timeout = http_timeout()) {
 url_host <- function(url) tolower(sub("^https?://([^/?#]+).*$", "\\1", url))
 
 site_name <- function(host) {
-  if (identical(host, CENTRA_HOST)) "the centrA" else if (identical(host, ZENODO_HOST)) "Zenodo" else if (identical(host, "github.com")) "GitHub" else host
+  if (identical(host, CENTRA_HOST)) "the CENTRA" else if (identical(host, ZENODO_HOST)) "Zenodo" else if (identical(host, "github.com")) "GitHub" else host
 }
 
 check_pause <- function(host) {

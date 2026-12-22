@@ -1,10 +1,10 @@
 # Guía de uso de centra-mcp
 
-centra-mcp conecta un asistente de inteligencia artificial, como Claude, con las encuestas de la Fundación Centro de Estudios Andaluces (centrA). Preguntas en lenguaje corriente y el asistente busca en el catálogo, lee los cuestionarios y las fichas técnicas, y calcula porcentajes, medias y tendencias a partir de los microdatos.
+centra-mcp conecta un asistente de inteligencia artificial, como Claude, con las encuestas de la Fundación Centro de Estudios Andaluces (CENTRA). Preguntas en lenguaje corriente y el asistente busca en el catálogo, lee los cuestionarios y las fichas técnicas, y calcula porcentajes, medias y tendencias a partir de los microdatos.
 
 Esta guía es para quien quiere usarlo en su investigación, su docencia o su trabajo. No hace falta saber programar, salvo copiar unas pocas líneas en R para instalarlo.
 
-Es un proyecto independiente: no está afiliado al centrA ni cuenta con su respaldo. Está en desarrollo y puede cambiar. Sigue el modelo de [cis-mcp](https://github.com/jordi-munoz/cis-mcp), de Jordi Muñoz, para las encuestas del CIS.
+Es un proyecto independiente: no está afiliado al CENTRA ni cuenta con su respaldo. Está en desarrollo y puede cambiar. Sigue el modelo de [cis-mcp](https://github.com/jordi-munoz/cis-mcp), de Jordi Muñoz, para las encuestas del CIS.
 
 **Contenido**
 
@@ -70,7 +70,7 @@ claude mcp add --scope user centra -- Rscript -e "centramcp::serve()"
 
 Pregunta al asistente:
 
-> ¿Qué estudios ha hecho el centrA sobre identidad andaluza?
+> ¿Qué estudios ha hecho el CENTRA sobre identidad andaluza?
 
 El asistente te pedirá permiso la primera vez que use cada herramienta. Todas son de consulta: ninguna modifica tus archivos ni envía nada en tu nombre.
 
@@ -80,7 +80,7 @@ Cierra el asistente, repite `remotes::install_github("aloport/centra-mcp")` en R
 
 ## 2. Los microdatos
 
-No tienes que hacer nada. El centrA publica sus microdatos en abierto: los del Barómetro y algunos estudios en Zenodo, y los de los estudios electorales y de identidad en su web. El servidor descarga el fichero de un estudio la primera vez que lo analizas (alrededor de un megabyte) y lo guarda.
+No tienes que hacer nada. El CENTRA publica sus microdatos en abierto: los del Barómetro y algunos estudios en Zenodo, y los de los estudios electorales y de identidad en su web. El servidor descarga el fichero de un estudio la primera vez que lo analizas (alrededor de un megabyte) y lo guarda.
 
 Si quieres dejarlo todo preparado, o vas a trabajar sin conexión, descarga de una vez los unos sesenta ficheros, que tardan un par de minutos:
 
@@ -96,8 +96,8 @@ Escribe como le hablarías a un colega. Cuanto más concretes el tema y las fech
 
 | Para… | Puedes preguntar… |
 |---|---|
-| Saber si se ha preguntado algo | «¿Ha preguntado el centrA por la inmigración? ¿En qué Barómetros y con qué redacción?» |
-| Encontrar estudios | «Busca los estudios electorales del centrA desde 2022.» |
+| Saber si se ha preguntado algo | «¿Ha preguntado el CENTRA por la inmigración? ¿En qué Barómetros y con qué redacción?» |
+| Encontrar estudios | «Busca los estudios electorales del CENTRA desde 2022.» |
 | Conocer un estudio | «Dame la ficha técnica del preelectoral de 2026: muestra, fechas, método y error.» |
 | Leer un cuestionario | «¿Cómo se formula en el Barómetro de septiembre de 2026 la pregunta de intención de voto?» |
 | Ver las variables | «¿Qué variables sobre ideología y recuerdo de voto hay en el Barómetro de junio de 2026?» |
@@ -106,8 +106,8 @@ Escribe como le hablarías a un colega. Cuanto más concretes el tema y las fech
 | Calcular medias | «Calcula la media de autoubicación ideológica por provincia.» |
 | Comparar grupos | «¿Hay diferencias entre hombres y mujeres en ideología? ¿Son significativas?» |
 | Ver una evolución | «¿Cómo ha evolucionado la valoración de Juanma Moreno desde 2023?» |
-| Leer la estimación oficial | «¿Qué estimación de voto publicó el centrA en el preelectoral de 2026?» |
-| Saber qué tienes | «¿Qué microdatos del centrA tengo en el ordenador?» |
+| Leer la estimación oficial | «¿Qué estimación de voto publicó el CENTRA en el preelectoral de 2026?» |
+| Saber qué tienes | «¿Qué microdatos del CENTRA tengo en el ordenador?» |
 
 ### Consejos
 
@@ -135,19 +135,19 @@ Las dos medias son casi iguales y el intervalo de la diferencia incluye el cero 
 
 Cada resultado incluye los datos necesarios para valorarlo. Si el asistente no los menciona, pídeselos.
 
-**Peso.** El servidor usa el del fichero y dice cuál es (`Peso`, `PESO` o `C_PESOS`). Las muestras del centrA dan a cada provincia un mínimo de entrevistas (200 o 300) y reparten el resto según la población, así que sin peso las provincias pequeñas pesarían de más. Algunos ficheros no traen peso, como el Barómetro de junio de 2019 o el Postelectoral de 2026; entonces la cifra va sin ponderar y el resultado lo dice. En el Postelectoral de 2026 las cifras sin ponderar coinciden con las tablas publicadas.
+**Peso.** El servidor usa el del fichero y dice cuál es (`Peso`, `PESO` o `C_PESOS`). Las muestras del CENTRA dan a cada provincia un mínimo de entrevistas (200 o 300) y reparten el resto según la población, así que sin peso las provincias pequeñas pesarían de más. Algunos ficheros no traen peso, como el Barómetro de junio de 2019 o el Postelectoral de 2026; entonces la cifra va sin ponderar y el resultado lo dice. En el Postelectoral de 2026 las cifras sin ponderar coinciden con las tablas publicadas.
 
 **Diseño.** Las muestras son telefónicas y estratificadas por provincia y tamaño de municipio. El servidor reconstruye esos estratos y los usa al calcular los intervalos.
 
 **Base.** Es el número de entrevistas con el que se ha calculado la cifra. Por debajo de 50 casos, el resultado lleva un aviso (`low_base`). Por debajo de 10, no se muestra.
 
-**Quienes no contestan.** En los porcentajes, «No sabe» y «No contesta» cuentan como categorías, igual que en las tablas del centrA. En las medias se excluyen. Un «No procede» sin más se excluye siempre. Si quieres porcentajes solo sobre quienes responden, pídelo, y dilo cuando los uses.
+**Quienes no contestan.** En los porcentajes, «No sabe» y «No contesta» cuentan como categorías, igual que en las tablas del CENTRA. En las medias se excluyen. Un «No procede» sin más se excluye siempre. Si quieres porcentajes solo sobre quienes responden, pídelo, y dilo cuando los uses.
 
-**Intervalos de confianza.** Son aproximados: las muestras del centrA usan cuotas de sexo y edad, no una selección aleatoria pura.
+**Intervalos de confianza.** Son aproximados: las muestras del CENTRA usan cuotas de sexo y edad, no una selección aleatoria pura.
 
 **Diferencias entre grupos.** Para saber si dos grupos difieren, pide que los compare. Mirar si sus intervalos se solapan puede llevar a error.
 
-**Voto.** La intención de voto que se calcula es la **respuesta directa**, no la estimación del centrA, y no debe presentarse como un pronóstico. La simpatía de partido tampoco es intención de voto. El recuerdo de voto no coincide con el resultado electoral: hay quien olvida, calla o cambia lo que votó. Cuando el estudio tiene «Estimación de voto», el resultado lo indica y puedes pedir al asistente que la lea.
+**Voto.** La intención de voto que se calcula es la **respuesta directa**, no la estimación del CENTRA, y no debe presentarse como un pronóstico. La simpatía de partido tampoco es intención de voto. El recuerdo de voto no coincide con el resultado electoral: hay quien olvida, calla o cambia lo que votó. Cuando el estudio tiene «Estimación de voto», el resultado lo indica y puedes pedir al asistente que la lea.
 
 ## 5. Tendencias
 
@@ -184,12 +184,12 @@ Un asistente puede elegir mal la variable, confundir un estudio con otro o redac
 - [ ] El peso y la base tienen sentido.
 - [ ] Si hablas de una diferencia, la has contrastado.
 - [ ] Si hablas de una tendencia, has leído las diferencias entre estudios.
-- [ ] Si el centrA publica la misma cifra en sus tablas, coinciden. Puedes pedir al asistente que lo compruebe en el documento de frecuencias.
+- [ ] Si el CENTRA publica la misma cifra en sus tablas, coinciden. Puedes pedir al asistente que lo compruebe en el documento de frecuencias.
 - [ ] Citas la fuente.
 
 Para citar, usa la **nota de fuente** que acompaña a cada resultado:
 
-> Fuente: Fundación Centro de Estudios Andaluces (centrA), Barómetro Andaluz de septiembre de 2026, trabajo de campo 2026-09-11 a 2026-09-25, https://doi.org/10.5281/zenodo.24553237. Cálculo propio a partir de los microdatos: ponderado con Peso; n = 3.600; intervalos de confianza del 95%. No son cifras oficiales del centrA.
+> Fuente: Fundación Centro de Estudios Andaluces (CENTRA), Barómetro Andaluz de septiembre de 2026, trabajo de campo 2026-09-11 a 2026-09-25, https://doi.org/10.5281/zenodo.24553237. Cálculo propio a partir de los microdatos: ponderado con Peso; n = 3.600; intervalos de confianza del 95%. No son cifras oficiales del CENTRA.
 
 ### Reproducir el cálculo
 
@@ -211,12 +211,12 @@ Puedes pedir al asistente que te escriba el código equivalente a lo que ha hech
 
 ### Hasta qué punto son fiables las cifras
 
-Los cálculos se han comparado con las tablas de frecuencias que publica el centrA en 14 estudios de 2023 a 2026: en 472 de 482 preguntas la diferencia es de una décima como máximo. Las otras diez son preguntas filtradas en las que el centrA calcula sobre otra base, tablas con categorías agrupadas o tablas que la lectura automática del PDF interpreta mal. `dev/published-tables/compare.R` repite la comprobación.
+Los cálculos se han comparado con las tablas de frecuencias que publica el CENTRA en 14 estudios de 2023 a 2026: en 472 de 482 preguntas la diferencia es de una décima como máximo. Las otras diez son preguntas filtradas en las que el CENTRA calcula sobre otra base, tablas con categorías agrupadas o tablas que la lectura automática del PDF interpreta mal. `dev/published-tables/compare.R` repite la comprobación.
 
 ## 7. Qué no puede hacer
 
-- Calcular la estimación de voto. Puede leer la que publica el centrA.
-- Analizar estudios cuyos microdatos no ha publicado el centrA.
+- Calcular la estimación de voto. Puede leer la que publica el CENTRA.
+- Analizar estudios cuyos microdatos no ha publicado el CENTRA.
 - Leer los documentos que la web enlaza pero no sirve, como el fichero de Identidad 2023.
 - Ajustar modelos, como una regresión. Para eso, carga los datos en R con `load_study()`.
 
@@ -228,9 +228,9 @@ Los mensajes del servidor están en inglés. El asistente suele explicarlos.
 |---|---|
 | El servidor no aparece en Claude Desktop | Revisa la ruta de `Rscript` y las comas y llaves del archivo de configuración. Cierra el programa del todo y vuelve a abrirlo. |
 | `there is no package called 'centramcp'` | El paquete no está instalado en la versión de R que usa el asistente. Instálalo desde esa misma versión. |
-| `… is not a study in the catalogue of the centrA` | Pide al asistente que busque el estudio: el mensaje propone identificadores parecidos. |
-| `The centrA publishes no usable microdata for …` | Ese estudio no tiene microdatos. Puedes leer sus documentos. |
-| `Could not download … the centrA links to it, but its server does not return the file` | El enlace está roto en la web del centrA. El mensaje propone otros documentos del estudio. |
+| `… is not a study in the catalogue of the CENTRA` | Pide al asistente que busque el estudio: el mensaje propone identificadores parecidos. |
+| `The CENTRA publishes no usable microdata for …` | Ese estudio no tiene microdatos. Puedes leer sus documentos. |
+| `Could not download … the CENTRA links to it, but its server does not return the file` | El enlace está roto en la web del CENTRA. El mensaje propone otros documentos del estudio. |
 | `… seems to have a weight, but none can be used automatically` | Mira en la ficha técnica cómo se pondera el estudio y díselo al asistente. |
 | `The mean of … would include codes that are not answers` | Hay códigos que no son puntos de la escala. Indica al asistente cuáles debe excluir. |
 | `The codes of … mean different things` | En una tendencia, un código cambia de significado entre estudios. Pide una estimación por estudio. |
@@ -243,7 +243,7 @@ Si el problema continúa, ejecuta `centramcp::check()` en R y abre una [incidenc
 
 - **El servidor funciona en tu ordenador**, y los microdatos se quedan en él. Al asistente le llegan los resultados agregados, las descripciones de las variables y el texto de los documentos, no las respuestas de cada entrevista.
 - **Lo que escribes y los resultados sí pasan por el asistente**, según las condiciones de su proveedor.
-- **A la web del centrA, a Zenodo y a GitHub les llegan las descargas**, con el nombre `centra-mcp` y sin ningún dato sobre ti, aparte de la dirección IP, como en cualquier visita a una web.
+- **A la web del CENTRA, a Zenodo y a GitHub les llegan las descargas**, con el nombre `centra-mcp` y sin ningún dato sobre ti, aparte de la dirección IP, como en cualquier visita a una web.
 
 Los archivos se guardan en la carpeta `.cache/centra-mcp` de tu usuario. Puedes borrarla cuando quieras: se perderán las descargas, que se repiten cuando hagan falta.
 
