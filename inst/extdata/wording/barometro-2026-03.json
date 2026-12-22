@@ -1,0 +1,948 @@
+{
+  "study": "barometro-2026-03",
+  "documents": [
+    "1_full_report_BaroM_2026_marzo.pdf"
+  ],
+  "variables": {
+    "PC1": {
+      "code": "P.C.1",
+      "question": "Provincia",
+      "answers": [
+        "1. Almería",
+        "2. Cádiz",
+        "3. Córdoba",
+        "4. Granada",
+        "5. Huelva",
+        "6. Jaén",
+        "7. Málaga",
+        "8. Sevilla"
+      ]
+    },
+    "C2": {
+      "code": "P.C.2",
+      "question": "Tamaño de hábitat",
+      "answers": [
+        "1. Menos de 10.000 habitantes",
+        "2. De 10.001 a 20.000 habitantes",
+        "3. De 20.001 a 50.000 habitantes",
+        "4. De 50.001 a 100.000 habitantes",
+        "5. De 100.001 habitantes o más"
+      ]
+    },
+    "C3": {
+      "code": "P.C.3",
+      "question": "Sexo",
+      "answers": [
+        "1. Hombre",
+        "2. Mujer"
+      ]
+    },
+    "C4": {
+      "code": "P.C.4",
+      "question": "¿Y qué edad cumplió en su último cumpleaños?",
+      "note": "edad en años cumplidos (ANOTAR EDAD Y LUEGO CLASIFICARLO)"
+    },
+    "C4_1": {
+      "code": "P.C.4",
+      "question": "¿Y qué edad cumplió en su último cumpleaños?",
+      "answers": [
+        "1. 18-24",
+        "2. 25-34",
+        "3. 35-44",
+        "4. 45-54",
+        "5. 55-64",
+        "6. 65-74",
+        "7. 75 o más"
+      ],
+      "note": "recodificación de P.C.4 en tramos de edad"
+    },
+    "C6": {
+      "code": "P.C.6",
+      "question": "¿Me podría indicar si usted tiene nacionalidad española, nacionalidad española y otra, o no tiene nacionalidad española?",
+      "answers": [
+        "1. Sí, tengo la nacionalidad española",
+        "2. Sí, tengo nacionalidad española y otra (INDICAR OTRA)",
+        "3. No, no tengo nacionalidad española (FINALIZAR ENTREVISTA)"
+      ]
+    },
+    "P1001_1": {
+      "code": "P1001",
+      "question": "Para comenzar, considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y 10 «Totalmente», dígame, por favor, si durante la última semana se ha sentido…",
+      "item": "Optimista respecto a su futuro",
+      "note": "escala de 0 («Nada, en absoluto») a 10 («Totalmente»), más 99 No contesta; el fichero incluye también 98 No sabe"
+    },
+    "P1001_2": {
+      "code": "P1001",
+      "question": "Para comenzar, considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y 10 «Totalmente», dígame, por favor, si durante la última semana se ha sentido…",
+      "item": "Feliz",
+      "note": "escala de 0 («Nada, en absoluto») a 10 («Totalmente»), más 99 No contesta; el fichero incluye también 98 No sabe"
+    },
+    "PCAV1220231_1": {
+      "code": "PCAV1220231",
+      "question": "Y, con su modo de vida actual, puntúe de 0 a 10 la percepción personal que tiene usted sobre su calidad de vida, siendo 0 «Muy mala» y 10 «Muy buena»",
+      "item": "Calidad de vida",
+      "note": "escala de 0 («Muy mala») a 10 («Muy buena»), más 99 No contesta; el fichero incluye también 98 No sabe"
+    },
+    "P1003": {
+      "code": "P1003",
+      "question": "¿Cuál es, a su juicio, el principal problema que existe actualmente en Andalucía? (RESPUESTA ESPONTÁNEA)",
+      "note": "pregunta abierta, codificada a posteriori en categorías"
+    },
+    "P1005_2": {
+      "code": "P1005.2",
+      "question": "¿Qué partido político cree que puede dar una mejor respuesta a los problemas de Andalucía que me comentaba? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Vox",
+        "4. Por Andalucía",
+        "5. Adelante Andalucía",
+        "6. Ciudadanos",
+        "7. Se acabó la fiesta",
+        "8. Otro partido",
+        "9. Todos",
+        "10. Ninguno",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero no tiene las categorías Ciudadanos ni Se acabó la fiesta, por lo que su numeración no coincide con la del cuestionario (en el fichero: 6 Otro partido, 7 Todos, 8 Ninguno)"
+    },
+    "P1004": {
+      "code": "P1004",
+      "question": "¿Cuál es, a su juicio, el problema que a usted personalmente le afecta más? (RESPUESTA ESPONTÁNEA)",
+      "note": "pregunta abierta, codificada a posteriori en categorías"
+    },
+    "P1005_3": {
+      "code": "P1005.3",
+      "question": "¿Qué partido político cree que puede dar una mejor respuesta a los problemas que a usted más le afectan? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Vox",
+        "4. Por Andalucía",
+        "5. Adelante Andalucía",
+        "6. Ciudadanos",
+        "7. Se acabó la fiesta",
+        "8. Otro partido",
+        "9. Todos",
+        "10. Ninguno",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero no tiene las categorías Ciudadanos ni Se acabó la fiesta, por lo que su numeración no coincide con la del cuestionario (en el fichero: 6 Otro partido, 7 Todos, 8 Ninguno)"
+    },
+    "P1012": {
+      "code": "P1012",
+      "question": "Y, refiriéndose ahora a su economía personal, ¿cómo calificaría usted su situación económica personal: muy buena, buena, mala o muy mala?",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Ni buena ni mala (NO LEER)",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1013": {
+      "code": "P1013",
+      "question": "Y en cuanto a usted, ¿su situación económica personal es ahora mejor, igual o peor que la de hace un año?",
+      "answers": [
+        "1. Mejor",
+        "2. Igual",
+        "3. Peor",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P10131": {
+      "code": "P1013.1",
+      "question": "Dentro de un año, ¿cree usted que su situación económica personal mejorará, se quedará igual o empeorará?",
+      "answers": [
+        "1. Mejorará",
+        "2. Se quedará igual",
+        "3. Empeorará",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P11017": {
+      "code": "P11017",
+      "question": "Y en concreto, ¿cómo considera que irá la economía andaluza en los próximos meses respecto al conjunto de España: mucho mejor, mejor, peor o mucho peor?",
+      "answers": [
+        "1. Mucho mejor",
+        "2. Mejor",
+        "3. Ni mejor ni peor (NO LEER)",
+        "4. Peor",
+        "5. Mucho peor",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BARECFA1": {
+      "code": "BARECFA_1",
+      "question": "En general, en Andalucía, ¿cree que el coste de la vida en el último año…?",
+      "answers": [
+        "1. Ha subido mucho",
+        "2. Ha subido algo",
+        "3. Se ha mantenido (NO LEER)",
+        "4. Ha bajado algo",
+        "5. Ha bajado mucho",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BARECFA2": {
+      "code": "BARECFA_2",
+      "question": "¿En los últimos doce meses su hogar ha podido ahorrar…?",
+      "answers": [
+        "1. Sí, con facilidad",
+        "2. Sí, pero poco",
+        "3. No, he gastado lo justo",
+        "4. No, he tirado de ahorros",
+        "5. No, he pedido un préstamo",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BARECFA3": {
+      "code": "BARECFA_3",
+      "question": "Si mañana surgiera un gasto imprevisto de 3.000 €, su hogar podría afrontarlo…",
+      "answers": [
+        "1. Sin dificultades",
+        "2. Con algunas dificultades",
+        "3. Con muchas dificultades",
+        "4. No podría afrontarlo",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BARECFA4_1": {
+      "code": "BARECFA_4",
+      "question": "En los últimos doce meses, de las siguientes cuestiones, dígame dónde cree que han subido más los precios (MÁXIMO DOS RESPUESTAS)",
+      "item": "Cesta de la compra (pescado, fruta y demás productos)",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARECFA4_2": {
+      "code": "BARECFA_4",
+      "question": "En los últimos doce meses, de las siguientes cuestiones, dígame dónde cree que han subido más los precios (MÁXIMO DOS RESPUESTAS)",
+      "item": "Vivienda (alquiler o hipoteca)",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARECFA4_3": {
+      "code": "BARECFA_4",
+      "question": "En los últimos doce meses, de las siguientes cuestiones, dígame dónde cree que han subido más los precios (MÁXIMO DOS RESPUESTAS)",
+      "item": "Ocio (cine, teatro, espectáculos culturales o deportivos)",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARECFA4_4": {
+      "code": "BARECFA_4",
+      "question": "En los últimos doce meses, de las siguientes cuestiones, dígame dónde cree que han subido más los precios (MÁXIMO DOS RESPUESTAS)",
+      "item": "Restaurantes y/o bares",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARECFA4_5": {
+      "code": "BARECFA_4",
+      "question": "En los últimos doce meses, de las siguientes cuestiones, dígame dónde cree que han subido más los precios (MÁXIMO DOS RESPUESTAS)",
+      "item": "Combustible",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARECFA4_6": {
+      "code": "BARECFA_4",
+      "question": "En los últimos doce meses, de las siguientes cuestiones, dígame dónde cree que han subido más los precios (MÁXIMO DOS RESPUESTAS)",
+      "item": "Seguros del hogar, de salud y/o vehículos",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARECFA4_7": {
+      "code": "BARECFA_4",
+      "question": "En los últimos doce meses, de las siguientes cuestiones, dígame dónde cree que han subido más los precios (MÁXIMO DOS RESPUESTAS)",
+      "item": "Ropa o calzado",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARECFA4_8": {
+      "code": "BARECFA_4",
+      "question": "En los últimos doce meses, de las siguientes cuestiones, dígame dónde cree que han subido más los precios (MÁXIMO DOS RESPUESTAS)",
+      "item": "Mantenimiento de vehículo o taller",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARECFA4_9": {
+      "code": "BARECFA_4",
+      "question": "En los últimos doce meses, de las siguientes cuestiones, dígame dónde cree que han subido más los precios (MÁXIMO DOS RESPUESTAS)",
+      "item": "En servicios digitales (Netflix, Spotify, etc.)",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARECFA4_10": {
+      "code": "BARECFA_4",
+      "question": "En los últimos doce meses, de las siguientes cuestiones, dígame dónde cree que han subido más los precios (MÁXIMO DOS RESPUESTAS)",
+      "item": "En ninguna (NO LEER)",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARECFA4_11": {
+      "code": "BARECFA_4",
+      "question": "En los últimos doce meses, de las siguientes cuestiones, dígame dónde cree que han subido más los precios (MÁXIMO DOS RESPUESTAS)",
+      "item": "En todas (NO LEER)",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARECFA4_12": {
+      "code": "BARECFA_4",
+      "question": "En los últimos doce meses, de las siguientes cuestiones, dígame dónde cree que han subido más los precios (MÁXIMO DOS RESPUESTAS)",
+      "item": "Otras. ¿Cuáles?",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARECFA4_98": {
+      "code": "BARECFA_4",
+      "question": "En los últimos doce meses, de las siguientes cuestiones, dígame dónde cree que han subido más los precios (MÁXIMO DOS RESPUESTAS)",
+      "item": "No sabe",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARECFA4_99": {
+      "code": "BARECFA_4",
+      "question": "En los últimos doce meses, de las siguientes cuestiones, dígame dónde cree que han subido más los precios (MÁXIMO DOS RESPUESTAS)",
+      "item": "No contesta",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARECFA5_1": {
+      "code": "BARECFA_5",
+      "question": "¿Y dónde cree usted que han subido menos? (MÁXIMO DOS RESPUESTAS)",
+      "item": "Cesta de la compra (pescado, fruta, y demás productos)",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARECFA5_2": {
+      "code": "BARECFA_5",
+      "question": "¿Y dónde cree usted que han subido menos? (MÁXIMO DOS RESPUESTAS)",
+      "item": "Vivienda (alquiler o hipoteca)",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARECFA5_3": {
+      "code": "BARECFA_5",
+      "question": "¿Y dónde cree usted que han subido menos? (MÁXIMO DOS RESPUESTAS)",
+      "item": "Ocio (cine, teatro, espectáculos culturales o deportivos)",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARECFA5_4": {
+      "code": "BARECFA_5",
+      "question": "¿Y dónde cree usted que han subido menos? (MÁXIMO DOS RESPUESTAS)",
+      "item": "Restaurantes y/o bares",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARECFA5_5": {
+      "code": "BARECFA_5",
+      "question": "¿Y dónde cree usted que han subido menos? (MÁXIMO DOS RESPUESTAS)",
+      "item": "Combustible",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARECFA5_6": {
+      "code": "BARECFA_5",
+      "question": "¿Y dónde cree usted que han subido menos? (MÁXIMO DOS RESPUESTAS)",
+      "item": "Seguros del hogar, de salud y/o vehículos",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARECFA5_7": {
+      "code": "BARECFA_5",
+      "question": "¿Y dónde cree usted que han subido menos? (MÁXIMO DOS RESPUESTAS)",
+      "item": "Ropa o calzado",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARECFA5_8": {
+      "code": "BARECFA_5",
+      "question": "¿Y dónde cree usted que han subido menos? (MÁXIMO DOS RESPUESTAS)",
+      "item": "Mantenimiento de vehículo o taller",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARECFA5_9": {
+      "code": "BARECFA_5",
+      "question": "¿Y dónde cree usted que han subido menos? (MÁXIMO DOS RESPUESTAS)",
+      "item": "En servicios digitales (Netflix, Spotify, etc.)",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARECFA5_10": {
+      "code": "BARECFA_5",
+      "question": "¿Y dónde cree usted que han subido menos? (MÁXIMO DOS RESPUESTAS)",
+      "item": "En ninguna (NO LEER)",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARECFA5_11": {
+      "code": "BARECFA_5",
+      "question": "¿Y dónde cree usted que han subido menos? (MÁXIMO DOS RESPUESTAS)",
+      "item": "En todas (NO LEER)",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARECFA5_12": {
+      "code": "BARECFA_5",
+      "question": "¿Y dónde cree usted que han subido menos? (MÁXIMO DOS RESPUESTAS)",
+      "item": "Otras. ¿Cuáles?",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARECFA5_98": {
+      "code": "BARECFA_5",
+      "question": "¿Y dónde cree usted que han subido menos? (MÁXIMO DOS RESPUESTAS)",
+      "item": "No sabe",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARECFA5_99": {
+      "code": "BARECFA_5",
+      "question": "¿Y dónde cree usted que han subido menos? (MÁXIMO DOS RESPUESTAS)",
+      "item": "No contesta",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARECFA6": {
+      "code": "BARECFA_6",
+      "question": "Si usted tuviera más ingresos, ¿en qué los emplearía principalmente?",
+      "answers": [
+        "1. En vivienda (comprar vivienda, reparar o ampliar)",
+        "2. En educación",
+        "3. En ocio y viajes",
+        "4. En tecnología",
+        "5. En alimentación",
+        "6. En ahorro",
+        "7. En inversión financiera (acciones, bonos, valores...)",
+        "8. En salud",
+        "9. En ayudar a la familia",
+        "10. En servicios digitales (Netflix, Spotify, etc.)",
+        "11. Otro. ¿Cuál?",
+        "98. No lo sabe",
+        "99. No contesta"
+      ]
+    },
+    "BARECFA7": {
+      "code": "BARECFA_7",
+      "question": "¿Y si tuviera que reducir gastos, qué es lo primero que reduciría?",
+      "answers": [
+        "1. En vivienda (comprar vivienda, reparar o ampliar)",
+        "2. En educación",
+        "3. En ocio y viajes",
+        "4. En tecnología",
+        "5. En alimentación",
+        "6. En ahorro",
+        "7. En inversión financiera (acciones, bonos, valores,...)",
+        "8. En salud",
+        "9. En ayudar a la familia",
+        "10. En servicios digitales (Netflix, Spotify, etc.)",
+        "11. Otro. ¿Cuál?",
+        "12. No puedo reducir más los gastos (NO LEER)",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BARECFA8_1": {
+      "code": "BARECFA_8",
+      "question": "En los últimos doces meses, ¿ha tenido que reducir o renunciar por motivos económicos a…? (MÁXIMO DOS RESPUESTAS)",
+      "item": "Salir a restaurantes",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARECFA8_2": {
+      "code": "BARECFA_8",
+      "question": "En los últimos doces meses, ¿ha tenido que reducir o renunciar por motivos económicos a…? (MÁXIMO DOS RESPUESTAS)",
+      "item": "Actividades culturales",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARECFA8_3": {
+      "code": "BARECFA_8",
+      "question": "En los últimos doces meses, ¿ha tenido que reducir o renunciar por motivos económicos a…? (MÁXIMO DOS RESPUESTAS)",
+      "item": "Viajes",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARECFA8_4": {
+      "code": "BARECFA_8",
+      "question": "En los últimos doces meses, ¿ha tenido que reducir o renunciar por motivos económicos a…? (MÁXIMO DOS RESPUESTAS)",
+      "item": "Actividades deportivas",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARECFA8_5": {
+      "code": "BARECFA_8",
+      "question": "En los últimos doces meses, ¿ha tenido que reducir o renunciar por motivos económicos a…? (MÁXIMO DOS RESPUESTAS)",
+      "item": "Ninguna",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARECFA8_6": {
+      "code": "BARECFA_8",
+      "question": "En los últimos doces meses, ¿ha tenido que reducir o renunciar por motivos económicos a…? (MÁXIMO DOS RESPUESTAS)",
+      "item": "Otra",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARECFA8_7": {
+      "code": "BARECFA_8",
+      "question": "En los últimos doces meses, ¿ha tenido que reducir o renunciar por motivos económicos a…? (MÁXIMO DOS RESPUESTAS)",
+      "item": "Ocio en general",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); categoría codificada a posteriori que no figura en el cuestionario, texto de la tabla de frecuencias"
+    },
+    "BARECFA8_8": {
+      "code": "BARECFA_8",
+      "question": "En los últimos doces meses, ¿ha tenido que reducir o renunciar por motivos económicos a…? (MÁXIMO DOS RESPUESTAS)",
+      "item": "Todas las anteriores",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); categoría codificada a posteriori que no figura en el cuestionario, texto de la tabla de frecuencias"
+    },
+    "BARECFA8_98": {
+      "code": "BARECFA_8",
+      "question": "En los últimos doces meses, ¿ha tenido que reducir o renunciar por motivos económicos a…? (MÁXIMO DOS RESPUESTAS)",
+      "item": "No sabe",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARECFA8_99": {
+      "code": "BARECFA_8",
+      "question": "En los últimos doces meses, ¿ha tenido que reducir o renunciar por motivos económicos a…? (MÁXIMO DOS RESPUESTAS)",
+      "item": "No contesta",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARECFA9": {
+      "code": "BARECFA_9",
+      "question": "Y llegados a este punto, teniendo en cuenta su situación económica familiar, considera que su calidad de vida es...",
+      "answers": [
+        "1. Muy mala",
+        "2. Mala",
+        "3. Ni bueno ni mala",
+        "4. Buena",
+        "5. Muy buena",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BARECFA10": {
+      "code": "BARECFA_10",
+      "question": "¿Y considera que los impuestos que usted paga influyen directamente en aumentar o disminuir su calidad de vida?",
+      "answers": [
+        "1. Disminuyen mi calidad de vida",
+        "2. No me afectan (NO LEER)",
+        "3. Aumentan mi calidad de vida",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2003": {
+      "code": "P2003",
+      "question": "Cuando se habla de política, normalmente se utilizan las expresiones izquierda y derecha. En una escala de 1 a 10, donde 1 fuese la «Extrema izquierda» y 10 la «Extrema derecha», ¿dónde se colocaría usted?",
+      "note": "escala de 1 («Extrema izquierda») a 10 («Extrema derecha»), más 98 No sabe y 99 No contesta"
+    },
+    "BVPCE100000": {
+      "code": "BVPCE100000",
+      "question": "En relación con estas cuestiones, ¿usted personalmente con cuál de los siguientes términos se identifica más?",
+      "answers": [
+        "1. Muy radical de izquierdas",
+        "2. Algo radical de izquierdas",
+        "3. Centro izquierda",
+        "4. Moderado de izquierda",
+        "5. Solo moderado",
+        "6. Solo de centro",
+        "7. Moderado de derecha",
+        "8. Centro derecha",
+        "9. Algo radical de derechas",
+        "10. Muy radical de derechas",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2002_P2002CONOC1": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y, en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien» (PREGUNTAR DE FORMA ALEATORIA)",
+      "item": "Juanma Moreno",
+      "note": "columna «Conoce»: Sí / No"
+    },
+    "P2002A_P2002VAL1": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y, en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien» (PREGUNTAR DE FORMA ALEATORIA)",
+      "item": "Juanma Moreno",
+      "note": "columna «Valoración 1-10»: de 1 («Muy mal») a 10 («Muy bien»); el cuestionario prevé NS NC (98 99), pero el fichero solo tiene valores de 1 a 10; solo a quienes conocen al líder"
+    },
+    "P2002_P2002CONOC9": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y, en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien» (PREGUNTAR DE FORMA ALEATORIA)",
+      "item": "María Jesús Montero",
+      "note": "columna «Conoce»: Sí / No; en el cuestionario es el líder 2 (el fichero lo numera 9)"
+    },
+    "P2002A_P2002VAL9": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y, en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien» (PREGUNTAR DE FORMA ALEATORIA)",
+      "item": "María Jesús Montero",
+      "note": "columna «Valoración 1-10»: de 1 («Muy mal») a 10 («Muy bien»); el cuestionario prevé NS NC (98 99), pero el fichero solo tiene valores de 1 a 10; solo a quienes conocen al líder; en el cuestionario es el líder 2 (el fichero lo numera 9)"
+    },
+    "P2002_P2002CONOC3": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y, en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien» (PREGUNTAR DE FORMA ALEATORIA)",
+      "item": "Manuel Gavira",
+      "note": "columna «Conoce»: Sí / No"
+    },
+    "P2002A_P2002VAL3": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y, en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien» (PREGUNTAR DE FORMA ALEATORIA)",
+      "item": "Manuel Gavira",
+      "note": "columna «Valoración 1-10»: de 1 («Muy mal») a 10 («Muy bien»); el cuestionario prevé NS NC (98 99), pero el fichero solo tiene valores de 1 a 10; solo a quienes conocen al líder"
+    },
+    "P2002_P2002CONOC12": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y, en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien» (PREGUNTAR DE FORMA ALEATORIA)",
+      "item": "Antonio Maillo",
+      "note": "columna «Conoce»: Sí / No; en el cuestionario es el líder 4 (el fichero lo numera 12)"
+    },
+    "P2002A_P2002VAL12": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y, en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien» (PREGUNTAR DE FORMA ALEATORIA)",
+      "item": "Antonio Maillo",
+      "note": "columna «Valoración 1-10»: de 1 («Muy mal») a 10 («Muy bien»); el cuestionario prevé NS NC (98 99), pero el fichero solo tiene valores de 1 a 10; solo a quienes conocen al líder; en el cuestionario es el líder 4 (el fichero lo numera 12)"
+    },
+    "P2002_P2002CONOC8": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y, en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien» (PREGUNTAR DE FORMA ALEATORIA)",
+      "item": "José Ignacio García",
+      "note": "columna «Conoce»: Sí / No; en el cuestionario es el líder 5 (el fichero lo numera 8)"
+    },
+    "P2002A_P2002VAL8": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y, en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien» (PREGUNTAR DE FORMA ALEATORIA)",
+      "item": "José Ignacio García",
+      "note": "columna «Valoración 1-10»: de 1 («Muy mal») a 10 («Muy bien»); el cuestionario prevé NS NC (98 99), pero el fichero solo tiene valores de 1 a 10; solo a quienes conocen al líder; en el cuestionario es el líder 5 (el fichero lo numera 8)"
+    },
+    "P2002_P2002CONOC13": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y, en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien» (PREGUNTAR DE FORMA ALEATORIA)",
+      "item": "Juan Antonio Delgado",
+      "note": "columna «Conoce»: Sí / No; en el cuestionario es el líder 6 (el fichero lo numera 13)"
+    },
+    "P2002A_P2002VAL13": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y, en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien» (PREGUNTAR DE FORMA ALEATORIA)",
+      "item": "Juan Antonio Delgado",
+      "note": "columna «Valoración 1-10»: de 1 («Muy mal») a 10 («Muy bien»); el cuestionario prevé NS NC (98 99), pero el fichero solo tiene valores de 1 a 10; solo a quienes conocen al líder; en el cuestionario es el líder 6 (el fichero lo numera 13)"
+    },
+    "P1018": {
+      "code": "P1018",
+      "question": "¿Y cómo calificaría usted la gestión realizada por Juanma Moreno como presidente de la Junta de Andalucía: muy buena, buena, mala o muy mala?",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Regular (NO LEER)",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BARAPRE251": {
+      "code": "BARJUN25_14",
+      "question": "¿Y quién le gustaría que fuera ahora presidente/a de la Junta de Andalucía? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. Juanma Moreno",
+        "2. María Jesús Montero",
+        "3. Manuel Gavira",
+        "4. José Ignacio García",
+        "5. Antonio Maillo",
+        "6. Juan Antonio Delgado",
+        "7. Otro/a. ¿Quién?",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el nombre de la variable en el fichero (BARAPRE251) no coincide con el código del cuestionario (BARJUN25_14); en el fichero Otro/a lleva el código 8 (7 en el cuestionario) y se añade la categoría 9 Ninguno/a"
+    },
+    "P200110": {
+      "code": "P200110",
+      "question": "En términos generales, ¿cómo calificaría usted la gestión que está realizando el Gobierno de Pedro Sánchez: muy buena, buena, mala o muy mala?",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Regular (NO LEER)",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2005": {
+      "code": "P2005",
+      "question": "¿Podría decirme por qué partido siente usted más simpatía o considera más cercano a sus propias ideas? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Vox",
+        "4. Por Andalucía",
+        "5. Adelante Andalucía",
+        "6. Ciudadanos",
+        "7. PACMA",
+        "8. Se acabó la fiesta",
+        "9. Otro partido",
+        "10. Ninguno",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2007": {
+      "code": "P2007",
+      "question": "Si mañana se celebrasen elecciones al Parlamento de Andalucía, ¿a qué partido votaría? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Vox",
+        "4. Por Andalucía",
+        "5. Adelante Andalucía",
+        "6. Ciudadanos",
+        "7. Se acabó la fiesta",
+        "8. Otro partido",
+        "9. Voto nulo",
+        "10. En blanco",
+        "11. No votaría",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero añade la categoría PACMA con el código 8, por lo que desde Otro partido su numeración va una por delante de la del cuestionario (en el fichero: 9 Otro partido, 10 Voto nulo, 11 En blanco, 12 No votaría)"
+    },
+    "P2008A": {
+      "code": "P2008A",
+      "question": "¿Y podría decirme a qué partido o coalición votó en las últimas elecciones al Parlamento de Andalucía? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Vox",
+        "4. Por Andalucía/Sumar",
+        "5. Adelante Andalucía",
+        "6. Ciudadanos",
+        "7. Otros partidos",
+        "8. Voto nulo",
+        "9. En blanco",
+        "10. No votaría",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero añade la categoría PACMA con el código 7 y sustituye «No votaría» por «No voté porque no tenía edad», «No fui a votar» y «Votaba en otra comunidad», por lo que desde Otros partidos su numeración no coincide con la del cuestionario (en el fichero: 7 PACMA, 8 Otros partidos, 9 Voto nulo, 10 En blanco, 11 No voté porque no tenía edad, 12 No fui a votar, 13 Votaba en otra comunidad); en el fichero la opción 4 se llama Por Andalucía"
+    },
+    "P2105A": {
+      "code": "P2105A",
+      "question": "Y en la últimas elecciones al Congreso de los Diputados, ¿podría decirme a qué partido o coalición votó? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Vox",
+        "4. Sumar",
+        "5. Ciudadanos",
+        "6. Otros partidos",
+        "7. Voto nulo",
+        "8. En blanco",
+        "9. No voté porque no tenía edad",
+        "10. No fui a votar",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero añade la categoría PACMA con el código 6, por lo que desde Otros partidos su numeración va una por delante de la del cuestionario (en el fichero: 7 Otros partidos, 8 Voto nulo, 9 En blanco, 10 No voté porque no tenía edad, 11 No fui a votar)"
+    },
+    "BCHVC66000_1": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Prensa escrita",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_2": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Prensa online",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_3": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Familiares/amigos",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_4": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Radio",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_5": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Televisión",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_6": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Facebook",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_7": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "X",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_8": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Instagram",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_9": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Google",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_10": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Internet",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_11": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "TikTok",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_12": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Podcasts",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_13": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Otro. ¿Cuál?",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_14": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Ninguna",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_15": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Telegram",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); categoría codificada a posteriori que no figura en el cuestionario, texto de la tabla de frecuencias"
+    },
+    "BCHVC66000_16": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "YouTube",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); categoría codificada a posteriori que no figura en el cuestionario, texto de la tabla de frecuencias"
+    },
+    "BCHVC66000_98": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "No sabe",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_99": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "No contesta",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC67000": {
+      "code": "BCHVC67000",
+      "question": "¿Y cuál es la red social que más usa a diario?",
+      "answers": [
+        "1. Facebook",
+        "2. X",
+        "3. Instagram",
+        "4. TikTok",
+        "5. Ninguna",
+        "6. Otra. ¿Cuál?",
+        "7. Whatsapp",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero añade categorías codificadas a posteriori (YouTube, Telegram, LinkedIn, Todas, Bluesky)"
+    },
+    "BCHVC68000": {
+      "code": "BCHVC68000",
+      "question": "¿Con qué frecuencia usa las redes sociales (por ejemplo, WhatsApp, Facebook, X, Instagram, etc.)?",
+      "answers": [
+        "1. Todos los días, durante tres horas o más",
+        "2. Todos los días, durante más de una hora, pero menos de tres horas",
+        "3. Todos los días, durante menos de una hora",
+        "4. Cada dos días, con menos frecuencia",
+        "5. Nunca",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P221009": {
+      "code": "P221009",
+      "question": "¿En qué tipo de hogar reside?",
+      "answers": [
+        "1. Hogar unipersonal",
+        "2. Padre o madre solo/a que conviva con algún hijo/a",
+        "3. Pareja con hijos/as que convivan en el hogar",
+        "4. Pareja sin hijos que convivan en el hogar",
+        "5. Otro (ANOTAR)"
+      ],
+      "note": "el fichero añade la categoría No contesta"
+    },
+    "P2009": {
+      "code": "P2009",
+      "question": "¿Cuál de las siguientes situaciones describe mejor cómo se siente respecto a los ingresos de su hogar en la actualidad?",
+      "answers": [
+        "1. Vivimos confortablemente con los ingresos actuales",
+        "2. Nos llega para vivir",
+        "3. Tenemos dificultades",
+        "4. Tenemos muchas dificultades",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2010": {
+      "code": "P2010",
+      "question": "En su opinión, ¿qué probabilidad hay de que en los próximos seis meses usted o alguien de su entorno familiar pueda perder el trabajo? ¿Es muy probable, bastante, poco o nada probable?",
+      "answers": [
+        "1. Muy probable",
+        "2. Bastante probable",
+        "3. Probable (NO LEER)",
+        "4. Poco probable",
+        "5. Nada probable",
+        "6. No procede, ya lo perdí (NO LEER)",
+        "98. No sabe"
+      ]
+    },
+    "P2013": {
+      "code": "P2013",
+      "question": "¿Cuáles son los estudios de más alto nivel para los que usted ha obtenido el correspondiente título oficial?",
+      "answers": [
+        "1. Sin estudios",
+        "3. Inferior a Primaria (menos de 5 años de escolarización)",
+        "4. Educación Primaria",
+        "5. Educación Secundaria (ESO)",
+        "6. Bachillerato",
+        "7. Formación Profesional I (primer grado)",
+        "8. Formación Profesional II (segundo grado)",
+        "9. Diplomatura",
+        "10. Licenciatura o grado",
+        "11. Máster",
+        "12. Doctorado",
+        "99. No contesta"
+      ]
+    },
+    "P2014": {
+      "code": "P2014",
+      "question": "¿En cuál de las siguientes situaciones se encuentra usted actualmente?",
+      "answers": [
+        "1. Trabaja",
+        "2. Jubilado o pensionista (anteriormente ha trabajado)",
+        "3. Pensionista (anteriormente no ha trabajado)",
+        "4. Parado/a y ha trabajado antes",
+        "5. Parado/a y busca su primer empleo",
+        "6. Estudiante",
+        "7. Trabajo doméstico no remunerado (tareas del hogar)",
+        "8. Otra situación",
+        "99. No contesta"
+      ]
+    },
+    "P2015": {
+      "code": "P2015",
+      "question": "¿Usted es…? (SOLO PARA LOS QUE HAN CONTESTADO QUE «TRABAJA»)",
+      "answers": [
+        "1. Empresario o profesional con asalariados",
+        "2. Profesional o trabajador autónomo (sin asalariados)",
+        "3. Asalariado del sector privado",
+        "4. Asalariado del sector público",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    }
+  },
+  "not_in_questionnaire": {
+    "ID": "identificador",
+    "Peso": "ponderación"
+  }
+}

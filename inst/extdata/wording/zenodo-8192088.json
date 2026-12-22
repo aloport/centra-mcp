@@ -1,0 +1,313 @@
+{
+  "study": "zenodo-8192088",
+  "documents": [
+    "1_questionnaire_Cuestionario_Tendencias_Actitudes_Andalucia_Marzo_2023.docx.txt"
+  ],
+  "variables": {
+    "C1": {
+      "code": "P.C.1",
+      "question": "Provincia (ANOTAR):",
+      "answers": [
+        "Almería",
+        "Cádiz",
+        "Córdoba",
+        "Granada",
+        "Huelva",
+        "Jaén",
+        "Málaga",
+        "Sevilla"
+      ]
+    },
+    "C3": {
+      "code": "P.C.3",
+      "question": "¿Podría indicarme cuál es su sexo?",
+      "answers": [
+        "1. Hombre",
+        "2. Mujer"
+      ]
+    },
+    "C4": {
+      "code": "P.C.4",
+      "question": "¿Y qué edad cumplió en su último cumpleaños?",
+      "note": "edad exacta en años (ENCUESTADOR: ANOTAR EDAD Y LUEGO CLASIFICARLO)"
+    },
+    "C4_1": {
+      "code": "P.C.4",
+      "question": "¿Y qué edad cumplió en su último cumpleaños?",
+      "answers": [
+        "18-24",
+        "25-34",
+        "35-44",
+        "45-54",
+        "55-64",
+        "65-74",
+        "75 o más."
+      ],
+      "note": "recodificación de P.C.4 (edad) en tramos"
+    },
+    "C5": {
+      "code": "P.C.5",
+      "question": "Tamaño de hábitat",
+      "answers": [
+        "Menos de 10.000 habitantes",
+        "De 10.001 a 20.000 habitantes",
+        "De 20.001 a 50.000 habitantes",
+        "De 50.001 a 100.000 habitantes",
+        "De 100.000 habitantes o más"
+      ]
+    },
+    "PCGP1": {
+      "code": "PCGP1",
+      "question": "Desde hace algunos meses, se está produciendo una subida generalizada en los precios. En relación con esta subida de precios, de 0 a 10, ¿cómo es de importante este problema para usted? Siendo 0 nada importante y 10 muy importante.",
+      "answers": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "98",
+        "99"
+      ],
+      "note": "escala de 0 a 10; el cuestionario no rotula 98 y 99, que en el fichero son No sabe y No contesta"
+    },
+    "PCHIP1": {
+      "code": "PCHIP1",
+      "question": "Y con respecto a la subida de las hipotecas que se ha ido produciendo durante estos meses, ¿cómo es de importante esta subida para usted? Siendo 0 nada importante y 10 muy importante.",
+      "answers": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "98",
+        "99"
+      ],
+      "note": "escala de 0 a 10; el cuestionario no rotula 98 y 99, que en el fichero son No sabe y No contesta"
+    },
+    "P1_1": {
+      "code": "P.1",
+      "question": "A continuación, voy a leerle una serie de afirmaciones. Dígame usted si está a favor o en contra.",
+      "item": "Los médicos de la sanidad privada puedan trabajar en la sanidad pública.",
+      "note": "el cuestionario no imprime las opciones de respuesta (en el fichero: A favor, En contra, No sabe, No contesta)"
+    },
+    "P1_2": {
+      "code": "P.1",
+      "question": "A continuación, voy a leerle una serie de afirmaciones. Dígame usted si está a favor o en contra.",
+      "item": "Para reducir listas de espera, los usuarios de la sanidad pública en Andalucía deberían ser atendidos también en la sanidad privada.",
+      "note": "el cuestionario no imprime las opciones de respuesta (en el fichero: A favor, En contra, No sabe, No contesta)"
+    },
+    "P1_3": {
+      "code": "P.1",
+      "question": "A continuación, voy a leerle una serie de afirmaciones. Dígame usted si está a favor o en contra.",
+      "item": "Que la Junta de Andalucía actualice los precios que paga para que la sanidad privada atienda a los pacientes de la sanidad pública.",
+      "note": "el cuestionario no imprime las opciones de respuesta (en el fichero: A favor, En contra, No sabe, No contesta)"
+    },
+    "P2": {
+      "code": "P.2",
+      "question": "¿Cómo cree que está funcionando actualmente la sanidad pública en Andalucía?",
+      "answers": [
+        "Muy bien",
+        "Bien",
+        "Ni bien ni mal (no leer)",
+        "Mal",
+        "Muy mal",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P3": {
+      "code": "P.3",
+      "question": "Y si la comparamos con el resto de las comunidades Autónomas, ¿cómo cree que funciona la sanidad pública Andaluza?",
+      "answers": [
+        "Mejor que el resto",
+        "Peor que el resto",
+        "Igual de mal",
+        "Igual de bien",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P4": {
+      "code": "P.4",
+      "question": "Y si hablamos de la sanidad privada, ¿cómo cree usted que funciona?",
+      "answers": [
+        "Muy bien",
+        "Bien",
+        "Ni bien ni mal (no leer)",
+        "Mal",
+        "Muy mal",
+        "No tengo sanidad privada",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P5": {
+      "code": "P.5",
+      "question": "¿Y en los últimos 6 meses, ¿ha necesitado hacer uso de algún servicio sanitario público?",
+      "answers": [
+        "Sí",
+        "No",
+        "No sabe",
+        "No contesta"
+      ]
+    },
+    "P6": {
+      "code": "P.6",
+      "question": "En función de su experiencia, ¿diría que la atención recibida en la sanidad pública andaluza ha mejorado, se ha mantenido igual o ha empeorado desde la pandemia?",
+      "answers": [
+        "Ha mejorado desde la pandemia",
+        "Se ha mantenido igual desde la pandemia",
+        "Ha empeorado desde la pandemia",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P7": {
+      "code": "P.7",
+      "question": "En su opinión, cuando se produce una colaboración entre la sanidad pública y privada, esta colaboración es:",
+      "answers": [
+        "Justa",
+        "Inaceptable",
+        "Necesaria",
+        "Injusta",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P8": {
+      "code": "P.8",
+      "question": "¿Cree que la Junta de Andalucía tiene que apostar por las energías renovables como fuente de riqueza para Andalucía?",
+      "answers": [
+        "Si",
+        "No",
+        "No sabe",
+        "No contesta"
+      ]
+    },
+    "P9": {
+      "code": "P.9",
+      "question": "Cuando veo una planta eólica o un huerto solar piensa en:",
+      "answers": [
+        "Más desarrollo económico para la zona",
+        "Más protección del medio ambiente y energía verde",
+        "Un daño contra el paisaje y la agricultura",
+        "Más contaminación en la zona",
+        "Otro. ¿Cual?",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P10_1": {
+      "code": "P.10",
+      "question": "Dígame si está usted a favor o en contra de las siguientes afirmaciones:",
+      "item": "Que instalen una planta solar cerca de mi casa.",
+      "note": "el cuestionario no imprime las opciones de respuesta (en el fichero: A favor, En contra, No sabe, No contesta)"
+    },
+    "P10_2": {
+      "code": "P.10",
+      "question": "Dígame si está usted a favor o en contra de las siguientes afirmaciones:",
+      "item": "Dar prioridad a la conservación del medio ambiente antes que implantar nuevas plantas solares o parque eólicos.",
+      "note": "el cuestionario no imprime las opciones de respuesta (en el fichero: A favor, En contra, No sabe, No contesta)"
+    },
+    "P10_3": {
+      "code": "P.10",
+      "question": "Dígame si está usted a favor o en contra de las siguientes afirmaciones:",
+      "item": "Proteger el medio rural de plantas solares o parques eólicos de grandes dimensiones.",
+      "note": "el cuestionario no imprime las opciones de respuesta (en el fichero: A favor, En contra, No sabe, No contesta)"
+    },
+    "P10_4": {
+      "code": "P.10",
+      "question": "Dígame si está usted a favor o en contra de las siguientes afirmaciones:",
+      "item": "Exigir a las empresas una compensación económica por daños medioambientales.",
+      "note": "el cuestionario no imprime las opciones de respuesta (en el fichero: A favor, En contra, No sabe, No contesta)"
+    },
+    "P10_5": {
+      "code": "P.10",
+      "question": "Dígame si está usted a favor o en contra de las siguientes afirmaciones:",
+      "item": "Las empresas que instalen estaciones fotovoltaicas deben invertir recursos económicos en industrializar la zona",
+      "note": "el cuestionario no imprime las opciones de respuesta (en el fichero: A favor, En contra, No sabe, No contesta)"
+    },
+    "P2008A": {
+      "code": "P2008a",
+      "question": "¿Y podría decirme a qué partido o coalición votó en las últimas elecciones andaluzas? RESPUESTA ESPONTÁNEA.",
+      "answers": [
+        "PP",
+        "PSOE",
+        "Ciudadanos",
+        "Adelante Andalucía",
+        "Por Andalucía",
+        "Vox",
+        "Otros partidos. ¿Cuál?",
+        "Voto nulo",
+        "En blanco",
+        "No fui a votar",
+        "No vote porque no tenía edad",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2009": {
+      "code": "P2009",
+      "question": "¿Cuál de las siguientes situaciones describe mejor cómo se siente respecto a los ingresos de su hogar en la actualidad?",
+      "answers": [
+        "1. Vivimos confortablemente con los ingresos actuales",
+        "2. Nos llega para vivir",
+        "3. Tenemos dificultades",
+        "4. Tenemos muchas dificultades",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2013": {
+      "code": "P2013",
+      "question": "¿Cuáles son los estudios de más alto nivel para el que Ud. ha obtenido el correspondiente título oficial?",
+      "answers": [
+        "1. Sin estudios",
+        "3. Inferior a primaria (menos de 5 años de escolarización)",
+        "4. Educación primaria",
+        "5. Educación secundaria (ESO)",
+        "6. Bachillerato",
+        "7. Formación profesional I (primer grado)",
+        "8. Formación profesional II (segundo grado)",
+        "9. Diplomatura",
+        "10. Licenciatura o Grado",
+        "11. Máster",
+        "12. Doctorado",
+        "99. No contesta"
+      ]
+    },
+    "P2014": {
+      "code": "P2014",
+      "question": "¿En cuál de las siguientes situaciones se encuentra usted actualmente?",
+      "answers": [
+        "Empresario o profesional con asalariados",
+        "Profesional o trabajador autónomo (sin asalariados)",
+        "Asalariado del sector privado",
+        "Asalariado del sector público",
+        "Jubilado o pensionista (anteriormente ha trabajado)",
+        "Pensionista (anteriormente no ha trabajado)",
+        "Parado/a y ha trabajado antes",
+        "Parado/a y busca su primer empleo",
+        "Estudiante",
+        "Trabajo doméstico no remunerado (tareas del hogar",
+        "Otra situación:",
+        "99. No contesta"
+      ]
+    }
+  },
+  "not_in_questionnaire": {
+    "ID": "identificador de cuestionario"
+  }
+}

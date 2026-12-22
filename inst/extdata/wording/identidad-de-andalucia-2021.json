@@ -1,0 +1,622 @@
+{
+  "study": "identidad-de-andalucia-2021",
+  "documents": [
+    "2_questionnaire_CU_ENC_Ident_Andalucia_2021.pdf",
+    "1_frequencies_Identidad28F2021_Tablas_Frecuencia.pdf"
+  ],
+  "variables": {
+    "C1": {
+      "code": "C1",
+      "question": "Provincia",
+      "answers": [
+        "1. Almería",
+        "2. Cádiz",
+        "3. Córdoba",
+        "4. Granada",
+        "5. Huelva",
+        "6. Jaén",
+        "7. Málaga",
+        "8. Sevilla"
+      ]
+    },
+    "C3": {
+      "code": "C3",
+      "question": "Sexo",
+      "answers": [
+        "1. Hombre",
+        "2. Mujer"
+      ]
+    },
+    "C4": {
+      "code": "C4",
+      "question": "Edad",
+      "note": "edad en años (respuesta numérica)"
+    },
+    "C4_1": {
+      "code": "C4",
+      "question": "Edad",
+      "answers": [
+        "1. 18-24",
+        "2. 25-34",
+        "3. 35-44",
+        "4. 45-54",
+        "5. 55-64",
+        "6. 65-74",
+        "7. 75 o más."
+      ],
+      "note": "recodificación de C4 en tramos de edad"
+    },
+    "P1": {
+      "code": "1",
+      "question": "Señale del 0 al 10, donde 0 significa nada preocupado y 10 muy preocupado, el grado de preocupación qué tiene usted por la crisis del coronavirus.",
+      "answers": [
+        "0 Nada preocupado",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10 Muy preocupado",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2": {
+      "code": "2",
+      "question": "Por lo que se refiere a las relaciones entre Andalucía y España, ¿cree que Andalucía ha alcanzado...?",
+      "answers": [
+        "1. Demasiada autonomía",
+        "2. Un nivel suficiente de autonomía",
+        "3. Un nivel insuficiente de autonomía",
+        "98. No lo sabe",
+        "99. No contesta"
+      ]
+    },
+    "P3": {
+      "code": "3",
+      "question": "Me puede decir, siendo 0 nada andaluz y 10 muy andaluz. ¿Dónde se ubicaría?",
+      "answers": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "98. No lo sabe",
+        "99. No contesta"
+      ]
+    },
+    "P4": {
+      "code": "4",
+      "question": "Y, siendo 0 nada español y 10 muy español, ¿Dónde se ubicaría?",
+      "answers": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "98. No lo sabe",
+        "99. No contesta"
+      ]
+    },
+    "P5": {
+      "code": "5",
+      "question": "¿Cree usted que su sentimiento de andaluz es mayor o menor que hace dos años?",
+      "answers": [
+        "1. Mayor",
+        "2. Igual",
+        "3. Menor",
+        "99. No sabe/No contesta"
+      ]
+    },
+    "T6_1": {
+      "code": "6",
+      "question": "Dígame cuánto se identifica con… (leer y valorar cada uno de los ítems recogidos a continuación), ¿muy identificado o nada identificado?",
+      "item": "Bandera España",
+      "answers": [
+        "Muy identificado",
+        "Identificado",
+        "Ni mucho ni poco identificado (no leer)",
+        "Poco identificado",
+        "Nada identificado",
+        "No sabe/No contesta"
+      ]
+    },
+    "T6_2": {
+      "code": "6",
+      "question": "Dígame cuánto se identifica con… (leer y valorar cada uno de los ítems recogidos a continuación), ¿muy identificado o nada identificado?",
+      "item": "Bandera Andalucía",
+      "answers": [
+        "Muy identificado",
+        "Identificado",
+        "Ni mucho ni poco identificado (no leer)",
+        "Poco identificado",
+        "Nada identificado",
+        "No sabe/No contesta"
+      ]
+    },
+    "T6_3": {
+      "code": "6",
+      "question": "Dígame cuánto se identifica con… (leer y valorar cada uno de los ítems recogidos a continuación), ¿muy identificado o nada identificado?",
+      "item": "Bandera de Europa",
+      "answers": [
+        "Muy identificado",
+        "Identificado",
+        "Ni mucho ni poco identificado (no leer)",
+        "Poco identificado",
+        "Nada identificado",
+        "No sabe/No contesta"
+      ]
+    },
+    "T6_4": {
+      "code": "6",
+      "question": "Dígame cuánto se identifica con… (leer y valorar cada uno de los ítems recogidos a continuación), ¿muy identificado o nada identificado?",
+      "item": "Con su acento",
+      "answers": [
+        "Muy identificado",
+        "Identificado",
+        "Ni mucho ni poco identificado (no leer)",
+        "Poco identificado",
+        "Nada identificado",
+        "No sabe/No contesta"
+      ]
+    },
+    "T6_5": {
+      "code": "6",
+      "question": "Dígame cuánto se identifica con… (leer y valorar cada uno de los ítems recogidos a continuación), ¿muy identificado o nada identificado?",
+      "item": "Himno de Andalucía",
+      "answers": [
+        "Muy identificado",
+        "Identificado",
+        "Ni mucho ni poco identificado (no leer)",
+        "Poco identificado",
+        "Nada identificado",
+        "No sabe/No contesta"
+      ]
+    },
+    "T6_6": {
+      "code": "6",
+      "question": "Dígame cuánto se identifica con… (leer y valorar cada uno de los ítems recogidos a continuación), ¿muy identificado o nada identificado?",
+      "item": "Himno de España",
+      "answers": [
+        "Muy identificado",
+        "Identificado",
+        "Ni mucho ni poco identificado (no leer)",
+        "Poco identificado",
+        "Nada identificado",
+        "No sabe/No contesta"
+      ]
+    },
+    "T6_7": {
+      "code": "6",
+      "question": "Dígame cuánto se identifica con… (leer y valorar cada uno de los ítems recogidos a continuación), ¿muy identificado o nada identificado?",
+      "item": "Himno Europa",
+      "answers": [
+        "Muy identificado",
+        "Identificado",
+        "Ni mucho ni poco identificado (no leer)",
+        "Poco identificado",
+        "Nada identificado",
+        "No sabe/No contesta"
+      ]
+    },
+    "P7": {
+      "code": "7",
+      "question": "¿Y cuándo hablamos de la bandera de Andalucía, qué o quién se le viene a la cabeza?",
+      "note": "pregunta abierta (ABIERTA); las categorías del fichero son una codificación posterior"
+    },
+    "P8": {
+      "code": "8",
+      "question": "¿Y cuando hablamos de la bandera de Andalucía piensa en alguna ideología o partido político concreto?",
+      "answers": [
+        "1. Izquierda",
+        "2. Extrema izquierda",
+        "3. Andalucista",
+        "4. Derecha",
+        "5. Centro",
+        "6. PP",
+        "7. PSOE",
+        "8. IU",
+        "9. PA",
+        "10. Otros, ¿cuál?",
+        "11. Ninguno",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P9": {
+      "code": "9",
+      "question": "¿Hasta qué punto diría Vd. que se siente orgulloso de ser andaluz/a: muy orgulloso o nada orgulloso?",
+      "answers": [
+        "1. Muy orgulloso/a",
+        "2. Bastante orgulloso/a",
+        "3. Ni mucho ni poco",
+        "4. Poco orgulloso /a",
+        "5. Nada orgulloso /a",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P10": {
+      "code": "10",
+      "question": "¿Hasta qué punto diría Vd. que se siente orgulloso/a de ser español/a: muy orgulloso/a o nada orgulloso/a?",
+      "answers": [
+        "1. Muy orgulloso/a",
+        "2. Bastante orgulloso/a",
+        "3. Ni mucho ni poco",
+        "4. Poco orgulloso /a",
+        "5. Nada orgulloso /a",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P11": {
+      "code": "11",
+      "question": "En general, en cuanto a su sentimiento de pertenencia al territorio ¿diría Ud. que…?",
+      "answers": [
+        "1. Sólo se siente andaluz",
+        "2. Se siente más andaluz que español",
+        "3. Se siente tan andaluz como español",
+        "4. Se siente más español que andaluz",
+        "5. Sólo se siente español",
+        "6. Ninguna de las anteriores",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P12": {
+      "code": "12",
+      "question": "¿Cuándo critican el acento andaluz, le produce algún sentimiento o emoción?",
+      "answers": [
+        "1. Enfado",
+        "2. Indiferencia",
+        "3. Vergüenza",
+        "4. Orgullo",
+        "5. Reafirmación",
+        "6. Otra",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero añade categorías codificadas a partir de 'Otra' (Risa, Rechazo, Indignación, Ninguno)"
+    },
+    "T13_1": {
+      "code": "13",
+      "question": "Como usted sabrá hubo una alternancia política en el gobierno de la Junta de Andalucía en el año 2019, ¿cree que Andalucía ha mejorado o empeorado en los siguientes aspectos?",
+      "item": "Gestión del sistema sanitario público",
+      "answers": [
+        "Ha mejorado",
+        "Está igual",
+        "Ha empeorado",
+        "No sabe",
+        "No contesta"
+      ]
+    },
+    "T13_2": {
+      "code": "13",
+      "question": "Como usted sabrá hubo una alternancia política en el gobierno de la Junta de Andalucía en el año 2019, ¿cree que Andalucía ha mejorado o empeorado en los siguientes aspectos?",
+      "item": "Educación",
+      "answers": [
+        "Ha mejorado",
+        "Está igual",
+        "Ha empeorado",
+        "No sabe",
+        "No contesta"
+      ]
+    },
+    "T13_3": {
+      "code": "13",
+      "question": "Como usted sabrá hubo una alternancia política en el gobierno de la Junta de Andalucía en el año 2019, ¿cree que Andalucía ha mejorado o empeorado en los siguientes aspectos?",
+      "item": "Administración pública",
+      "answers": [
+        "Ha mejorado",
+        "Está igual",
+        "Ha empeorado",
+        "No sabe",
+        "No contesta"
+      ]
+    },
+    "T13_4": {
+      "code": "13",
+      "question": "Como usted sabrá hubo una alternancia política en el gobierno de la Junta de Andalucía en el año 2019, ¿cree que Andalucía ha mejorado o empeorado en los siguientes aspectos?",
+      "item": "Servicios de atención social",
+      "answers": [
+        "Ha mejorado",
+        "Está igual",
+        "Ha empeorado",
+        "No sabe",
+        "No contesta"
+      ]
+    },
+    "T13_5": {
+      "code": "13",
+      "question": "Como usted sabrá hubo una alternancia política en el gobierno de la Junta de Andalucía en el año 2019, ¿cree que Andalucía ha mejorado o empeorado en los siguientes aspectos?",
+      "item": "Aprovechamiento económico",
+      "answers": [
+        "Ha mejorado",
+        "Está igual",
+        "Ha empeorado",
+        "No sabe",
+        "No contesta"
+      ]
+    },
+    "T13_6": {
+      "code": "13",
+      "question": "Como usted sabrá hubo una alternancia política en el gobierno de la Junta de Andalucía en el año 2019, ¿cree que Andalucía ha mejorado o empeorado en los siguientes aspectos?",
+      "item": "Sostenibilidad medioambiental",
+      "answers": [
+        "Ha mejorado",
+        "Está igual",
+        "Ha empeorado",
+        "No sabe",
+        "No contesta"
+      ]
+    },
+    "T13_7": {
+      "code": "13",
+      "question": "Como usted sabrá hubo una alternancia política en el gobierno de la Junta de Andalucía en el año 2019, ¿cree que Andalucía ha mejorado o empeorado en los siguientes aspectos?",
+      "item": "Desarrollo de la ciencia y la tecnología",
+      "answers": [
+        "Ha mejorado",
+        "Está igual",
+        "Ha empeorado",
+        "No sabe",
+        "No contesta"
+      ]
+    },
+    "T13_8": {
+      "code": "13",
+      "question": "Como usted sabrá hubo una alternancia política en el gobierno de la Junta de Andalucía en el año 2019, ¿cree que Andalucía ha mejorado o empeorado en los siguientes aspectos?",
+      "item": "Medidas para pymes y autónomos",
+      "answers": [
+        "Ha mejorado",
+        "Está igual",
+        "Ha empeorado",
+        "No sabe",
+        "No contesta"
+      ]
+    },
+    "P14A": {
+      "code": "14 a)",
+      "question": "La gente a veces habla sobre cuáles deberían ser los retos de Andalucía para los próximos dos años. Ahora le leeré algunos retos a los que diferentes colectivos y personas le darían prioridad. SÓLO UNA RESPUESTA",
+      "item": "¿Cuál de ellos considera usted que es más importante? (leer, alternar opciones de respuestas)",
+      "answers": [
+        "1. Facilitar inversiones",
+        "2. Plena vacunación",
+        "3. La salud",
+        "4. La recuperación económica",
+        "5. El empleo en general",
+        "6. Evitar la pobreza",
+        "7. Digitalización de Andalucía",
+        "8. Cambio climático",
+        "9. Otro ¿Cuál? (no leer)",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "primer reto más importante"
+    },
+    "P14B": {
+      "code": "14 b)",
+      "question": "La gente a veces habla sobre cuáles deberían ser los retos de Andalucía para los próximos dos años. Ahora le leeré algunos retos a los que diferentes colectivos y personas le darían prioridad. SÓLO UNA RESPUESTA",
+      "item": "¿Y el segundo más importante? (leer de nuevo opciones de respuesta)",
+      "answers": [
+        "1. Facilitar inversiones",
+        "2. Plena vacunación",
+        "3. La salud",
+        "4. La recuperación económica",
+        "5. El empleo en general",
+        "6. Evitar la pobreza",
+        "7. Digitalización de Andalucía",
+        "8. Cambio climático",
+        "9. Otro ¿Cuál? (no leer)",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "segundo reto más importante"
+    },
+    "P15_1": {
+      "code": "15",
+      "question": "Estos retos podrían suponer un aumento considerable del gasto, ¿cómo compensaría este gasto? (Dos opciones de respuesta máximo)",
+      "item": "Subiendo Impuestos",
+      "note": "respuesta múltiple: variable dicotómica (mencionada / no mencionada)"
+    },
+    "P15_2": {
+      "code": "15",
+      "question": "Estos retos podrían suponer un aumento considerable del gasto, ¿cómo compensaría este gasto? (Dos opciones de respuesta máximo)",
+      "item": "Recortando gastos",
+      "note": "respuesta múltiple: variable dicotómica (mencionada / no mencionada)"
+    },
+    "P15_3": {
+      "code": "15",
+      "question": "Estos retos podrían suponer un aumento considerable del gasto, ¿cómo compensaría este gasto? (Dos opciones de respuesta máximo)",
+      "item": "Solicitando más dinero al Gobierno central",
+      "note": "respuesta múltiple: variable dicotómica (mencionada / no mencionada)"
+    },
+    "P15_4": {
+      "code": "15",
+      "question": "Estos retos podrían suponer un aumento considerable del gasto, ¿cómo compensaría este gasto? (Dos opciones de respuesta máximo)",
+      "item": "Solicitando más ayudas a Europa",
+      "note": "respuesta múltiple: variable dicotómica (mencionada / no mencionada)"
+    },
+    "P15_5": {
+      "code": "15",
+      "question": "Estos retos podrían suponer un aumento considerable del gasto, ¿cómo compensaría este gasto? (Dos opciones de respuesta máximo)",
+      "item": "Otra…(codificar)",
+      "note": "respuesta múltiple: variable dicotómica (mencionada / no mencionada)"
+    },
+    "P15_99": {
+      "code": "15",
+      "question": "Estos retos podrían suponer un aumento considerable del gasto, ¿cómo compensaría este gasto? (Dos opciones de respuesta máximo)",
+      "item": "No sabe/No contesta",
+      "note": "respuesta múltiple: variable dicotómica (mencionada / no mencionada)"
+    },
+    "P16": {
+      "code": "16",
+      "question": "Se está hablando mucho de las consecuencias, distintas a las sanitarias, que tendrá esta crisis. ¿Qué consecuencias cree Ud. que tendrá esta crisis para Andalucía?",
+      "answers": [
+        "1. La economía y la sociedad cambiaran, nada será como antes. (Muchísimas)",
+        "2. La economía y la sociedad tardarán mucho tiempo en recuperarse. (Muchas)",
+        "3. Se recuperará todo dentro de poco tiempo. (Algunas)",
+        "4. Cuando se pase esta situación todo volverá a ser como antes. (Ninguna consecuencia)",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P17": {
+      "code": "17",
+      "question": "¿Y usted y su familia económicamente cómo dirían que están haciendo frente al estado de alarma? (LEER)",
+      "answers": [
+        "1. Muy bien, no nos está afectando nada",
+        "2. Bien, No nos está afectado mucho",
+        "3. Ni bien ni mal, pues está afectando algo",
+        "4. Mal, nos está afectando mucho",
+        "5. Muy mal, nos está afectando muchísimo",
+        "99.No sabe/No contesta"
+      ]
+    },
+    "P18": {
+      "code": "18",
+      "question": "¿Se han visto afectados sus ingresos familiares por la crisis del coronavirus? (LEER)",
+      "answers": [
+        "1. Si, entre un 0%-25%",
+        "2. Si, entre un 25%-50%",
+        "3. Si, entre 50%-75%",
+        "4. Si, entre un 75% y un 100%",
+        "5. Si, un 100%",
+        "6. No",
+        "99.No sabe/No contesta"
+      ]
+    },
+    "P19": {
+      "code": "19",
+      "question": "Y debido a esta pandemia, podría decirme si usted o alguien de su familia se está viendo en la necesidad de acudir a alguna institución social (cómo Caritas, cruz roja, etc.) a pedir ayuda para alimentos o recursos de primera necesidad (Ej. pago de recibos alquiler/hipoteca/luz/gas)?",
+      "answers": [
+        "1. Si",
+        "2. No",
+        "98.No sabe",
+        "99.No contesta"
+      ]
+    },
+    "T20_1": {
+      "code": "20",
+      "question": "De entre estas opciones para relanzar la economía y no dejar a nadie atrás, dígame si está a favor o en contra de las siguientes opciones de ayuda a particulares y empresas: (SÓLO UNA RESPUESTA)",
+      "item": "Ingreso directo de dinero a todas las familias andaluzas que haya visto reducidos sus ingresos",
+      "answers": [
+        "A favor",
+        "En contra",
+        "NS/NC"
+      ]
+    },
+    "T20_2": {
+      "code": "20",
+      "question": "De entre estas opciones para relanzar la economía y no dejar a nadie atrás, dígame si está a favor o en contra de las siguientes opciones de ayuda a particulares y empresas: (SÓLO UNA RESPUESTA)",
+      "item": "Renta mínima básica a las familias que no lleguen hasta completar el salario mínimo interprofesional.",
+      "answers": [
+        "A favor",
+        "En contra",
+        "NS/NC"
+      ]
+    },
+    "T20_3": {
+      "code": "20",
+      "question": "De entre estas opciones para relanzar la economía y no dejar a nadie atrás, dígame si está a favor o en contra de las siguientes opciones de ayuda a particulares y empresas: (SÓLO UNA RESPUESTA)",
+      "item": "Desgravaciones ficales en el Impuesto de la renta para ayudar a las personas afectadas por la crisis sanitaria.",
+      "answers": [
+        "A favor",
+        "En contra",
+        "NS/NC"
+      ]
+    },
+    "T20_4": {
+      "code": "20",
+      "question": "De entre estas opciones para relanzar la economía y no dejar a nadie atrás, dígame si está a favor o en contra de las siguientes opciones de ayuda a particulares y empresas: (SÓLO UNA RESPUESTA)",
+      "item": "Subvenciones a empresas para fomentar la contratación.",
+      "answers": [
+        "A favor",
+        "En contra",
+        "NS/NC"
+      ]
+    },
+    "P21": {
+      "code": "21",
+      "question": "Respecto al paquete de medidas económicas de apoyo a pymes y autónomos, aprobado por la Junta de Andalucía ¿Cree que es suficiente o insuficiente?",
+      "answers": [
+        "1. Más que suficiente",
+        "2. Suficiente",
+        "3. Insuficiente",
+        "4. Muy insuficiente",
+        "5. No lo conoce",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P22": {
+      "code": "22",
+      "question": "Respecto al paquete de medidas económicas de apoyo a pymes y autónomos, aprobado por el Gobierno Central ¿Cree que es suficiente o insuficiente?",
+      "answers": [
+        "1. Más que suficiente",
+        "2. Suficiente",
+        "3. Insuficiente",
+        "4. Muy insuficiente",
+        "5. No lo conoce",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P26": {
+      "code": "P2013",
+      "question": "¿Cuáles son los estudios de más alto nivel para el que Ud. ha obtenido el correspondiente título oficial?",
+      "answers": [
+        "1. Sin estudios",
+        "3. Inferior a primaria (menos de 5 años de escolarización)",
+        "4. Educación primaria",
+        "5. Educación secundaria (ESO)",
+        "6. Bachillerato",
+        "7. Formación profesional I (primer grado)",
+        "8. Formación profesional II (segundo grado)",
+        "9. Diplomatura",
+        "10.Licenciatura o grado",
+        "11. Máster",
+        "12. Doctorado",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero (P26) no coincide con la del cuestionario (P2013)"
+    },
+    "P27": {
+      "code": "P2014",
+      "question": "¿En cuál de las siguientes situaciones se encuentra usted actualmente?",
+      "answers": [
+        "1. Empresario o profesional con asalariados",
+        "2. Profesional o trabajador autónomo (sin asalariados)",
+        "3. Asalariado del sector privado",
+        "4. Asalariado del sector público",
+        "5. Jubilado o pensionista (anteriormente ha trabajado)",
+        "6. Pensionista (anteriormente no ha trabajado)",
+        "7. Parado/a y ha trabajado antes",
+        "8. Parado/a y busca su primer empleo",
+        "9. Estudiante",
+        "10. Trabajo doméstico no remunerado (tareas del hogar",
+        "11. Otra situación:",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero (P27) no coincide con la del cuestionario (P2014)"
+    }
+  },
+  "not_in_questionnaire": {
+    "ID": "identificador del cuestionario"
+  }
+}

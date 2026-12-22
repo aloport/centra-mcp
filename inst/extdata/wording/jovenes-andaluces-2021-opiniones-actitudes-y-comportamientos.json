@@ -1,0 +1,2229 @@
+{
+  "study": "jovenes-andaluces-2021-opiniones-actitudes-y-comportamientos",
+  "documents": [
+    "2_questionnaire_ENC_Juventud_cuestionario_20230526.pdf",
+    "1_frequencies_ENC_Juventud_17062021.pdf"
+  ],
+  "variables": {
+    "C1": {
+      "code": "C1.",
+      "question": "Provincia",
+      "answers": [
+        "1. Almería",
+        "2. Cádiz",
+        "3. Córdoba",
+        "4. Granada",
+        "5. Huelva",
+        "6. Jaén",
+        "7. Málaga",
+        "8. Sevilla"
+      ]
+    },
+    "C3": {
+      "code": "C3.",
+      "question": "Tamaño de hábitat",
+      "answers": [
+        "1. Menos de 5.000 habitantes",
+        "2. De 5.001 a 10.000 habitantes",
+        "3. De 10.001 a 20.000 habitantes",
+        "4. De 20.001 a 50.000 habitantes",
+        "5. Más de 50.000 habitantes",
+        "6. Capitales de provincia"
+      ]
+    },
+    "C4": {
+      "code": "C4.",
+      "question": "Sexo",
+      "answers": [
+        "1. Hombre",
+        "2. Mujer"
+      ],
+      "note": "el fichero etiqueta las categorías como 'Masculino' y 'Femenino'"
+    },
+    "C5": {
+      "code": "C5.",
+      "question": "¿Cuántos años cumpliste en tu último cumpleaños? (ENTRE 18 Y 34 AÑOS)",
+      "answers": [
+        "99 No contesta"
+      ],
+      "note": "edad en años (respuesta numérica)"
+    },
+    "C7B": {
+      "code": "C7b.",
+      "question": "¿Tienes nacionalidad española, nacionalidad española y otra, o no tienes nacionalidad española?",
+      "answers": [
+        "1. Sí, tengo la nacionalidad española",
+        "2. Sí, tengo nacionalidad española y otra… (INDICAR OTRA)",
+        "3. No, no tengo nacionalidad (FINALIZAR ENTREVISTA)"
+      ]
+    },
+    "C8": {
+      "code": "C5.",
+      "question": "¿Cuántos años cumpliste en tu último cumpleaños? (ENTRE 18 Y 34 AÑOS)",
+      "answers": [
+        "18-24",
+        "25-29",
+        "30-34"
+      ],
+      "note": "recodificación de C5 (edad) en tramos; categorías de la tabla de frecuencias"
+    },
+    "P1_1": {
+      "code": "P1.",
+      "question": "(TODOS/AS) ¿Cuál es tu grado de satisfacción con cada uno de estos aspectos de tu vida? Utiliza una escala de 0 a 10, en la que el 0 es «Muy insatisfecho»» y el 10 es «Muy satisfecho»",
+      "item": "El trabajo",
+      "answers": [
+        "0 Muy insatisfecho",
+        "10 Muy satisfecho",
+        "97. No procede",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1_2": {
+      "code": "P1.",
+      "question": "(TODOS/AS) ¿Cuál es tu grado de satisfacción con cada uno de estos aspectos de tu vida? Utiliza una escala de 0 a 10, en la que el 0 es «Muy insatisfecho»» y el 10 es «Muy satisfecho»",
+      "item": "Los estudios",
+      "answers": [
+        "0 Muy insatisfecho",
+        "10 Muy satisfecho",
+        "97. No procede",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1_3": {
+      "code": "P1.",
+      "question": "(TODOS/AS) ¿Cuál es tu grado de satisfacción con cada uno de estos aspectos de tu vida? Utiliza una escala de 0 a 10, en la que el 0 es «Muy insatisfecho»» y el 10 es «Muy satisfecho»",
+      "item": "La familia",
+      "answers": [
+        "0 Muy insatisfecho",
+        "10 Muy satisfecho",
+        "97. No procede",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1_4": {
+      "code": "P1.",
+      "question": "(TODOS/AS) ¿Cuál es tu grado de satisfacción con cada uno de estos aspectos de tu vida? Utiliza una escala de 0 a 10, en la que el 0 es «Muy insatisfecho»» y el 10 es «Muy satisfecho»",
+      "item": "Los amigos",
+      "answers": [
+        "0 Muy insatisfecho",
+        "10 Muy satisfecho",
+        "97. No procede",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1_5": {
+      "code": "P1.",
+      "question": "(TODOS/AS) ¿Cuál es tu grado de satisfacción con cada uno de estos aspectos de tu vida? Utiliza una escala de 0 a 10, en la que el 0 es «Muy insatisfecho»» y el 10 es «Muy satisfecho»",
+      "item": "Tu situación económica",
+      "answers": [
+        "0 Muy insatisfecho",
+        "10 Muy satisfecho",
+        "97. No procede",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1_6": {
+      "code": "P1.",
+      "question": "(TODOS/AS) ¿Cuál es tu grado de satisfacción con cada uno de estos aspectos de tu vida? Utiliza una escala de 0 a 10, en la que el 0 es «Muy insatisfecho»» y el 10 es «Muy satisfecho»",
+      "item": "Tus relaciones afectivas o de pareja",
+      "answers": [
+        "0 Muy insatisfecho",
+        "10 Muy satisfecho",
+        "97. No procede",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1_7": {
+      "code": "P1.",
+      "question": "(TODOS/AS) ¿Cuál es tu grado de satisfacción con cada uno de estos aspectos de tu vida? Utiliza una escala de 0 a 10, en la que el 0 es «Muy insatisfecho»» y el 10 es «Muy satisfecho»",
+      "item": "La libertad que tienes en tu vida cotidiana",
+      "answers": [
+        "0 Muy insatisfecho",
+        "10 Muy satisfecho",
+        "97. No procede",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1_8": {
+      "code": "P1.",
+      "question": "(TODOS/AS) ¿Cuál es tu grado de satisfacción con cada uno de estos aspectos de tu vida? Utiliza una escala de 0 a 10, en la que el 0 es «Muy insatisfecho»» y el 10 es «Muy satisfecho»",
+      "item": "La capacidad que tienes de tomar tus propias decisiones",
+      "answers": [
+        "0 Muy insatisfecho",
+        "10 Muy satisfecho",
+        "97. No procede",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1_9": {
+      "code": "P1.",
+      "question": "(TODOS/AS) ¿Cuál es tu grado de satisfacción con cada uno de estos aspectos de tu vida? Utiliza una escala de 0 a 10, en la que el 0 es «Muy insatisfecho»» y el 10 es «Muy satisfecho»",
+      "item": "El tiempo libre/ocio del que dispones",
+      "answers": [
+        "0 Muy insatisfecho",
+        "10 Muy satisfecho",
+        "97. No procede",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1_10": {
+      "code": "P1.",
+      "question": "(TODOS/AS) ¿Cuál es tu grado de satisfacción con cada uno de estos aspectos de tu vida? Utiliza una escala de 0 a 10, en la que el 0 es «Muy insatisfecho»» y el 10 es «Muy satisfecho»",
+      "item": "Tu vida sexual",
+      "answers": [
+        "0 Muy insatisfecho",
+        "10 Muy satisfecho",
+        "97. No procede",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2": {
+      "code": "P2.",
+      "question": "(TODOS/AS) ¿Crees que tu generación tendrá, en el futuro, una vida mejor o peor que la generación de tus padres o será la misma? (UNA OPCIÓN)",
+      "answers": [
+        "1. Una vida mejor",
+        "2. La misma vida",
+        "3. Una vida peor",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P3_1": {
+      "code": "P3.",
+      "question": "(TODOS/AS) ¿En qué medida ha cambiado tu vida la COVID-19 en los siguientes aspectos?",
+      "item": "Tu actividad física",
+      "answers": [
+        "1. Ha mejorado",
+        "2. Ha empeorado",
+        "3. Permanece igual",
+        "97. No procede",
+        "99. No contesta"
+      ]
+    },
+    "P3_2": {
+      "code": "P3.",
+      "question": "(TODOS/AS) ¿En qué medida ha cambiado tu vida la COVID-19 en los siguientes aspectos?",
+      "item": "Tu salud",
+      "answers": [
+        "1. Ha mejorado",
+        "2. Ha empeorado",
+        "3. Permanece igual",
+        "97. No procede",
+        "99. No contesta"
+      ]
+    },
+    "P3_3": {
+      "code": "P3.",
+      "question": "(TODOS/AS) ¿En qué medida ha cambiado tu vida la COVID-19 en los siguientes aspectos?",
+      "item": "Tu relación con la familia",
+      "answers": [
+        "1. Ha mejorado",
+        "2. Ha empeorado",
+        "3. Permanece igual",
+        "97. No procede",
+        "99. No contesta"
+      ]
+    },
+    "P3_4": {
+      "code": "P3.",
+      "question": "(TODOS/AS) ¿En qué medida ha cambiado tu vida la COVID-19 en los siguientes aspectos?",
+      "item": "Tus actividades de ocio",
+      "answers": [
+        "1. Ha mejorado",
+        "2. Ha empeorado",
+        "3. Permanece igual",
+        "97. No procede",
+        "99. No contesta"
+      ]
+    },
+    "P3_5": {
+      "code": "P3.",
+      "question": "(TODOS/AS) ¿En qué medida ha cambiado tu vida la COVID-19 en los siguientes aspectos?",
+      "item": "Tus amistades, relaciones sociales",
+      "answers": [
+        "1. Ha mejorado",
+        "2. Ha empeorado",
+        "3. Permanece igual",
+        "97. No procede",
+        "99. No contesta"
+      ]
+    },
+    "P3_6": {
+      "code": "P3.",
+      "question": "(TODOS/AS) ¿En qué medida ha cambiado tu vida la COVID-19 en los siguientes aspectos?",
+      "item": "Tu trabajo/estudios o actividad principal",
+      "answers": [
+        "1. Ha mejorado",
+        "2. Ha empeorado",
+        "3. Permanece igual",
+        "97. No procede",
+        "99. No contesta"
+      ]
+    },
+    "P4": {
+      "code": "P4.",
+      "question": "(TODOS/AS) Con cierta frecuencia oímos hablar de la emancipación referida a los jóvenes. ¿Podrías decirme qué es para ti estar emancipado/a? (UNA OPCIÓN)",
+      "answers": [
+        "1. Vivir solo/a, irte de casa de tus padres",
+        "2. Ser independiente económicamente",
+        "3. Tener tu propia familia",
+        "4. Adquirir responsabilidades",
+        "5. Hacer lo que quieras, ser libre",
+        "6. Otra respuesta, ¿Cuál?",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero No sabe = 7 y No contesta = 9"
+    },
+    "P5": {
+      "code": "P5.",
+      "question": "(TODOS/AS) ¿Y tú, te consideras emancipado/a?",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero No sabe = 8 y No contesta = 9"
+    },
+    "P6": {
+      "code": "P6.",
+      "question": "(TODOS/AS) ¿Dónde vives habitualmente la mayor parte del año? (UNA OPCIÓN)",
+      "answers": [
+        "1. En casa de mis padres o quienes hacen sus veces",
+        "2. En casa de mis suegros",
+        "3. En mi casa (ya sea comprada, alquilada, cedida, etc.)",
+        "4. En un piso compartido con amigos/as, compañeros/as",
+        "5. En una residencia de estudiantes, colegio, etc.",
+        "6. En casa de otras personas",
+        "99. No contesta"
+      ]
+    },
+    "P6A": {
+      "code": "P6a",
+      "question": "(FILTRO: SI RESPONDEN EN P6 OPCIÓN 1) y ¿cuál sería la razón fundamental para que decidieras dejar de vivir con tus padres? (UNA OPCIÓN)",
+      "answers": [
+        "1. Haber terminado los estudios",
+        "2. Tener una pareja estable",
+        "3. Tener un empleo",
+        "4. Tener independencia económica para poder llevar la vida que quiero",
+        "5. Tener independencia para mantener relaciones sexuales",
+        "6. Poder alquilar/comprar una vivienda donde vivir",
+        "7. No he pensado todavía dejar de vivir con mis padres",
+        "8. Otra, ¿cuál?",
+        "97. Ninguna",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P7": {
+      "code": "P7.",
+      "question": "(FILTRO: SI NO VIVE CON SUS PADRES, ES DECIR, SI RESPONDEN EN P6 OPCIONES 2, 3, 4, 5 O 6) ¿Qué edad tenías cuando dejaste de vivir con tus padres o con las personas de quien dependías?",
+      "answers": [
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "indicador de si dio una edad o no sabe/no contesta; la edad está en P7E"
+    },
+    "P7E": {
+      "code": "P7.",
+      "question": "(FILTRO: SI NO VIVE CON SUS PADRES, ES DECIR, SI RESPONDEN EN P6 OPCIONES 2, 3, 4, 5 O 6) ¿Qué edad tenías cuando dejaste de vivir con tus padres o con las personas de quien dependías?",
+      "note": "edad en años (respuesta numérica)"
+    },
+    "P7A": {
+      "code": "P7a.",
+      "question": "(FILTRO: SI NO VIVE CON SUS PADRES, ES DECIR, SI RESPONDEN EN P6 OPCIONES 2, 3, 4, 5 O 6) ¿Y cuál fue la razón principal por la que dejaste de vivir con tus padres o con las personas de quien dependías? (UNA OPCIÓN)",
+      "answers": [
+        "1. Adquisición de independencia",
+        "2. Haber conseguido autonomía económica",
+        "3. Formación de mi propio hogar y/o de mi propia familia",
+        "4. Estudios",
+        "5. Trabajo",
+        "6. Fallecimiento del padre y/o la madre",
+        "7. Malas relaciones familiares",
+        "8. Otra, ¿cuál?",
+        "99. No contesta"
+      ]
+    },
+    "P8": {
+      "code": "P8.",
+      "question": "(TODOS/AS) ¿En cuál de las siguientes situaciones te encuentras actualmente? (UNA OPCIÓN)",
+      "answers": [
+        "1. Vivo exclusivamente de mis propios ingresos",
+        "2. Vivo principalmente de mis ingresos y con la ayuda de otras personas",
+        "3. Vivo principalmente de los ingresos de otras personas con algunos ingresos propios",
+        "4. Vivo exclusivamente de los ingresos de otras personas",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P8A_1": {
+      "code": "P8a.",
+      "question": "(FILTRO: SI RECIBEN ALGUNA AYUDA ECONÓMICA, ES DECIR SI RESPONDEN EN P8 OPCIONES 2, 3 O 4). Las personas de las que vives o que te ayudan económicamente son: (SEÑALAR TODAS LAS QUE CITE EL ENTREVISTADO/A)",
+      "item": "Tus padres/tutores",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P8A_2": {
+      "code": "P8a.",
+      "question": "(FILTRO: SI RECIBEN ALGUNA AYUDA ECONÓMICA, ES DECIR SI RESPONDEN EN P8 OPCIONES 2, 3 O 4). Las personas de las que vives o que te ayudan económicamente son: (SEÑALAR TODAS LAS QUE CITE EL ENTREVISTADO/A)",
+      "item": "Los padres/tutores de tu cónyuge/pareja",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P8A_3": {
+      "code": "P8a.",
+      "question": "(FILTRO: SI RECIBEN ALGUNA AYUDA ECONÓMICA, ES DECIR SI RESPONDEN EN P8 OPCIONES 2, 3 O 4). Las personas de las que vives o que te ayudan económicamente son: (SEÑALAR TODAS LAS QUE CITE EL ENTREVISTADO/A)",
+      "item": "Tu cónyuge/pareja",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P8A_4": {
+      "code": "P8a.",
+      "question": "(FILTRO: SI RECIBEN ALGUNA AYUDA ECONÓMICA, ES DECIR SI RESPONDEN EN P8 OPCIONES 2, 3 O 4). Las personas de las que vives o que te ayudan económicamente son: (SEÑALAR TODAS LAS QUE CITE EL ENTREVISTADO/A)",
+      "item": "Otras personas",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P8A_99": {
+      "code": "P8a.",
+      "question": "(FILTRO: SI RECIBEN ALGUNA AYUDA ECONÓMICA, ES DECIR SI RESPONDEN EN P8 OPCIONES 2, 3 O 4). Las personas de las que vives o que te ayudan económicamente son: (SEÑALAR TODAS LAS QUE CITE EL ENTREVISTADO/A)",
+      "item": "No contesta",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P8B_1": {
+      "code": "P8b.",
+      "question": "(FILTRO: SI TIENEN ALGUN TIPO DE INGRESO, ES DECIR SI RESPONDEN EN P8 OPCIONES 1, 2 O 3) ¿Cuál o cuáles son tus fuentes de ingresos? (SEÑALAR LAS DOS OPCIONES MÁS IMPORTANTES).",
+      "item": "Trabajo regular",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P8B_2": {
+      "code": "P8b.",
+      "question": "(FILTRO: SI TIENEN ALGUN TIPO DE INGRESO, ES DECIR SI RESPONDEN EN P8 OPCIONES 1, 2 O 3) ¿Cuál o cuáles son tus fuentes de ingresos? (SEÑALAR LAS DOS OPCIONES MÁS IMPORTANTES).",
+      "item": "Trabajos esporádicos",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P8B_3": {
+      "code": "P8b.",
+      "question": "(FILTRO: SI TIENEN ALGUN TIPO DE INGRESO, ES DECIR SI RESPONDEN EN P8 OPCIONES 1, 2 O 3) ¿Cuál o cuáles son tus fuentes de ingresos? (SEÑALAR LAS DOS OPCIONES MÁS IMPORTANTES).",
+      "item": "Una beca, ayuda de estudios",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P8B_4": {
+      "code": "P8b.",
+      "question": "(FILTRO: SI TIENEN ALGUN TIPO DE INGRESO, ES DECIR SI RESPONDEN EN P8 OPCIONES 1, 2 O 3) ¿Cuál o cuáles son tus fuentes de ingresos? (SEÑALAR LAS DOS OPCIONES MÁS IMPORTANTES).",
+      "item": "Subsidio de paro, desempleo",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P8B_5": {
+      "code": "P8b.",
+      "question": "(FILTRO: SI TIENEN ALGUN TIPO DE INGRESO, ES DECIR SI RESPONDEN EN P8 OPCIONES 1, 2 O 3) ¿Cuál o cuáles son tus fuentes de ingresos? (SEÑALAR LAS DOS OPCIONES MÁS IMPORTANTES).",
+      "item": "Otros subsidios o pensiones",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P8B_6": {
+      "code": "P8b.",
+      "question": "(FILTRO: SI TIENEN ALGUN TIPO DE INGRESO, ES DECIR SI RESPONDEN EN P8 OPCIONES 1, 2 O 3) ¿Cuál o cuáles son tus fuentes de ingresos? (SEÑALAR LAS DOS OPCIONES MÁS IMPORTANTES).",
+      "item": "Ahorros, rentas, inversiones",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P8B_7": {
+      "code": "P8b.",
+      "question": "(FILTRO: SI TIENEN ALGUN TIPO DE INGRESO, ES DECIR SI RESPONDEN EN P8 OPCIONES 1, 2 O 3) ¿Cuál o cuáles son tus fuentes de ingresos? (SEÑALAR LAS DOS OPCIONES MÁS IMPORTANTES).",
+      "item": "Otra, ¿cuál?",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P8B_8": {
+      "code": "P8b.",
+      "question": "(FILTRO: SI TIENEN ALGUN TIPO DE INGRESO, ES DECIR SI RESPONDEN EN P8 OPCIONES 1, 2 O 3) ¿Cuál o cuáles son tus fuentes de ingresos? (SEÑALAR LAS DOS OPCIONES MÁS IMPORTANTES).",
+      "item": "No contesta",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción; 'No contesta' es el código 99 del cuestionario"
+    },
+    "P9_1": {
+      "code": "P.9",
+      "question": "(TODOS/AS) Vamos a hablar de la convivencia en casa de tus padres, ¿puedes o podías hacer las siguientes actividades?",
+      "item": "Llegar por la noche a la hora que quiera",
+      "answers": [
+        "1. Puedo o podía hacerlo sin ningún problema",
+        "2. Puedo o podía hacerlo sin dificultad, pero mis padres se disgustarían (disgustaban)",
+        "3. Puedo o podía hacerlo si me empeño, pero tendría (tenía) una bronca familiar",
+        "4. No puedo o podría hacerlo, no me dejarían mis padres (dejaban)"
+      ]
+    },
+    "P9_2": {
+      "code": "P.9",
+      "question": "(TODOS/AS) Vamos a hablar de la convivencia en casa de tus padres, ¿puedes o podías hacer las siguientes actividades?",
+      "item": "Tomarme unas copas",
+      "answers": [
+        "1. Puedo o podía hacerlo sin ningún problema",
+        "2. Puedo o podía hacerlo sin dificultad, pero mis padres se disgustarían (disgustaban)",
+        "3. Puedo o podía hacerlo si me empeño, pero tendría (tenía) una bronca familiar",
+        "4. No puedo o podría hacerlo, no me dejarían mis padres (dejaban)"
+      ]
+    },
+    "P9_3": {
+      "code": "P.9",
+      "question": "(TODOS/AS) Vamos a hablar de la convivencia en casa de tus padres, ¿puedes o podías hacer las siguientes actividades?",
+      "item": "No ir a comer a casa",
+      "answers": [
+        "1. Puedo o podía hacerlo sin ningún problema",
+        "2. Puedo o podía hacerlo sin dificultad, pero mis padres se disgustarían (disgustaban)",
+        "3. Puedo o podía hacerlo si me empeño, pero tendría (tenía) una bronca familiar",
+        "4. No puedo o podría hacerlo, no me dejarían mis padres (dejaban)"
+      ]
+    },
+    "P9_4": {
+      "code": "P.9",
+      "question": "(TODOS/AS) Vamos a hablar de la convivencia en casa de tus padres, ¿puedes o podías hacer las siguientes actividades?",
+      "item": "Pasar la noche fuera de casa",
+      "answers": [
+        "1. Puedo o podía hacerlo sin ningún problema",
+        "2. Puedo o podía hacerlo sin dificultad, pero mis padres se disgustarían (disgustaban)",
+        "3. Puedo o podía hacerlo si me empeño, pero tendría (tenía) una bronca familiar",
+        "4. No puedo o podría hacerlo, no me dejarían mis padres (dejaban)"
+      ]
+    },
+    "P9_5": {
+      "code": "P.9",
+      "question": "(TODOS/AS) Vamos a hablar de la convivencia en casa de tus padres, ¿puedes o podías hacer las siguientes actividades?",
+      "item": "Decorar mi habitación a mi gusto con entera libertad",
+      "answers": [
+        "1. Puedo o podía hacerlo sin ningún problema",
+        "2. Puedo o podía hacerlo sin dificultad, pero mis padres se disgustarían (disgustaban)",
+        "3. Puedo o podía hacerlo si me empeño, pero tendría (tenía) una bronca familiar",
+        "4. No puedo o podría hacerlo, no me dejarían mis padres (dejaban)"
+      ]
+    },
+    "P9_6": {
+      "code": "P.9",
+      "question": "(TODOS/AS) Vamos a hablar de la convivencia en casa de tus padres, ¿puedes o podías hacer las siguientes actividades?",
+      "item": "Reunirme en casa con mi novio/a o una amiga/o",
+      "answers": [
+        "1. Puedo o podía hacerlo sin ningún problema",
+        "2. Puedo o podía hacerlo sin dificultad, pero mis padres se disgustarían (disgustaban)",
+        "3. Puedo o podía hacerlo si me empeño, pero tendría (tenía) una bronca familiar",
+        "4. No puedo o podría hacerlo, no me dejarían mis padres (dejaban)"
+      ]
+    },
+    "P9_7": {
+      "code": "P.9",
+      "question": "(TODOS/AS) Vamos a hablar de la convivencia en casa de tus padres, ¿puedes o podías hacer las siguientes actividades?",
+      "item": "Acostarme con un/a chico/a",
+      "answers": [
+        "1. Puedo o podía hacerlo sin ningún problema",
+        "2. Puedo o podía hacerlo sin dificultad, pero mis padres se disgustarían (disgustaban)",
+        "3. Puedo o podía hacerlo si me empeño, pero tendría (tenía) una bronca familiar",
+        "4. No puedo o podría hacerlo, no me dejarían mis padres (dejaban)"
+      ]
+    },
+    "P9_8": {
+      "code": "P.9",
+      "question": "(TODOS/AS) Vamos a hablar de la convivencia en casa de tus padres, ¿puedes o podías hacer las siguientes actividades?",
+      "item": "Fumarme unos porros",
+      "answers": [
+        "1. Puedo o podía hacerlo sin ningún problema",
+        "2. Puedo o podía hacerlo sin dificultad, pero mis padres se disgustarían (disgustaban)",
+        "3. Puedo o podía hacerlo si me empeño, pero tendría (tenía) una bronca familiar",
+        "4. No puedo o podría hacerlo, no me dejarían mis padres (dejaban)"
+      ]
+    },
+    "P10_1": {
+      "code": "P10.",
+      "question": "(TODOS/AS) ¿Con qué frecuencia se habla o hablaba en tu casa, en tu familia de...?",
+      "item": "Tu trabajo o tus estudios",
+      "answers": [
+        "1. Mucha frecuencia",
+        "2. Bastante frecuencia",
+        "3. Poca frecuencia",
+        "4. Ninguna frecuencia"
+      ]
+    },
+    "P10_2": {
+      "code": "P10.",
+      "question": "(TODOS/AS) ¿Con qué frecuencia se habla o hablaba en tu casa, en tu familia de...?",
+      "item": "Sexo (anticonceptivos, enfermedades de transmisión sexual, etc.)",
+      "answers": [
+        "1. Mucha frecuencia",
+        "2. Bastante frecuencia",
+        "3. Poca frecuencia",
+        "4. Ninguna frecuencia"
+      ]
+    },
+    "P10_3": {
+      "code": "P10.",
+      "question": "(TODOS/AS) ¿Con qué frecuencia se habla o hablaba en tu casa, en tu familia de...?",
+      "item": "Tus diversiones y el modo de empleo del tiempo libre",
+      "answers": [
+        "1. Mucha frecuencia",
+        "2. Bastante frecuencia",
+        "3. Poca frecuencia",
+        "4. Ninguna frecuencia"
+      ]
+    },
+    "P10_4": {
+      "code": "P10.",
+      "question": "(TODOS/AS) ¿Con qué frecuencia se habla o hablaba en tu casa, en tu familia de...?",
+      "item": "Las relaciones personales (amigos, pareja, etc.)",
+      "answers": [
+        "1. Mucha frecuencia",
+        "2. Bastante frecuencia",
+        "3. Poca frecuencia",
+        "4. Ninguna frecuencia"
+      ]
+    },
+    "P10_5": {
+      "code": "P10.",
+      "question": "(TODOS/AS) ¿Con qué frecuencia se habla o hablaba en tu casa, en tu familia de...?",
+      "item": "Las drogas (tabaco, alcohol, etc.)",
+      "answers": [
+        "1. Mucha frecuencia",
+        "2. Bastante frecuencia",
+        "3. Poca frecuencia",
+        "4. Ninguna frecuencia"
+      ]
+    },
+    "P10_6": {
+      "code": "P10.",
+      "question": "(TODOS/AS) ¿Con qué frecuencia se habla o hablaba en tu casa, en tu familia de...?",
+      "item": "Sobre los planes de futuro y tus proyectos",
+      "answers": [
+        "1. Mucha frecuencia",
+        "2. Bastante frecuencia",
+        "3. Poca frecuencia",
+        "4. Ninguna frecuencia"
+      ]
+    },
+    "P11": {
+      "code": "P11.",
+      "question": "(TODOS/AS) Cuando tienes un problema de tipo personal, ¿qué es lo que sueles hacer? (UNA OPCIÓN)",
+      "answers": [
+        "1. Normalmente lo resuelvo sola/a",
+        "2. En alguna ocasión puedo recurrir a la ayuda de otras personas",
+        "3. Con frecuencia recurro a la ayuda de otras personas",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P11A_1": {
+      "code": "P11a.",
+      "question": "(FILTRO: SI RESPONDEN EN P11 OPCIONES 2 O 3) ¿A quiénes solicitas ayuda principalmente? (SEÑALAR LAS DOS PERSONAS A LAS QUE MÁS SUELES RECURRIR)",
+      "item": "Pareja",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P11A_2": {
+      "code": "P11a.",
+      "question": "(FILTRO: SI RESPONDEN EN P11 OPCIONES 2 O 3) ¿A quiénes solicitas ayuda principalmente? (SEÑALAR LAS DOS PERSONAS A LAS QUE MÁS SUELES RECURRIR)",
+      "item": "Padres",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P11A_3": {
+      "code": "P11a.",
+      "question": "(FILTRO: SI RESPONDEN EN P11 OPCIONES 2 O 3) ¿A quiénes solicitas ayuda principalmente? (SEÑALAR LAS DOS PERSONAS A LAS QUE MÁS SUELES RECURRIR)",
+      "item": "Hermanos/as",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P11A_4": {
+      "code": "P11a.",
+      "question": "(FILTRO: SI RESPONDEN EN P11 OPCIONES 2 O 3) ¿A quiénes solicitas ayuda principalmente? (SEÑALAR LAS DOS PERSONAS A LAS QUE MÁS SUELES RECURRIR)",
+      "item": "Amigos/as",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P11A_5": {
+      "code": "P11a.",
+      "question": "(FILTRO: SI RESPONDEN EN P11 OPCIONES 2 O 3) ¿A quiénes solicitas ayuda principalmente? (SEÑALAR LAS DOS PERSONAS A LAS QUE MÁS SUELES RECURRIR)",
+      "item": "Vecinos/as",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P11A_6": {
+      "code": "P11a.",
+      "question": "(FILTRO: SI RESPONDEN EN P11 OPCIONES 2 O 3) ¿A quiénes solicitas ayuda principalmente? (SEÑALAR LAS DOS PERSONAS A LAS QUE MÁS SUELES RECURRIR)",
+      "item": "Compañeros/as de trabajo",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P11A_7": {
+      "code": "P11a.",
+      "question": "(FILTRO: SI RESPONDEN EN P11 OPCIONES 2 O 3) ¿A quiénes solicitas ayuda principalmente? (SEÑALAR LAS DOS PERSONAS A LAS QUE MÁS SUELES RECURRIR)",
+      "item": "Otros familiares",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P11A_8": {
+      "code": "P11a.",
+      "question": "(FILTRO: SI RESPONDEN EN P11 OPCIONES 2 O 3) ¿A quiénes solicitas ayuda principalmente? (SEÑALAR LAS DOS PERSONAS A LAS QUE MÁS SUELES RECURRIR)",
+      "item": "Otros",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P11A_98": {
+      "code": "P11a.",
+      "question": "(FILTRO: SI RESPONDEN EN P11 OPCIONES 2 O 3) ¿A quiénes solicitas ayuda principalmente? (SEÑALAR LAS DOS PERSONAS A LAS QUE MÁS SUELES RECURRIR)",
+      "item": "No sabe",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P11A_99": {
+      "code": "P11a.",
+      "question": "(FILTRO: SI RESPONDEN EN P11 OPCIONES 2 O 3) ¿A quiénes solicitas ayuda principalmente? (SEÑALAR LAS DOS PERSONAS A LAS QUE MÁS SUELES RECURRIR)",
+      "item": "No contesta",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P12": {
+      "code": "P12.",
+      "question": "(TODOS/AS) Vamos a hablar ahora de las relaciones de pareja ¿En cuál de las siguientes situaciones te encuentras? (UNA OPCIÓN)",
+      "answers": [
+        "1. Tienes pareja o cónyuge y compartís la misma vivienda",
+        "2. Tienes pareja o cónyuge, pero no compartís la misma vivienda",
+        "3. No tienes pareja o cónyuge",
+        "99. No contesta"
+      ]
+    },
+    "P13_1": {
+      "code": "P13.",
+      "question": "(TODOS/AS) ¿En tu opinión en qué características (de la otra persona) te fijas más a la hora de iniciar una relación de pareja? ¿Y en segundo lugar?",
+      "answers": [
+        "1. El aspecto físico",
+        "2. La situación económica (trabajo, ingresos, propiedades, etc.)",
+        "3. La personalidad",
+        "4. Los valores ante la vida",
+        "5. La capacidad para satisfacer sexualmente",
+        "6. La edad",
+        "7. El deseo de contraer matrimonio",
+        "8. El deseo de tener hijos/as",
+        "9. La fidelidad",
+        "10. La educación",
+        "11. Las creencias religiosas",
+        "12. Otras",
+        "99. No contesta"
+      ],
+      "note": "primera mención"
+    },
+    "P13_2": {
+      "code": "P13.",
+      "question": "(TODOS/AS) ¿En tu opinión en qué características (de la otra persona) te fijas más a la hora de iniciar una relación de pareja? ¿Y en segundo lugar?",
+      "answers": [
+        "1. El aspecto físico",
+        "2. La situación económica (trabajo, ingresos, propiedades, etc.)",
+        "3. La personalidad",
+        "4. Los valores ante la vida",
+        "5. La capacidad para satisfacer sexualmente",
+        "6. La edad",
+        "7. El deseo de contraer matrimonio",
+        "8. El deseo de tener hijos/as",
+        "9. La fidelidad",
+        "10. La educación",
+        "11. Las creencias religiosas",
+        "12. Otras",
+        "99. No contesta"
+      ],
+      "note": "segunda mención"
+    },
+    "P14_1": {
+      "code": "P14.",
+      "question": "(TODOS/AS) ¿Cuál crees que es la mejor forma para buscar pareja? (SEÑALAR LAS DOS OPCIONES QUE CONSIDERAS MÁS IMPORTANTES)",
+      "item": "Estudiando",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P14_2": {
+      "code": "P14.",
+      "question": "(TODOS/AS) ¿Cuál crees que es la mejor forma para buscar pareja? (SEÑALAR LAS DOS OPCIONES QUE CONSIDERAS MÁS IMPORTANTES)",
+      "item": "Trabajando",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P14_3": {
+      "code": "P14.",
+      "question": "(TODOS/AS) ¿Cuál crees que es la mejor forma para buscar pareja? (SEÑALAR LAS DOS OPCIONES QUE CONSIDERAS MÁS IMPORTANTES)",
+      "item": "A través de familiares",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P14_4": {
+      "code": "P14.",
+      "question": "(TODOS/AS) ¿Cuál crees que es la mejor forma para buscar pareja? (SEÑALAR LAS DOS OPCIONES QUE CONSIDERAS MÁS IMPORTANTES)",
+      "item": "A través de amigos, vecinos",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P14_5": {
+      "code": "P14.",
+      "question": "(TODOS/AS) ¿Cuál crees que es la mejor forma para buscar pareja? (SEÑALAR LAS DOS OPCIONES QUE CONSIDERAS MÁS IMPORTANTES)",
+      "item": "Saliendo a bares, discotecas, fiestas",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P14_6": {
+      "code": "P14.",
+      "question": "(TODOS/AS) ¿Cuál crees que es la mejor forma para buscar pareja? (SEÑALAR LAS DOS OPCIONES QUE CONSIDERAS MÁS IMPORTANTES)",
+      "item": "A través de internet (redes sociales, aplicaciones, etc.)",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P14_7": {
+      "code": "P14.",
+      "question": "(TODOS/AS) ¿Cuál crees que es la mejor forma para buscar pareja? (SEÑALAR LAS DOS OPCIONES QUE CONSIDERAS MÁS IMPORTANTES)",
+      "item": "De forma puramente casual",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P14_8": {
+      "code": "P14.",
+      "question": "(TODOS/AS) ¿Cuál crees que es la mejor forma para buscar pareja? (SEÑALAR LAS DOS OPCIONES QUE CONSIDERAS MÁS IMPORTANTES)",
+      "item": "Participando en asociaciones, actividades culturales, deportivas, etc.",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P14_9": {
+      "code": "P14.",
+      "question": "(TODOS/AS) ¿Cuál crees que es la mejor forma para buscar pareja? (SEÑALAR LAS DOS OPCIONES QUE CONSIDERAS MÁS IMPORTANTES)",
+      "item": "Viajando",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P14_10": {
+      "code": "P14.",
+      "question": "(TODOS/AS) ¿Cuál crees que es la mejor forma para buscar pareja? (SEÑALAR LAS DOS OPCIONES QUE CONSIDERAS MÁS IMPORTANTES)",
+      "item": "Otra respuesta",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P14_99": {
+      "code": "P14.",
+      "question": "(TODOS/AS) ¿Cuál crees que es la mejor forma para buscar pareja? (SEÑALAR LAS DOS OPCIONES QUE CONSIDERAS MÁS IMPORTANTES)",
+      "item": "No contesta",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P15": {
+      "code": "P15.",
+      "question": "(TODOS/AS) ¿Con qué frecuencia utilizas o has utilizado internet (redes sociales, aplicaciones, etc.) para ligar? (UNA OPCIÓN)",
+      "answers": [
+        "1. A menudo",
+        "2. De vez en cuando",
+        "3. Casi nunca",
+        "4. Nunca",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero No contesta = 5"
+    },
+    "P16_1": {
+      "code": "P16.",
+      "question": "(TODOS/AS) ¿Alguna vez has utilizado internet (redes sociales, aplicaciones, WhatsApp, etc.) para…? (UNA OPCIÓN)",
+      "item": "Intercambiar fotos o mensajes de contenido sexual personal (sexting)",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "99. No contesta"
+      ]
+    },
+    "P16_2": {
+      "code": "P16.",
+      "question": "(TODOS/AS) ¿Alguna vez has utilizado internet (redes sociales, aplicaciones, WhatsApp, etc.) para…? (UNA OPCIÓN)",
+      "item": "Mentir sobre algún aspecto de tu identidad mientras ligabas",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "99. No contesta"
+      ]
+    },
+    "P16_3": {
+      "code": "P16.",
+      "question": "(TODOS/AS) ¿Alguna vez has utilizado internet (redes sociales, aplicaciones, WhatsApp, etc.) para…? (UNA OPCIÓN)",
+      "item": "Poner fin a una relación",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "99. No contesta"
+      ]
+    },
+    "P17_1": {
+      "code": "P17.",
+      "question": "(TODOS/AS) Independientemente de que tengas o no pareja, ¿Cuál sería la principal causa por que pondrías fin a tu relación de pareja? ¿Y en segundo lugar?",
+      "answers": [
+        "1. Desamor",
+        "2. Infidelidad o aparición de una nueva persona",
+        "3. Cansancio",
+        "4. Diferencia de interés, objetivos",
+        "5. Falta de comunicación",
+        "6. Desaparición de la pasión",
+        "7. Celos, excesivo control",
+        "8. Comportamientos violentos o maltrato",
+        "9. Problemas económicos",
+        "10. Otra causa",
+        "98. No lo sabe",
+        "99. No contesta"
+      ],
+      "note": "primera mención"
+    },
+    "P17_2": {
+      "code": "P17.",
+      "question": "(TODOS/AS) Independientemente de que tengas o no pareja, ¿Cuál sería la principal causa por que pondrías fin a tu relación de pareja? ¿Y en segundo lugar?",
+      "answers": [
+        "1. Desamor",
+        "2. Infidelidad o aparición de una nueva persona",
+        "3. Cansancio",
+        "4. Diferencia de interés, objetivos",
+        "5. Falta de comunicación",
+        "6. Desaparición de la pasión",
+        "7. Celos, excesivo control",
+        "8. Comportamientos violentos o maltrato",
+        "9. Problemas económicos",
+        "10. Otra causa",
+        "98. No lo sabe",
+        "99. No contesta"
+      ],
+      "note": "segunda mención"
+    },
+    "P18_1": {
+      "code": "P18.",
+      "question": "(TODOS/AS) ¿Podrías indicarme cuáles son los estudios de más alto nivel que has cursado hasta ahora? Por favor, especifica lo más posible diciéndome el último curso que hayas completado y el nombre de esos estudios: (por ejemplo: 5º de EGB, 2º de BUP, COU, 4º de Derecho, FP1, etc.)",
+      "item": "Curso:",
+      "note": "respuesta abierta"
+    },
+    "P18_2": {
+      "code": "P18.",
+      "question": "(TODOS/AS) ¿Podrías indicarme cuáles son los estudios de más alto nivel que has cursado hasta ahora? Por favor, especifica lo más posible diciéndome el último curso que hayas completado y el nombre de esos estudios: (por ejemplo: 5º de EGB, 2º de BUP, COU, 4º de Derecho, FP1, etc.)",
+      "item": "Nombre (de los estudios):",
+      "note": "respuesta abierta"
+    },
+    "Estudios": {
+      "code": "P18.",
+      "question": "(TODOS/AS) ¿Podrías indicarme cuáles son los estudios de más alto nivel que has cursado hasta ahora? Por favor, especifica lo más posible diciéndome el último curso que hayas completado y el nombre de esos estudios: (por ejemplo: 5º de EGB, 2º de BUP, COU, 4º de Derecho, FP1, etc.)",
+      "answers": [
+        "Sin estudios",
+        "Inferior a primaria (menos de 5 años)",
+        "Educación primaria",
+        "Educación secundaria (ESO)",
+        "Bachillerato",
+        "Formación profesional I (primer grado)",
+        "Formación profesional II (segundo grado)",
+        "Oposiciones",
+        "Diplomatura",
+        "Licenciatura o grado",
+        "Máster",
+        "Doctorado",
+        "No contesta"
+      ],
+      "note": "variable derivada: nivel de estudios codificado a partir de las respuestas abiertas de P18; categorías de la tabla de frecuencias 'Nivel de estudios de la persona entrevistada'"
+    },
+    "P19": {
+      "code": "P19.",
+      "question": "(TODOS/AS) ¿Y hasta qué nivel piensas continuar tus estudios?",
+      "answers": [
+        "1. Nivel que piensas terminar",
+        "2. Ya he terminado mis estudios",
+        "98. No lo sabe",
+        "99. No contesta"
+      ]
+    },
+    "P19N": {
+      "code": "P19.",
+      "question": "(TODOS/AS) ¿Y hasta qué nivel piensas continuar tus estudios?",
+      "item": "Nivel que piensas terminar",
+      "note": "respuesta abierta con el nivel que piensa terminar"
+    },
+    "P19NC": {
+      "code": "P19.",
+      "question": "(TODOS/AS) ¿Y hasta qué nivel piensas continuar tus estudios?",
+      "note": "comentario abierto que el fichero recoge de quienes respondieron 2 (Ya he terminado mis estudios) o 98 (No lo sabe), nunca de quienes respondieron 1; el campo no aparece en el cuestionario"
+    },
+    "Estudios_esperados": {
+      "code": "P19.",
+      "question": "(TODOS/AS) ¿Y hasta qué nivel piensas continuar tus estudios?",
+      "note": "variable derivada: nivel de estudios esperado codificado a partir de la respuesta abierta de P19 (solo quienes respondieron 1, Nivel que piensas terminar); el fichero usa las mismas categorías que 'Estudios'"
+    },
+    "P19A": {
+      "code": "P19a.",
+      "question": "(FILTRO: SI RESPONDEN 2 EN P19) ¿A qué edad terminaste tus estudios?",
+      "answers": [
+        "99. No contesta"
+      ],
+      "note": "indicador de si dio una edad o no contesta; la edad está en P19AE"
+    },
+    "P19AE": {
+      "code": "P19a.",
+      "question": "(FILTRO: SI RESPONDEN 2 EN P19) ¿A qué edad terminaste tus estudios?",
+      "note": "edad en años (respuesta numérica)"
+    },
+    "P19B": {
+      "code": "P19b.",
+      "question": "(FILTRO: SI RESPONDEN 2 EN P19). Y, ¿crees que en algún momento podrías volver a estudiar?",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P19C": {
+      "code": "P19c.",
+      "question": "(FILTRO: SI RESPONDEN 2 EN P19). ¿Qué te impidió seguir estudiando? (UNA OPCIÓN)",
+      "answers": [
+        "1. Ya había acabado la formación que necesitaba",
+        "2. He preferido trabajar",
+        "3. Encontré un buen trabajo",
+        "4. Alcancé mi máxima capacidad para los estudios; ya no se me daban bien los estudios",
+        "5. Necesidades económicas mías o de mi familia (no podía pagar los estudios)",
+        "6. Tenía que cuidar de familiares (padres, hijos, cónyuge)",
+        "7. Enfermedad o mala salud",
+        "8. Otra razón ¿cuál?",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P20": {
+      "code": "P20.",
+      "question": "(TODOS/AS) ¿En cuál de las siguientes situaciones te encuentras actualmente? (UNA OPCIÓN)",
+      "answers": [
+        "1. Sólo trabajo",
+        "2. Principalmente trabajo y además estudio",
+        "3. Principalmente estudio y hago algún trabajo",
+        "4. Sólo estudio",
+        "5. Estudio y además estoy buscando trabajo",
+        "6. Estoy buscando trabajo",
+        "7. Estoy en paro cobrando desempleo",
+        "8. Estoy en paro sin cobrar desempleo",
+        "9. Disfruto de una beca",
+        "10. Otra situación",
+        "99. No contesta"
+      ]
+    },
+    "P20A": {
+      "code": "P20a.",
+      "question": "(FILTRO: SI RESPONDEN 10 EN P20). ¿Cuál de éstas es tu situación concreta? (UNA OPCIÓN)",
+      "answers": [
+        "1. Me dedico sólo a las tareas del hogar, ayudo en casa",
+        "2. Hago trabajos para la empresa o negocio familiar sin remuneración",
+        "3. Ayudo en las tareas agrícolas o ganaderas sin remuneración.",
+        "4. Realizo labores de voluntariado social",
+        "5. No puedo trabajar (enfermedad, accidente)",
+        "6. No hago nada, ni busco trabajo",
+        "7. Otra situación, ¿cuál?",
+        "99. No contesta"
+      ]
+    },
+    "P21_1": {
+      "code": "P21.",
+      "question": "(TODOS/AS) A la hora de elegir un empleo ¿qué grado de importancia le das a las siguientes características?",
+      "item": "Que tenga un buen sueldo",
+      "answers": [
+        "1. Muy importante",
+        "2. Bastante",
+        "3. Poco",
+        "4. Nada",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero No sabe = 8 y No contesta = 9"
+    },
+    "P21_2": {
+      "code": "P21.",
+      "question": "(TODOS/AS) A la hora de elegir un empleo ¿qué grado de importancia le das a las siguientes características?",
+      "item": "Que tenga un buen horario",
+      "answers": [
+        "1. Muy importante",
+        "2. Bastante",
+        "3. Poco",
+        "4. Nada",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero No sabe = 8 y No contesta = 9"
+    },
+    "P21_3": {
+      "code": "P21.",
+      "question": "(TODOS/AS) A la hora de elegir un empleo ¿qué grado de importancia le das a las siguientes características?",
+      "item": "Que tenga un buen ambiente de trabajo",
+      "answers": [
+        "1. Muy importante",
+        "2. Bastante",
+        "3. Poco",
+        "4. Nada",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero No sabe = 8 y No contesta = 9"
+    },
+    "P21_4": {
+      "code": "P21.",
+      "question": "(TODOS/AS) A la hora de elegir un empleo ¿qué grado de importancia le das a las siguientes características?",
+      "item": "Que me aporte prestigio o reconocimiento social",
+      "answers": [
+        "1. Muy importante",
+        "2. Bastante",
+        "3. Poco",
+        "4. Nada",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero No sabe = 8 y No contesta = 9"
+    },
+    "P21_5": {
+      "code": "P21.",
+      "question": "(TODOS/AS) A la hora de elegir un empleo ¿qué grado de importancia le das a las siguientes características?",
+      "item": "Que me ofrezca estabilidad",
+      "answers": [
+        "1. Muy importante",
+        "2. Bastante",
+        "3. Poco",
+        "4. Nada",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero No sabe = 8 y No contesta = 9"
+    },
+    "P21_6": {
+      "code": "P21.",
+      "question": "(TODOS/AS) A la hora de elegir un empleo ¿qué grado de importancia le das a las siguientes características?",
+      "item": "Que me ayude a conciliar mi vida familiar",
+      "answers": [
+        "1. Muy importante",
+        "2. Bastante",
+        "3. Poco",
+        "4. Nada",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero No sabe = 8 y No contesta = 9"
+    },
+    "P21_7": {
+      "code": "P21.",
+      "question": "(TODOS/AS) A la hora de elegir un empleo ¿qué grado de importancia le das a las siguientes características?",
+      "item": "Que me aporte satisfacción y realización personal",
+      "answers": [
+        "1. Muy importante",
+        "2. Bastante",
+        "3. Poco",
+        "4. Nada",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero No sabe = 8 y No contesta = 9"
+    },
+    "P21_8": {
+      "code": "P21.",
+      "question": "(TODOS/AS) A la hora de elegir un empleo ¿qué grado de importancia le das a las siguientes características?",
+      "item": "Que tenga buenas oportunidades de promoción",
+      "answers": [
+        "1. Muy importante",
+        "2. Bastante",
+        "3. Poco",
+        "4. Nada",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero No sabe = 8 y No contesta = 9"
+    },
+    "P21_9": {
+      "code": "P21.",
+      "question": "(TODOS/AS) A la hora de elegir un empleo ¿qué grado de importancia le das a las siguientes características?",
+      "item": "Que sea seguro y estable",
+      "answers": [
+        "1. Muy importante",
+        "2. Bastante",
+        "3. Poco",
+        "4. Nada",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero No sabe = 8 y No contesta = 9"
+    },
+    "P21_10": {
+      "code": "P21.",
+      "question": "(TODOS/AS) A la hora de elegir un empleo ¿qué grado de importancia le das a las siguientes características?",
+      "item": "Que la tarea sea interesante",
+      "answers": [
+        "1. Muy importante",
+        "2. Bastante",
+        "3. Poco",
+        "4. Nada",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero No sabe = 8 y No contesta = 9"
+    },
+    "P21_11": {
+      "code": "P21.",
+      "question": "(TODOS/AS) A la hora de elegir un empleo ¿qué grado de importancia le das a las siguientes características?",
+      "item": "Que se ajuste a la formación recibida",
+      "answers": [
+        "1. Muy importante",
+        "2. Bastante",
+        "3. Poco",
+        "4. Nada",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero No sabe = 8 y No contesta = 9"
+    },
+    "P22": {
+      "code": "P22.",
+      "question": "(TODOS/AS) ¿Cuáles consideras que son las dos mejores formas de conseguir un empleo? (SEÑALAR DOS OPCIONES)",
+      "answers": [
+        "1. Estudiar algo con buenas perspectivas laborales",
+        "2. Prepararse oposiciones",
+        "3. A través de relaciones sociales (amigos y/o familiares)",
+        "4. Crear tu propio empleo",
+        "5. Hacer prácticas/trabajar mientras se estudia",
+        "6. La Búsqueda activa de empleo",
+        "7. Tener suerte",
+        "8. Otro",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el cuestionario pide dos opciones, pero el fichero tiene una sola variable para esta pregunta"
+    },
+    "P23_1": {
+      "code": "P.23",
+      "question": "(A TODOS/AS) ¿Aceptarías un trabajo que te ofrecieran si implicara…?",
+      "item": "Un cambio de residencia lejos de la familia",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero No sabe = 8 y No contesta = 9"
+    },
+    "P23_2": {
+      "code": "P.23",
+      "question": "(A TODOS/AS) ¿Aceptarías un trabajo que te ofrecieran si implicara…?",
+      "item": "Un cambio de oficio",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero No sabe = 8 y No contesta = 9"
+    },
+    "P23_3": {
+      "code": "P.23",
+      "question": "(A TODOS/AS) ¿Aceptarías un trabajo que te ofrecieran si implicara…?",
+      "item": "Unos ingresos inferiores a los que consideras por tu cualificación",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero No sabe = 8 y No contesta = 9"
+    },
+    "P23_4": {
+      "code": "P.23",
+      "question": "(A TODOS/AS) ¿Aceptarías un trabajo que te ofrecieran si implicara…?",
+      "item": "Una categoría inferior a la que consideras que tienes",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero No sabe = 8 y No contesta = 9"
+    },
+    "P24": {
+      "code": "P24",
+      "question": "(A TODOS/AS) ¿En cuál de estas situaciones crees que te encontrarás dentro de 5 años? (UNA OPCIÓN)",
+      "answers": [
+        "1. Seguiré trabajando en el mismo empleo",
+        "2. Seguiré estudiando",
+        "3. Cambiaré de empleo",
+        "4. Buscaré un empleo",
+        "5. Montaré mi propio negocio",
+        "6. Desempeñaré labores domésticas",
+        "7. Cuidaré de familiares",
+        "8. Aún no he pensado en eso",
+        "9. Otras situaciones, ¿cuáles?",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P25_1": {
+      "code": "P25.",
+      "question": "(TODOS/AS) Cuando oyes hablar del mundo rural de Andalucía ¿con qué DOS ideas lo relacionas? (SEÑALAR DOS OPCIONES)",
+      "item": "Agricultura, campo",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P25_2": {
+      "code": "P25.",
+      "question": "(TODOS/AS) Cuando oyes hablar del mundo rural de Andalucía ¿con qué DOS ideas lo relacionas? (SEÑALAR DOS OPCIONES)",
+      "item": "Forma de vida/calidad de vida/sociabilidad/convivencia",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P25_3": {
+      "code": "P25.",
+      "question": "(TODOS/AS) Cuando oyes hablar del mundo rural de Andalucía ¿con qué DOS ideas lo relacionas? (SEÑALAR DOS OPCIONES)",
+      "item": "Falta de desarrollo/atraso/falta de industria/falta de servicios",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P25_4": {
+      "code": "P25.",
+      "question": "(TODOS/AS) Cuando oyes hablar del mundo rural de Andalucía ¿con qué DOS ideas lo relacionas? (SEÑALAR DOS OPCIONES)",
+      "item": "Entorno/paisaje/aire puro/sol/medio ambiente/naturaleza",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P25_5": {
+      "code": "P25.",
+      "question": "(TODOS/AS) Cuando oyes hablar del mundo rural de Andalucía ¿con qué DOS ideas lo relacionas? (SEÑALAR DOS OPCIONES)",
+      "item": "Paro/trabajo temporal/precariedad laboral/PER/marginación/pobreza",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P25_6": {
+      "code": "P25.",
+      "question": "(TODOS/AS) Cuando oyes hablar del mundo rural de Andalucía ¿con qué DOS ideas lo relacionas? (SEÑALAR DOS OPCIONES)",
+      "item": "Ocio/turismo/descanso/caza",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P25_7": {
+      "code": "P25.",
+      "question": "(TODOS/AS) Cuando oyes hablar del mundo rural de Andalucía ¿con qué DOS ideas lo relacionas? (SEÑALAR DOS OPCIONES)",
+      "item": "Falta de iniciativa/poco interés/pasividad",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P25_8": {
+      "code": "P25.",
+      "question": "(TODOS/AS) Cuando oyes hablar del mundo rural de Andalucía ¿con qué DOS ideas lo relacionas? (SEÑALAR DOS OPCIONES)",
+      "item": "Patrimonio/pueblos/cultura andaluza",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P25_9": {
+      "code": "P25.",
+      "question": "(TODOS/AS) Cuando oyes hablar del mundo rural de Andalucía ¿con qué DOS ideas lo relacionas? (SEÑALAR DOS OPCIONES)",
+      "item": "Despoblación/pocos jóvenes/emigración",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P25_10": {
+      "code": "P25.",
+      "question": "(TODOS/AS) Cuando oyes hablar del mundo rural de Andalucía ¿con qué DOS ideas lo relacionas? (SEÑALAR DOS OPCIONES)",
+      "item": "Tranquilidad/descanso",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P25_11": {
+      "code": "P25.",
+      "question": "(TODOS/AS) Cuando oyes hablar del mundo rural de Andalucía ¿con qué DOS ideas lo relacionas? (SEÑALAR DOS OPCIONES)",
+      "item": "Desconfianza/gente no cumple/gente inculta/mentalidad",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P25_12": {
+      "code": "P25.",
+      "question": "(TODOS/AS) Cuando oyes hablar del mundo rural de Andalucía ¿con qué DOS ideas lo relacionas? (SEÑALAR DOS OPCIONES)",
+      "item": "Aburrimiento/monotonía",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P25_13": {
+      "code": "P25.",
+      "question": "(TODOS/AS) Cuando oyes hablar del mundo rural de Andalucía ¿con qué DOS ideas lo relacionas? (SEÑALAR DOS OPCIONES)",
+      "item": "Otra",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P25_98": {
+      "code": "P25.",
+      "question": "(TODOS/AS) Cuando oyes hablar del mundo rural de Andalucía ¿con qué DOS ideas lo relacionas? (SEÑALAR DOS OPCIONES)",
+      "item": "No sabe",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P25_99": {
+      "code": "P25.",
+      "question": "(TODOS/AS) Cuando oyes hablar del mundo rural de Andalucía ¿con qué DOS ideas lo relacionas? (SEÑALAR DOS OPCIONES)",
+      "item": "No contesta",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P26": {
+      "code": "P26.",
+      "question": "(TODOS/AS) ¿Estarías dispuesto/a a vivir en un pueblo pequeño (menos de 2.000 habitantes)? (UNA OPCIÓN)",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "3. Me da igual",
+        "4. No me lo he planteado",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero No sabe = 5 y No contesta = 6"
+    },
+    "P27_1": {
+      "code": "P27.",
+      "question": "(TODOS/AS) ¿Cuál es la principal condición que debería tener un pueblo pequeño (menos de 2.000 habitantes) para que vivieras en él? ¿Y la segunda?",
+      "answers": [
+        "1. Servicios sanitarios adecuados",
+        "2. Servicios educativos adecuados",
+        "3. Accesibilidad a la vivienda",
+        "4. Estar cerca de tu familia",
+        "5. Trasporte público adecuado",
+        "6. Proximidad a una gran ciudad",
+        "7. Oportunidad de trabajar en lo que he estudiado",
+        "8. Oferta de actividades culturales y de ocio",
+        "9. Acceso a internet",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "primera mención"
+    },
+    "P27_2": {
+      "code": "P27.",
+      "question": "(TODOS/AS) ¿Cuál es la principal condición que debería tener un pueblo pequeño (menos de 2.000 habitantes) para que vivieras en él? ¿Y la segunda?",
+      "answers": [
+        "1. Servicios sanitarios adecuados",
+        "2. Servicios educativos adecuados",
+        "3. Accesibilidad a la vivienda",
+        "4. Estar cerca de tu familia",
+        "5. Trasporte público adecuado",
+        "6. Proximidad a una gran ciudad",
+        "7. Oportunidad de trabajar en lo que he estudiado",
+        "8. Oferta de actividades culturales y de ocio",
+        "9. Acceso a internet",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "segunda mención"
+    },
+    "P28": {
+      "code": "P28.",
+      "question": "(TODOS/AS) Independientemente de que tengas o no pensado tener hijos ¿Dónde te gustaría que residieran en el futuro? (UNA OPCIÓN)",
+      "answers": [
+        "1. En un pueblo pequeño (menos de 2.000 habitantes)",
+        "2. En un pueblo grande (entre 2.000 y 20.000 habitantes)",
+        "3. En una ciudad (más de 20.000 habitantes)",
+        "4. En una gran ciudad (más de 100.000 habitantes)",
+        "5. Me da igual",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P29": {
+      "code": "P29.",
+      "question": "(TODOS/AS) Ahora nos gustaría saber algo sobre tus hábitos de ocio, en TOTAL, ¿cuántas horas libres tienes a la semana para tu ocio o diversión?",
+      "answers": [
+        "Horas libres semanales",
+        "99. No contesta"
+      ],
+      "note": "indicador de si dio un número de horas o no contesta; las horas están en P29_1"
+    },
+    "P29_1": {
+      "code": "P29.",
+      "question": "(TODOS/AS) Ahora nos gustaría saber algo sobre tus hábitos de ocio, en TOTAL, ¿cuántas horas libres tienes a la semana para tu ocio o diversión?",
+      "item": "Horas libres semanales",
+      "note": "horas a la semana (respuesta numérica)"
+    },
+    "P30_1": {
+      "code": "P30.",
+      "question": "(TODOS/AS) ¿Y cuántas horas al día haces uso de…?",
+      "item": "Ordenador:",
+      "answers": [
+        "99. No contesta"
+      ],
+      "note": "indicador de si dio un número de horas o no contesta; las horas están en P30_1C"
+    },
+    "P30_1C": {
+      "code": "P30.",
+      "question": "(TODOS/AS) ¿Y cuántas horas al día haces uso de…?",
+      "item": "Ordenador:",
+      "note": "horas al día (respuesta numérica)"
+    },
+    "P30_2": {
+      "code": "P30.",
+      "question": "(TODOS/AS) ¿Y cuántas horas al día haces uso de…?",
+      "item": "Internet:",
+      "answers": [
+        "99. No contesta"
+      ],
+      "note": "indicador de si dio un número de horas o no contesta; las horas están en P30_2C"
+    },
+    "P30_2C": {
+      "code": "P30.",
+      "question": "(TODOS/AS) ¿Y cuántas horas al día haces uso de…?",
+      "item": "Internet:",
+      "note": "horas al día (respuesta numérica)"
+    },
+    "P30_3": {
+      "code": "P30.",
+      "question": "(TODOS/AS) ¿Y cuántas horas al día haces uso de…?",
+      "item": "Teléfono móvil:",
+      "answers": [
+        "99. No contesta"
+      ],
+      "note": "indicador de si dio un número de horas o no contesta; las horas están en P30_3C"
+    },
+    "P30_3C": {
+      "code": "P30.",
+      "question": "(TODOS/AS) ¿Y cuántas horas al día haces uso de…?",
+      "item": "Teléfono móvil:",
+      "note": "horas al día (respuesta numérica)"
+    },
+    "P31_1": {
+      "code": "P31.",
+      "question": "(TODOS/AS) En cuanto a tus gastos, ¿con qué frecuencia sueles hacer cada uno de los gastos que te voy a leer a continuación? (POR FAVOR RESPONDE EN GENERAL, NO PENSANDO EN LAS ÚLTIMAS SEMANAS DE LA PANDEMIA POR COVID-19)",
+      "item": "Comidas fuera de casa",
+      "answers": [
+        "1. A diario",
+        "2. Varias veces por semana",
+        "3. Una vez por semana",
+        "4. Una vez al mes",
+        "5. Menos de una vez al mes",
+        "6. Nunca",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P31_2": {
+      "code": "P31.",
+      "question": "(TODOS/AS) En cuanto a tus gastos, ¿con qué frecuencia sueles hacer cada uno de los gastos que te voy a leer a continuación? (POR FAVOR RESPONDE EN GENERAL, NO PENSANDO EN LAS ÚLTIMAS SEMANAS DE LA PANDEMIA POR COVID-19)",
+      "item": "Ir de bares, cafeterías",
+      "answers": [
+        "1. A diario",
+        "2. Varias veces por semana",
+        "3. Una vez por semana",
+        "4. Una vez al mes",
+        "5. Menos de una vez al mes",
+        "6. Nunca",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P31_3": {
+      "code": "P31.",
+      "question": "(TODOS/AS) En cuanto a tus gastos, ¿con qué frecuencia sueles hacer cada uno de los gastos que te voy a leer a continuación? (POR FAVOR RESPONDE EN GENERAL, NO PENSANDO EN LAS ÚLTIMAS SEMANAS DE LA PANDEMIA POR COVID-19)",
+      "item": "Ir a discotecas, salas de baile",
+      "answers": [
+        "1. A diario",
+        "2. Varias veces por semana",
+        "3. Una vez por semana",
+        "4. Una vez al mes",
+        "5. Menos de una vez al mes",
+        "6. Nunca",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P31_4": {
+      "code": "P31.",
+      "question": "(TODOS/AS) En cuanto a tus gastos, ¿con qué frecuencia sueles hacer cada uno de los gastos que te voy a leer a continuación? (POR FAVOR RESPONDE EN GENERAL, NO PENSANDO EN LAS ÚLTIMAS SEMANAS DE LA PANDEMIA POR COVID-19)",
+      "item": "Hacer botellón",
+      "answers": [
+        "1. A diario",
+        "2. Varias veces por semana",
+        "3. Una vez por semana",
+        "4. Una vez al mes",
+        "5. Menos de una vez al mes",
+        "6. Nunca",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P31_5": {
+      "code": "P31.",
+      "question": "(TODOS/AS) En cuanto a tus gastos, ¿con qué frecuencia sueles hacer cada uno de los gastos que te voy a leer a continuación? (POR FAVOR RESPONDE EN GENERAL, NO PENSANDO EN LAS ÚLTIMAS SEMANAS DE LA PANDEMIA POR COVID-19)",
+      "item": "Ir al cine, teatro",
+      "answers": [
+        "1. A diario",
+        "2. Varias veces por semana",
+        "3. Una vez por semana",
+        "4. Una vez al mes",
+        "5. Menos de una vez al mes",
+        "6. Nunca",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P31_6": {
+      "code": "P31.",
+      "question": "(TODOS/AS) En cuanto a tus gastos, ¿con qué frecuencia sueles hacer cada uno de los gastos que te voy a leer a continuación? (POR FAVOR RESPONDE EN GENERAL, NO PENSANDO EN LAS ÚLTIMAS SEMANAS DE LA PANDEMIA POR COVID-19)",
+      "item": "Asistir a espectáculos musicales, conciertos",
+      "answers": [
+        "1. A diario",
+        "2. Varias veces por semana",
+        "3. Una vez por semana",
+        "4. Una vez al mes",
+        "5. Menos de una vez al mes",
+        "6. Nunca",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P31_7": {
+      "code": "P31.",
+      "question": "(TODOS/AS) En cuanto a tus gastos, ¿con qué frecuencia sueles hacer cada uno de los gastos que te voy a leer a continuación? (POR FAVOR RESPONDE EN GENERAL, NO PENSANDO EN LAS ÚLTIMAS SEMANAS DE LA PANDEMIA POR COVID-19)",
+      "item": "Asistir a espectáculos deportivos",
+      "answers": [
+        "1. A diario",
+        "2. Varias veces por semana",
+        "3. Una vez por semana",
+        "4. Una vez al mes",
+        "5. Menos de una vez al mes",
+        "6. Nunca",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P31_8": {
+      "code": "P31.",
+      "question": "(TODOS/AS) En cuanto a tus gastos, ¿con qué frecuencia sueles hacer cada uno de los gastos que te voy a leer a continuación? (POR FAVOR RESPONDE EN GENERAL, NO PENSANDO EN LAS ÚLTIMAS SEMANAS DE LA PANDEMIA POR COVID-19)",
+      "item": "Hacer deporte",
+      "answers": [
+        "1. A diario",
+        "2. Varias veces por semana",
+        "3. Una vez por semana",
+        "4. Una vez al mes",
+        "5. Menos de una vez al mes",
+        "6. Nunca",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P31_9": {
+      "code": "P31.",
+      "question": "(TODOS/AS) En cuanto a tus gastos, ¿con qué frecuencia sueles hacer cada uno de los gastos que te voy a leer a continuación? (POR FAVOR RESPONDE EN GENERAL, NO PENSANDO EN LAS ÚLTIMAS SEMANAS DE LA PANDEMIA POR COVID-19)",
+      "item": "Ir a salas de juego, salones recreativos (billar)",
+      "answers": [
+        "1. A diario",
+        "2. Varias veces por semana",
+        "3. Una vez por semana",
+        "4. Una vez al mes",
+        "5. Menos de una vez al mes",
+        "6. Nunca",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P31_10": {
+      "code": "P31.",
+      "question": "(TODOS/AS) En cuanto a tus gastos, ¿con qué frecuencia sueles hacer cada uno de los gastos que te voy a leer a continuación? (POR FAVOR RESPONDE EN GENERAL, NO PENSANDO EN LAS ÚLTIMAS SEMANAS DE LA PANDEMIA POR COVID-19)",
+      "item": "Hacer excursiones, salidas de fin de semana",
+      "answers": [
+        "1. A diario",
+        "2. Varias veces por semana",
+        "3. Una vez por semana",
+        "4. Una vez al mes",
+        "5. Menos de una vez al mes",
+        "6. Nunca",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P32_1": {
+      "code": "P32.",
+      "question": "(TODOS/AS) ¿Podrías decirme si has consumido alguna vez estas sustancias?",
+      "item": "Alcohol",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P32_2": {
+      "code": "P32.",
+      "question": "(TODOS/AS) ¿Podrías decirme si has consumido alguna vez estas sustancias?",
+      "item": "Tabaco",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P32_3": {
+      "code": "P32.",
+      "question": "(TODOS/AS) ¿Podrías decirme si has consumido alguna vez estas sustancias?",
+      "item": "Heroína",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P32_4": {
+      "code": "P32.",
+      "question": "(TODOS/AS) ¿Podrías decirme si has consumido alguna vez estas sustancias?",
+      "item": "Cocaína",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P32_5": {
+      "code": "P32.",
+      "question": "(TODOS/AS) ¿Podrías decirme si has consumido alguna vez estas sustancias?",
+      "item": "Anfetaminas",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P32_6": {
+      "code": "P32.",
+      "question": "(TODOS/AS) ¿Podrías decirme si has consumido alguna vez estas sustancias?",
+      "item": "Cannabis",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P32_7": {
+      "code": "P32.",
+      "question": "(TODOS/AS) ¿Podrías decirme si has consumido alguna vez estas sustancias?",
+      "item": "Estaxis",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P32_8": {
+      "code": "P32.",
+      "question": "(TODOS/AS) ¿Podrías decirme si has consumido alguna vez estas sustancias?",
+      "item": "LSD, Mezcalina",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P33_1": {
+      "code": "P33.",
+      "question": "(TODOS/AS) ¿Cuáles son según tú, la principal razón por las que los jóvenes de hoy consumen alcohol, u otras drogas, regularmente? ¿Y la segunda?",
+      "answers": [
+        "1. Para divertirse",
+        "2. Para integrarse en el grupo de amigos",
+        "3. Para estudiar o concentrarse",
+        "4. Para adelgazar",
+        "5. Para ligar",
+        "6. Para evadirse de sus problemas",
+        "7. El estrés de vida y necesidad de escape",
+        "8. Otras razones",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "primera mención"
+    },
+    "P33_2": {
+      "code": "P33.",
+      "question": "(TODOS/AS) ¿Cuáles son según tú, la principal razón por las que los jóvenes de hoy consumen alcohol, u otras drogas, regularmente? ¿Y la segunda?",
+      "answers": [
+        "1. Para divertirse",
+        "2. Para integrarse en el grupo de amigos",
+        "3. Para estudiar o concentrarse",
+        "4. Para adelgazar",
+        "5. Para ligar",
+        "6. Para evadirse de sus problemas",
+        "7. El estrés de vida y necesidad de escape",
+        "8. Otras razones",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "segunda mención"
+    },
+    "P34": {
+      "code": "P34.",
+      "question": "(TODOS/AS) En relación a la sexualidad, ¿cuál consideras que es tu orientación sexual? (UNA OPCIÓN)",
+      "answers": [
+        "1. Heterosexual",
+        "2. Homosexual",
+        "3. Bisexual",
+        "4. Asexual",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero la no respuesta lleva el código 9 y la etiqueta 'Prefiero no contestar'"
+    },
+    "P35": {
+      "code": "P35.",
+      "question": "Aunque haya sido una sola vez en tu vida, ¿has tenido...?",
+      "answers": [
+        "1. Relaciones sexuales completas (con penetración)",
+        "2. Relaciones sexuales incompletas (sin penetración)",
+        "3. No has tenido relaciones sexuales de ningún tipo",
+        "99. No contesta"
+      ]
+    },
+    "P35A": {
+      "code": "P35a.",
+      "question": "(FILTRO: SI RESPONDE EN P35 OPCIÓN 1) ¿A qué edad tuviste tu primera relación sexual completa?",
+      "answers": [
+        "99. No contesta"
+      ],
+      "note": "edad en años (respuesta numérica)"
+    },
+    "P36": {
+      "code": "P36.",
+      "question": "(FILTRO: SI RESPONDE EN P35 OPCIÓN 1 Y 2) Durante los últimos meses, ¿cuantas relaciones sexuales has tenido a la semana?",
+      "answers": [
+        "1. No ha mantenido ninguna",
+        "2. Número de relaciones sexuales:",
+        "99. No contesta"
+      ],
+      "note": "el número de relaciones está en P36N; la numeración del fichero no coincide con la del cuestionario: en el fichero No contesta = 9"
+    },
+    "P36N": {
+      "code": "P36.",
+      "question": "(FILTRO: SI RESPONDE EN P35 OPCIÓN 1 Y 2) Durante los últimos meses, ¿cuantas relaciones sexuales has tenido a la semana?",
+      "item": "Número de relaciones sexuales:",
+      "note": "número de relaciones a la semana (respuesta numérica)"
+    },
+    "P36A": {
+      "code": "P36a.",
+      "question": "(FILTRO: SI RESPONDE EN P36 OPCIÓN 2) ¿Con quién mantienes principalmente tus relaciones sexuales? (UNA OPCIÓN)",
+      "answers": [
+        "1. Con tu pareja",
+        "2. Con tu pareja y ocasionalmente otras personas",
+        "3. Solo con una persona, aunque no sois pareja",
+        "4. Con distintas personas",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero No contesta = 9"
+    },
+    "P36B_1": {
+      "code": "P36b.",
+      "question": "(FILTRO: SI RESPONDE EN P36 OPCIÓN 2) ¿Cuáles de las siguientes prácticas realizas habitualmente? (SEÑALA TODAS LAS QUE REALICES)",
+      "item": "Relaciones sin penetración",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P36B_2": {
+      "code": "P36b.",
+      "question": "(FILTRO: SI RESPONDE EN P36 OPCIÓN 2) ¿Cuáles de las siguientes prácticas realizas habitualmente? (SEÑALA TODAS LAS QUE REALICES)",
+      "item": "Vaginal",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P36B_3": {
+      "code": "P36b.",
+      "question": "(FILTRO: SI RESPONDE EN P36 OPCIÓN 2) ¿Cuáles de las siguientes prácticas realizas habitualmente? (SEÑALA TODAS LAS QUE REALICES)",
+      "item": "Oral",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P36B_4": {
+      "code": "P36b.",
+      "question": "(FILTRO: SI RESPONDE EN P36 OPCIÓN 2) ¿Cuáles de las siguientes prácticas realizas habitualmente? (SEÑALA TODAS LAS QUE REALICES)",
+      "item": "Anal",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P36B_5": {
+      "code": "P36b.",
+      "question": "(FILTRO: SI RESPONDE EN P36 OPCIÓN 2) ¿Cuáles de las siguientes prácticas realizas habitualmente? (SEÑALA TODAS LAS QUE REALICES)",
+      "item": "Masturbación",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P36B_6": {
+      "code": "P36b.",
+      "question": "(FILTRO: SI RESPONDE EN P36 OPCIÓN 2) ¿Cuáles de las siguientes prácticas realizas habitualmente? (SEÑALA TODAS LAS QUE REALICES)",
+      "item": "Ninguna de ellas",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P36B_9": {
+      "code": "P36b.",
+      "question": "(FILTRO: SI RESPONDE EN P36 OPCIÓN 2) ¿Cuáles de las siguientes prácticas realizas habitualmente? (SEÑALA TODAS LAS QUE REALICES)",
+      "item": "No contesta",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P36C": {
+      "code": "P36c.",
+      "question": "(FILTRO: SI RESPONDE EN P36 OPCIÓN 2) La última vez que has mantenido relaciones sexuales completas, ¿utilizasteis algún método anticonceptivo? (UNA OPCIÓN)",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P36D": {
+      "code": "P36d.",
+      "question": "(FILTRO: SI RESPONDE EN P36 OPCIÓN 2) En el caso de embarazo, ¿cómo lo resolverías? (UNA OPCIÓN)",
+      "answers": [
+        "1. Decidiría continuar el embarazo",
+        "2. Decidiría resolverlo con un aborto por motivos de salud física",
+        "3. Decidiría resolverlo con un aborto por la posibilidad de un desequilibrio emocional",
+        "4. Decidiría resolverlo con un aborto por motivos económicos",
+        "5. Decidiría resolverlo con un aborto por otros motivos",
+        "98. No se lo que haría",
+        "99. No contesta"
+      ]
+    },
+    "P37": {
+      "code": "P37.",
+      "question": "(TODOS/AS) Ahora abordamos el tema de la política, ¿en qué medida dirías que te interesa la política? (UNA OPCIÓN)",
+      "answers": [
+        "1. Mucho",
+        "2. Bastante",
+        "3. Poco",
+        "4. Nada",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P38": {
+      "code": "P38.",
+      "question": "(TODOS/AS) Hablando de los distintos regímenes políticos, me gustaría que me dijeras con cuál de las siguientes frases estás más de acuerdo (UNA OPCIÓN)",
+      "answers": [
+        "1. La democracia es preferible a cualquier otra forma de gobierno",
+        "2. En algunas circunstancias, un régimen autoritario puede ser preferible a uno democrático",
+        "3. A la gente como yo, lo mismo le da un régimen que otro",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero No sabe = 8 y No contesta = 9"
+    },
+    "P39_1": {
+      "code": "P39.",
+      "question": "(TODOS/AS) Indícame para cada una de las siguientes acciones, si lo has hecho alguna vez, no los has hecho pero podrías hacerlo, o ni lo has hecho ni lo harías nunca",
+      "item": "Firmar una petición (Por ejemplo, a través de Change.org)",
+      "answers": [
+        "1. Sí lo has hecho",
+        "2. No lo has hecho, pero podrías hacerlo",
+        "3. Ni lo has hecho ni lo harías nunca",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero No sabe = 8 y No contesta = 9"
+    },
+    "P39_2": {
+      "code": "P39.",
+      "question": "(TODOS/AS) Indícame para cada una de las siguientes acciones, si lo has hecho alguna vez, no los has hecho pero podrías hacerlo, o ni lo has hecho ni lo harías nunca",
+      "item": "Dejar de comprar o boicotear ciertos productos por razones políticas o para favorecer el medio ambiente",
+      "answers": [
+        "1. Sí lo has hecho",
+        "2. No lo has hecho, pero podrías hacerlo",
+        "3. Ni lo has hecho ni lo harías nunca",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero No sabe = 8 y No contesta = 9"
+    },
+    "P39_3": {
+      "code": "P39.",
+      "question": "(TODOS/AS) Indícame para cada una de las siguientes acciones, si lo has hecho alguna vez, no los has hecho pero podrías hacerlo, o ni lo has hecho ni lo harías nunca",
+      "item": "Comprar ciertos productos por razones políticas o para favorecer el medio ambiente",
+      "answers": [
+        "1. Sí lo has hecho",
+        "2. No lo has hecho, pero podrías hacerlo",
+        "3. Ni lo has hecho ni lo harías nunca",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero No sabe = 8 y No contesta = 9"
+    },
+    "P39_4": {
+      "code": "P39.",
+      "question": "(TODOS/AS) Indícame para cada una de las siguientes acciones, si lo has hecho alguna vez, no los has hecho pero podrías hacerlo, o ni lo has hecho ni lo harías nunca",
+      "item": "Asistir a una manifestación",
+      "answers": [
+        "1. Sí lo has hecho",
+        "2. No lo has hecho, pero podrías hacerlo",
+        "3. Ni lo has hecho ni lo harías nunca",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero No sabe = 8 y No contesta = 9"
+    },
+    "P39_5": {
+      "code": "P39.",
+      "question": "(TODOS/AS) Indícame para cada una de las siguientes acciones, si lo has hecho alguna vez, no los has hecho pero podrías hacerlo, o ni lo has hecho ni lo harías nunca",
+      "item": "Asistir a una reunión o mitin político",
+      "answers": [
+        "1. Sí lo has hecho",
+        "2. No lo has hecho, pero podrías hacerlo",
+        "3. Ni lo has hecho ni lo harías nunca",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero No sabe = 8 y No contesta = 9"
+    },
+    "P39_6": {
+      "code": "P39.",
+      "question": "(TODOS/AS) Indícame para cada una de las siguientes acciones, si lo has hecho alguna vez, no los has hecho pero podrías hacerlo, o ni lo has hecho ni lo harías nunca",
+      "item": "Contactar con un político para expresarle tus opiniones (en persona, por internet…)",
+      "answers": [
+        "1. Sí lo has hecho",
+        "2. No lo has hecho, pero podrías hacerlo",
+        "3. Ni lo has hecho ni lo harías nunca",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero No sabe = 8 y No contesta = 9"
+    },
+    "P39_7": {
+      "code": "P39.",
+      "question": "(TODOS/AS) Indícame para cada una de las siguientes acciones, si lo has hecho alguna vez, no los has hecho pero podrías hacerlo, o ni lo has hecho ni lo harías nunca",
+      "item": "Entregar o donar dinero para alguna causa social",
+      "answers": [
+        "1. Sí lo has hecho",
+        "2. No lo has hecho, pero podrías hacerlo",
+        "3. Ni lo has hecho ni lo harías nunca",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero No sabe = 8 y No contesta = 9"
+    },
+    "P39_8": {
+      "code": "P39.",
+      "question": "(TODOS/AS) Indícame para cada una de las siguientes acciones, si lo has hecho alguna vez, no los has hecho pero podrías hacerlo, o ni lo has hecho ni lo harías nunca",
+      "item": "Participar en un foro (redes sociales en internet para expresar tu opinión)",
+      "answers": [
+        "1. Sí lo has hecho",
+        "2. No lo has hecho, pero podrías hacerlo",
+        "3. Ni lo has hecho ni lo harías nunca",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero No sabe = 8 y No contesta = 9"
+    },
+    "P39_9": {
+      "code": "P39.",
+      "question": "(TODOS/AS) Indícame para cada una de las siguientes acciones, si lo has hecho alguna vez, no los has hecho pero podrías hacerlo, o ni lo has hecho ni lo harías nunca",
+      "item": "Participar en actividades ilegales de protesta (cortar el tráfico, ocupar edificios, encadenarse, etc.)",
+      "answers": [
+        "1. Sí lo has hecho",
+        "2. No lo has hecho, pero podrías hacerlo",
+        "3. Ni lo has hecho ni lo harías nunca",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero No sabe = 8 y No contesta = 9"
+    },
+    "P39_10": {
+      "code": "P39.",
+      "question": "(TODOS/AS) Indícame para cada una de las siguientes acciones, si lo has hecho alguna vez, no los has hecho pero podrías hacerlo, o ni lo has hecho ni lo harías nunca",
+      "item": "Enviar mensajes sobre temas políticos a través del móvil",
+      "answers": [
+        "1. Sí lo has hecho",
+        "2. No lo has hecho, pero podrías hacerlo",
+        "3. Ni lo has hecho ni lo harías nunca",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero No sabe = 8 y No contesta = 9"
+    },
+    "P40": {
+      "code": "P40.",
+      "question": "En una escala de izquierda a derecha, ¿en qué lugar te colocarías considerando que el 1 es la posición más a la izquierda y el 10 más a la derecha?",
+      "answers": [
+        "98. No lo sabe",
+        "99. No contesta"
+      ],
+      "note": "indicador de si dio una posición o no sabe/no contesta; la posición (1-10) está en P40E"
+    },
+    "P40E": {
+      "code": "P40.",
+      "question": "En una escala de izquierda a derecha, ¿en qué lugar te colocarías considerando que el 1 es la posición más a la izquierda y el 10 más a la derecha?",
+      "note": "posición en la escala 1-10 (respuesta numérica)"
+    },
+    "P41": {
+      "code": "P41.",
+      "question": "(TODOS/AS) ¿Votaste en las últimas elecciones al Parlamento de Andalucía? (UNA OPCIÓN)",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "3. No tenía edad o derecho a votar",
+        "99. No contesta"
+      ]
+    },
+    "P41A": {
+      "code": "P41a.",
+      "question": "(FILTRO: SI RESPONDE EN P41 OPCIÓN 1) ¿Y podrías decirme a qué partido o coalición votaste en las últimas elecciones al Parlamento de Andalucía? (UNA OPCIÓN)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Ciudadanos",
+        "4. Adelante Andalucía",
+        "5. Podemos",
+        "6. Vox",
+        "7. Otros partidos. ¿Cuál?",
+        "8. Voto nulo",
+        "9. En blanco",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P42": {
+      "code": "P42.",
+      "question": "¿En qué medidas te consideras una persona feliz? Por favor utiliza una escala en la que 0 significa que te consideras «Completamente infeliz» y 10 que te considera «Completamente feliz».",
+      "answers": [
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "indicador de si dio una valoración o no sabe/no contesta; la valoración (0-10) está en P42E; la etiqueta del fichero dice 'Escala del 1 al 10'"
+    },
+    "P42E": {
+      "code": "P42.",
+      "question": "¿En qué medidas te consideras una persona feliz? Por favor utiliza una escala en la que 0 significa que te consideras «Completamente infeliz» y 10 que te considera «Completamente feliz».",
+      "note": "valoración 0-10 (respuesta numérica)"
+    },
+    "P43": {
+      "code": "P43.",
+      "question": "¿Cuántas personas viven en tu hogar (incluido tu)?",
+      "answers": [
+        "1. Vives solo/a",
+        "2. Número de personas:",
+        "99. No contesta"
+      ],
+      "note": "el número de personas está en P43E"
+    },
+    "P43E": {
+      "code": "P43.",
+      "question": "¿Cuántas personas viven en tu hogar (incluido tu)?",
+      "item": "Número de personas:",
+      "note": "número de personas (respuesta numérica); la etiqueta del fichero dice 'Comentario'"
+    },
+    "P43A_1": {
+      "code": "P43a.",
+      "question": "(FILTRO: SI RESPONDE EN P43 OPCIÓN 2) La persona o personas que conviven habitualmente contigo son… (MARCAR TODAS LAS QUE CONSIDERE)",
+      "item": "Tu cónyuge",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P43A_2": {
+      "code": "P43a.",
+      "question": "(FILTRO: SI RESPONDE EN P43 OPCIÓN 2) La persona o personas que conviven habitualmente contigo son… (MARCAR TODAS LAS QUE CONSIDERE)",
+      "item": "Tu pareja (no casada)",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P43A_3": {
+      "code": "P43a.",
+      "question": "(FILTRO: SI RESPONDE EN P43 OPCIÓN 2) La persona o personas que conviven habitualmente contigo son… (MARCAR TODAS LAS QUE CONSIDERE)",
+      "item": "Tu padre",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P43A_4": {
+      "code": "P43a.",
+      "question": "(FILTRO: SI RESPONDE EN P43 OPCIÓN 2) La persona o personas que conviven habitualmente contigo son… (MARCAR TODAS LAS QUE CONSIDERE)",
+      "item": "Tu madre",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P43A_5": {
+      "code": "P43a.",
+      "question": "(FILTRO: SI RESPONDE EN P43 OPCIÓN 2) La persona o personas que conviven habitualmente contigo son… (MARCAR TODAS LAS QUE CONSIDERE)",
+      "item": "Tu/s hijo/a/s",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P43A_6": {
+      "code": "P43a.",
+      "question": "(FILTRO: SI RESPONDE EN P43 OPCIÓN 2) La persona o personas que conviven habitualmente contigo son… (MARCAR TODAS LAS QUE CONSIDERE)",
+      "item": "Tu/s hermano/a/s",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P43A_7": {
+      "code": "P43a.",
+      "question": "(FILTRO: SI RESPONDE EN P43 OPCIÓN 2) La persona o personas que conviven habitualmente contigo son… (MARCAR TODAS LAS QUE CONSIDERE)",
+      "item": "Otra persona/s con parentesco (suegros/as, abuelos/as, nietos/as, cuñados/as, sobrinos/as, etc.)",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P43A_8": {
+      "code": "P43a.",
+      "question": "(FILTRO: SI RESPONDE EN P43 OPCIÓN 2) La persona o personas que conviven habitualmente contigo son… (MARCAR TODAS LAS QUE CONSIDERE)",
+      "item": "Otra/s persona/s no emparentada/s",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción"
+    },
+    "P43A_9": {
+      "code": "P43a.",
+      "question": "(FILTRO: SI RESPONDE EN P43 OPCIÓN 2) La persona o personas que conviven habitualmente contigo son… (MARCAR TODAS LAS QUE CONSIDERE)",
+      "item": "No contesta",
+      "note": "respuesta múltiple: variable dicotómica (sí/no) por opción; 'No contesta' es el código 99 del cuestionario"
+    },
+    "P44": {
+      "code": "P44.",
+      "question": "(TODOS/AS) ¿Cuántos hijos/as tienes? (YA SEAN BIOLÓGICOS, ADOPTADOS O ACOGIDOS)",
+      "answers": [
+        "1. No tiene ninguno/a",
+        "2. Número:",
+        "99. No contesta"
+      ],
+      "note": "el número de hijos está en P44N; la numeración del fichero no coincide con la del cuestionario: en el fichero No contesta = 9"
+    },
+    "P44N": {
+      "code": "P44.",
+      "question": "(TODOS/AS) ¿Cuántos hijos/as tienes? (YA SEAN BIOLÓGICOS, ADOPTADOS O ACOGIDOS)",
+      "item": "Número:",
+      "note": "número de hijos (respuesta numérica)"
+    },
+    "P44A": {
+      "code": "P44a.",
+      "question": "(TODOS/AS) ¿Cuántos hijos/as te gustaría tener?",
+      "answers": [
+        "1. No pienso tener ningún hijo/a",
+        "2. Número:",
+        "3. No lo he pensado aún",
+        "4. Dependerá de las circunstancias",
+        "9. No contesta"
+      ],
+      "note": "el número deseado está en P44AN"
+    },
+    "P44AN": {
+      "code": "P44a.",
+      "question": "(TODOS/AS) ¿Cuántos hijos/as te gustaría tener?",
+      "item": "Número:",
+      "note": "número de hijos deseado (respuesta numérica)"
+    },
+    "P45": {
+      "code": "P45.",
+      "question": "¿Cómo te defines en materia religiosa?",
+      "answers": [
+        "1. Católico/a practicante",
+        "2. Católico/a no practicante",
+        "3. Creyente de otra religión",
+        "4. Agnóstico",
+        "5. Indiferente, no creyente",
+        "6. Ateo/a",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero No contesta = 9"
+    },
+    "P45A": {
+      "code": "P45a.",
+      "question": "(FILTRO: SOLO P45= 1, 2 Y 3) ¿Con qué frecuencia asistes a misa u otros oficios religiosos, sin contar las ocasiones relacionadas con ceremonias de tipo social, por ejemplo, bodas, comuniones o funerales?",
+      "answers": [
+        "1. Nunca",
+        "2. Casi nunca",
+        "3. Varias veces al año",
+        "4. Alguna vez al mes",
+        "5. Casi todos los domingos y festivos",
+        "6. Varias veces a la semana",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero No contesta = 9"
+    },
+    "P46": {
+      "code": "P46.",
+      "question": "¿Cuál es tu estado civil?",
+      "answers": [
+        "1. Casado/a",
+        "2. Soltero/a",
+        "3. Viudo/a",
+        "4. Separado/a",
+        "5. Divorciado/a",
+        "9. No contesta"
+      ]
+    },
+    "P47": {
+      "code": "P47.",
+      "question": "¿Quién es la persona que aporta más ingresos al hogar?",
+      "answers": [
+        "1. Tu",
+        "2. Tu pareja",
+        "3. Tu padre",
+        "4. Tu madre",
+        "5. Otra persona",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero No contesta = 6"
+    },
+    "P48": {
+      "code": "P48.",
+      "question": "Actualmente, entre todos/as los/as miembros de tu hogar (incluido tu) y por todos los conceptos, ¿de cuántos ingresos disponéis por término medio en tu hogar al mes, después de la deducción de impuestos (o sea, ingresos netos)?",
+      "answers": [
+        "1. No tiene/n ingresos de ningún tipo",
+        "2. Menos o igual a 300 €",
+        "3. De 301 a 600 €",
+        "4. De 601 a 900 €",
+        "5. De 901 a 1.200 €",
+        "6. De 1.201 a 1.800 €",
+        "7. De 1.801 a 2.400 €",
+        "8. De 2.401 a 3.000 €",
+        "9. De 3.001 a 4.500 €",
+        "10. De 4.501 a 6.000 €",
+        "11. Más de 6.000 €",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    }
+  },
+  "not_in_questionnaire": {
+    "ID": "identificador de respuesta"
+  }
+}

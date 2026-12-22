@@ -1,0 +1,262 @@
+{
+  "study": "estudio-opinion-publica-capitales-andaluzas-2023-jaen",
+  "documents": [
+    "1_frequencies_ENC_Capitales_Tablasfrecuencia.pdf"
+  ],
+  "variables": {
+    "P1": {
+      "code": "P.1",
+      "question": "Sexo",
+      "answers": [
+        "1. Hombre",
+        "2. Mujer"
+      ],
+      "note": "dato registrado por el entrevistador; la etiqueta del fichero añade «(No leer)»"
+    },
+    "P2": {
+      "code": "P.2",
+      "question": "En primer lugar, ¿me podría decir, por favor, entre cuál de los siguientes grupos de edad está comprendida la suya?",
+      "answers": [
+        "1. 18 a 24 años",
+        "2. 25 a 34 años",
+        "3. 35 a 45 años",
+        "4. 45 a 54 años",
+        "5. 55 a 64 años",
+        "6. 65 a 74 años",
+        "7. 75 o más"
+      ],
+      "note": "edad en tramos; el cuestionario modelo imprime «35 a 45 años» en la opción 3; el fichero y la tabla de frecuencias de Jaén dicen «35 a 44 años»"
+    },
+    "P3": {
+      "code": "P.3",
+      "question": "En general, ¿cómo calificaría usted la situación actual de [nombre de la capital]?",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Ni buena ni mala (NO LEER)",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "en la entrevista, [nombre de la capital] es Jaén; la tabla de frecuencias de Jaén dice «la situación actual de la ciudad de Jaén»"
+    },
+    "P4": {
+      "code": "P.4",
+      "question": "¿Y cree que la situación de [nombre de la capital] ahora es mejor, peor o está igual que hace dos años?",
+      "answers": [
+        "1. Mejor",
+        "2. Igual",
+        "3. Peor",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "en la entrevista, [nombre de la capital] es Jaén"
+    },
+    "P5": {
+      "code": "P.5",
+      "question": "Y, en general, ¿cómo calificaría usted la situación actual de su barrio o zona de residencia?",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Ni buena ni mala (NO LEER)",
+        "4. Mala",
+        "6. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el cuestionario modelo numera «Muy mala» como 6 (errata); en el fichero es el código 5"
+    },
+    "P6": {
+      "code": "P.6",
+      "question": "Indíqueme por favor, cuál es, en su opinión, el principal problema que tiene [nombre de la capital] (RESPUESTA ESPONTÁNEA)",
+      "note": "en la entrevista, [nombre de la capital] es Jaén; pregunta abierta, las categorías del fichero son una codificación posterior"
+    },
+    "P7": {
+      "code": "P.7",
+      "question": "¿Cuál cree que es el principal reto de la ciudad de [nombre de la capital] en los próximos años?",
+      "answers": [
+        "1. Limpieza",
+        "2. Generación de empleo",
+        "3. Ciudad ecológica, digital y moderna",
+        "4. Mejora del turismo",
+        "5. Atracción de inversiones",
+        "6. Otro, ¿cuál?",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "en la entrevista, [nombre de la capital] es Jaén"
+    },
+    "P8": {
+      "code": "P.8",
+      "question": "¿Y en su opinión, cómo cree que está gestionando la ciudad de [nombre de la capital] el actual equipo de gobierno del Ayuntamiento?",
+      "answers": [
+        "1. Muy bien",
+        "2. Bien",
+        "3. Regular (NO LEER)",
+        "4. Mal",
+        "5. Muy mal",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "en la entrevista, [nombre de la capital] es Jaén; la etiqueta del fichero omite «del Ayuntamiento»"
+    },
+    "P9": {
+      "code": "P.9",
+      "question": "Y si mañana se celebrasen elecciones municipales en [nombre de la capital], ¿a qué partido votaría? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Ciudadanos",
+        "4. Vox",
+        "5. Podemos",
+        "6. Izquierda Unida",
+        "7. Adelante Andalucía",
+        "8. Otro (ANOTAR)",
+        "9. En blanco",
+        "10. Nulo",
+        "11. No irá a votar",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "en la entrevista, [nombre de la capital] es Jaén; las opciones del fichero no son las del cuestionario modelo: agrupa Podemos e Izquierda Unida en una sola categoría, no tiene Adelante Andalucía y añade Jaén Merece Más y PACMA, que no figuran en el cuestionario; en el fichero, 5 = Podemos+Izquierda Unida, 6 = Jaén Merece Más y 7 = PACMA; los demás códigos (1-4, 8-11, 98 y 99) coinciden con los del cuestionario"
+    },
+    "P10": {
+      "code": "P.10",
+      "question": "¿Y podría decirme a qué partido político votó usted en las últimas elecciones municipales? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Ciudadanos",
+        "4. Vox",
+        "5. Adelante",
+        "6. Otro (ANOTAR)",
+        "7. En blanco",
+        "8. Nulo",
+        "9. No fue a votar",
+        "10. No fue a votar porque no tenía edad",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "recuerdo de voto en las municipales de 2019; la opción 5 «Adelante» figura en el fichero y en la tabla de Jaén como «Adelante Jaén»"
+    },
+    "P11_1": {
+      "code": "P.11",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias relacionadas con [nombre de la capital]? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "Prensa escrita",
+      "note": "en la entrevista, [nombre de la capital] es Jaén; respuesta múltiple: variable dicotómica (mencionado / no mencionado); la numeración de las opciones en el cuestionario modelo está desordenada (4, 5 y 9 repetidos) y no coincide con la del fichero"
+    },
+    "P11_2": {
+      "code": "P.11",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias relacionadas con [nombre de la capital]? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "Prensa online",
+      "note": "en la entrevista, [nombre de la capital] es Jaén; respuesta múltiple: variable dicotómica (mencionado / no mencionado); la numeración de las opciones en el cuestionario modelo está desordenada (4, 5 y 9 repetidos) y no coincide con la del fichero"
+    },
+    "P11_3": {
+      "code": "P.11",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias relacionadas con [nombre de la capital]? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "Twitter",
+      "note": "en la entrevista, [nombre de la capital] es Jaén; respuesta múltiple: variable dicotómica (mencionado / no mencionado); la numeración de las opciones en el cuestionario modelo está desordenada (4, 5 y 9 repetidos) y no coincide con la del fichero"
+    },
+    "P11_4": {
+      "code": "P.11",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias relacionadas con [nombre de la capital]? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "Facebook",
+      "note": "en la entrevista, [nombre de la capital] es Jaén; respuesta múltiple: variable dicotómica (mencionado / no mencionado); la numeración de las opciones en el cuestionario modelo está desordenada (4, 5 y 9 repetidos) y no coincide con la del fichero"
+    },
+    "P11_5": {
+      "code": "P.11",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias relacionadas con [nombre de la capital]? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "Instagram",
+      "note": "en la entrevista, [nombre de la capital] es Jaén; respuesta múltiple: variable dicotómica (mencionado / no mencionado); la numeración de las opciones en el cuestionario modelo está desordenada (4, 5 y 9 repetidos) y no coincide con la del fichero"
+    },
+    "P11_6": {
+      "code": "P.11",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias relacionadas con [nombre de la capital]? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "Google u otros buscadores",
+      "note": "en la entrevista, [nombre de la capital] es Jaén; respuesta múltiple: variable dicotómica (mencionado / no mencionado); la numeración de las opciones en el cuestionario modelo está desordenada (4, 5 y 9 repetidos) y no coincide con la del fichero"
+    },
+    "P11_7": {
+      "code": "P.11",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias relacionadas con [nombre de la capital]? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "Familiares/amigos",
+      "note": "en la entrevista, [nombre de la capital] es Jaén; respuesta múltiple: variable dicotómica (mencionado / no mencionado); la numeración de las opciones en el cuestionario modelo está desordenada (4, 5 y 9 repetidos) y no coincide con la del fichero"
+    },
+    "P11_8": {
+      "code": "P.11",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias relacionadas con [nombre de la capital]? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "WhatsApp, Telegram, y aplicaciones de mensajería móvil",
+      "note": "en la entrevista, [nombre de la capital] es Jaén; respuesta múltiple: variable dicotómica (mencionado / no mencionado); la numeración de las opciones en el cuestionario modelo está desordenada (4, 5 y 9 repetidos) y no coincide con la del fichero"
+    },
+    "P11_9": {
+      "code": "P.11",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias relacionadas con [nombre de la capital]? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "Radio",
+      "note": "en la entrevista, [nombre de la capital] es Jaén; respuesta múltiple: variable dicotómica (mencionado / no mencionado); la numeración de las opciones en el cuestionario modelo está desordenada (4, 5 y 9 repetidos) y no coincide con la del fichero"
+    },
+    "P11_10": {
+      "code": "P.11",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias relacionadas con [nombre de la capital]? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "Televisión",
+      "note": "en la entrevista, [nombre de la capital] es Jaén; respuesta múltiple: variable dicotómica (mencionado / no mencionado); la numeración de las opciones en el cuestionario modelo está desordenada (4, 5 y 9 repetidos) y no coincide con la del fichero"
+    },
+    "P11_11": {
+      "code": "P.11",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias relacionadas con [nombre de la capital]? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "Otro, ¿cuál?",
+      "note": "en la entrevista, [nombre de la capital] es Jaén; respuesta múltiple: variable dicotómica (mencionado / no mencionado); la numeración de las opciones en el cuestionario modelo está desordenada (4, 5 y 9 repetidos) y no coincide con la del fichero"
+    },
+    "P11_98": {
+      "code": "P.11",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias relacionadas con [nombre de la capital]? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "No sabe",
+      "note": "en la entrevista, [nombre de la capital] es Jaén; respuesta múltiple: variable dicotómica (mencionado / no mencionado); la numeración de las opciones en el cuestionario modelo está desordenada (4, 5 y 9 repetidos) y no coincide con la del fichero"
+    },
+    "P11_99": {
+      "code": "P.11",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias relacionadas con [nombre de la capital]? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "No contesta",
+      "note": "en la entrevista, [nombre de la capital] es Jaén; respuesta múltiple: variable dicotómica (mencionado / no mencionado); la numeración de las opciones en el cuestionario modelo está desordenada (4, 5 y 9 repetidos) y no coincide con la del fichero"
+    },
+    "P12": {
+      "code": "P.12",
+      "question": "¿Cuáles son los estudios de más alto nivel para los que usted ha obtenido el correspondiente título oficial?",
+      "answers": [
+        "1. Sin estudios",
+        "2. Inferior a primaria (menos de 5 años de escolarización)",
+        "3. Educación primaria",
+        "4. Educación secundaria (ESO)",
+        "5. Bachillerato",
+        "6. Formación profesional I (primer grado)",
+        "7. Formación profesional II (segundo grado)",
+        "8. Diplomatura",
+        "9. Licenciatura o Grado",
+        "10. Máster",
+        "11. Doctorado",
+        "99. No contesta"
+      ]
+    },
+    "P13": {
+      "code": "P.13",
+      "question": "¿En cuál de las siguientes situaciones se encuentra usted actualmente?",
+      "answers": [
+        "1. Empresario o profesional con asalariados",
+        "2. Profesional o trabajador autónomo (sin asalariados)",
+        "3. Asalariado del sector privado",
+        "4. Asalariado del sector público",
+        "5. Jubilado o pensionista (anteriormente ha trabajado)",
+        "6. Pensionista (anteriormente no ha trabajado)",
+        "7. Parado/a y ha trabajado antes",
+        "8. Parado/a y busca su primer empleo",
+        "9. Estudiante",
+        "10. Trabajo doméstico no remunerado (tareas del hogar)",
+        "11. Otra situación",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    }
+  },
+  "not_in_questionnaire": {
+    "ID": "identificador"
+  }
+}

@@ -1,0 +1,977 @@
+{
+  "study": "postelectoral-elecciones-autonomicas-2022",
+  "documents": [
+    "2_questionnaire_Elecciones19J_Postelectoral_Cuestionario.pdf",
+    "3_frequencies_Elecciones19J_Postelectoral_Frecuencias.pdf"
+  ],
+  "variables": {
+    "C1": {
+      "code": "P.C.1",
+      "question": "Provincia (ANOTAR):",
+      "answers": [
+        "1. Almería",
+        "2. Cádiz",
+        "3. Córdoba",
+        "4. Granada",
+        "5. Huelva",
+        "6. Jaén",
+        "7. Málaga",
+        "8. Sevilla"
+      ]
+    },
+    "C2": {
+      "code": "P.C.2",
+      "question": "Tamaño de hábitat (ANOTAR):",
+      "answers": [
+        "1. Menos de 10.000 habitantes",
+        "2. De 10.001 a 20.000 habitantes",
+        "3. De 20.001 a 50.000 habitantes",
+        "4. De 50.001 a 100.000 habitantes",
+        "5. De 100.001 habitantes o más"
+      ],
+      "note": "el fichero etiqueta la última categoría como 'De 100.000 habitantes o más'"
+    },
+    "C3": {
+      "code": "P.C.3",
+      "question": "¿Podría indicarme cuál es su sexo? (ANOTAR SIN PREGUNTAR, SOLO PREGUNTAR SI HAY DUDAS CON RESPECTO A LA VOZ)",
+      "answers": [
+        "1. Hombre",
+        "2. Mujer"
+      ]
+    },
+    "C4": {
+      "code": "P.C.4",
+      "question": "¿Y qué edad cumplió en su último cumpleaños? (ENCUESTADOR: ANOTAR EDAD Y LUEGO CLASIFICARLO)",
+      "note": "edad en años cumplidos"
+    },
+    "C4_1": {
+      "code": "P.C.4",
+      "question": "¿Y qué edad cumplió en su último cumpleaños? (ENCUESTADOR: ANOTAR EDAD Y LUEGO CLASIFICARLO)",
+      "answers": [
+        "1. 18-24",
+        "2. 25-34",
+        "3. 35-44",
+        "4. 45-54",
+        "5. 55-64",
+        "6. 65-74",
+        "7. 75 o más."
+      ],
+      "note": "recodificación de la edad (C4) en tramos"
+    },
+    "P1": {
+      "code": "P.1",
+      "question": "El pasado 19 de junio se celebraron elecciones autonómicas en Andalucía. ¿Con qué interés ha seguido usted las noticias y temas relacionados con estas elecciones?",
+      "answers": [
+        "1. Mucho interés",
+        "2. Bastante interés",
+        "3. Poco interés",
+        "4. Ningún interés",
+        "5. No lo sabía",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2_A_1": {
+      "code": "P.2",
+      "question": "Para darse a conocer, algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Le han invitado a algún acto de campaña",
+      "answers": [
+        "Sí",
+        "No",
+        "NS/NC"
+      ]
+    },
+    "P2_B_1": {
+      "code": "P.2",
+      "question": "¿De qué candidato/a? (RESPUESTA ESPONTÁNEA. UNA RESPUESTA. SOLO A LOS QUE HAN DICHO QUE SÍ SE HAN COMUNICADO CON ELLOS PARTIDOS O CANDIDATOS)",
+      "item": "Le han invitado a algún acto de campaña",
+      "answers": [
+        "1. JUANMA MORENO",
+        "2. JUAN ESPADAS",
+        "3. JUAN MARÍN",
+        "4. MACARENA OLONA",
+        "5. INMACULADA NIETO",
+        "6 TERESA RODRÍGUEZ",
+        "7. OTRO"
+      ],
+      "note": "pregunta de seguimiento de P.2 (columna '¿De qué candidato/a?' de la parrilla) para quienes responden «Sí»; texto de la tabla de frecuencias; las opciones vienen de la instrucción del cuestionario: '(PARA QUIENES RESPONDAN «SÍ», PREGUNTAR DE QUÉ CANDIDATO/A. RESPUESTA ESPONTÁNEA Y CODIFICAR: ...)'"
+    },
+    "P2_A_2": {
+      "code": "P.2",
+      "question": "Para darse a conocer, algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Han visitado su domicilio para promover el voto",
+      "answers": [
+        "Sí",
+        "No",
+        "NS/NC"
+      ]
+    },
+    "P2_B_2": {
+      "code": "P.2",
+      "question": "¿De qué candidato/a? (RESPUESTA ESPONTÁNEA. UNA RESPUESTA. SOLO A LOS QUE HAN DICHO QUE SÍ SE HAN COMUNICADO CON ELLOS PARTIDOS O CANDIDATOS)",
+      "item": "Han visitado su domicilio para promover el voto",
+      "answers": [
+        "1. JUANMA MORENO",
+        "2. JUAN ESPADAS",
+        "3. JUAN MARÍN",
+        "4. MACARENA OLONA",
+        "5. INMACULADA NIETO",
+        "6 TERESA RODRÍGUEZ",
+        "7. OTRO"
+      ],
+      "note": "pregunta de seguimiento de P.2 (columna '¿De qué candidato/a?' de la parrilla) para quienes responden «Sí»; texto de la tabla de frecuencias; las opciones vienen de la instrucción del cuestionario: '(PARA QUIENES RESPONDAN «SÍ», PREGUNTAR DE QUÉ CANDIDATO/A. RESPUESTA ESPONTÁNEA Y CODIFICAR: ...)'"
+    },
+    "P2_A_3": {
+      "code": "P.2",
+      "question": "Para darse a conocer, algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Ha recibido alguna llamada telefónica para promover el voto",
+      "answers": [
+        "Sí",
+        "No",
+        "NS/NC"
+      ]
+    },
+    "P2_B_3": {
+      "code": "P.2",
+      "question": "¿De qué candidato/a? (RESPUESTA ESPONTÁNEA. UNA RESPUESTA. SOLO A LOS QUE HAN DICHO QUE SÍ SE HAN COMUNICADO CON ELLOS PARTIDOS O CANDIDATOS)",
+      "item": "Ha recibido alguna llamada telefónica para promover el voto",
+      "answers": [
+        "1. JUANMA MORENO",
+        "2. JUAN ESPADAS",
+        "3. JUAN MARÍN",
+        "4. MACARENA OLONA",
+        "5. INMACULADA NIETO",
+        "6 TERESA RODRÍGUEZ",
+        "7. OTRO"
+      ],
+      "note": "pregunta de seguimiento de P.2 (columna '¿De qué candidato/a?' de la parrilla) para quienes responden «Sí»; texto de la tabla de frecuencias; las opciones vienen de la instrucción del cuestionario: '(PARA QUIENES RESPONDAN «SÍ», PREGUNTAR DE QUÉ CANDIDATO/A. RESPUESTA ESPONTÁNEA Y CODIFICAR: ...)'"
+    },
+    "P2_A_4": {
+      "code": "P.2",
+      "question": "Para darse a conocer, algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Le han enviado un mensaje por WhatsApp",
+      "answers": [
+        "Sí",
+        "No",
+        "NS/NC"
+      ]
+    },
+    "P2_B_4": {
+      "code": "P.2",
+      "question": "¿De qué candidato/a? (RESPUESTA ESPONTÁNEA. UNA RESPUESTA. SOLO A LOS QUE HAN DICHO QUE SÍ SE HAN COMUNICADO CON ELLOS PARTIDOS O CANDIDATOS)",
+      "item": "Le han enviado un mensaje por WhatsApp",
+      "answers": [
+        "1. JUANMA MORENO",
+        "2. JUAN ESPADAS",
+        "3. JUAN MARÍN",
+        "4. MACARENA OLONA",
+        "5. INMACULADA NIETO",
+        "6 TERESA RODRÍGUEZ",
+        "7. OTRO"
+      ],
+      "note": "pregunta de seguimiento de P.2 (columna '¿De qué candidato/a?' de la parrilla) para quienes responden «Sí»; texto de la tabla de frecuencias; las opciones vienen de la instrucción del cuestionario: '(PARA QUIENES RESPONDAN «SÍ», PREGUNTAR DE QUÉ CANDIDATO/A. RESPUESTA ESPONTÁNEA Y CODIFICAR: ...)'"
+    },
+    "P2_A_5": {
+      "code": "P.2",
+      "question": "Para darse a conocer, algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Le han enviado un mensaje de texto a su móvil",
+      "answers": [
+        "Sí",
+        "No",
+        "NS/NC"
+      ]
+    },
+    "P2_B_5": {
+      "code": "P.2",
+      "question": "¿De qué candidato/a? (RESPUESTA ESPONTÁNEA. UNA RESPUESTA. SOLO A LOS QUE HAN DICHO QUE SÍ SE HAN COMUNICADO CON ELLOS PARTIDOS O CANDIDATOS)",
+      "item": "Le han enviado un mensaje de texto a su móvil",
+      "answers": [
+        "1. JUANMA MORENO",
+        "2. JUAN ESPADAS",
+        "3. JUAN MARÍN",
+        "4. MACARENA OLONA",
+        "5. INMACULADA NIETO",
+        "6 TERESA RODRÍGUEZ",
+        "7. OTRO"
+      ],
+      "note": "pregunta de seguimiento de P.2 (columna '¿De qué candidato/a?' de la parrilla) para quienes responden «Sí»; texto de la tabla de frecuencias; las opciones vienen de la instrucción del cuestionario: '(PARA QUIENES RESPONDAN «SÍ», PREGUNTAR DE QUÉ CANDIDATO/A. RESPUESTA ESPONTÁNEA Y CODIFICAR: ...)'"
+    },
+    "P2_A_6": {
+      "code": "P.2",
+      "question": "Para darse a conocer, algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Le han mandado invitación o publicidad a través de Facebook o alguna otra red social",
+      "answers": [
+        "Sí",
+        "No",
+        "NS/NC"
+      ]
+    },
+    "P2_B_6": {
+      "code": "P.2",
+      "question": "¿De qué candidato/a? (RESPUESTA ESPONTÁNEA. UNA RESPUESTA. SOLO A LOS QUE HAN DICHO QUE SÍ SE HAN COMUNICADO CON ELLOS PARTIDOS O CANDIDATOS)",
+      "item": "Le han mandado invitación o publicidad a través de Facebook o alguna otra red social",
+      "answers": [
+        "1. JUANMA MORENO",
+        "2. JUAN ESPADAS",
+        "3. JUAN MARÍN",
+        "4. MACARENA OLONA",
+        "5. INMACULADA NIETO",
+        "6 TERESA RODRÍGUEZ",
+        "7. OTRO"
+      ],
+      "note": "pregunta de seguimiento de P.2 (columna '¿De qué candidato/a?' de la parrilla) para quienes responden «Sí»; texto de la tabla de frecuencias; las opciones vienen de la instrucción del cuestionario: '(PARA QUIENES RESPONDAN «SÍ», PREGUNTAR DE QUÉ CANDIDATO/A. RESPUESTA ESPONTÁNEA Y CODIFICAR: ...)'"
+    },
+    "P2_A_7": {
+      "code": "P.2",
+      "question": "Para darse a conocer, algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Le han enviado memes por las redes sociales o WhatsApp",
+      "answers": [
+        "Sí",
+        "No",
+        "NS/NC"
+      ]
+    },
+    "P2_B_7": {
+      "code": "P.2",
+      "question": "¿De qué candidato/a? (RESPUESTA ESPONTÁNEA. UNA RESPUESTA. SOLO A LOS QUE HAN DICHO QUE SÍ SE HAN COMUNICADO CON ELLOS PARTIDOS O CANDIDATOS)",
+      "item": "Le han enviado memes por las redes sociales o WhatsApp",
+      "answers": [
+        "1. JUANMA MORENO",
+        "2. JUAN ESPADAS",
+        "3. JUAN MARÍN",
+        "4. MACARENA OLONA",
+        "5. INMACULADA NIETO",
+        "6 TERESA RODRÍGUEZ",
+        "7. OTRO"
+      ],
+      "note": "pregunta de seguimiento de P.2 (columna '¿De qué candidato/a?' de la parrilla) para quienes responden «Sí»; texto de la tabla de frecuencias; las opciones vienen de la instrucción del cuestionario: '(PARA QUIENES RESPONDAN «SÍ», PREGUNTAR DE QUÉ CANDIDATO/A. RESPUESTA ESPONTÁNEA Y CODIFICAR: ...)'"
+    },
+    "P2_A_8": {
+      "code": "P.2",
+      "question": "Para darse a conocer, algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Le han mandado algún correo electrónico",
+      "answers": [
+        "Sí",
+        "No",
+        "NS/NC"
+      ]
+    },
+    "P2_B_8": {
+      "code": "P.2",
+      "question": "¿De qué candidato/a? (RESPUESTA ESPONTÁNEA. UNA RESPUESTA. SOLO A LOS QUE HAN DICHO QUE SÍ SE HAN COMUNICADO CON ELLOS PARTIDOS O CANDIDATOS)",
+      "item": "Le han mandado algún correo electrónico",
+      "answers": [
+        "1. JUANMA MORENO",
+        "2. JUAN ESPADAS",
+        "3. JUAN MARÍN",
+        "4. MACARENA OLONA",
+        "5. INMACULADA NIETO",
+        "6 TERESA RODRÍGUEZ",
+        "7. OTRO"
+      ],
+      "note": "pregunta de seguimiento de P.2 (columna '¿De qué candidato/a?' de la parrilla) para quienes responden «Sí»; texto de la tabla de frecuencias; las opciones vienen de la instrucción del cuestionario: '(PARA QUIENES RESPONDAN «SÍ», PREGUNTAR DE QUÉ CANDIDATO/A. RESPUESTA ESPONTÁNEA Y CODIFICAR: ...)'"
+    },
+    "P3_PP": {
+      "code": "P.3",
+      "question": "Durante la semana electoral, ¿ha visto o escuchado algún anuncio en la calle, televisión, internet, radio o en algún otro medio del candidato...?",
+      "item": "Juanma Moreno",
+      "answers": [
+        "Sí",
+        "No",
+        "NS/NC"
+      ]
+    },
+    "P3_PP_SI": {
+      "code": "P.3",
+      "question": "Durante la semana electoral, ¿ha visto o escuchado algún anuncio en la calle, televisión, internet, radio o en algún otro medio del candidato...? (EN EL CASO DE QUE CONTESTE QUE «SÍ») ¿Cuál fue el mensaje o frase que escuchó?",
+      "item": "Juanma Moreno",
+      "answers": [
+        "1. Andalucía Avanza",
+        "2. «Provincia» Avanza",
+        "3. Juanma Presidente",
+        "Otro, ¿cuál?",
+        "No lo recuerda"
+      ],
+      "note": "mensaje o frase recordada (NO LEER), solo para quienes responden «Sí»; en el fichero 'Otro, ¿cuál?' = 97 y 'No lo recuerda' = 98"
+    },
+    "P3_PSOE": {
+      "code": "P.3",
+      "question": "Durante la semana electoral, ¿ha visto o escuchado algún anuncio en la calle, televisión, internet, radio o en algún otro medio del candidato...?",
+      "item": "Juan Espadas",
+      "answers": [
+        "Sí",
+        "No",
+        "NS/NC"
+      ]
+    },
+    "P3_PSOE_SI": {
+      "code": "P.3",
+      "question": "Durante la semana electoral, ¿ha visto o escuchado algún anuncio en la calle, televisión, internet, radio o en algún otro medio del candidato...? (EN EL CASO DE QUE CONTESTE QUE «SÍ») ¿Cuál fue el mensaje o frase que escuchó?",
+      "item": "Juan Espadas",
+      "answers": [
+        "4. Si votamos, ganamos",
+        "5. La Andalucía que quieres",
+        "6. Andalucía quiere más",
+        "Otro, ¿cuál?",
+        "No lo recuerda"
+      ],
+      "note": "mensaje o frase recordada (NO LEER), solo para quienes responden «Sí»; en el fichero 'Otro, ¿cuál?' = 97 y 'No lo recuerda' = 98"
+    },
+    "P3_VOX": {
+      "code": "P.3",
+      "question": "Durante la semana electoral, ¿ha visto o escuchado algún anuncio en la calle, televisión, internet, radio o en algún otro medio del candidato...?",
+      "item": "Macarena Olona",
+      "answers": [
+        "Sí",
+        "No",
+        "NS/NC"
+      ]
+    },
+    "P3_VOX_SI": {
+      "code": "P.3",
+      "question": "Durante la semana electoral, ¿ha visto o escuchado algún anuncio en la calle, televisión, internet, radio o en algún otro medio del candidato...? (EN EL CASO DE QUE CONTESTE QUE «SÍ») ¿Cuál fue el mensaje o frase que escuchó?",
+      "item": "Macarena Olona",
+      "answers": [
+        "7. El cambio real",
+        "Otro, ¿cuál?",
+        "No lo recuerda"
+      ],
+      "note": "mensaje o frase recordada (NO LEER), solo para quienes responden «Sí»; en el fichero 'Otro, ¿cuál?' = 97 y 'No lo recuerda' = 98"
+    },
+    "P3_CS": {
+      "code": "P.3",
+      "question": "Durante la semana electoral, ¿ha visto o escuchado algún anuncio en la calle, televisión, internet, radio o en algún otro medio del candidato...?",
+      "item": "Juan Marín",
+      "answers": [
+        "Sí",
+        "No",
+        "NS/NC"
+      ]
+    },
+    "P3_CS_SI": {
+      "code": "P.3",
+      "question": "Durante la semana electoral, ¿ha visto o escuchado algún anuncio en la calle, televisión, internet, radio o en algún otro medio del candidato...? (EN EL CASO DE QUE CONTESTE QUE «SÍ») ¿Cuál fue el mensaje o frase que escuchó?",
+      "item": "Juan Marín",
+      "answers": [
+        "8. El cambio que funciona",
+        "Otro, ¿cuál?",
+        "No lo recuerda"
+      ],
+      "note": "mensaje o frase recordada (NO LEER), solo para quienes responden «Sí»; en el fichero 'Otro, ¿cuál?' = 97 y 'No lo recuerda' = 98"
+    },
+    "P3_PA": {
+      "code": "P.3",
+      "question": "Durante la semana electoral, ¿ha visto o escuchado algún anuncio en la calle, televisión, internet, radio o en algún otro medio del candidato...?",
+      "item": "Inmaculada Nieto",
+      "answers": [
+        "Sí",
+        "No",
+        "NS/NC"
+      ]
+    },
+    "P3_PA_SI": {
+      "code": "P.3",
+      "question": "Durante la semana electoral, ¿ha visto o escuchado algún anuncio en la calle, televisión, internet, radio o en algún otro medio del candidato...? (EN EL CASO DE QUE CONTESTE QUE «SÍ») ¿Cuál fue el mensaje o frase que escuchó?",
+      "item": "Inmaculada Nieto",
+      "answers": [
+        "9. Por Andalucía",
+        "10. Somos más",
+        "Otro, ¿cuál?",
+        "No lo recuerda"
+      ],
+      "note": "mensaje o frase recordada (NO LEER), solo para quienes responden «Sí»; en el fichero 'Otro, ¿cuál?' = 97 y 'No lo recuerda' = 98"
+    },
+    "P3_AA": {
+      "code": "P.3",
+      "question": "Durante la semana electoral, ¿ha visto o escuchado algún anuncio en la calle, televisión, internet, radio o en algún otro medio del candidato...?",
+      "item": "Teresa Rodríguez",
+      "answers": [
+        "Sí",
+        "No",
+        "NS/NC"
+      ]
+    },
+    "P3_AA_SI": {
+      "code": "P.3",
+      "question": "Durante la semana electoral, ¿ha visto o escuchado algún anuncio en la calle, televisión, internet, radio o en algún otro medio del candidato...? (EN EL CASO DE QUE CONTESTE QUE «SÍ») ¿Cuál fue el mensaje o frase que escuchó?",
+      "item": "Teresa Rodríguez",
+      "answers": [
+        "11. Andalucía en defensa propia",
+        "Otro, ¿cuál?",
+        "No lo recuerda"
+      ],
+      "note": "mensaje o frase recordada (NO LEER), solo para quienes responden «Sí»; en el fichero 'Otro, ¿cuál?' = 97 y 'No lo recuerda' = 98"
+    },
+    "P4_1": {
+      "code": "P.4",
+      "question": "Me podría decir si, de una manera general, lo que vio y oyó durante la campaña electoral, ¿le sirvió a usted mucho, bastante, poco o nada para…?",
+      "item": "Informarse sobre los programas y propuestas de",
+      "answers": [
+        "Mucho",
+        "Bastante",
+        "Poco",
+        "Nada",
+        "No sabe",
+        "No contesta"
+      ],
+      "note": "la fila está partida por las columnas de códigos y sigue en la línea siguiente: texto completo 'Informarse sobre los programas y propuestas de cada partido o coalición'"
+    },
+    "P4_2": {
+      "code": "P.4",
+      "question": "Me podría decir si, de una manera general, lo que vio y oyó durante la campaña electoral, ¿le sirvió a usted mucho, bastante, poco o nada para…?",
+      "item": "Conocer mejor a los/as candidatos/as",
+      "answers": [
+        "Mucho",
+        "Bastante",
+        "Poco",
+        "Nada",
+        "No sabe",
+        "No contesta"
+      ]
+    },
+    "P4_3": {
+      "code": "P.4",
+      "question": "Me podría decir si, de una manera general, lo que vio y oyó durante la campaña electoral, ¿le sirvió a usted mucho, bastante, poco o nada para…?",
+      "item": "Ver las diferencias que existen entre unos",
+      "answers": [
+        "Mucho",
+        "Bastante",
+        "Poco",
+        "Nada",
+        "No sabe",
+        "No contesta"
+      ],
+      "note": "la fila está partida por las columnas de códigos y sigue en la línea siguiente: texto completo 'Ver las diferencias que existen entre unos partidos y otros'"
+    },
+    "P4_4": {
+      "code": "P.4",
+      "question": "Me podría decir si, de una manera general, lo que vio y oyó durante la campaña electoral, ¿le sirvió a usted mucho, bastante, poco o nada para…?",
+      "item": "Decidir su voto",
+      "answers": [
+        "Mucho",
+        "Bastante",
+        "Poco",
+        "Nada",
+        "No sabe",
+        "No contesta"
+      ]
+    },
+    "P5": {
+      "code": "P.5",
+      "question": "Y con respecto a los debates electorales, ¿vio usted alguno de los dos debates televisados entre los candidatos?",
+      "answers": [
+        "1. Sí, el primero",
+        "2. Sí, el segundo",
+        "3. Los dos",
+        "4. No, ninguno",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P6": {
+      "code": "P.6",
+      "question": "¿Y ver este debate…? (SOLO PARA QUIENES VIERON AL MENOS UN DEBATE: RESPONDEN 1, 2 O 3 EN LA P.5)",
+      "answers": [
+        "1. Le ayudó a decidir el voto porque no tenía dudas entre dos partidos",
+        "2. Le animó a ir a votar",
+        "3. Le hizo cambiar el voto de un partido a otro",
+        "4. Reafirmó la opción de voto que había decidido",
+        "5. Le desanimó a ir a votar",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la opción 1 dice 'porque no tenía dudas' en el cuestionario; el fichero y la tabla de frecuencias dicen 'porque tenía dudas entre dos partidos'"
+    },
+    "P7": {
+      "code": "P.7",
+      "question": "¿Y vio, escuchó o leyó alguna información sobre estos debates durante la campaña? (SOLO PARA QUIENES NO VIERON NINGÚN DEBATE: RESPONDEN «NO, NINGUNO» EN LA P.5)",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P8": {
+      "code": "P.8",
+      "question": "Esta información sobre los debates: (SOLO PARA QUIENES RESPONDIERON «SÍ» EN P.7)",
+      "answers": [
+        "1. Le ayudó a decidir el voto porque no tenía dudas entre dos partidos",
+        "2. Le animó a ir a votar",
+        "3. Le hizo cambiar el voto de un partido a otro",
+        "4. Reafirmó la opción de voto que había decidido",
+        "5. Le desanimó a ir a votar",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la opción 1 dice 'porque no tenía dudas' en el cuestionario; el fichero y la tabla de frecuencias dicen 'porque tenía dudas entre dos partidos'"
+    },
+    "BCHVC66000_1": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se ha informado usted de las noticias relacionadas con la campaña electoral de Andalucía? (NO LEER LAS OPCIONES DE RESPUESTA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Prensa escrita",
+      "note": "respuesta múltiple (variable dicotómica por opción, máximo dos respuestas); ocupa el lugar de la P.9; el fichero y la tabla de frecuencias formulan la pregunta como '¿A través de qué medio o medios se informa usted de las noticias de Andalucía?'"
+    },
+    "BCHVC66000_2": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se ha informado usted de las noticias relacionadas con la campaña electoral de Andalucía? (NO LEER LAS OPCIONES DE RESPUESTA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Prensa online",
+      "note": "respuesta múltiple (variable dicotómica por opción, máximo dos respuestas); ocupa el lugar de la P.9; el fichero y la tabla de frecuencias formulan la pregunta como '¿A través de qué medio o medios se informa usted de las noticias de Andalucía?'"
+    },
+    "BCHVC66000_3": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se ha informado usted de las noticias relacionadas con la campaña electoral de Andalucía? (NO LEER LAS OPCIONES DE RESPUESTA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Familiares/amigos",
+      "note": "respuesta múltiple (variable dicotómica por opción, máximo dos respuestas); ocupa el lugar de la P.9; el fichero y la tabla de frecuencias formulan la pregunta como '¿A través de qué medio o medios se informa usted de las noticias de Andalucía?'"
+    },
+    "BCHVC66000_4": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se ha informado usted de las noticias relacionadas con la campaña electoral de Andalucía? (NO LEER LAS OPCIONES DE RESPUESTA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Radio",
+      "note": "respuesta múltiple (variable dicotómica por opción, máximo dos respuestas); ocupa el lugar de la P.9; el fichero y la tabla de frecuencias formulan la pregunta como '¿A través de qué medio o medios se informa usted de las noticias de Andalucía?'"
+    },
+    "BCHVC66000_5": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se ha informado usted de las noticias relacionadas con la campaña electoral de Andalucía? (NO LEER LAS OPCIONES DE RESPUESTA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Televisión",
+      "note": "respuesta múltiple (variable dicotómica por opción, máximo dos respuestas); ocupa el lugar de la P.9; el fichero y la tabla de frecuencias formulan la pregunta como '¿A través de qué medio o medios se informa usted de las noticias de Andalucía?'"
+    },
+    "BCHVC66000_6": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se ha informado usted de las noticias relacionadas con la campaña electoral de Andalucía? (NO LEER LAS OPCIONES DE RESPUESTA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Facebook",
+      "note": "respuesta múltiple (variable dicotómica por opción, máximo dos respuestas); ocupa el lugar de la P.9; el fichero y la tabla de frecuencias formulan la pregunta como '¿A través de qué medio o medios se informa usted de las noticias de Andalucía?'"
+    },
+    "BCHVC66000_7": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se ha informado usted de las noticias relacionadas con la campaña electoral de Andalucía? (NO LEER LAS OPCIONES DE RESPUESTA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Twitter",
+      "note": "respuesta múltiple (variable dicotómica por opción, máximo dos respuestas); ocupa el lugar de la P.9; el fichero y la tabla de frecuencias formulan la pregunta como '¿A través de qué medio o medios se informa usted de las noticias de Andalucía?'"
+    },
+    "BCHVC66000_8": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se ha informado usted de las noticias relacionadas con la campaña electoral de Andalucía? (NO LEER LAS OPCIONES DE RESPUESTA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Instagram",
+      "note": "respuesta múltiple (variable dicotómica por opción, máximo dos respuestas); ocupa el lugar de la P.9; el fichero y la tabla de frecuencias formulan la pregunta como '¿A través de qué medio o medios se informa usted de las noticias de Andalucía?'"
+    },
+    "BCHVC66000_9": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se ha informado usted de las noticias relacionadas con la campaña electoral de Andalucía? (NO LEER LAS OPCIONES DE RESPUESTA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Google",
+      "note": "respuesta múltiple (variable dicotómica por opción, máximo dos respuestas); ocupa el lugar de la P.9; el fichero y la tabla de frecuencias formulan la pregunta como '¿A través de qué medio o medios se informa usted de las noticias de Andalucía?'"
+    },
+    "BCHVC66000_10": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se ha informado usted de las noticias relacionadas con la campaña electoral de Andalucía? (NO LEER LAS OPCIONES DE RESPUESTA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Internet",
+      "note": "respuesta múltiple (variable dicotómica por opción, máximo dos respuestas); ocupa el lugar de la P.9; el fichero y la tabla de frecuencias formulan la pregunta como '¿A través de qué medio o medios se informa usted de las noticias de Andalucía?'"
+    },
+    "BCHVC66000_11": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se ha informado usted de las noticias relacionadas con la campaña electoral de Andalucía? (NO LEER LAS OPCIONES DE RESPUESTA. MÁXIMO DOS RESPUESTAS)",
+      "item": "TikTok",
+      "note": "respuesta múltiple (variable dicotómica por opción, máximo dos respuestas); ocupa el lugar de la P.9; el fichero y la tabla de frecuencias formulan la pregunta como '¿A través de qué medio o medios se informa usted de las noticias de Andalucía?'"
+    },
+    "BCHVC66000_12": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se ha informado usted de las noticias relacionadas con la campaña electoral de Andalucía? (NO LEER LAS OPCIONES DE RESPUESTA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Podcast",
+      "note": "respuesta múltiple (variable dicotómica por opción, máximo dos respuestas); ocupa el lugar de la P.9; el fichero y la tabla de frecuencias formulan la pregunta como '¿A través de qué medio o medios se informa usted de las noticias de Andalucía?'"
+    },
+    "BCHVC66000_13": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se ha informado usted de las noticias relacionadas con la campaña electoral de Andalucía? (NO LEER LAS OPCIONES DE RESPUESTA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Otro, ¿cuál?",
+      "note": "respuesta múltiple (variable dicotómica por opción, máximo dos respuestas); ocupa el lugar de la P.9; el fichero y la tabla de frecuencias formulan la pregunta como '¿A través de qué medio o medios se informa usted de las noticias de Andalucía?'"
+    },
+    "BCHVC66000_98": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se ha informado usted de las noticias relacionadas con la campaña electoral de Andalucía? (NO LEER LAS OPCIONES DE RESPUESTA. MÁXIMO DOS RESPUESTAS)",
+      "item": "No sabe",
+      "note": "respuesta múltiple (variable dicotómica por opción, máximo dos respuestas); ocupa el lugar de la P.9; el fichero y la tabla de frecuencias formulan la pregunta como '¿A través de qué medio o medios se informa usted de las noticias de Andalucía?'"
+    },
+    "BCHVC66000_99": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se ha informado usted de las noticias relacionadas con la campaña electoral de Andalucía? (NO LEER LAS OPCIONES DE RESPUESTA. MÁXIMO DOS RESPUESTAS)",
+      "item": "No contesta",
+      "note": "respuesta múltiple (variable dicotómica por opción, máximo dos respuestas); ocupa el lugar de la P.9; el fichero y la tabla de frecuencias formulan la pregunta como '¿A través de qué medio o medios se informa usted de las noticias de Andalucía?'"
+    },
+    "P10": {
+      "code": "P.10",
+      "question": "Con respecto a las noticias que los medios han publicado durante la campaña electoral en Andalucía, en general, ¿qué grado de confianza le da a su contenido?",
+      "answers": [
+        "1. Mucha confianza",
+        "2. Bastante confianza",
+        "3. Poca confianza",
+        "4. Ninguna confianza",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P11": {
+      "code": "P.11",
+      "question": "En general, considera que los medios de comunicación durante la campaña electoral…",
+      "answers": [
+        "1. Responden con sus publicaciones a intereses partidistas y políticos",
+        "2. Se limitan a informar sobre la actividad de candidatos y partidos",
+        "3. Generan opinión a favor o en contra de determinados partidos y candidatos",
+        "4. Todo lo anterior",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P12_1": {
+      "code": "P.12",
+      "question": "¿Cuáles de los siguientes tipos de noticias le han interesado más durante la campaña andaluza? (LEER. MÁXIMO DOS RESPUESTAS)",
+      "item": "Noticias locales sobre mi provincia o localidad",
+      "note": "respuesta múltiple (variable dicotómica por opción, máximo dos respuestas)"
+    },
+    "P12_2": {
+      "code": "P.12",
+      "question": "¿Cuáles de los siguientes tipos de noticias le han interesado más durante la campaña andaluza? (LEER. MÁXIMO DOS RESPUESTAS)",
+      "item": "Noticias sobre inmigración o seguridad ciudadana",
+      "note": "respuesta múltiple (variable dicotómica por opción, máximo dos respuestas)"
+    },
+    "P12_3": {
+      "code": "P.12",
+      "question": "¿Cuáles de los siguientes tipos de noticias le han interesado más durante la campaña andaluza? (LEER. MÁXIMO DOS RESPUESTAS)",
+      "item": "Noticias sobre candidatos y actos de campaña",
+      "note": "respuesta múltiple (variable dicotómica por opción, máximo dos respuestas)"
+    },
+    "P12_4": {
+      "code": "P.12",
+      "question": "¿Cuáles de los siguientes tipos de noticias le han interesado más durante la campaña andaluza? (LEER. MÁXIMO DOS RESPUESTAS)",
+      "item": "Noticias sobre líderes nacionales",
+      "note": "respuesta múltiple (variable dicotómica por opción, máximo dos respuestas)"
+    },
+    "P12_5": {
+      "code": "P.12",
+      "question": "¿Cuáles de los siguientes tipos de noticias le han interesado más durante la campaña andaluza? (LEER. MÁXIMO DOS RESPUESTAS)",
+      "item": "Otras (ANOTAR)",
+      "note": "respuesta múltiple (variable dicotómica por opción, máximo dos respuestas)"
+    },
+    "P12_98": {
+      "code": "P.12",
+      "question": "¿Cuáles de los siguientes tipos de noticias le han interesado más durante la campaña andaluza? (LEER. MÁXIMO DOS RESPUESTAS)",
+      "item": "No sabe",
+      "note": "respuesta múltiple (variable dicotómica por opción, máximo dos respuestas)"
+    },
+    "P12_99": {
+      "code": "P.12",
+      "question": "¿Cuáles de los siguientes tipos de noticias le han interesado más durante la campaña andaluza? (LEER. MÁXIMO DOS RESPUESTAS)",
+      "item": "No contesta",
+      "note": "respuesta múltiple (variable dicotómica por opción, máximo dos respuestas)"
+    },
+    "CANDIDATOS_1": {
+      "code": "P.13",
+      "question": "Indique cuál de las siguientes emociones le despierta cada uno de los siguientes líderes políticos:",
+      "item": "Juanma Moreno",
+      "answers": [
+        "Entusiasmo",
+        "Tranquilidad",
+        "Ansiedad o preocupación",
+        "Rechazo",
+        "No sabe/No contesta"
+      ],
+      "note": "en el fichero No sabe/No contesta = 99"
+    },
+    "CANDIDATOS_2": {
+      "code": "P.13",
+      "question": "Indique cuál de las siguientes emociones le despierta cada uno de los siguientes líderes políticos:",
+      "item": "Juan Espadas",
+      "answers": [
+        "Entusiasmo",
+        "Tranquilidad",
+        "Ansiedad o preocupación",
+        "Rechazo",
+        "No sabe/No contesta"
+      ],
+      "note": "en el fichero No sabe/No contesta = 99"
+    },
+    "CANDIDATOS_3": {
+      "code": "P.13",
+      "question": "Indique cuál de las siguientes emociones le despierta cada uno de los siguientes líderes políticos:",
+      "item": "Macarena Olona",
+      "answers": [
+        "Entusiasmo",
+        "Tranquilidad",
+        "Ansiedad o preocupación",
+        "Rechazo",
+        "No sabe/No contesta"
+      ],
+      "note": "en el fichero No sabe/No contesta = 99"
+    },
+    "CANDIDATOS_4": {
+      "code": "P.13",
+      "question": "Indique cuál de las siguientes emociones le despierta cada uno de los siguientes líderes políticos:",
+      "item": "Inmaculada Nieto",
+      "answers": [
+        "Entusiasmo",
+        "Tranquilidad",
+        "Ansiedad o preocupación",
+        "Rechazo",
+        "No sabe/No contesta"
+      ],
+      "note": "en el fichero No sabe/No contesta = 99"
+    },
+    "CANDIDATOS_5": {
+      "code": "P.13",
+      "question": "Indique cuál de las siguientes emociones le despierta cada uno de los siguientes líderes políticos:",
+      "item": "Teresa Rodríguez",
+      "answers": [
+        "Entusiasmo",
+        "Tranquilidad",
+        "Ansiedad o preocupación",
+        "Rechazo",
+        "No sabe/No contesta"
+      ],
+      "note": "en el fichero No sabe/No contesta = 99"
+    },
+    "CANDIDATOS_6": {
+      "code": "P.13",
+      "question": "Indique cuál de las siguientes emociones le despierta cada uno de los siguientes líderes políticos:",
+      "item": "Juan Marín",
+      "answers": [
+        "Entusiasmo",
+        "Tranquilidad",
+        "Ansiedad o preocupación",
+        "Rechazo",
+        "No sabe/No contesta"
+      ],
+      "note": "en el fichero No sabe/No contesta = 99"
+    },
+    "PARTIDOS_1": {
+      "code": "P.14",
+      "question": "Indique cuál de las siguientes emociones le despierta cada uno de los siguientes partidos políticos:",
+      "item": "PP",
+      "answers": [
+        "Entusiasmo",
+        "Tranquilidad",
+        "Ansiedad o preocupación",
+        "Rechazo",
+        "No sabe/No contesta"
+      ],
+      "note": "en el fichero No sabe/No contesta = 99"
+    },
+    "PARTIDOS_2": {
+      "code": "P.14",
+      "question": "Indique cuál de las siguientes emociones le despierta cada uno de los siguientes partidos políticos:",
+      "item": "PSOE",
+      "answers": [
+        "Entusiasmo",
+        "Tranquilidad",
+        "Ansiedad o preocupación",
+        "Rechazo",
+        "No sabe/No contesta"
+      ],
+      "note": "en el fichero No sabe/No contesta = 99"
+    },
+    "PARTIDOS_3": {
+      "code": "P.14",
+      "question": "Indique cuál de las siguientes emociones le despierta cada uno de los siguientes partidos políticos:",
+      "item": "Ciudadanos",
+      "answers": [
+        "Entusiasmo",
+        "Tranquilidad",
+        "Ansiedad o preocupación",
+        "Rechazo",
+        "No sabe/No contesta"
+      ],
+      "note": "en el fichero No sabe/No contesta = 99"
+    },
+    "PARTIDOS_4": {
+      "code": "P.14",
+      "question": "Indique cuál de las siguientes emociones le despierta cada uno de los siguientes partidos políticos:",
+      "item": "Adelante Andalucía",
+      "answers": [
+        "Entusiasmo",
+        "Tranquilidad",
+        "Ansiedad o preocupación",
+        "Rechazo",
+        "No sabe/No contesta"
+      ],
+      "note": "en el fichero No sabe/No contesta = 99"
+    },
+    "PARTIDOS_5": {
+      "code": "P.14",
+      "question": "Indique cuál de las siguientes emociones le despierta cada uno de los siguientes partidos políticos:",
+      "item": "Vox",
+      "answers": [
+        "Entusiasmo",
+        "Tranquilidad",
+        "Ansiedad o preocupación",
+        "Rechazo",
+        "No sabe/No contesta"
+      ],
+      "note": "en el fichero No sabe/No contesta = 99"
+    },
+    "PARTIDOS_6": {
+      "code": "P.14",
+      "question": "Indique cuál de las siguientes emociones le despierta cada uno de los siguientes partidos políticos:",
+      "item": "Por Andalucía",
+      "answers": [
+        "Entusiasmo",
+        "Tranquilidad",
+        "Ansiedad o preocupación",
+        "Rechazo",
+        "No sabe/No contesta"
+      ],
+      "note": "en el fichero No sabe/No contesta = 99"
+    },
+    "P15_1": {
+      "code": "P.15",
+      "question": "Ahora me gustaría que me indicara su valoración y estado de ánimo sobre las siguientes situaciones como resultado de las elecciones celebradas el pasado 19 de junio:",
+      "item": "Que el PP haya obtenido mayoría absoluta",
+      "answers": [
+        "Entusiasmo",
+        "Tranquilidad",
+        "Preocupación",
+        "Rechazo",
+        "Indiferencia (NO LEER)",
+        "No sabe/No contesta"
+      ]
+    },
+    "P15_2": {
+      "code": "P.15",
+      "question": "Ahora me gustaría que me indicara su valoración y estado de ánimo sobre las siguientes situaciones como resultado de las elecciones celebradas el pasado 19 de junio:",
+      "item": "Que el PSOE no haya podido mejorar los resultados obtenidos en las pasadas elecciones de diciembre 2018",
+      "answers": [
+        "Entusiasmo",
+        "Tranquilidad",
+        "Preocupación",
+        "Rechazo",
+        "Indiferencia (NO LEER)",
+        "No sabe/No contesta"
+      ]
+    },
+    "P15_3": {
+      "code": "P.15",
+      "question": "Ahora me gustaría que me indicara su valoración y estado de ánimo sobre las siguientes situaciones como resultado de las elecciones celebradas el pasado 19 de junio:",
+      "item": "Que Vox no entre en el Gobierno de la Junta de Andalucía",
+      "answers": [
+        "Entusiasmo",
+        "Tranquilidad",
+        "Preocupación",
+        "Rechazo",
+        "Indiferencia (NO LEER)",
+        "No sabe/No contesta"
+      ]
+    },
+    "P16_1": {
+      "code": "P.16",
+      "question": "Como sabrá, en la campaña andaluza han participado varios líderes nacionales. Valore de 0 a 10 su participación en la campaña, donde 0 significa «Muy mal» y 10 significa «Muy bien».",
+      "item": "Santiago Abascal",
+      "note": "escala de 0 («Muy mal») a 10 («Muy bien»); Ns/Nc = 99 en el fichero"
+    },
+    "P16_2": {
+      "code": "P.16",
+      "question": "Como sabrá, en la campaña andaluza han participado varios líderes nacionales. Valore de 0 a 10 su participación en la campaña, donde 0 significa «Muy mal» y 10 significa «Muy bien».",
+      "item": "Alberto Núñez Feijóo",
+      "note": "escala de 0 («Muy mal») a 10 («Muy bien»); Ns/Nc = 99 en el fichero"
+    },
+    "P16_3": {
+      "code": "P.16",
+      "question": "Como sabrá, en la campaña andaluza han participado varios líderes nacionales. Valore de 0 a 10 su participación en la campaña, donde 0 significa «Muy mal» y 10 significa «Muy bien».",
+      "item": "Pedro Sánchez",
+      "note": "escala de 0 («Muy mal») a 10 («Muy bien»); Ns/Nc = 99 en el fichero"
+    },
+    "P16_4": {
+      "code": "P.16",
+      "question": "Como sabrá, en la campaña andaluza han participado varios líderes nacionales. Valore de 0 a 10 su participación en la campaña, donde 0 significa «Muy mal» y 10 significa «Muy bien».",
+      "item": "Yolanda Díaz",
+      "note": "escala de 0 («Muy mal») a 10 («Muy bien»); Ns/Nc = 99 en el fichero"
+    },
+    "P16_5": {
+      "code": "P.16",
+      "question": "Como sabrá, en la campaña andaluza han participado varios líderes nacionales. Valore de 0 a 10 su participación en la campaña, donde 0 significa «Muy mal» y 10 significa «Muy bien».",
+      "item": "José Luis Rodríguez Zapatero",
+      "note": "escala de 0 («Muy mal») a 10 («Muy bien»); Ns/Nc = 99 en el fichero"
+    },
+    "P2005": {
+      "code": "P2005",
+      "question": "¿Podría decirme por qué partido siente usted más simpatía o lo considera más cercano a sus propias ideas? (RESPUESTA ESPONTÁNEA. SOLO UNA RESPUESTA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Vox",
+        "4. Por Andalucía",
+        "5. Adelante Andalucía",
+        "6. Ciudadanos",
+        "7. Otros",
+        "8. Ninguno (NO LEER)",
+        "9. No sabe",
+        "10. No contesta"
+      ],
+      "note": "el cuestionario numera No sabe y No contesta como 9 y 10; en el fichero son 98 y 99"
+    },
+    "P2008A": {
+      "code": "P2008A",
+      "question": "¿Y podría decirme a qué partido o coalición votó en las últimas elecciones al Parlamento de Andalucía? (RESPUESTA ESPONTÁNEA. SOLO UNA RESPUESTA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Vox",
+        "4. Por Andalucía",
+        "5. Adelante Andalucía",
+        "6. Ciudadanos",
+        "7. Otros",
+        "8. Voto nulo",
+        "9. En blanco",
+        "10. No voté porque no tenía edad",
+        "11. No fui a votar",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "recuerdo de voto en las elecciones autonómicas del 19 de junio de 2022"
+    },
+    "P2013": {
+      "code": "P2013",
+      "question": "¿Cuáles son los estudios de más alto nivel para los que usted ha obtenido el correspondiente título oficial?",
+      "answers": [
+        "1. Sin estudios",
+        "2. Inferior a primaria (menos de 5 años de escolarización)",
+        "3. Educación primaria",
+        "4. Educación secundaria (ESO)",
+        "5. Bachillerato",
+        "6. Formación profesional I (primer grado)",
+        "7. Formación profesional II (segundo grado)",
+        "8. Diplomatura",
+        "9. Licenciatura o grado",
+        "10. Máster",
+        "11. Doctorado",
+        "99. No contesta"
+      ]
+    },
+    "P2014": {
+      "code": "P2014",
+      "question": "¿En cuál de las siguientes situaciones se encuentra usted actualmente?",
+      "answers": [
+        "1. Trabaja",
+        "2. Jubilado o pensionista (anteriormente ha trabajado)",
+        "3. Pensionista (anteriormente no ha trabajado)",
+        "4. Parado/a y ha trabajado antes",
+        "5. Parado/a y busca su primer empleo",
+        "6. Estudiante",
+        "7. Trabajo doméstico no remunerado (tareas del hogar)",
+        "8. Otra situación:",
+        "99. No contesta"
+      ]
+    },
+    "P2015": {
+      "code": "P2015",
+      "question": "¿Usted es…? (LEER. SOLO PARA LOS QUE HAN CONTESTADO QUE «TRABAJA» EN LA P2014)",
+      "answers": [
+        "1. Empresario o profesional con asalariados",
+        "2. Profesional o trabajador autónomo (sin asalariados)",
+        "3. Asalariado del sector privado",
+        "4. Asalariado del sector público",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    }
+  },
+  "not_in_questionnaire": {
+    "ID": "identificador",
+    "PESO": "ponderación"
+  }
+}

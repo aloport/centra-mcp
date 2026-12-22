@@ -1,0 +1,753 @@
+{
+  "study": "barometro-2025-12",
+  "documents": [
+    "1_full_report_BaroM_2025_dic.pdf"
+  ],
+  "variables": {
+    "C1": {
+      "code": "P.C.1",
+      "question": "Provincia",
+      "answers": [
+        "1. Almería",
+        "2. Cádiz",
+        "3. Córdoba",
+        "4. Granada",
+        "5. Huelva",
+        "6. Jaén",
+        "7. Málaga",
+        "8. Sevilla"
+      ]
+    },
+    "C2": {
+      "code": "P.C.2",
+      "question": "Tamaño de hábitat",
+      "answers": [
+        "1. Menos de 10.000 habitantes",
+        "2. De 10.001 a 20.000 habitantes",
+        "3. De 20.001 a 50.000 habitantes",
+        "4. De 50.001 a 100.000 habitantes",
+        "5. De 100.001 habitantes o más"
+      ],
+      "note": "el fichero etiqueta la última categoría «De 100.000 habitantes o más»"
+    },
+    "C3": {
+      "code": "P.C.3",
+      "question": "Sexo",
+      "answers": [
+        "1. Hombre",
+        "2. Mujer"
+      ]
+    },
+    "C4": {
+      "code": "P.C.4",
+      "question": "¿Y qué edad cumplió en su último cumpleaños?",
+      "note": "edad en años, anotada por el encuestador (ANOTAR EDAD Y LUEGO CLASIFICARLO)"
+    },
+    "C4_1": {
+      "code": "P.C.4",
+      "question": "¿Y qué edad cumplió en su último cumpleaños?",
+      "answers": [
+        "1. 18-24",
+        "2. 25-34",
+        "3. 35-44",
+        "4. 45-54",
+        "5. 55-64",
+        "6. 65-74",
+        "7. 75 o más"
+      ],
+      "note": "recodificación de P.C.4 en tramos de edad"
+    },
+    "C6": {
+      "code": "P.C.6",
+      "question": "¿Me podría indicar si usted tiene nacionalidad española, nacionalidad española y otra, o no tiene nacionalidad española?",
+      "answers": [
+        "1. Sí, tengo la nacionalidad española",
+        "2. Sí, tengo nacionalidad española y otra (INDICAR OTRA)",
+        "3. No, no tengo nacionalidad española (FINALIZAR ENTREVISTA)"
+      ]
+    },
+    "P1001_1": {
+      "code": "P1001",
+      "question": "Para comenzar, considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y 10 «Totalmente», dígame, por favor, si durante la última semana se ha sentido…",
+      "item": "Optimista respecto a su futuro",
+      "note": "escala de 0 («Nada, en absoluto») a 10 («Totalmente»), más No contesta (99)"
+    },
+    "P1001_2": {
+      "code": "P1001",
+      "question": "Para comenzar, considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y 10 «Totalmente», dígame, por favor, si durante la última semana se ha sentido…",
+      "item": "Feliz",
+      "note": "escala de 0 («Nada, en absoluto») a 10 («Totalmente»), más No contesta (99)"
+    },
+    "PCAV1220231": {
+      "code": "PCAV1220231",
+      "question": "Y, con su modo de vida actual, puntúe de 0 a 10 la percepción personal que tiene usted sobre su calidad de vida, siendo 0 «Muy mala» y 10 «Muy buena»",
+      "note": "escala de 0 («Muy mala») a 10 («Muy buena»); el cuestionario ofrece No contesta (99), el fichero etiqueta ese mismo código 99 como «No sabe»"
+    },
+    "P1002": {
+      "code": "P1002",
+      "question": "¿Cuál es, a su juicio, el principal problema que existe actualmente en España?",
+      "note": "pregunta abierta (RESPUESTA ESPONTÁNEA); las categorías del fichero son una codificación posterior"
+    },
+    "P1005_1": {
+      "code": "P1005.1",
+      "question": "¿Qué partido político cree que puede dar una mejor respuesta a los problemas de España que me comentaba? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Vox",
+        "4. Sumar",
+        "5. Ciudadanos",
+        "6. Adelante Andalucía",
+        "7. Se acabó la fiesta",
+        "8. Todos",
+        "9. Ninguno",
+        "10. Otro partido",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero añade Podemos y ordena las categorías de otra forma (Podemos, Adelante Andalucía, Ciudadanos, Se acabó la fiesta, Otro partido, Todos, Ninguno): identificar por la etiqueta, no por el número"
+    },
+    "P1003": {
+      "code": "P1003",
+      "question": "¿Cuál es, a su juicio, el principal problema que existe actualmente en Andalucía?",
+      "note": "pregunta abierta (RESPUESTA ESPONTÁNEA); las categorías del fichero son una codificación posterior"
+    },
+    "P1005_2": {
+      "code": "P1005.2",
+      "question": "¿Qué partido político cree que puede dar una mejor respuesta a los problemas de Andalucía que me comentaba? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Vox",
+        "4. Por Andalucía/Sumar",
+        "5. Podemos",
+        "6. Adelante Andalucía",
+        "7. Ciudadanos",
+        "8. Se acabó la fiesta",
+        "9. Otro partido",
+        "10. Todos",
+        "11. Ninguno",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero no tiene la categoría Podemos y etiqueta «Sumar/Por Andalucía»: la numeración del fichero no coincide con la del cuestionario"
+    },
+    "P1004": {
+      "code": "P1004",
+      "question": "¿Cuál es, a su juicio, el problema que a usted personalmente le afecta más?",
+      "note": "pregunta abierta (RESPUESTA ESPONTÁNEA); las categorías del fichero son una codificación posterior"
+    },
+    "P1005_3": {
+      "code": "P1005.3",
+      "question": "¿Qué partido político cree que puede dar una mejor respuesta a los problemas que a usted más le afectan? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Vox",
+        "4. Por Andalucía/Sumar",
+        "5. Podemos",
+        "6. Adelante Andalucía",
+        "7. Ciudadanos",
+        "8. Se acabó la fiesta",
+        "9. Otro partido",
+        "10. Todos",
+        "11. Ninguno",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero no tiene la categoría Podemos y etiqueta «Sumar/Por Andalucía»: la numeración del fichero no coincide con la del cuestionario"
+    },
+    "P1012": {
+      "code": "P1012",
+      "question": "Y, refiriéndose ahora a su economía personal, ¿cómo calificaría usted su situación económica personal: muy buena, buena, mala o muy mala?",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Ni buena ni mala (NO LEER)",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1013": {
+      "code": "P1013",
+      "question": "Y en cuanto a usted, ¿su situación económica personal es ahora mejor, igual o peor que la de hace un año?",
+      "answers": [
+        "1. Mejor",
+        "2. Igual",
+        "3. Peor",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1013_1": {
+      "code": "P1013.1",
+      "question": "Dentro de un año, ¿cree usted que su situación económica personal mejorará, se quedará igual o empeorará?",
+      "answers": [
+        "1. Mejorará",
+        "2. Se quedará igual",
+        "3. Empeorará",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1014": {
+      "code": "P1014",
+      "question": "Volvamos ahora a hablar de política. ¿Cómo calificaría usted la situación política actual de Andalucía: muy buena, buena, mala o muy mala?",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Ni buena ni mala (NO LEER)",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1015": {
+      "code": "P1015",
+      "question": "¿Diría usted que la situación política actual de Andalucía es mejor, igual o peor que la de hace un año?",
+      "answers": [
+        "1. Mejor",
+        "2. Igual",
+        "3. Peor",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1016": {
+      "code": "P1016",
+      "question": "Dentro de un año, ¿cree usted que la situación política de Andalucía mejorará, se quedará igual o empeorará?",
+      "answers": [
+        "1. Mejorará",
+        "2. Se quedará igual",
+        "3. Empeorará",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BS58000": {
+      "code": "BS58000",
+      "question": "¿Y cree usted que la situación política andaluza es positiva o negativa para el futuro de Andalucía?",
+      "answers": [
+        "1. Positiva",
+        "2. Ni positiva ni negativa",
+        "3. Negativa",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BS58000B": {
+      "code": "BS58000b",
+      "question": "¿Y cree usted que la situación política española es positiva o negativa para el futuro de España?",
+      "answers": [
+        "1. Positiva",
+        "2. Ni positiva ni negativa",
+        "3. Negativa",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BS58000C": {
+      "code": "BS58000c",
+      "question": "¿Y para el futuro de Andalucía?",
+      "answers": [
+        "1. Positiva",
+        "2. Ni positiva ni negativa",
+        "3. Negativa",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "continuación de BS58000b: si la situación política española es positiva o negativa para el futuro de Andalucía"
+    },
+    "P11017": {
+      "code": "P11017",
+      "question": "Y en concreto, ¿cómo considera que irá la economía andaluza en los próximos meses respecto al conjunto de España: mucho mejor, mejor, peor o mucho peor?",
+      "answers": [
+        "1. Mucho mejor",
+        "2. Mejor",
+        "3. Ni mejor ni peor (NO LEER)",
+        "4. Peor",
+        "5. Mucho peor",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "PBARPRES_1": {
+      "code": "PBARPRES_1",
+      "question": "¿Sabe usted si el Gobierno de la Junta de Andalucía ha presentado ya nuevos presupuestos para el año 2026 o no?",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "PBARPRES2_1": {
+      "code": "PBARPRES_2",
+      "question": "Y en caso de que se aprobasen en breve nuevos presupuestos del Gobierno de la Junta para Andalucía, ¿cree que se debería dedicar más dinero o menos a los siguientes temas?",
+      "item": "Sanidad preventiva",
+      "answers": [
+        "1. Más",
+        "2. Lo mismo",
+        "3. Menos",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "en el cuestionario la pregunta es PBARPRES_2; «Lo mismo» lleva la indicación (NO LEER)"
+    },
+    "PBARPRES2_2": {
+      "code": "PBARPRES_2",
+      "question": "Y en caso de que se aprobasen en breve nuevos presupuestos del Gobierno de la Junta para Andalucía, ¿cree que se debería dedicar más dinero o menos a los siguientes temas?",
+      "item": "Calidad de vida de los mayores",
+      "answers": [
+        "1. Más",
+        "2. Lo mismo",
+        "3. Menos",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "en el cuestionario la pregunta es PBARPRES_2; «Lo mismo» lleva la indicación (NO LEER)"
+    },
+    "PBARPRES2_3": {
+      "code": "PBARPRES_2",
+      "question": "Y en caso de que se aprobasen en breve nuevos presupuestos del Gobierno de la Junta para Andalucía, ¿cree que se debería dedicar más dinero o menos a los siguientes temas?",
+      "item": "Formación para el empleo del futuro",
+      "answers": [
+        "1. Más",
+        "2. Lo mismo",
+        "3. Menos",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "en el cuestionario la pregunta es PBARPRES_2; «Lo mismo» lleva la indicación (NO LEER)"
+    },
+    "PBARPRES2_4": {
+      "code": "PBARPRES_2",
+      "question": "Y en caso de que se aprobasen en breve nuevos presupuestos del Gobierno de la Junta para Andalucía, ¿cree que se debería dedicar más dinero o menos a los siguientes temas?",
+      "item": "Acceso a la vivienda",
+      "answers": [
+        "1. Más",
+        "2. Lo mismo",
+        "3. Menos",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "en el cuestionario la pregunta es PBARPRES_2; «Lo mismo» lleva la indicación (NO LEER)"
+    },
+    "PBARPRES2_5": {
+      "code": "PBARPRES_2",
+      "question": "Y en caso de que se aprobasen en breve nuevos presupuestos del Gobierno de la Junta para Andalucía, ¿cree que se debería dedicar más dinero o menos a los siguientes temas?",
+      "item": "Inversión en nuevas infraestructuras",
+      "answers": [
+        "1. Más",
+        "2. Lo mismo",
+        "3. Menos",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "en el cuestionario la pregunta es PBARPRES_2; «Lo mismo» lleva la indicación (NO LEER)"
+    },
+    "PBARPRES2_6": {
+      "code": "PBARPRES_2",
+      "question": "Y en caso de que se aprobasen en breve nuevos presupuestos del Gobierno de la Junta para Andalucía, ¿cree que se debería dedicar más dinero o menos a los siguientes temas?",
+      "item": "Apoyar a las familias",
+      "answers": [
+        "1. Más",
+        "2. Lo mismo",
+        "3. Menos",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "en el cuestionario la pregunta es PBARPRES_2; «Lo mismo» lleva la indicación (NO LEER)"
+    },
+    "PBARPRES_3": {
+      "code": "PBARPRES_3",
+      "question": "Como usted sabrá, los recursos presupuestarios son limitados. En el caso de que la Junta de Andalucía necesite destinar más dinero al presupuesto, ¿de qué manera cree que debe obtenerlo?",
+      "answers": [
+        "1. Subiendo los impuestos",
+        "2. Reclamando más dinero al Gobierno central",
+        "3. Solicitando más fondos europeos",
+        "4. Gestionando mejor los recursos existentes",
+        "5. Otra, ¿cuál?",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero etiqueta la categoría 5 como «Otros»"
+    },
+    "P2003": {
+      "code": "P2003",
+      "question": "Cuando se habla de política, normalmente se utilizan las expresiones izquierda y derecha. En una escala de 1 a 10, donde 1 fuese la «Extrema izquierda» y 10 la «Extrema derecha», ¿dónde se colocaría usted?",
+      "note": "escala de 1 («Extrema izquierda») a 10 («Extrema derecha»), más No sabe (98) y No contesta (99)"
+    },
+    "BVPCE100000": {
+      "code": "BVPCE100000",
+      "question": "En relación con estas cuestiones, ¿usted personalmente con cuál de los siguientes términos se identifica más?",
+      "answers": [
+        "1. Muy radical de izquierdas",
+        "2. Algo radical de izquierdas",
+        "3. Centro izquierda",
+        "4. Moderado de izquierda",
+        "5. Solo moderado",
+        "6. Solo de centro",
+        "7. Moderado de derecha",
+        "8. Centro derecha",
+        "9. Algo radical de derechas",
+        "10. Muy radical de derechas",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1017": {
+      "code": "P1017",
+      "question": "En términos generales, ¿cómo calificaría usted la gestión que ha realizado en estos tres últimos años el Gobierno del Partido Popular en Andalucía?",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Ni buena ni mala (NO LEER)",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1018": {
+      "code": "P1018",
+      "question": "¿Y cómo calificaría usted la gestión realizada por Juanma Moreno como presidente de la Junta de Andalucía: muy buena, buena, mala o muy mala?",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Regular (NO LEER)",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BARJUN25_14": {
+      "code": "BARJUN25_14",
+      "question": "¿Y quién le gustaría que fuera ahora presidente/a de la Junta de Andalucía? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. Juanma Moreno",
+        "2. María Jesús Montero",
+        "3. Manuel Gavira",
+        "4. José Ignacio García",
+        "5. Esperanza Gómez",
+        "6. Otro/a. ¿Quién?",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: el fichero no usa el 5, codifica Esperanza Gómez como 6 (5 en el cuestionario) y «Otros» como 7 (6 en el cuestionario), y añade «Ninguno/a» (9); identificar por la etiqueta, no por el número"
+    },
+    "P200110": {
+      "code": "P200110",
+      "question": "En términos generales, ¿cómo calificaría usted la gestión que está realizando el Gobierno de Pedro Sánchez: muy buena, buena, mala o muy mala?",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Regular (NO LEER)",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2005": {
+      "code": "P2005",
+      "question": "¿Podría decirme por qué partido siente usted más simpatía o considera más cercano a sus propias ideas? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Vox",
+        "4. Por Andalucía/Sumar",
+        "5. Podemos",
+        "6. Adelante Andalucía",
+        "7. Ciudadanos",
+        "8. PACMA",
+        "9. Se acabó la fiesta",
+        "10. Otro partido",
+        "11. Ninguno",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero no tiene la categoría Podemos: la numeración del fichero no coincide con la del cuestionario"
+    },
+    "BARPRO2513": {
+      "code": "BARPRO2513",
+      "question": "Me gustaría que me dijera, si mañana se celebrasen las elecciones autonómicas, cuál es la probabilidad de que usted fuera a votar. Para contestar, utilice una escala de 0 a 10 en la que 0 significa «Con toda seguridad no iría a votar» y 10 «Con toda seguridad iría a votar»",
+      "note": "escala de 0 («Con toda seguridad no iría a votar») a 10 («Con toda seguridad iría a votar»), más No sabe (98) y No contesta (99)"
+    },
+    "P2007": {
+      "code": "P2007",
+      "question": "Si mañana se celebrasen elecciones al Parlamento de Andalucía, ¿a qué partido votaría? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Vox",
+        "4. Por Andalucía/Sumar",
+        "5. Podemos",
+        "6. Adelante Andalucía",
+        "7. Ciudadanos",
+        "8. Se acabó la fiesta",
+        "9. Otro partido",
+        "10. Voto nulo",
+        "11. En blanco",
+        "12. No votaría",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero no tiene la categoría Podemos: la numeración del fichero no coincide con la del cuestionario"
+    },
+    "P2008A": {
+      "code": "P2008A",
+      "question": "¿Y podría decirme a qué partido o coalición votó en las últimas elecciones al Parlamento de Andalucía? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Vox",
+        "4. Por Andalucía/Sumar",
+        "5. Adelante Andalucía",
+        "6. Ciudadanos",
+        "7. Otros partidos",
+        "8. Voto nulo",
+        "9. En blanco",
+        "10. No votaría",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "en el fichero la categoría «No votaría» del cuestionario aparece como «No voté porque no tenía edad», «No fui a votar» y «Votaba en otra comunidad»"
+    },
+    "P2105A": {
+      "code": "P2105A",
+      "question": "Y en la últimas elecciones al Congreso de los Diputados, ¿podría decirme a qué partido o coalición votó? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Vox",
+        "4. Sumar",
+        "5. Ciudadanos",
+        "6. Otros partidos",
+        "7. Voto nulo",
+        "8. En blanco",
+        "9. No voté porque no tenía edad",
+        "10. No fui a votar",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BCHVC66000_1": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Prensa escrita",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC66000_2": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Prensa online",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC66000_3": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Familiares/amigos",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC66000_4": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Radio",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC66000_5": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Televisión",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC66000_6": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Facebook",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC66000_7": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "X",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC66000_8": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Instagram",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC66000_9": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Google",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC66000_10": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Internet",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC66000_11": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "TikTok",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC66000_12": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Podcasts",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC66000R13": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Otro. ¿Cuál?",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC66000_14": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Ninguna",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC66000R98": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "No sabe",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC66000R99": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "No contesta",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC67000": {
+      "code": "BCHVC67000",
+      "question": "¿Y cuál es la red social que más usa a diario?",
+      "answers": [
+        "1. Facebook",
+        "2. X",
+        "3. Instagram",
+        "4. TikTok",
+        "5. Ninguna",
+        "6. Otra. ¿Cuál?",
+        "7. Whatsapp",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero añade categorías codificadas a partir de «Otra» (YouTube, LinkedIn, Bluesky, Telegram)"
+    },
+    "BCHVC68000": {
+      "code": "BCHVC68000",
+      "question": "¿Con qué frecuencia usa las redes sociales (por ejemplo, WhatsApp, Facebook, X, Instagram, etc.)?",
+      "answers": [
+        "1. Todos los días, durante tres horas o más",
+        "2. Todos los días, durante más de una hora, pero menos de tres horas",
+        "3. Todos los días, durante menos de una hora",
+        "4. Cada dos días, con menos frecuencia",
+        "5. Nunca",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P221009": {
+      "code": "P221009",
+      "question": "¿En qué tipo de hogar reside?",
+      "answers": [
+        "1. Hogar unipersonal",
+        "2. Padre o madre solo/a que conviva con algún hijo/a",
+        "3. Pareja con hijos/as que convivan en el hogar",
+        "4. Pareja sin hijos que convivan en el hogar",
+        "5. Otro (ANOTAR)"
+      ],
+      "note": "el fichero añade la categoría «No contesta»"
+    },
+    "P2009": {
+      "code": "P2009",
+      "question": "¿Cuál de las siguientes situaciones describe mejor cómo se siente respecto a los ingresos de su hogar en la actualidad?",
+      "answers": [
+        "1. Vivimos confortablemente con los ingresos actuales",
+        "2. Nos llega para vivir",
+        "3. Tenemos dificultades",
+        "4. Tenemos muchas dificultades",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2010": {
+      "code": "P2010",
+      "question": "En su opinión, ¿qué probabilidad hay de que en los próximos seis meses usted o alguien de su entorno familiar pueda perder el trabajo? ¿Es muy probable, bastante, poco o nada probable?",
+      "answers": [
+        "1. Muy probable",
+        "2. Bastante probable",
+        "3. Probable (NO LEER)",
+        "4. Poco probable",
+        "5. Nada probable",
+        "6. No procede, ya lo perdí (NO LEER)",
+        "98. No sabe"
+      ],
+      "note": "el fichero añade la categoría «No contesta»"
+    },
+    "P2013": {
+      "code": "P2013",
+      "question": "¿Cuáles son los estudios de más alto nivel para los que usted ha obtenido el correspondiente título oficial?",
+      "answers": [
+        "1. Sin estudios",
+        "3. Inferior a Primaria (menos de 5 años de escolarización)",
+        "4. Educación Primaria",
+        "5. Educación Secundaria (ESO)",
+        "6. Bachillerato",
+        "7. Formación Profesional I (primer grado)",
+        "8. Formación Profesional II (segundo grado)",
+        "9. Diplomatura",
+        "10. Licenciatura o grado",
+        "11. Máster",
+        "12. Doctorado",
+        "99. No contesta"
+      ],
+      "note": "la numeración del cuestionario salta el 2"
+    },
+    "P2014": {
+      "code": "P2014",
+      "question": "¿En cuál de las siguientes situaciones se encuentra usted actualmente?",
+      "answers": [
+        "1. Trabaja",
+        "2. Jubilado o pensionista (anteriormente ha trabajado)",
+        "3. Pensionista (anteriormente no ha trabajado)",
+        "4. Parado/a y ha trabajado antes",
+        "5. Parado/a y busca su primer empleo",
+        "6. Estudiante",
+        "7. Trabajo doméstico no remunerado (tareas del hogar)",
+        "8. Otra situación",
+        "99. No contesta"
+      ]
+    },
+    "P2015": {
+      "code": "P2015",
+      "question": "¿Usted es…? (SOLO PARA LOS QUE HAN CONTESTADO QUE «TRABAJA»)",
+      "answers": [
+        "1. Empresario o profesional con asalariados",
+        "2. Profesional o trabajador autónomo (sin asalariados)",
+        "3. Asalariado del sector privado",
+        "4. Asalariado del sector público",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    }
+  },
+  "not_in_questionnaire": {
+    "ID": "identificador",
+    "PESO": "ponderación"
+  }
+}

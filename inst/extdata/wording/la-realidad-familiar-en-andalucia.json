@@ -1,0 +1,2250 @@
+{
+  "study": "la-realidad-familiar-en-andalucia",
+  "documents": [
+    "2_questionnaire_ENC_Familia_Cuestionario.pdf"
+  ],
+  "variables": {
+    "PROVINCIA": {
+      "code": "C1",
+      "question": "Provincia:",
+      "answers": [
+        "1. Almería",
+        "2. Cádiz",
+        "3. Córdoba",
+        "4. Granada",
+        "5. Huelva",
+        "6. Jaén",
+        "7. Málaga",
+        "8. Sevilla"
+      ]
+    },
+    "TAM_HABITAT": {
+      "code": "C3",
+      "question": "Tamaño de hábitat:",
+      "answers": [
+        "1. Menos de 5.000 habitantes",
+        "2. De 5.001 a 10.000 habitantes",
+        "3. De 10.001 a 20.000 habitantes",
+        "4. De 20.001 a 50.000 habitantes",
+        "5. Más de 50.000 habitantes",
+        "6. Capitales de provincia"
+      ]
+    },
+    "SEXO": {
+      "code": "C4",
+      "question": "Sexo:",
+      "answers": [
+        "1. Hombre",
+        "2. Mujer"
+      ]
+    },
+    "EDAD_EXACTA": {
+      "code": "C5",
+      "question": "¿Cuántos años cumplió usted en su último cumpleaños? (ENTREVISTADOR: SI CONTESTA 99 O MÁS AÑOS, ANOTAR 00)",
+      "answers": [
+        "99. No contesta"
+      ],
+      "note": "edad en años"
+    },
+    "RANGOEDAD": {
+      "code": "C5",
+      "question": "¿Cuántos años cumplió usted en su último cumpleaños? (ENTREVISTADOR: SI CONTESTA 99 O MÁS AÑOS, ANOTAR 00)",
+      "note": "recodificación de C5 en tramos de edad (18-34, 35-64, 65+)"
+    },
+    "C7B": {
+      "code": "C7b",
+      "question": "¿Me podría indicar si usted tiene nacionalidad española, nacionalidad española y otra, o no tiene nacionalidad española?",
+      "answers": [
+        "1. Sí, tengo la nacionalidad española",
+        "2. Sí, tengo nacionalidad española y otra… (INDICAR OTRA)",
+        "3. No, no tengo nacionalidad (FINALIZAR ENTREVISTA)"
+      ],
+      "note": "la opción 3 finaliza la entrevista, por lo que el fichero solo tiene las opciones 1 y 2"
+    },
+    "P1": {
+      "code": "P1",
+      "question": "(TODOS/AS) Para usted, ¿cuál es el papel más importante que cumple la familia en la sociedad? (SEÑALAR UNA SOLA RESPUESTA)",
+      "answers": [
+        "1. Criar y educar a los/as niños/as",
+        "2. Proporcionar amor y afecto a todos sus miembros",
+        "3. Cuidar de la salud de sus miembros",
+        "4. Mantener y transmitir los valores culturales y morales",
+        "5. Cuidar de los mayores",
+        "6. Apoyar económicamente a sus miembros",
+        "7. Disfrutar de sus hijos/as",
+        "8. Disfrutar de su pareja",
+        "9. Otro",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2_1": {
+      "code": "P2",
+      "question": "(TODOS/AS) ¿Cuándo piensa en su familia en quién lo hace principalmente? (SEÑALA EN PRIMER LUGAR, SEGUNDO LUGAR Y TERCER LUGAR)",
+      "answers": [
+        "1. En su pareja",
+        "2. En sus hijos",
+        "3. En sus padres",
+        "4. En sus hermanos/as",
+        "5. En sus tíos/as, primos/as y/o sobrinos/as",
+        "6. En sus suegros/as y/o cuñados/as",
+        "7. En sus mejores amigos",
+        "8. En otras personas",
+        "9. En su mascota",
+        "10. En nadie",
+        "99. No contesta"
+      ],
+      "note": "primera mención (en primer lugar)"
+    },
+    "P2_2": {
+      "code": "P2",
+      "question": "(TODOS/AS) ¿Cuándo piensa en su familia en quién lo hace principalmente? (SEÑALA EN PRIMER LUGAR, SEGUNDO LUGAR Y TERCER LUGAR)",
+      "answers": [
+        "1. En su pareja",
+        "2. En sus hijos",
+        "3. En sus padres",
+        "4. En sus hermanos/as",
+        "5. En sus tíos/as, primos/as y/o sobrinos/as",
+        "6. En sus suegros/as y/o cuñados/as",
+        "7. En sus mejores amigos",
+        "8. En otras personas",
+        "9. En su mascota",
+        "10. En nadie",
+        "99. No contesta"
+      ],
+      "note": "segunda mención (en segundo lugar)"
+    },
+    "P2_3": {
+      "code": "P2",
+      "question": "(TODOS/AS) ¿Cuándo piensa en su familia en quién lo hace principalmente? (SEÑALA EN PRIMER LUGAR, SEGUNDO LUGAR Y TERCER LUGAR)",
+      "answers": [
+        "1. En su pareja",
+        "2. En sus hijos",
+        "3. En sus padres",
+        "4. En sus hermanos/as",
+        "5. En sus tíos/as, primos/as y/o sobrinos/as",
+        "6. En sus suegros/as y/o cuñados/as",
+        "7. En sus mejores amigos",
+        "8. En otras personas",
+        "9. En su mascota",
+        "10. En nadie",
+        "99. No contesta"
+      ],
+      "note": "tercera mención (en tercer lugar)"
+    },
+    "P3_1A": {
+      "code": "P3",
+      "question": "(TODOS/AS) ¿A cuantos familiares podría acudir para …? ¿Y a cuantos amigos?",
+      "item": "Que le cuidara/n en el caso de que cayera enfermo/a",
+      "answers": [
+        "97. Ninguno",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "número de familiares"
+    },
+    "P3_1B": {
+      "code": "P3",
+      "question": "(TODOS/AS) ¿A cuantos familiares podría acudir para …? ¿Y a cuantos amigos?",
+      "item": "Que le prestara/n dinero en caso de necesidad",
+      "answers": [
+        "97. Ninguno",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "número de familiares"
+    },
+    "P3_1C": {
+      "code": "P3",
+      "question": "(TODOS/AS) ¿A cuantos familiares podría acudir para …? ¿Y a cuantos amigos?",
+      "item": "Hablar en caso de tener un problema, sentirse triste o deprimido/a",
+      "answers": [
+        "97. Ninguno",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "número de familiares"
+    },
+    "P3_2A": {
+      "code": "P3",
+      "question": "(TODOS/AS) ¿A cuantos familiares podría acudir para …? ¿Y a cuantos amigos?",
+      "item": "Que le cuidara/n en el caso de que cayera enfermo/a",
+      "answers": [
+        "97. Ninguno",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "número de amigos"
+    },
+    "P3_2B": {
+      "code": "P3",
+      "question": "(TODOS/AS) ¿A cuantos familiares podría acudir para …? ¿Y a cuantos amigos?",
+      "item": "Que le prestara/n dinero en caso de necesidad",
+      "answers": [
+        "97. Ninguno",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "número de amigos"
+    },
+    "P3_2C": {
+      "code": "P3",
+      "question": "(TODOS/AS) ¿A cuantos familiares podría acudir para …? ¿Y a cuantos amigos?",
+      "item": "Hablar en caso de tener un problema, sentirse triste o deprimido/a",
+      "answers": [
+        "97. Ninguno",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "número de amigos"
+    },
+    "P4_1": {
+      "code": "P4",
+      "question": "(TODOS/AS) ¿Está usted muy de acuerdo, bastante, poco o nada de acuerdo con cada una de las siguientes afirmaciones?",
+      "item": "Cuando una persona no puede valerse por si sola, es preferible acudir a ayudas de los servicios sociales antes que a la familia",
+      "answers": [
+        "1. Muy de acuerdo",
+        "2. Bastante de acuerdo",
+        "3. (NO LEER) Ni de acuerdo ni en desacuerdo",
+        "4. Poco de acuerdo",
+        "5. Nada de acuerdo",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P4_2": {
+      "code": "P4",
+      "question": "(TODOS/AS) ¿Está usted muy de acuerdo, bastante, poco o nada de acuerdo con cada una de las siguientes afirmaciones?",
+      "item": "Si se necesita pedir dinero prestado, es preferible acudir a un banco antes que pedirlo a la familia",
+      "answers": [
+        "1. Muy de acuerdo",
+        "2. Bastante de acuerdo",
+        "3. (NO LEER) Ni de acuerdo ni en desacuerdo",
+        "4. Poco de acuerdo",
+        "5. Nada de acuerdo",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P4_3": {
+      "code": "P4",
+      "question": "(TODOS/AS) ¿Está usted muy de acuerdo, bastante, poco o nada de acuerdo con cada una de las siguientes afirmaciones?",
+      "item": "Las personas mayores deberían gastar sus ahorros en vivir bien, antes que dejarlos en herencia a sus hijos",
+      "answers": [
+        "1. Muy de acuerdo",
+        "2. Bastante de acuerdo",
+        "3. (NO LEER) Ni de acuerdo ni en desacuerdo",
+        "4. Poco de acuerdo",
+        "5. Nada de acuerdo",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P4_4": {
+      "code": "P4",
+      "question": "(TODOS/AS) ¿Está usted muy de acuerdo, bastante, poco o nada de acuerdo con cada una de las siguientes afirmaciones?",
+      "item": "Es mejor que los niños/as vayan a una guardería o los cuide una persona en casa antes que recurrir a los abuelos u otros familiares",
+      "answers": [
+        "1. Muy de acuerdo",
+        "2. Bastante de acuerdo",
+        "3. (NO LEER) Ni de acuerdo ni en desacuerdo",
+        "4. Poco de acuerdo",
+        "5. Nada de acuerdo",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P4_5": {
+      "code": "P4",
+      "question": "(TODOS/AS) ¿Está usted muy de acuerdo, bastante, poco o nada de acuerdo con cada una de las siguientes afirmaciones?",
+      "item": "Es la familia (hijos/as, hermanos/as, etc.) quien debe hacerse cargo de las necesidades de atención de las personas mayores",
+      "answers": [
+        "1. Muy de acuerdo",
+        "2. Bastante de acuerdo",
+        "3. (NO LEER) Ni de acuerdo ni en desacuerdo",
+        "4. Poco de acuerdo",
+        "5. Nada de acuerdo",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P4_6": {
+      "code": "P4",
+      "question": "(TODOS/AS) ¿Está usted muy de acuerdo, bastante, poco o nada de acuerdo con cada una de las siguientes afirmaciones?",
+      "item": "Los padres tienen su propia vida y no deben sacrificar su bienestar por el de sus hijos/as",
+      "answers": [
+        "1. Muy de acuerdo",
+        "2. Bastante de acuerdo",
+        "3. (NO LEER) Ni de acuerdo ni en desacuerdo",
+        "4. Poco de acuerdo",
+        "5. Nada de acuerdo",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P5_1": {
+      "code": "P5",
+      "question": "(TODOS/AS) En relación a los efectos derivados de la COVID-19 sobre su familia, ¿en qué medida ha cambiado su vida familiar en los siguientes aspectos?",
+      "item": "Su situación económica familiar",
+      "answers": [
+        "1. Ha/han mejorado",
+        "2. Ha/han empeorado",
+        "3. Permanece/n igual",
+        "97. No procede",
+        "99. No contesta"
+      ]
+    },
+    "P5_2": {
+      "code": "P5",
+      "question": "(TODOS/AS) En relación a los efectos derivados de la COVID-19 sobre su familia, ¿en qué medida ha cambiado su vida familiar en los siguientes aspectos?",
+      "item": "La comunicación entre los miembros de su familia",
+      "answers": [
+        "1. Ha/han mejorado",
+        "2. Ha/han empeorado",
+        "3. Permanece/n igual",
+        "97. No procede",
+        "99. No contesta"
+      ]
+    },
+    "P5_3": {
+      "code": "P5",
+      "question": "(TODOS/AS) En relación a los efectos derivados de la COVID-19 sobre su familia, ¿en qué medida ha cambiado su vida familiar en los siguientes aspectos?",
+      "item": "Las discusiones y conflictos familiares",
+      "answers": [
+        "1. Ha/han mejorado",
+        "2. Ha/han empeorado",
+        "3. Permanece/n igual",
+        "97. No procede",
+        "99. No contesta"
+      ]
+    },
+    "P5_4": {
+      "code": "P5",
+      "question": "(TODOS/AS) En relación a los efectos derivados de la COVID-19 sobre su familia, ¿en qué medida ha cambiado su vida familiar en los siguientes aspectos?",
+      "item": "La manera de trabajar o estudiar on-line desde casa",
+      "answers": [
+        "1. Ha/han mejorado",
+        "2. Ha/han empeorado",
+        "3. Permanece/n igual",
+        "97. No procede",
+        "99. No contesta"
+      ]
+    },
+    "P5_5": {
+      "code": "P5",
+      "question": "(TODOS/AS) En relación a los efectos derivados de la COVID-19 sobre su familia, ¿en qué medida ha cambiado su vida familiar en los siguientes aspectos?",
+      "item": "La ayuda que presta a otros miembros de su familia",
+      "answers": [
+        "1. Ha/han mejorado",
+        "2. Ha/han empeorado",
+        "3. Permanece/n igual",
+        "97. No procede",
+        "99. No contesta"
+      ]
+    },
+    "P5_6": {
+      "code": "P5",
+      "question": "(TODOS/AS) En relación a los efectos derivados de la COVID-19 sobre su familia, ¿en qué medida ha cambiado su vida familiar en los siguientes aspectos?",
+      "item": "Su participación en las tareas domésticas",
+      "answers": [
+        "1. Ha/han mejorado",
+        "2. Ha/han empeorado",
+        "3. Permanece/n igual",
+        "97. No procede",
+        "99. No contesta"
+      ]
+    },
+    "P5_7": {
+      "code": "P5",
+      "question": "(TODOS/AS) En relación a los efectos derivados de la COVID-19 sobre su familia, ¿en qué medida ha cambiado su vida familiar en los siguientes aspectos?",
+      "item": "El deseo de tener hijos/as o nietos/as",
+      "answers": [
+        "1. Ha/han mejorado",
+        "2. Ha/han empeorado",
+        "3. Permanece/n igual",
+        "97. No procede",
+        "99. No contesta"
+      ]
+    },
+    "P6": {
+      "code": "P6",
+      "question": "(TODOS/AS) ¿Podría decirme si tiene o ha tenido una pareja estable, aunque no conviva o haya convivido con ella? (SOLO UNA OPCIÓN) (NOTA: PAREJA ESTABLE A JUICIO DEL ENCUESTADO/A)",
+      "answers": [
+        "1. Nunca he tenido una pareja estable",
+        "2. Anteriormente he tenido pareja estable pero ahora no",
+        "3. Actualmente tengo pareja estable",
+        "98. No lo sabe",
+        "99. No contesta"
+      ]
+    },
+    "P7": {
+      "code": "P7",
+      "question": "(FILTRO: SI RESPONDEN EN P6 OPCIONES 2 O 3) ¿Cuántas parejas estables ha tenido usted a lo largo de su vida? (NOTA: SE CUENTA LA ACTUAL O LA ÚLTIMA PAREJA)",
+      "answers": [
+        "98. No recuerda",
+        "99. No contesta"
+      ],
+      "note": "número de parejas"
+    },
+    "P7A_1": {
+      "code": "P7a",
+      "question": "(FILTRO: SI RESPONDEN EN P6 OPCION 2, Y/O P6 OPCIÓN 3 Y EN P7 TIENE MAS DE 1 PAREJA) ¿Cuál fue la principal causa que motivó el fin de su última relación de pareja? ¿Y en segundo lugar?",
+      "answers": [
+        "1. Fallecimiento (NOTA: no preguntar en segundo lugar)",
+        "2. Desamor",
+        "3. Infidelidad o aparición de una nueva persona",
+        "4. Cansancio",
+        "5. Diferencia de interés, objetivos",
+        "6. Falta de comunicación",
+        "7. Desaparición de la pasión",
+        "8. Celos, excesivo control",
+        "9. Comportamientos violentos o maltrato",
+        "10. Problemas económicos",
+        "11. Otra causa",
+        "98. No lo sabe",
+        "99. No contesta"
+      ],
+      "note": "primera mención (principal causa)"
+    },
+    "P7A_2": {
+      "code": "P7a",
+      "question": "(FILTRO: SI RESPONDEN EN P6 OPCION 2, Y/O P6 OPCIÓN 3 Y EN P7 TIENE MAS DE 1 PAREJA) ¿Cuál fue la principal causa que motivó el fin de su última relación de pareja? ¿Y en segundo lugar?",
+      "answers": [
+        "1. Fallecimiento (NOTA: no preguntar en segundo lugar)",
+        "2. Desamor",
+        "3. Infidelidad o aparición de una nueva persona",
+        "4. Cansancio",
+        "5. Diferencia de interés, objetivos",
+        "6. Falta de comunicación",
+        "7. Desaparición de la pasión",
+        "8. Celos, excesivo control",
+        "9. Comportamientos violentos o maltrato",
+        "10. Problemas económicos",
+        "11. Otra causa",
+        "98. No lo sabe",
+        "99. No contesta"
+      ],
+      "note": "segunda mención (¿Y en segundo lugar?)"
+    },
+    "P8": {
+      "code": "P8",
+      "question": "(FILTRO: SI RESPONDEN EN P6 OPCION 2) ¿Su última pareja era?...",
+      "answers": [
+        "1. Un hombre",
+        "2. Una mujer",
+        "99. No contesta"
+      ]
+    },
+    "P8A": {
+      "code": "P8a",
+      "question": "(FILTRO: SI RESPONDEN EN P6 OPCION 2) ¿Cómo conoció usted a su última pareja…?",
+      "answers": [
+        "1. Estudiando",
+        "2. Trabajando",
+        "3. A través de familiares",
+        "4. A través de amigos, vecinos",
+        "5. Saliendo a bares, discotecas, fiestas",
+        "6. A través de internet (redes sociales, aplicaciones, etc.)",
+        "7. De forma puramente casual",
+        "8. Eran amigos/conocidos de antes",
+        "9. Participando en asociaciones, actividades culturales, deportivas, etc.",
+        "10. Veraneando, viajando",
+        "11. Otra respuesta",
+        "98. No recuerda",
+        "99. No contesta"
+      ]
+    },
+    "P8B": {
+      "code": "P8b",
+      "question": "(FILTRO: SI RESPONDEN EN P6 OPCION 2) ¿Cuánto tiempo duró su relación?",
+      "answers": [
+        "1. Años:",
+        "2. Meses:",
+        "98. No lo recuerda",
+        "99. No contesta"
+      ],
+      "note": "variable de control del fichero (menciona años, meses o años y meses); la duración está en P8BA (años) y P8BM (meses)"
+    },
+    "P8BA": {
+      "code": "P8b",
+      "question": "(FILTRO: SI RESPONDEN EN P6 OPCION 2) ¿Cuánto tiempo duró su relación?",
+      "item": "Años",
+      "note": "número de años"
+    },
+    "P8BM": {
+      "code": "P8b",
+      "question": "(FILTRO: SI RESPONDEN EN P6 OPCION 2) ¿Cuánto tiempo duró su relación?",
+      "item": "Meses",
+      "note": "número de meses"
+    },
+    "P9": {
+      "code": "P9",
+      "question": "(FILTRO: SI RESPONDEN EN P6 OPCION 3) ¿Su pareja actual pareja es...?",
+      "answers": [
+        "1. Un hombre",
+        "2. Una mujer",
+        "9. No contesta"
+      ]
+    },
+    "P9A": {
+      "code": "P9a",
+      "question": "(FILTRO: SI RESPONDEN EN P6 OPCION 3) ¿Cuánto tiempo llevan de relación?",
+      "answers": [
+        "1. Años:",
+        "2. Meses:",
+        "99. No contesta"
+      ],
+      "note": "variable de control del fichero (menciona años, meses o años y meses, o no lo recuerda); la duración está en P9AA (años) y P9AB (meses)"
+    },
+    "P9AA": {
+      "code": "P9a",
+      "question": "(FILTRO: SI RESPONDEN EN P6 OPCION 3) ¿Cuánto tiempo llevan de relación?",
+      "item": "Años",
+      "note": "número de años"
+    },
+    "P9AB": {
+      "code": "P9a",
+      "question": "(FILTRO: SI RESPONDEN EN P6 OPCION 3) ¿Cuánto tiempo llevan de relación?",
+      "item": "Meses",
+      "note": "número de meses"
+    },
+    "P9B": {
+      "code": "P9b",
+      "question": "(FILTRO: SI RESPONDEN EN P6 OPCION 3) ¿Cómo conoció usted a su pareja…?",
+      "answers": [
+        "1. Estudiando",
+        "2. Trabajando",
+        "3. A través de familiares",
+        "4. A través de amigos, vecinos",
+        "5. Saliendo a bares, discotecas, fiestas",
+        "6. A través de internet (redes sociales, aplicaciones, etc.)",
+        "7. De forma puramente casual",
+        "8. Eran amigos/conocidos de antes",
+        "9. Participando en asociaciones, actividades culturales, deportivas, etc.",
+        "10. Veraneando, viajando",
+        "11. Otra respuesta",
+        "98. No recuerda",
+        "99. No contesta"
+      ]
+    },
+    "P9C": {
+      "code": "P9c",
+      "question": "(FILTRO: SI RESPONDEN EN P6 OPCION 3) ¿Qué tipo de unión tiene con su pareja?",
+      "answers": [
+        "1. Matrimonio (están casados/as) (Pasar a P9ca)",
+        "2. Pareja de hecho registrada",
+        "3. Pareja sin registrar",
+        "99. No contesta"
+      ]
+    },
+    "P9CA": {
+      "code": "P9ca",
+      "question": "(FILTRO: SI RESPONDEN EN P6 OPCION 3 Y P9C OPCIÓN 1, ES DECIR ESTAN CASADOS) ¿Convivió con su pareja actual antes de casarse?",
+      "answers": [
+        "1. Sí, ya vivían juntos/as cuando se casaron",
+        "2. Sí, pero por temporadas, de forma intermitente, los fines de semana",
+        "3. No, cada uno/a vivía en su casa",
+        "99. No contesta"
+      ]
+    },
+    "P10": {
+      "code": "P10",
+      "question": "(FILTRO: SI RESPONDEN EN P6 OPCION 3) ¿Convive usted habitualmente en el mismo domicilio con su pareja actual?",
+      "answers": [
+        "1. Sí, viven en el mismo hogar (PASAR A P11)",
+        "2. Sí, pero por temporadas, de forma intermitente, los fines de semana (PASAR A P10A)",
+        "3. No, cada uno/a vive en su casa (PASAR A P10A)",
+        "99. No contesta"
+      ]
+    },
+    "P10A_1": {
+      "code": "P10a",
+      "question": "(FILTRO: SI RESPONDEN EN P6 OPCION 3, Y SI RESPONDEN EN P10 OPCIÓN 2 Y 3) ¿Cuál es la principal razón por la que no convive habitualmente con su pareja o cónyuge? ¿Y la segunda razón?",
+      "answers": [
+        "1. Son demasiado jóvenes para vivir juntos",
+        "2. Para mantener su independencia",
+        "3. No llevan suficiente tiempo de relación de pareja",
+        "4. Por razones económicas (no tener dinero)",
+        "5. Por motivos de trabajo/estudios",
+        "6. Por causa de la familia (hijos/as, padres)",
+        "7. Por no poder acceder a una vivienda",
+        "8. Por vivir en otro municipio, provincia, país",
+        "9. Por motivos de salud",
+        "10. Por circunstancias legales",
+        "11. Otra razón",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "primera mención (principal razón)"
+    },
+    "P10A_2": {
+      "code": "P10a",
+      "question": "(FILTRO: SI RESPONDEN EN P6 OPCION 3, Y SI RESPONDEN EN P10 OPCIÓN 2 Y 3) ¿Cuál es la principal razón por la que no convive habitualmente con su pareja o cónyuge? ¿Y la segunda razón?",
+      "answers": [
+        "1. Son demasiado jóvenes para vivir juntos",
+        "2. Para mantener su independencia",
+        "3. No llevan suficiente tiempo de relación de pareja",
+        "4. Por razones económicas (no tener dinero)",
+        "5. Por motivos de trabajo/estudios",
+        "6. Por causa de la familia (hijos/as, padres)",
+        "7. Por no poder acceder a una vivienda",
+        "8. Por vivir en otro municipio, provincia, país",
+        "9. Por motivos de salud",
+        "10. Por circunstancias legales",
+        "11. Otra razón",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "segunda mención (¿Y la segunda razón?)"
+    },
+    "P11_1": {
+      "code": "P11",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN PAREJA Y CONVIVEN CON ELLA, ES DECIR SI RESPONDEN EN P6 OPCION 3, Y SI RESPONDEN EN P10 OPCIÓN 1) ¿Con qué frecuencia suele hacer cada una de las siguientes actividades con su pareja?",
+      "item": "Ir de la mano por la calle",
+      "answers": [
+        "1. Todos o casi todos los días",
+        "2. Una o dos veces por semana",
+        "3. De vez en cuando",
+        "4. Casi nunca o nunca",
+        "99. No contesta"
+      ]
+    },
+    "P11_2": {
+      "code": "P11",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN PAREJA Y CONVIVEN CON ELLA, ES DECIR SI RESPONDEN EN P6 OPCION 3, Y SI RESPONDEN EN P10 OPCIÓN 1) ¿Con qué frecuencia suele hacer cada una de las siguientes actividades con su pareja?",
+      "item": "Darse un beso antes de dormir",
+      "answers": [
+        "1. Todos o casi todos los días",
+        "2. Una o dos veces por semana",
+        "3. De vez en cuando",
+        "4. Casi nunca o nunca",
+        "99. No contesta"
+      ]
+    },
+    "P11_3": {
+      "code": "P11",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN PAREJA Y CONVIVEN CON ELLA, ES DECIR SI RESPONDEN EN P6 OPCION 3, Y SI RESPONDEN EN P10 OPCIÓN 1) ¿Con qué frecuencia suele hacer cada una de las siguientes actividades con su pareja?",
+      "item": "Abrazarse",
+      "answers": [
+        "1. Todos o casi todos los días",
+        "2. Una o dos veces por semana",
+        "3. De vez en cuando",
+        "4. Casi nunca o nunca",
+        "99. No contesta"
+      ]
+    },
+    "P11_4": {
+      "code": "P11",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN PAREJA Y CONVIVEN CON ELLA, ES DECIR SI RESPONDEN EN P6 OPCION 3, Y SI RESPONDEN EN P10 OPCIÓN 1) ¿Con qué frecuencia suele hacer cada una de las siguientes actividades con su pareja?",
+      "item": "Decirse «te quiero»",
+      "answers": [
+        "1. Todos o casi todos los días",
+        "2. Una o dos veces por semana",
+        "3. De vez en cuando",
+        "4. Casi nunca o nunca",
+        "99. No contesta"
+      ]
+    },
+    "P11A_1": {
+      "code": "P11a",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN PAREJA Y CONVIVEN CON ELLA, ES DECIR SI RESPONDEN EN P6 OPCION 3, Y SI RESPONDEN EN P10 OPCIÓN 1) En relación a las tareas domésticas en su hogar ¿quién se hace cargo de las siguientes tareas?",
+      "item": "Hacer la limpieza",
+      "answers": [
+        "1. Siempre usted",
+        "2. Habitualmente usted",
+        "3. Mas o menos por igual, o ambos a la vez",
+        "4. Habitualmente su cónyuge/pareja",
+        "5. Siempre su cónyuge/pareja",
+        "6. Lo hace una tercera persona",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P11A_2": {
+      "code": "P11a",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN PAREJA Y CONVIVEN CON ELLA, ES DECIR SI RESPONDEN EN P6 OPCION 3, Y SI RESPONDEN EN P10 OPCIÓN 1) En relación a las tareas domésticas en su hogar ¿quién se hace cargo de las siguientes tareas?",
+      "item": "Hacer pequeñas reparaciones en casa",
+      "answers": [
+        "1. Siempre usted",
+        "2. Habitualmente usted",
+        "3. Mas o menos por igual, o ambos a la vez",
+        "4. Habitualmente su cónyuge/pareja",
+        "5. Siempre su cónyuge/pareja",
+        "6. Lo hace una tercera persona",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P11A_3": {
+      "code": "P11a",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN PAREJA Y CONVIVEN CON ELLA, ES DECIR SI RESPONDEN EN P6 OPCION 3, Y SI RESPONDEN EN P10 OPCIÓN 1) En relación a las tareas domésticas en su hogar ¿quién se hace cargo de las siguientes tareas?",
+      "item": "Cuidar a los miembros de la familia que estén enfermos",
+      "answers": [
+        "1. Siempre usted",
+        "2. Habitualmente usted",
+        "3. Mas o menos por igual, o ambos a la vez",
+        "4. Habitualmente su cónyuge/pareja",
+        "5. Siempre su cónyuge/pareja",
+        "6. Lo hace una tercera persona",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P11A_4": {
+      "code": "P11a",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN PAREJA Y CONVIVEN CON ELLA, ES DECIR SI RESPONDEN EN P6 OPCION 3, Y SI RESPONDEN EN P10 OPCIÓN 1) En relación a las tareas domésticas en su hogar ¿quién se hace cargo de las siguientes tareas?",
+      "item": "Preparar la comida",
+      "answers": [
+        "1. Siempre usted",
+        "2. Habitualmente usted",
+        "3. Mas o menos por igual, o ambos a la vez",
+        "4. Habitualmente su cónyuge/pareja",
+        "5. Siempre su cónyuge/pareja",
+        "6. Lo hace una tercera persona",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P11B": {
+      "code": "P11b",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN PAREJA Y CONVIVEN CON ELLA, ES DECIR SI RESPONDEN EN P6 OPCION 3, Y SI RESPONDEN EN P10 OPCIÓN 1) ¿Cómo administran usted y su pareja los ingresos que perciben, uno/a de Uds., o los dos? Por favor elija la opción que mas se acerque a su caso.",
+      "answers": [
+        "1. Usted administra todo el dinero y le da a su cónyuge/pareja una/su parte",
+        "2. Su cónyuge/pareja administra todo el dinero y le da a usted una/su parte",
+        "3. Juntan todo el dinero y cada uno toma lo que necesita",
+        "4. Juntan parte del dinero y mantienen el resto separado",
+        "5. Mantienen su dinero separado",
+        "99. No contesta"
+      ]
+    },
+    "P11C_1": {
+      "code": "P11c",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN PAREJA Y CONVIVEN CON ELLA, ES DECIR SI RESPONDEN EN P6 OPCION 3, Y SI RESPONDEN EN P10 OPCIÓN 1) ¿Cómo toman las decisiones en relación a las siguientes tareas?",
+      "item": "Reparto de tareas domésticas",
+      "answers": [
+        "1. Lo hablan y tiende a prevalecer su decisión",
+        "2. Lo hablan y tiende a prevalecer la decisión de su pareja",
+        "3. Lo hablan y coinciden",
+        "4. No lo hablan y la decisión la toma usted",
+        "5. No lo hablan y la decisión la toma su pareja",
+        "97. No procede",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P11C_2": {
+      "code": "P11c",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN PAREJA Y CONVIVEN CON ELLA, ES DECIR SI RESPONDEN EN P6 OPCION 3, Y SI RESPONDEN EN P10 OPCIÓN 1) ¿Cómo toman las decisiones en relación a las siguientes tareas?",
+      "item": "Cuidado de los hijos/as",
+      "answers": [
+        "1. Lo hablan y tiende a prevalecer su decisión",
+        "2. Lo hablan y tiende a prevalecer la decisión de su pareja",
+        "3. Lo hablan y coinciden",
+        "4. No lo hablan y la decisión la toma usted",
+        "5. No lo hablan y la decisión la toma su pareja",
+        "97. No procede",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P11C_3": {
+      "code": "P11c",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN PAREJA Y CONVIVEN CON ELLA, ES DECIR SI RESPONDEN EN P6 OPCION 3, Y SI RESPONDEN EN P10 OPCIÓN 1) ¿Cómo toman las decisiones en relación a las siguientes tareas?",
+      "item": "Organización del dinero",
+      "answers": [
+        "1. Lo hablan y tiende a prevalecer su decisión",
+        "2. Lo hablan y tiende a prevalecer la decisión de su pareja",
+        "3. Lo hablan y coinciden",
+        "4. No lo hablan y la decisión la toma usted",
+        "5. No lo hablan y la decisión la toma su pareja",
+        "97. No procede",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P11C_4": {
+      "code": "P11c",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN PAREJA Y CONVIVEN CON ELLA, ES DECIR SI RESPONDEN EN P6 OPCION 3, Y SI RESPONDEN EN P10 OPCIÓN 1) ¿Cómo toman las decisiones en relación a las siguientes tareas?",
+      "item": "Cuidado de sus padres",
+      "answers": [
+        "1. Lo hablan y tiende a prevalecer su decisión",
+        "2. Lo hablan y tiende a prevalecer la decisión de su pareja",
+        "3. Lo hablan y coinciden",
+        "4. No lo hablan y la decisión la toma usted",
+        "5. No lo hablan y la decisión la toma su pareja",
+        "97. No procede",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P12": {
+      "code": "P12",
+      "question": "(FILTRO: SI RESPONDEN EN P6 OPCION 3) Ante una situación de crisis de pareja ¿qué actitud adoptaría? (RESPONDER UNA OPCIÓN)",
+      "answers": [
+        "1. No haría nada",
+        "2. Aguantaría la situación todo el tiempo posible",
+        "3. Intentaría separarse o cortar la relación de común acuerdo",
+        "4. Daria por terminada la relación (divorcio) y pasaría página",
+        "5. Buscaría ayuda profesional para resolver la situación",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P12A_1": {
+      "code": "P12a",
+      "question": "(FILTRO: SI RESPONDEN EN P6 OPCION 3) A continuación me gustaría que pensara por un momento cómo podría cambiar su vida en los próximos tres años si rompiera la relación con su pareja actual ¿mejoraría o empeoraría en los siguientes aspectos?",
+      "item": "La posibilidad de hacer lo que usted quiera",
+      "answers": [
+        "1. Mejoraría",
+        "2. Empeoraría",
+        "3. Seguiría igual",
+        "97. No procede",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P12A_2": {
+      "code": "P12a",
+      "question": "(FILTRO: SI RESPONDEN EN P6 OPCION 3) A continuación me gustaría que pensara por un momento cómo podría cambiar su vida en los próximos tres años si rompiera la relación con su pareja actual ¿mejoraría o empeoraría en los siguientes aspectos?",
+      "item": "Su situación económica",
+      "answers": [
+        "1. Mejoraría",
+        "2. Empeoraría",
+        "3. Seguiría igual",
+        "97. No procede",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la etiqueta del fichero dice 'Su situación económica familiar'"
+    },
+    "P12A_3": {
+      "code": "P12a",
+      "question": "(FILTRO: SI RESPONDEN EN P6 OPCION 3) A continuación me gustaría que pensara por un momento cómo podría cambiar su vida en los próximos tres años si rompiera la relación con su pareja actual ¿mejoraría o empeoraría en los siguientes aspectos?",
+      "item": "Lo que la gente piensa sobre usted",
+      "answers": [
+        "1. Mejoraría",
+        "2. Empeoraría",
+        "3. Seguiría igual",
+        "97. No procede",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P12A_4": {
+      "code": "P12a",
+      "question": "(FILTRO: SI RESPONDEN EN P6 OPCION 3) A continuación me gustaría que pensara por un momento cómo podría cambiar su vida en los próximos tres años si rompiera la relación con su pareja actual ¿mejoraría o empeoraría en los siguientes aspectos?",
+      "item": "Su vida sexual",
+      "answers": [
+        "1. Mejoraría",
+        "2. Empeoraría",
+        "3. Seguiría igual",
+        "97. No procede",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P12A_5": {
+      "code": "P12a",
+      "question": "(FILTRO: SI RESPONDEN EN P6 OPCION 3) A continuación me gustaría que pensara por un momento cómo podría cambiar su vida en los próximos tres años si rompiera la relación con su pareja actual ¿mejoraría o empeoraría en los siguientes aspectos?",
+      "item": "Su grado de satisfacción con la vida",
+      "answers": [
+        "1. Mejoraría",
+        "2. Empeoraría",
+        "3. Seguiría igual",
+        "97. No procede",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P12A_6": {
+      "code": "P12a",
+      "question": "(FILTRO: SI RESPONDEN EN P6 OPCION 3) A continuación me gustaría que pensara por un momento cómo podría cambiar su vida en los próximos tres años si rompiera la relación con su pareja actual ¿mejoraría o empeoraría en los siguientes aspectos?",
+      "item": "El bienestar de sus hijos/as si los tiene",
+      "answers": [
+        "1. Mejoraría",
+        "2. Empeoraría",
+        "3. Seguiría igual",
+        "97. No procede",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P13_1": {
+      "code": "P13",
+      "question": "(TODOS/AS) ¿Cuál cree usted que son las tres cosas más importantes para lograr la felicidad de la pareja? (SEÑALAR POR ORDEN LA PRIMERA, SEGUNDA Y TERCERA)",
+      "answers": [
+        "1. Fidelidad",
+        "2. Ingresos adecuados",
+        "3. Ser del mismo nivel social",
+        "4. Compartir las creencias religiosas",
+        "5. Tener una buena vivienda",
+        "6. Compartir posiciones políticas",
+        "7. Entendimiento y tolerancia",
+        "8. Amarse intensamente",
+        "9. Tener una relación sexual satisfactoria",
+        "10. Compartir las tareas domésticas",
+        "11. Tener hijos/as",
+        "12. Tener gustos e intereses comunes",
+        "13. No recibir influencias en la relación de familiares y/o amigos",
+        "14. Otras, ¿cuál?",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "primera mención"
+    },
+    "P13_1X": {
+      "code": "P13",
+      "question": "(TODOS/AS) ¿Cuál cree usted que son las tres cosas más importantes para lograr la felicidad de la pareja? (SEÑALAR POR ORDEN LA PRIMERA, SEGUNDA Y TERCERA)",
+      "item": "Otras, ¿cuál?",
+      "note": "texto abierto de la opción 'Otras' en la primera mención"
+    },
+    "P13_2": {
+      "code": "P13",
+      "question": "(TODOS/AS) ¿Cuál cree usted que son las tres cosas más importantes para lograr la felicidad de la pareja? (SEÑALAR POR ORDEN LA PRIMERA, SEGUNDA Y TERCERA)",
+      "answers": [
+        "1. Fidelidad",
+        "2. Ingresos adecuados",
+        "3. Ser del mismo nivel social",
+        "4. Compartir las creencias religiosas",
+        "5. Tener una buena vivienda",
+        "6. Compartir posiciones políticas",
+        "7. Entendimiento y tolerancia",
+        "8. Amarse intensamente",
+        "9. Tener una relación sexual satisfactoria",
+        "10. Compartir las tareas domésticas",
+        "11. Tener hijos/as",
+        "12. Tener gustos e intereses comunes",
+        "13. No recibir influencias en la relación de familiares y/o amigos",
+        "14. Otras, ¿cuál?",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "segunda mención"
+    },
+    "P13_2X": {
+      "code": "P13",
+      "question": "(TODOS/AS) ¿Cuál cree usted que son las tres cosas más importantes para lograr la felicidad de la pareja? (SEÑALAR POR ORDEN LA PRIMERA, SEGUNDA Y TERCERA)",
+      "item": "Otras, ¿cuál?",
+      "note": "texto abierto de la opción 'Otras' en la segunda mención"
+    },
+    "P13_3": {
+      "code": "P13",
+      "question": "(TODOS/AS) ¿Cuál cree usted que son las tres cosas más importantes para lograr la felicidad de la pareja? (SEÑALAR POR ORDEN LA PRIMERA, SEGUNDA Y TERCERA)",
+      "answers": [
+        "1. Fidelidad",
+        "2. Ingresos adecuados",
+        "3. Ser del mismo nivel social",
+        "4. Compartir las creencias religiosas",
+        "5. Tener una buena vivienda",
+        "6. Compartir posiciones políticas",
+        "7. Entendimiento y tolerancia",
+        "8. Amarse intensamente",
+        "9. Tener una relación sexual satisfactoria",
+        "10. Compartir las tareas domésticas",
+        "11. Tener hijos/as",
+        "12. Tener gustos e intereses comunes",
+        "13. No recibir influencias en la relación de familiares y/o amigos",
+        "14. Otras, ¿cuál?",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "tercera mención"
+    },
+    "P13_3X": {
+      "code": "P13",
+      "question": "(TODOS/AS) ¿Cuál cree usted que son las tres cosas más importantes para lograr la felicidad de la pareja? (SEÑALAR POR ORDEN LA PRIMERA, SEGUNDA Y TERCERA)",
+      "item": "Otras, ¿cuál?",
+      "note": "texto abierto de la opción 'Otras' en la tercera mención"
+    },
+    "P14_1": {
+      "code": "P14",
+      "question": "(TODOS/AS) Voy a leerle diferentes comportamientos relacionados con la vida familiar, y me gustaría que me dijera su grado de acuerdo o desacuerdo con cada uno de ellos",
+      "item": "Una persona puede mantener dos o más relaciones románticas a la vez",
+      "answers": [
+        "1. Muy de acuerdo",
+        "2. Bastante de acuerdo",
+        "3. (NO LEER) Ni de acuerdo ni en desacuerdo",
+        "4. Poco de acuerdo",
+        "5. Nada de acuerdo",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P14_2": {
+      "code": "P14",
+      "question": "(TODOS/AS) Voy a leerle diferentes comportamientos relacionados con la vida familiar, y me gustaría que me dijera su grado de acuerdo o desacuerdo con cada uno de ellos",
+      "item": "Una pareja que vive de manera estable sin estar casada debería tener las mismas ventajas que una pareja casada",
+      "answers": [
+        "1. Muy de acuerdo",
+        "2. Bastante de acuerdo",
+        "3. (NO LEER) Ni de acuerdo ni en desacuerdo",
+        "4. Poco de acuerdo",
+        "5. Nada de acuerdo",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P14_3": {
+      "code": "P14",
+      "question": "(TODOS/AS) Voy a leerle diferentes comportamientos relacionados con la vida familiar, y me gustaría que me dijera su grado de acuerdo o desacuerdo con cada uno de ellos",
+      "item": "Para tener hijos las parejas deberían estar casadas",
+      "answers": [
+        "1. Muy de acuerdo",
+        "2. Bastante de acuerdo",
+        "3. (NO LEER) Ni de acuerdo ni en desacuerdo",
+        "4. Poco de acuerdo",
+        "5. Nada de acuerdo",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P14_4": {
+      "code": "P14",
+      "question": "(TODOS/AS) Voy a leerle diferentes comportamientos relacionados con la vida familiar, y me gustaría que me dijera su grado de acuerdo o desacuerdo con cada uno de ellos",
+      "item": "La existencia de parejas que deciden no convivir en la misma vivienda por mantener su independencia",
+      "answers": [
+        "1. Muy de acuerdo",
+        "2. Bastante de acuerdo",
+        "3. (NO LEER) Ni de acuerdo ni en desacuerdo",
+        "4. Poco de acuerdo",
+        "5. Nada de acuerdo",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P14_5": {
+      "code": "P14",
+      "question": "(TODOS/AS) Voy a leerle diferentes comportamientos relacionados con la vida familiar, y me gustaría que me dijera su grado de acuerdo o desacuerdo con cada uno de ellos",
+      "item": "El matrimonio entre personas del mismo sexo",
+      "answers": [
+        "1. Muy de acuerdo",
+        "2. Bastante de acuerdo",
+        "3. (NO LEER) Ni de acuerdo ni en desacuerdo",
+        "4. Poco de acuerdo",
+        "5. Nada de acuerdo",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P14_6": {
+      "code": "P14",
+      "question": "(TODOS/AS) Voy a leerle diferentes comportamientos relacionados con la vida familiar, y me gustaría que me dijera su grado de acuerdo o desacuerdo con cada uno de ellos",
+      "item": "El divorcio es la mejor opción cuando una pareja no es capaz de solucionar sus problemas conyugales",
+      "answers": [
+        "1. Muy de acuerdo",
+        "2. Bastante de acuerdo",
+        "3. (NO LEER) Ni de acuerdo ni en desacuerdo",
+        "4. Poco de acuerdo",
+        "5. Nada de acuerdo",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P14_7": {
+      "code": "P14",
+      "question": "(TODOS/AS) Voy a leerle diferentes comportamientos relacionados con la vida familiar, y me gustaría que me dijera su grado de acuerdo o desacuerdo con cada uno de ellos",
+      "item": "Una pareja cuyos miembros acuerden poder mantener relaciones íntimas con otras personas fuera de la pareja",
+      "answers": [
+        "1. Muy de acuerdo",
+        "2. Bastante de acuerdo",
+        "3. (NO LEER) Ni de acuerdo ni en desacuerdo",
+        "4. Poco de acuerdo",
+        "5. Nada de acuerdo",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P14_8": {
+      "code": "P14",
+      "question": "(TODOS/AS) Voy a leerle diferentes comportamientos relacionados con la vida familiar, y me gustaría que me dijera su grado de acuerdo o desacuerdo con cada uno de ellos",
+      "item": "Las parejas que deciden voluntariamente no tener hijos",
+      "answers": [
+        "1. Muy de acuerdo",
+        "2. Bastante de acuerdo",
+        "3. (NO LEER) Ni de acuerdo ni en desacuerdo",
+        "4. Poco de acuerdo",
+        "5. Nada de acuerdo",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P14_9": {
+      "code": "P14",
+      "question": "(TODOS/AS) Voy a leerle diferentes comportamientos relacionados con la vida familiar, y me gustaría que me dijera su grado de acuerdo o desacuerdo con cada uno de ellos",
+      "item": "Las personas homosexuales pueden adoptar o acoger niños/as como cualquier persona heterosexual",
+      "answers": [
+        "1. Muy de acuerdo",
+        "2. Bastante de acuerdo",
+        "3. (NO LEER) Ni de acuerdo ni en desacuerdo",
+        "4. Poco de acuerdo",
+        "5. Nada de acuerdo",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P14_10": {
+      "code": "P14",
+      "question": "(TODOS/AS) Voy a leerle diferentes comportamientos relacionados con la vida familiar, y me gustaría que me dijera su grado de acuerdo o desacuerdo con cada uno de ellos",
+      "item": "Un solo progenitor puede criar igual de bien a un hijo/a que una pareja o un matrimonio",
+      "answers": [
+        "1. Muy de acuerdo",
+        "2. Bastante de acuerdo",
+        "3. (NO LEER) Ni de acuerdo ni en desacuerdo",
+        "4. Poco de acuerdo",
+        "5. Nada de acuerdo",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P14_11": {
+      "code": "P14",
+      "question": "(TODOS/AS) Voy a leerle diferentes comportamientos relacionados con la vida familiar, y me gustaría que me dijera su grado de acuerdo o desacuerdo con cada uno de ellos",
+      "item": "Los animales domésticos deben considerarse como un miembro más de la familia",
+      "answers": [
+        "1. Muy de acuerdo",
+        "2. Bastante de acuerdo",
+        "3. (NO LEER) Ni de acuerdo ni en desacuerdo",
+        "4. Poco de acuerdo",
+        "5. Nada de acuerdo",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P15": {
+      "code": "P15",
+      "question": "(TODOS/AS) A continuación vamos a hablar sobre los hijos/as. ¿Cuál es el número ideal de hijos/as para usted?",
+      "answers": [
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "número de hijos/as"
+    },
+    "P16_1": {
+      "code": "P16",
+      "question": "(TODOS/AS) ¿Cuál de las siguientes actividades cree usted que la sociedad vincula hoy en día principalmente a la imagen de un padre?, ¿y a la de una madre? (NOTA: SEÑALAR UNA OPCIÓN PARA LOS PADRES Y OTRA PARA LAS MADRES) (ROTAR)",
+      "answers": [
+        "1. Dedicar tiempo a sus hijos/as",
+        "2. Jugar, realizar actividades de ocio con sus hijos/as",
+        "3. Cuidar de sus hijos/as en caso de enfermedad",
+        "4. Conseguir recursos económicos",
+        "5. Encargarse de su educación y sus valores",
+        "6. Encargarse de sus necesidades básicas (higiene, comida, etc.)",
+        "7. Apoyar, ser cercano/a, conocer sus inquietudes, amigo/a",
+        "8. Otras",
+        "9. (NO LEER) Todas",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "imagen de un padre"
+    },
+    "P16_2": {
+      "code": "P16",
+      "question": "(TODOS/AS) ¿Cuál de las siguientes actividades cree usted que la sociedad vincula hoy en día principalmente a la imagen de un padre?, ¿y a la de una madre? (NOTA: SEÑALAR UNA OPCIÓN PARA LOS PADRES Y OTRA PARA LAS MADRES) (ROTAR)",
+      "answers": [
+        "1. Dedicar tiempo a sus hijos/as",
+        "2. Jugar, realizar actividades de ocio con sus hijos/as",
+        "3. Cuidar de sus hijos/as en caso de enfermedad",
+        "4. Conseguir recursos económicos",
+        "5. Encargarse de su educación y sus valores",
+        "6. Encargarse de sus necesidades básicas (higiene, comida, etc.)",
+        "7. Apoyar, ser cercano/a, conocer sus inquietudes, amigo/a",
+        "8. Otras",
+        "9. (NO LEER) Todas",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "imagen de una madre (¿y a la de una madre?)"
+    },
+    "P17_1": {
+      "code": "P17",
+      "question": "(TODOS/AS) Existen una serie de cualidades que se pueden inculcar a los niños/as en el hogar. ¿Cuáles considera usted especialmente importantes, si considera alguna? Por favor seleccione un máximo de tres",
+      "item": "Independencia",
+      "note": "respuesta múltiple (variable dicotómica: menciona / no menciona)"
+    },
+    "P17_2": {
+      "code": "P17",
+      "question": "(TODOS/AS) Existen una serie de cualidades que se pueden inculcar a los niños/as en el hogar. ¿Cuáles considera usted especialmente importantes, si considera alguna? Por favor seleccione un máximo de tres",
+      "item": "Esfuerzo en el trabajo",
+      "note": "respuesta múltiple (variable dicotómica: menciona / no menciona)"
+    },
+    "P17_3": {
+      "code": "P17",
+      "question": "(TODOS/AS) Existen una serie de cualidades que se pueden inculcar a los niños/as en el hogar. ¿Cuáles considera usted especialmente importantes, si considera alguna? Por favor seleccione un máximo de tres",
+      "item": "Buenos modales",
+      "note": "respuesta múltiple (variable dicotómica: menciona / no menciona)"
+    },
+    "P17_4": {
+      "code": "P17",
+      "question": "(TODOS/AS) Existen una serie de cualidades que se pueden inculcar a los niños/as en el hogar. ¿Cuáles considera usted especialmente importantes, si considera alguna? Por favor seleccione un máximo de tres",
+      "item": "Responsabilidad",
+      "note": "respuesta múltiple (variable dicotómica: menciona / no menciona)"
+    },
+    "P17_5": {
+      "code": "P17",
+      "question": "(TODOS/AS) Existen una serie de cualidades que se pueden inculcar a los niños/as en el hogar. ¿Cuáles considera usted especialmente importantes, si considera alguna? Por favor seleccione un máximo de tres",
+      "item": "Imaginación",
+      "note": "respuesta múltiple (variable dicotómica: menciona / no menciona)"
+    },
+    "P17_6": {
+      "code": "P17",
+      "question": "(TODOS/AS) Existen una serie de cualidades que se pueden inculcar a los niños/as en el hogar. ¿Cuáles considera usted especialmente importantes, si considera alguna? Por favor seleccione un máximo de tres",
+      "item": "Tolerancia y respeto hacia los demás",
+      "note": "respuesta múltiple (variable dicotómica: menciona / no menciona)"
+    },
+    "P17_7": {
+      "code": "P17",
+      "question": "(TODOS/AS) Existen una serie de cualidades que se pueden inculcar a los niños/as en el hogar. ¿Cuáles considera usted especialmente importantes, si considera alguna? Por favor seleccione un máximo de tres",
+      "item": "Ahorro",
+      "note": "respuesta múltiple (variable dicotómica: menciona / no menciona)"
+    },
+    "P17_8": {
+      "code": "P17",
+      "question": "(TODOS/AS) Existen una serie de cualidades que se pueden inculcar a los niños/as en el hogar. ¿Cuáles considera usted especialmente importantes, si considera alguna? Por favor seleccione un máximo de tres",
+      "item": "Determinación y perseverancia",
+      "note": "respuesta múltiple (variable dicotómica: menciona / no menciona)"
+    },
+    "P17_9": {
+      "code": "P17",
+      "question": "(TODOS/AS) Existen una serie de cualidades que se pueden inculcar a los niños/as en el hogar. ¿Cuáles considera usted especialmente importantes, si considera alguna? Por favor seleccione un máximo de tres",
+      "item": "Fe religiosa",
+      "note": "respuesta múltiple (variable dicotómica: menciona / no menciona)"
+    },
+    "P17_10": {
+      "code": "P17",
+      "question": "(TODOS/AS) Existen una serie de cualidades que se pueden inculcar a los niños/as en el hogar. ¿Cuáles considera usted especialmente importantes, si considera alguna? Por favor seleccione un máximo de tres",
+      "item": "Generosidad y altruismo",
+      "note": "respuesta múltiple (variable dicotómica: menciona / no menciona)"
+    },
+    "P17_11": {
+      "code": "P17",
+      "question": "(TODOS/AS) Existen una serie de cualidades que se pueden inculcar a los niños/as en el hogar. ¿Cuáles considera usted especialmente importantes, si considera alguna? Por favor seleccione un máximo de tres",
+      "item": "Obediencia",
+      "note": "respuesta múltiple (variable dicotómica: menciona / no menciona)"
+    },
+    "P17_98": {
+      "code": "P17",
+      "question": "(TODOS/AS) Existen una serie de cualidades que se pueden inculcar a los niños/as en el hogar. ¿Cuáles considera usted especialmente importantes, si considera alguna? Por favor seleccione un máximo de tres",
+      "note": "respuesta múltiple: 'No sabe' (opción del fichero, no impresa en el cuestionario)"
+    },
+    "P17_99": {
+      "code": "P17",
+      "question": "(TODOS/AS) Existen una serie de cualidades que se pueden inculcar a los niños/as en el hogar. ¿Cuáles considera usted especialmente importantes, si considera alguna? Por favor seleccione un máximo de tres",
+      "note": "respuesta múltiple: 'No contesta' (opción del fichero, no impresa en el cuestionario)"
+    },
+    "P18": {
+      "code": "P18",
+      "question": "(TODOS) ¿Tiene usted o ha tenido hijos/as propios/as, ya sea biológicos/as, adoptados/as o acogidos/as?",
+      "answers": [
+        "1. Sí (PASAR A P19)",
+        "2. No (PASAR A P18A)",
+        "99. No contesta"
+      ]
+    },
+    "P18A": {
+      "code": "P18a",
+      "question": "(FILTRO: SOLO A LOS QUE NO TIENEN HIJOS) ¿Cuál es el principal motivo por el que no tiene o no ha tenido hijos? (ROTAR)",
+      "answers": [
+        "1. Por ser demasiado joven",
+        "2. Por motivos de salud (no vinieron, no podían)",
+        "3. Por motivos económicos",
+        "4. Por decidir no tener hijos (no quiere)",
+        "5. Por no tener pareja/ cónyuge",
+        "6. Porque no tiene instinto maternal/paternal",
+        "7. Por no querer responsabilidades (que le cambie la vida)",
+        "8. Por no poder conciliar trabajo y familia",
+        "9. Por retrasarlo demasiado (ser mayor)",
+        "10. Otro motivo",
+        "98. No lo sabe",
+        "99. No contesta"
+      ]
+    },
+    "P19": {
+      "code": "P19",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P18=1) ¿Cuántos hijos/as ha tenido usted?",
+      "answers": [
+        "99. No contesta"
+      ],
+      "note": "número de hijos/as"
+    },
+    "P19A": {
+      "code": "P19a",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P18=1) ¿Cuál es el principal factor que impulsó su decisión de tener hijos/as? (UNA SOLA RESPUESTA)",
+      "answers": [
+        "1. Objetivo personal (es importante para usted)",
+        "2. Haber alcanzado la estabilidad de pareja",
+        "3. Fortalecer la relación con su cónyuge o pareja",
+        "4. Aumentar la familia (darle nietos/as a sus padres)",
+        "5. No estar solo/a en la vejez",
+        "6. Contagio social de amigos/as que son padres o madres",
+        "7. Ninguno, no lo planificó",
+        "8. Otros factores",
+        "98. No lo sabe",
+        "99. No contesta"
+      ]
+    },
+    "P19B": {
+      "code": "P19b",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P18=1) ¿Podría decirme cuál era su situación laboral al nacimiento de su primer hijo?",
+      "answers": [
+        "1. Trabajo a tiempo completo",
+        "2. Trabajo a tiempo parcial",
+        "3. No tenía trabajo remunerado",
+        "4. Estaba en paro",
+        "5. Otra situación",
+        "99. No contesta"
+      ]
+    },
+    "P19C_1": {
+      "code": "P19c",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P18=1 Y TENIAN TRABAJO REMUNERADO, P19B= 1 Y 2) ¿Utilizó usted alguno de los siguientes permisos por el nacimiento de su primer hijo/a?",
+      "item": "(SOLO A MUJERES) Permiso de maternidad",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "99. No contesta"
+      ],
+      "note": "el fichero une en una sola variable el permiso de maternidad (mujeres) y el de paternidad (hombres: '(SOLO A HOMBRES) Permiso de paternidad')"
+    },
+    "P19C_2": {
+      "code": "P19c",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P18=1 Y TENIAN TRABAJO REMUNERADO, P19B= 1 Y 2) ¿Utilizó usted alguno de los siguientes permisos por el nacimiento de su primer hijo/a?",
+      "item": "(A TODOS) Reducción de jornada",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "99. No contesta"
+      ]
+    },
+    "P19C_3": {
+      "code": "P19c",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P18=1 Y TENIAN TRABAJO REMUNERADO, P19B= 1 Y 2) ¿Utilizó usted alguno de los siguientes permisos por el nacimiento de su primer hijo/a?",
+      "item": "(A TODOS) Excedencia",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "99. No contesta"
+      ]
+    },
+    "P19D_1": {
+      "code": "P19d",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P18=1 Y TENIAN TRABAJO REMUNERADO, P19B= 1 Y 2 Y COGIERON EL PERMISO DE EXCEDENCIA O REDUCCIÓN DE JORNADA) ¿Durante cuantos meses o años utilizó la reducción de jornada o excedencia tras el nacimiento de su primer hijo/a?",
+      "item": "Reducción de jornada",
+      "answers": [
+        "98. No recuerda",
+        "99. No contesta"
+      ],
+      "note": "variable de control del fichero (menciona años, meses o años y meses); la duración está en P19D_1A (años) y P19D_1M (meses)"
+    },
+    "P19D_1A": {
+      "code": "P19d",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P18=1 Y TENIAN TRABAJO REMUNERADO, P19B= 1 Y 2 Y COGIERON EL PERMISO DE EXCEDENCIA O REDUCCIÓN DE JORNADA) ¿Durante cuantos meses o años utilizó la reducción de jornada o excedencia tras el nacimiento de su primer hijo/a?",
+      "item": "Reducción de jornada",
+      "note": "número de años"
+    },
+    "P19D_1M": {
+      "code": "P19d",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P18=1 Y TENIAN TRABAJO REMUNERADO, P19B= 1 Y 2 Y COGIERON EL PERMISO DE EXCEDENCIA O REDUCCIÓN DE JORNADA) ¿Durante cuantos meses o años utilizó la reducción de jornada o excedencia tras el nacimiento de su primer hijo/a?",
+      "item": "Reducción de jornada",
+      "note": "número de meses"
+    },
+    "P19D_2": {
+      "code": "P19d",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P18=1 Y TENIAN TRABAJO REMUNERADO, P19B= 1 Y 2 Y COGIERON EL PERMISO DE EXCEDENCIA O REDUCCIÓN DE JORNADA) ¿Durante cuantos meses o años utilizó la reducción de jornada o excedencia tras el nacimiento de su primer hijo/a?",
+      "item": "Excedencia",
+      "answers": [
+        "98. No recuerda",
+        "99. No contesta"
+      ],
+      "note": "variable de control del fichero (menciona años, meses o años y meses); la duración está en P19D_2A (años) y P19D_2M (meses)"
+    },
+    "P19D_2A": {
+      "code": "P19d",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P18=1 Y TENIAN TRABAJO REMUNERADO, P19B= 1 Y 2 Y COGIERON EL PERMISO DE EXCEDENCIA O REDUCCIÓN DE JORNADA) ¿Durante cuantos meses o años utilizó la reducción de jornada o excedencia tras el nacimiento de su primer hijo/a?",
+      "item": "Excedencia",
+      "note": "número de años"
+    },
+    "P19D_2M": {
+      "code": "P19d",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P18=1 Y TENIAN TRABAJO REMUNERADO, P19B= 1 Y 2 Y COGIERON EL PERMISO DE EXCEDENCIA O REDUCCIÓN DE JORNADA) ¿Durante cuantos meses o años utilizó la reducción de jornada o excedencia tras el nacimiento de su primer hijo/a?",
+      "item": "Excedencia",
+      "note": "número de meses"
+    },
+    "P19E_1": {
+      "code": "P19e",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P18=1) Durante los tres primeros años de vida de su primer/a hijo/a, ¿quién se ocupa/ba fundamentalmente de su cuidado y atención? Nos referimos a la persona o institución que más tiempo le dedica/ba. Señale en primer lugar y en segundo lugar.",
+      "answers": [
+        "1. El padre del/a niño/a",
+        "2. La madre del/a niño/a",
+        "3. La abuela del/a niño/a",
+        "4. El abuelo del/a niño/a",
+        "5. Otros/as familiares del/a niño/a",
+        "6. Lo/la cuida/ba una persona a la que pagan/ban por ello",
+        "7. Va/fue a una guardería",
+        "8. Otra respuesta",
+        "98. No sabe/No recuerda",
+        "99. No contesta"
+      ],
+      "note": "primera mención (en primer lugar)"
+    },
+    "P19E_2": {
+      "code": "P19e",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P18=1) Durante los tres primeros años de vida de su primer/a hijo/a, ¿quién se ocupa/ba fundamentalmente de su cuidado y atención? Nos referimos a la persona o institución que más tiempo le dedica/ba. Señale en primer lugar y en segundo lugar.",
+      "answers": [
+        "1. El padre del/a niño/a",
+        "2. La madre del/a niño/a",
+        "3. La abuela del/a niño/a",
+        "4. El abuelo del/a niño/a",
+        "5. Otros/as familiares del/a niño/a",
+        "6. Lo/la cuida/ba una persona a la que pagan/ban por ello",
+        "7. Va/fue a una guardería",
+        "8. Otra respuesta",
+        "98. No sabe/No recuerda",
+        "99. No contesta"
+      ],
+      "note": "segunda mención (en segundo lugar)"
+    },
+    "P20": {
+      "code": "P20",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P18=1) ¿Alguno de sus hijos/as vive con usted, aunque sea solo días sueltos, fines de semana o por temporadas?",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "99. No contesta"
+      ]
+    },
+    "P20A": {
+      "code": "P20a",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P18=1 Y CONVIVEN CON ELLOS, P20=1) ¿Cuántos/as hijos/as?",
+      "answers": [
+        "99. No contesta"
+      ],
+      "note": "número de hijos/as que viven con la persona entrevistada"
+    },
+    "P20B": {
+      "code": "P20b",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P18=1 Y CONVIVEN CON ELLOS, P20=1) ¿Y los hijos/as con los que viven son?",
+      "answers": [
+        "1. De ambos miembros de la pareja",
+        "2. Comunes a la pareja y no comunes",
+        "3. No comunes (Son hijos/as del entrevistado/a o de la pareja)",
+        "99. No contesta"
+      ]
+    },
+    "P20C_1": {
+      "code": "P20c",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P18=1 Y CONVIVEN CON ELLOS, P20=1) ¿Qué edad tienen los hijos/as que viven con usted en su hogar?, ¿el primero?, ¿el segundo? y ¿el tercero?",
+      "item": "El primer hijo",
+      "answers": [
+        "98. No recuerda",
+        "99. No contesta"
+      ],
+      "note": "edad en años"
+    },
+    "P20C_2": {
+      "code": "P20c",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P18=1 Y CONVIVEN CON ELLOS, P20=1) ¿Qué edad tienen los hijos/as que viven con usted en su hogar?, ¿el primero?, ¿el segundo? y ¿el tercero?",
+      "item": "El segundo hijo",
+      "answers": [
+        "98. No recuerda",
+        "99. No contesta"
+      ],
+      "note": "edad en años"
+    },
+    "P20C_3": {
+      "code": "P20c",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P18=1 Y CONVIVEN CON ELLOS, P20=1) ¿Qué edad tienen los hijos/as que viven con usted en su hogar?, ¿el primero?, ¿el segundo? y ¿el tercero?",
+      "item": "El tercer hijo",
+      "answers": [
+        "98. No recuerda",
+        "99. No contesta"
+      ],
+      "note": "edad en años"
+    },
+    "P20D_1": {
+      "code": "P20d",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P18=1 Y CONVIVEN CON ELLOS, P20=1 Y TIENEN ALGUN HIJO ENTRE 12 Y 25 AÑOS) Voy a leerle una serie de cosas que pueden producir problemas en las familias y quisiera que me dijera, si en su caso particular, resultan un problema grave, leve o no es un problema en la relación con sus hijos/as.",
+      "item": "El dinero que les da para sus gastos",
+      "answers": [
+        "1. Un problema grave",
+        "2. Un problema leve",
+        "3. No es un problema",
+        "99. No contesta"
+      ]
+    },
+    "P20D_2": {
+      "code": "P20d",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P18=1 Y CONVIVEN CON ELLOS, P20=1 Y TIENEN ALGUN HIJO ENTRE 12 Y 25 AÑOS) Voy a leerle una serie de cosas que pueden producir problemas en las familias y quisiera que me dijera, si en su caso particular, resultan un problema grave, leve o no es un problema en la relación con sus hijos/as.",
+      "item": "Las horas de regreso a su casa",
+      "answers": [
+        "1. Un problema grave",
+        "2. Un problema leve",
+        "3. No es un problema",
+        "99. No contesta"
+      ]
+    },
+    "P20D_3": {
+      "code": "P20d",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P18=1 Y CONVIVEN CON ELLOS, P20=1 Y TIENEN ALGUN HIJO ENTRE 12 Y 25 AÑOS) Voy a leerle una serie de cosas que pueden producir problemas en las familias y quisiera que me dijera, si en su caso particular, resultan un problema grave, leve o no es un problema en la relación con sus hijos/as.",
+      "item": "Las amistades que tienen",
+      "answers": [
+        "1. Un problema grave",
+        "2. Un problema leve",
+        "3. No es un problema",
+        "99. No contesta"
+      ]
+    },
+    "P20D_4": {
+      "code": "P20d",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P18=1 Y CONVIVEN CON ELLOS, P20=1 Y TIENEN ALGUN HIJO ENTRE 12 Y 25 AÑOS) Voy a leerle una serie de cosas que pueden producir problemas en las familias y quisiera que me dijera, si en su caso particular, resultan un problema grave, leve o no es un problema en la relación con sus hijos/as.",
+      "item": "La falta de comunicación con los padres",
+      "answers": [
+        "1. Un problema grave",
+        "2. Un problema leve",
+        "3. No es un problema",
+        "99. No contesta"
+      ]
+    },
+    "P20D_5": {
+      "code": "P20d",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P18=1 Y CONVIVEN CON ELLOS, P20=1 Y TIENEN ALGUN HIJO ENTRE 12 Y 25 AÑOS) Voy a leerle una serie de cosas que pueden producir problemas en las familias y quisiera que me dijera, si en su caso particular, resultan un problema grave, leve o no es un problema en la relación con sus hijos/as.",
+      "item": "La diferencia de opinión política",
+      "answers": [
+        "1. Un problema grave",
+        "2. Un problema leve",
+        "3. No es un problema",
+        "99. No contesta"
+      ]
+    },
+    "P20D_6": {
+      "code": "P20d",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P18=1 Y CONVIVEN CON ELLOS, P20=1 Y TIENEN ALGUN HIJO ENTRE 12 Y 25 AÑOS) Voy a leerle una serie de cosas que pueden producir problemas en las familias y quisiera que me dijera, si en su caso particular, resultan un problema grave, leve o no es un problema en la relación con sus hijos/as.",
+      "item": "El rendimiento de los hijos/as en sus estudios/trabajo",
+      "answers": [
+        "1. Un problema grave",
+        "2. Un problema leve",
+        "3. No es un problema",
+        "99. No contesta"
+      ]
+    },
+    "P20D_7": {
+      "code": "P20d",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P18=1 Y CONVIVEN CON ELLOS, P20=1 Y TIENEN ALGUN HIJO ENTRE 12 Y 25 AÑOS) Voy a leerle una serie de cosas que pueden producir problemas en las familias y quisiera que me dijera, si en su caso particular, resultan un problema grave, leve o no es un problema en la relación con sus hijos/as.",
+      "item": "Su aspecto físico (pelo, ropa, etc.)",
+      "answers": [
+        "1. Un problema grave",
+        "2. Un problema leve",
+        "3. No es un problema",
+        "99. No contesta"
+      ]
+    },
+    "P20D_8": {
+      "code": "P20d",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P18=1 Y CONVIVEN CON ELLOS, P20=1 Y TIENEN ALGUN HIJO ENTRE 12 Y 25 AÑOS) Voy a leerle una serie de cosas que pueden producir problemas en las familias y quisiera que me dijera, si en su caso particular, resultan un problema grave, leve o no es un problema en la relación con sus hijos/as.",
+      "item": "La falta de colaboración en las tareas domésticas",
+      "answers": [
+        "1. Un problema grave",
+        "2. Un problema leve",
+        "3. No es un problema",
+        "99. No contesta"
+      ]
+    },
+    "P20D_9": {
+      "code": "P20d",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P18=1 Y CONVIVEN CON ELLOS, P20=1 Y TIENEN ALGUN HIJO ENTRE 12 Y 25 AÑOS) Voy a leerle una serie de cosas que pueden producir problemas en las familias y quisiera que me dijera, si en su caso particular, resultan un problema grave, leve o no es un problema en la relación con sus hijos/as.",
+      "item": "Las diferencias de opinión en temas religiosos",
+      "answers": [
+        "1. Un problema grave",
+        "2. Un problema leve",
+        "3. No es un problema",
+        "99. No contesta"
+      ]
+    },
+    "P20D_10": {
+      "code": "P20d",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P18=1 Y CONVIVEN CON ELLOS, P20=1 Y TIENEN ALGUN HIJO ENTRE 12 Y 25 AÑOS) Voy a leerle una serie de cosas que pueden producir problemas en las familias y quisiera que me dijera, si en su caso particular, resultan un problema grave, leve o no es un problema en la relación con sus hijos/as.",
+      "item": "Los piercings y los tatuajes",
+      "answers": [
+        "1. Un problema grave",
+        "2. Un problema leve",
+        "3. No es un problema",
+        "99. No contesta"
+      ]
+    },
+    "P20D_11": {
+      "code": "P20d",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P18=1 Y CONVIVEN CON ELLOS, P20=1 Y TIENEN ALGUN HIJO ENTRE 12 Y 25 AÑOS) Voy a leerle una serie de cosas que pueden producir problemas en las familias y quisiera que me dijera, si en su caso particular, resultan un problema grave, leve o no es un problema en la relación con sus hijos/as.",
+      "item": "El tiempo que dedican a los videojuegos",
+      "answers": [
+        "1. Un problema grave",
+        "2. Un problema leve",
+        "3. No es un problema",
+        "99. No contesta"
+      ]
+    },
+    "P20D_12": {
+      "code": "P20d",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P18=1 Y CONVIVEN CON ELLOS, P20=1 Y TIENEN ALGUN HIJO ENTRE 12 Y 25 AÑOS) Voy a leerle una serie de cosas que pueden producir problemas en las familias y quisiera que me dijera, si en su caso particular, resultan un problema grave, leve o no es un problema en la relación con sus hijos/as.",
+      "item": "El tiempo que dedican al móvil, tablet u ordenador",
+      "answers": [
+        "1. Un problema grave",
+        "2. Un problema leve",
+        "3. No es un problema",
+        "99. No contesta"
+      ]
+    },
+    "P20E": {
+      "code": "P20e",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P18=1 Y CONVIVEN CON ELLOS, P20=1 Y TIENEN ALGUN HIJO ENTRE 3 Y 25 AÑOS) Cuando un/a hijo/a le desobedece o incumple un acuerdo con usted, ¿cuál suele ser su respuesta? (SEÑALAR SOLO UNA OPCIÓN)",
+      "answers": [
+        "1. Le castiga",
+        "2. Le habla para que reflexione",
+        "3. Hace la vista gorda",
+        "4. Le amenaza con contárselo al otro progenitor",
+        "5. No le da importancia",
+        "6. Lo cuenta a terceras personas en presencia de su hijo/a",
+        "7. Otra",
+        "98. No lo sabe",
+        "99. No contesta"
+      ]
+    },
+    "P20F_1": {
+      "code": "P20f",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P18=1 Y CONVIVEN CON ELLOS, P20=1 Y TIENEN ALGUN HIJO ENTRE 3 Y 25 AÑOS) ¿Con qué frecuencia suele hacer cada una de las siguientes actividades con sus hijos/as, aunque sea solo con uno/a de ellos/as?",
+      "item": "Comer o cenar juntos",
+      "answers": [
+        "1. Todos o casi todos los días",
+        "2. Una o dos veces por semana",
+        "3. De vez en cuando",
+        "4. Casi nunca o nunca",
+        "9. No contesta"
+      ]
+    },
+    "P20F_2": {
+      "code": "P20f",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P18=1 Y CONVIVEN CON ELLOS, P20=1 Y TIENEN ALGUN HIJO ENTRE 3 Y 25 AÑOS) ¿Con qué frecuencia suele hacer cada una de las siguientes actividades con sus hijos/as, aunque sea solo con uno/a de ellos/as?",
+      "item": "Ayudarles con sus estudios o tareas escolares",
+      "answers": [
+        "1. Todos o casi todos los días",
+        "2. Una o dos veces por semana",
+        "3. De vez en cuando",
+        "4. Casi nunca o nunca",
+        "9. No contesta"
+      ]
+    },
+    "P20F_3": {
+      "code": "P20f",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P18=1 Y CONVIVEN CON ELLOS, P20=1 Y TIENEN ALGUN HIJO ENTRE 3 Y 25 AÑOS) ¿Con qué frecuencia suele hacer cada una de las siguientes actividades con sus hijos/as, aunque sea solo con uno/a de ellos/as?",
+      "item": "Ir al cine, teatro o a algún espectáculo o exposición",
+      "answers": [
+        "1. Todos o casi todos los días",
+        "2. Una o dos veces por semana",
+        "3. De vez en cuando",
+        "4. Casi nunca o nunca",
+        "9. No contesta"
+      ]
+    },
+    "P20F_4": {
+      "code": "P20f",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P18=1 Y CONVIVEN CON ELLOS, P20=1 Y TIENEN ALGUN HIJO ENTRE 3 Y 25 AÑOS) ¿Con qué frecuencia suele hacer cada una de las siguientes actividades con sus hijos/as, aunque sea solo con uno/a de ellos/as?",
+      "item": "Ver la televisión con ellos/as",
+      "answers": [
+        "1. Todos o casi todos los días",
+        "2. Una o dos veces por semana",
+        "3. De vez en cuando",
+        "4. Casi nunca o nunca",
+        "9. No contesta"
+      ]
+    },
+    "P20F_5": {
+      "code": "P20f",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P18=1 Y CONVIVEN CON ELLOS, P20=1 Y TIENEN ALGUN HIJO ENTRE 3 Y 25 AÑOS) ¿Con qué frecuencia suele hacer cada una de las siguientes actividades con sus hijos/as, aunque sea solo con uno/a de ellos/as?",
+      "item": "Jugar o hacer deporte con ellos/as",
+      "answers": [
+        "1. Todos o casi todos los días",
+        "2. Una o dos veces por semana",
+        "3. De vez en cuando",
+        "4. Casi nunca o nunca",
+        "9. No contesta"
+      ]
+    },
+    "P20F_6": {
+      "code": "P20f",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P18=1 Y CONVIVEN CON ELLOS, P20=1 Y TIENEN ALGUN HIJO ENTRE 3 Y 25 AÑOS) ¿Con qué frecuencia suele hacer cada una de las siguientes actividades con sus hijos/as, aunque sea solo con uno/a de ellos/as?",
+      "item": "Compartir algunas tareas domésticas",
+      "answers": [
+        "1. Todos o casi todos los días",
+        "2. Una o dos veces por semana",
+        "3. De vez en cuando",
+        "4. Casi nunca o nunca",
+        "9. No contesta"
+      ]
+    },
+    "P20F_7": {
+      "code": "P20f",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P18=1 Y CONVIVEN CON ELLOS, P20=1 Y TIENEN ALGUN HIJO ENTRE 3 Y 25 AÑOS) ¿Con qué frecuencia suele hacer cada una de las siguientes actividades con sus hijos/as, aunque sea solo con uno/a de ellos/as?",
+      "item": "Hablar con ellos/as y cambiar impresiones",
+      "answers": [
+        "1. Todos o casi todos los días",
+        "2. Una o dos veces por semana",
+        "3. De vez en cuando",
+        "4. Casi nunca o nunca",
+        "9. No contesta"
+      ]
+    },
+    "P20F_8": {
+      "code": "P20f",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P18=1 Y CONVIVEN CON ELLOS, P20=1 Y TIENEN ALGUN HIJO ENTRE 3 Y 25 AÑOS) ¿Con qué frecuencia suele hacer cada una de las siguientes actividades con sus hijos/as, aunque sea solo con uno/a de ellos/as?",
+      "item": "Salir a pasear o al parque",
+      "answers": [
+        "1. Todos o casi todos los días",
+        "2. Una o dos veces por semana",
+        "3. De vez en cuando",
+        "4. Casi nunca o nunca",
+        "9. No contesta"
+      ]
+    },
+    "P21": {
+      "code": "P21",
+      "question": "(TODOS/AS) ¿Podría decirme, en caso de ruptura de la pareja, cuál de estas situaciones considera usted más beneficiosa para los/as hijos/as? (SEÑALAR UNA OPCIÓN)",
+      "answers": [
+        "1. Que la madre tenga la custodia de los/as hijos/as y con el otro progenitor pasen parte de su tiempo libre",
+        "2. Que el padre tenga la custodia de los/as hijos/as y con el otro progenitor pasen parte de su tiempo libre",
+        "3. Que los dos progenitores compartan la custodia y pasen un tiempo parecido con los/as hijos/as",
+        "4. Que los/as hijos/as viven en el domicilio familiar y los progenitores hagan estancias alternas en dicho domicilio",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P22": {
+      "code": "P22",
+      "question": "(TODOS/AS) A continuación nos gustaría saber si tiene o ha tenido relación con sus abuelos/as (AUNQUE SEA SOLO CON UNO/A DE ELLOS/AS) (SEÑALAR UNA OPCIÓN)",
+      "answers": [
+        "1. Si tiene relación",
+        "2. Si ha tenido, aunque ya no la tiene (por cualquier motivo o porque no estén ya)",
+        "3. No ha tenido nunca relación, aunque exista ese familiar",
+        "4. No ha tenido nunca relación porque no ha existido/ no ha conocido a ese familiar",
+        "8. No responde",
+        "9. No contesta"
+      ]
+    },
+    "P22A_1": {
+      "code": "P22a",
+      "question": "(SOLO A QUIENES TIENEN O HAN TENIDO RELACIÓN CON SUS ABUELOS/AS, P22= 1 Y 2) ¿Qué tipo de actividades comparte o ha compartido con sus abuelos/as (AUNQUE SEA SOLO CON UNO/A DE ELLOS/AS)?",
+      "item": "Pasa o ha pasado temporadas con ellos/as",
+      "answers": [
+        "1. Si",
+        "2. No",
+        "97. No procede",
+        "98. No responde",
+        "99. No contesta"
+      ]
+    },
+    "P22A_2": {
+      "code": "P22a",
+      "question": "(SOLO A QUIENES TIENEN O HAN TENIDO RELACIÓN CON SUS ABUELOS/AS, P22= 1 Y 2) ¿Qué tipo de actividades comparte o ha compartido con sus abuelos/as (AUNQUE SEA SOLO CON UNO/A DE ELLOS/AS)?",
+      "item": "La cuentan o han contado historias sobre la familia",
+      "answers": [
+        "1. Si",
+        "2. No",
+        "97. No procede",
+        "98. No responde",
+        "99. No contesta"
+      ]
+    },
+    "P22A_3": {
+      "code": "P22a",
+      "question": "(SOLO A QUIENES TIENEN O HAN TENIDO RELACIÓN CON SUS ABUELOS/AS, P22= 1 Y 2) ¿Qué tipo de actividades comparte o ha compartido con sus abuelos/as (AUNQUE SEA SOLO CON UNO/A DE ELLOS/AS)?",
+      "item": "Juega o han jugado con ellos/as",
+      "answers": [
+        "1. Si",
+        "2. No",
+        "97. No procede",
+        "98. No responde",
+        "99. No contesta"
+      ]
+    },
+    "P22A_4": {
+      "code": "P22a",
+      "question": "(SOLO A QUIENES TIENEN O HAN TENIDO RELACIÓN CON SUS ABUELOS/AS, P22= 1 Y 2) ¿Qué tipo de actividades comparte o ha compartido con sus abuelos/as (AUNQUE SEA SOLO CON UNO/A DE ELLOS/AS)?",
+      "item": "Le ayudan o han ayudado con los estudios",
+      "answers": [
+        "1. Si",
+        "2. No",
+        "97. No procede",
+        "98. No responde",
+        "99. No contesta"
+      ]
+    },
+    "P22A_5": {
+      "code": "P22a",
+      "question": "(SOLO A QUIENES TIENEN O HAN TENIDO RELACIÓN CON SUS ABUELOS/AS, P22= 1 Y 2) ¿Qué tipo de actividades comparte o ha compartido con sus abuelos/as (AUNQUE SEA SOLO CON UNO/A DE ELLOS/AS)?",
+      "item": "Le ayudan o han ayudado con las tareas domésticas",
+      "answers": [
+        "1. Si",
+        "2. No",
+        "97. No procede",
+        "98. No responde",
+        "99. No contesta"
+      ]
+    },
+    "P22A_6": {
+      "code": "P22a",
+      "question": "(SOLO A QUIENES TIENEN O HAN TENIDO RELACIÓN CON SUS ABUELOS/AS, P22= 1 Y 2) ¿Qué tipo de actividades comparte o ha compartido con sus abuelos/as (AUNQUE SEA SOLO CON UNO/A DE ELLOS/AS)?",
+      "item": "Le ayudan o han ayudado con el cuidado de los/as hijos/as",
+      "answers": [
+        "1. Si",
+        "2. No",
+        "97. No procede",
+        "98. No responde",
+        "99. No contesta"
+      ]
+    },
+    "P22A_7": {
+      "code": "P22a",
+      "question": "(SOLO A QUIENES TIENEN O HAN TENIDO RELACIÓN CON SUS ABUELOS/AS, P22= 1 Y 2) ¿Qué tipo de actividades comparte o ha compartido con sus abuelos/as (AUNQUE SEA SOLO CON UNO/A DE ELLOS/AS)?",
+      "item": "Le ayudan o han ayudado económicamente",
+      "answers": [
+        "1. Si",
+        "2. No",
+        "97. No procede",
+        "98. No responde",
+        "99. No contesta"
+      ]
+    },
+    "P22A_8": {
+      "code": "P22a",
+      "question": "(SOLO A QUIENES TIENEN O HAN TENIDO RELACIÓN CON SUS ABUELOS/AS, P22= 1 Y 2) ¿Qué tipo de actividades comparte o ha compartido con sus abuelos/as (AUNQUE SEA SOLO CON UNO/A DE ELLOS/AS)?",
+      "item": "Forma o ha formado parte con ellos/as de un grupo de mensajería (WhatsApp o similar)",
+      "answers": [
+        "1. Si",
+        "2. No",
+        "97. No procede",
+        "98. No responde",
+        "99. No contesta"
+      ]
+    },
+    "P23": {
+      "code": "P23",
+      "question": "(TODOS/AS) En relación a las herencias familiares, por favor posiciónese en una escala del 0 al 10 donde el 0 significa que «son un elemento que nos desiguala desde el nacimiento y que hay que eliminar» y 10 que «son un elemento transmisor del esfuerzo de padres a hijos que debe respetarse».",
+      "answers": [
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "escala de 0 a 10; el cuestionario imprime los dos extremos como opciones 1 y 2, y el fichero solo etiqueta los valores 1 a 10"
+    },
+    "P24": {
+      "code": "P24",
+      "question": "(TODOS/AS) ¿Ha recibido usted a lo largo de su vida alguna herencia familiar? (YA SEA EN BIENES ECONÓMICOS, PROPIEDADES, ENSERES DE VALOR, ETC.)",
+      "answers": [
+        "1. Sí (PASAR A P24A)",
+        "2. No",
+        "98. No lo sabe",
+        "99. No contesta"
+      ]
+    },
+    "P24A": {
+      "code": "P24a",
+      "question": "(SOLO A QUIENES HAN RECIBIDO UNA HERENCIA FAMILIAR, P24=1) En general, ¿qué consecuencias tuvo el hecho de recibir esta herencia sobre sus familiares implicados en la misma? (SEÑALAR UNA OPCIÓN)",
+      "answers": [
+        "1. Ninguna, su relación con sus familiares siguió igual",
+        "2. Mejoró su relación con sus familiares",
+        "3. Se enfrió/distanció la relación con alguno o todos sus familiares",
+        "4. Se rompió la relación con alguno o todos sus familiares",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P25": {
+      "code": "P25",
+      "question": "(TODOS/AS) ¿Cuántas personas viven en su hogar, incluido usted y el servicio doméstico, si duerme en casa?",
+      "answers": [
+        "1. Vive solo",
+        "2. Número de personas:",
+        "99. No contesta"
+      ],
+      "note": "el fichero recoge el número de personas"
+    },
+    "P25A_1": {
+      "code": "P25a",
+      "question": "(FILTRO: SOLO A LAS QUE NO VIVEN SOLAS, P25=2) La persona o personas que conviven con usted habitualmente son… (MARCAR TODAS LAS QUE MENCIONE)",
+      "item": "Su cónyuge",
+      "note": "respuesta múltiple (variable dicotómica: menciona / no menciona)"
+    },
+    "P25A_2": {
+      "code": "P25a",
+      "question": "(FILTRO: SOLO A LAS QUE NO VIVEN SOLAS, P25=2) La persona o personas que conviven con usted habitualmente son… (MARCAR TODAS LAS QUE MENCIONE)",
+      "item": "Su pareja (no casada)",
+      "note": "respuesta múltiple (variable dicotómica: menciona / no menciona)"
+    },
+    "P25A_3": {
+      "code": "P25a",
+      "question": "(FILTRO: SOLO A LAS QUE NO VIVEN SOLAS, P25=2) La persona o personas que conviven con usted habitualmente son… (MARCAR TODAS LAS QUE MENCIONE)",
+      "item": "Su padre",
+      "note": "respuesta múltiple (variable dicotómica: menciona / no menciona)"
+    },
+    "P25A_4": {
+      "code": "P25a",
+      "question": "(FILTRO: SOLO A LAS QUE NO VIVEN SOLAS, P25=2) La persona o personas que conviven con usted habitualmente son… (MARCAR TODAS LAS QUE MENCIONE)",
+      "item": "Su madre",
+      "note": "respuesta múltiple (variable dicotómica: menciona / no menciona)"
+    },
+    "P25A_5": {
+      "code": "P25a",
+      "question": "(FILTRO: SOLO A LAS QUE NO VIVEN SOLAS, P25=2) La persona o personas que conviven con usted habitualmente son… (MARCAR TODAS LAS QUE MENCIONE)",
+      "item": "Sus hijo/a/s",
+      "note": "respuesta múltiple (variable dicotómica: menciona / no menciona)"
+    },
+    "P25A_6": {
+      "code": "P25a",
+      "question": "(FILTRO: SOLO A LAS QUE NO VIVEN SOLAS, P25=2) La persona o personas que conviven con usted habitualmente son… (MARCAR TODAS LAS QUE MENCIONE)",
+      "item": "Sus Hermano/a/s",
+      "note": "respuesta múltiple (variable dicotómica: menciona / no menciona)"
+    },
+    "P25A_7": {
+      "code": "P25a",
+      "question": "(FILTRO: SOLO A LAS QUE NO VIVEN SOLAS, P25=2) La persona o personas que conviven con usted habitualmente son… (MARCAR TODAS LAS QUE MENCIONE)",
+      "item": "Otra persona/s con parentesco (suegros/as, abuelos/as, nietos/as, cuñados/as, sobrinos/as, etc.)",
+      "note": "respuesta múltiple (variable dicotómica: menciona / no menciona)"
+    },
+    "P25A_8": {
+      "code": "P25a",
+      "question": "(FILTRO: SOLO A LAS QUE NO VIVEN SOLAS, P25=2) La persona o personas que conviven con usted habitualmente son… (MARCAR TODAS LAS QUE MENCIONE)",
+      "item": "Otra/s persona/s no emparentada/s",
+      "note": "respuesta múltiple (variable dicotómica: menciona / no menciona)"
+    },
+    "P25A_9": {
+      "code": "P25a",
+      "question": "(FILTRO: SOLO A LAS QUE NO VIVEN SOLAS, P25=2) La persona o personas que conviven con usted habitualmente son… (MARCAR TODAS LAS QUE MENCIONE)",
+      "item": "No contesta",
+      "note": "respuesta múltiple (variable dicotómica: menciona / no menciona); opción '99. No contesta'"
+    },
+    "P26_1": {
+      "code": "P26",
+      "question": "(TODOS/AS) ¿Considera usted que el uso de las nuevas tecnologías (internet, teléfono móvil, etc.) entre los miembros de la familia aumenta o disminuye...?",
+      "item": "La comunicación entre padres e hijos",
+      "answers": [
+        "1. Aumenta",
+        "2. Disminuye",
+        "3. (NO LEER) Permanece igual",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P26_2": {
+      "code": "P26",
+      "question": "(TODOS/AS) ¿Considera usted que el uso de las nuevas tecnologías (internet, teléfono móvil, etc.) entre los miembros de la familia aumenta o disminuye...?",
+      "item": "El conflicto familiar",
+      "answers": [
+        "1. Aumenta",
+        "2. Disminuye",
+        "3. (NO LEER) Permanece igual",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P26_3": {
+      "code": "P26",
+      "question": "(TODOS/AS) ¿Considera usted que el uso de las nuevas tecnologías (internet, teléfono móvil, etc.) entre los miembros de la familia aumenta o disminuye...?",
+      "item": "Las relaciones con los abuelos",
+      "answers": [
+        "1. Aumenta",
+        "2. Disminuye",
+        "3. (NO LEER) Permanece igual",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P26_4": {
+      "code": "P26",
+      "question": "(TODOS/AS) ¿Considera usted que el uso de las nuevas tecnologías (internet, teléfono móvil, etc.) entre los miembros de la familia aumenta o disminuye...?",
+      "item": "La protección de la intimidad",
+      "answers": [
+        "1. Aumenta",
+        "2. Disminuye",
+        "3. (NO LEER) Permanece igual",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P26_5": {
+      "code": "P26",
+      "question": "(TODOS/AS) ¿Considera usted que el uso de las nuevas tecnologías (internet, teléfono móvil, etc.) entre los miembros de la familia aumenta o disminuye...?",
+      "item": "La comunicación en la pareja",
+      "answers": [
+        "1. Aumenta",
+        "2. Disminuye",
+        "3. (NO LEER) Permanece igual",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P26_7": {
+      "code": "P26",
+      "question": "(TODOS/AS) ¿Considera usted que el uso de las nuevas tecnologías (internet, teléfono móvil, etc.) entre los miembros de la familia aumenta o disminuye...?",
+      "item": "El hacer cosas juntos",
+      "answers": [
+        "1. Aumenta",
+        "2. Disminuye",
+        "3. (NO LEER) Permanece igual",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero no incluye el sexto ítem del cuestionario ('La influencia de los padres sobre la educación de los hijos')"
+    },
+    "P27_1": {
+      "code": "P27",
+      "question": "(TODOS/AS) Para terminar, ¿qué colectivos o familias considera usted que deberían ser prioritarios de las ayudas familiares públicas? (Señala dos opciones prioritarias)",
+      "item": "Las familias numerosas",
+      "note": "respuesta múltiple (variable dicotómica: menciona / no menciona)"
+    },
+    "P27_2": {
+      "code": "P27",
+      "question": "(TODOS/AS) Para terminar, ¿qué colectivos o familias considera usted que deberían ser prioritarios de las ayudas familiares públicas? (Señala dos opciones prioritarias)",
+      "item": "Las familias monoparentales (un progenitor solo/a con hijos/as)",
+      "note": "respuesta múltiple (variable dicotómica: menciona / no menciona)"
+    },
+    "P27_3": {
+      "code": "P27",
+      "question": "(TODOS/AS) Para terminar, ¿qué colectivos o familias considera usted que deberían ser prioritarios de las ayudas familiares públicas? (Señala dos opciones prioritarias)",
+      "item": "Las parejas jóvenes para su emancipación",
+      "note": "respuesta múltiple (variable dicotómica: menciona / no menciona)"
+    },
+    "P27_4": {
+      "code": "P27",
+      "question": "(TODOS/AS) Para terminar, ¿qué colectivos o familias considera usted que deberían ser prioritarios de las ayudas familiares públicas? (Señala dos opciones prioritarias)",
+      "item": "Las familias con personas que no pueden valerse por si mismas",
+      "note": "respuesta múltiple (variable dicotómica: menciona / no menciona)"
+    },
+    "P27_5": {
+      "code": "P27",
+      "question": "(TODOS/AS) Para terminar, ¿qué colectivos o familias considera usted que deberían ser prioritarios de las ayudas familiares públicas? (Señala dos opciones prioritarias)",
+      "item": "Las familias LGTBI (Lesbianas, gays, transexuales, y bisexuales)",
+      "note": "respuesta múltiple (variable dicotómica: menciona / no menciona)"
+    },
+    "P27_6": {
+      "code": "P27",
+      "question": "(TODOS/AS) Para terminar, ¿qué colectivos o familias considera usted que deberían ser prioritarios de las ayudas familiares públicas? (Señala dos opciones prioritarias)",
+      "item": "Las personas mayores que viven solas",
+      "note": "respuesta múltiple (variable dicotómica: menciona / no menciona)"
+    },
+    "P27_7": {
+      "code": "P27",
+      "question": "(TODOS/AS) Para terminar, ¿qué colectivos o familias considera usted que deberían ser prioritarios de las ayudas familiares públicas? (Señala dos opciones prioritarias)",
+      "item": "Las personas/familias que acaban de romper su relación de pareja",
+      "note": "respuesta múltiple (variable dicotómica: menciona / no menciona)"
+    },
+    "P27_8": {
+      "code": "P27",
+      "question": "(TODOS/AS) Para terminar, ¿qué colectivos o familias considera usted que deberían ser prioritarios de las ayudas familiares públicas? (Señala dos opciones prioritarias)",
+      "item": "Las familias con uno o dos hijos/as menores de doce años",
+      "note": "respuesta múltiple (variable dicotómica: menciona / no menciona)"
+    },
+    "P27_9": {
+      "code": "P27",
+      "question": "(TODOS/AS) Para terminar, ¿qué colectivos o familias considera usted que deberían ser prioritarios de las ayudas familiares públicas? (Señala dos opciones prioritarias)",
+      "item": "Otro colectivo",
+      "note": "respuesta múltiple (variable dicotómica: menciona / no menciona)"
+    },
+    "P27_10": {
+      "code": "P27",
+      "question": "(TODOS/AS) Para terminar, ¿qué colectivos o familias considera usted que deberían ser prioritarios de las ayudas familiares públicas? (Señala dos opciones prioritarias)",
+      "item": "Ninguno",
+      "note": "respuesta múltiple (variable dicotómica: menciona / no menciona)"
+    },
+    "P27_98": {
+      "code": "P27",
+      "question": "(TODOS/AS) Para terminar, ¿qué colectivos o familias considera usted que deberían ser prioritarios de las ayudas familiares públicas? (Señala dos opciones prioritarias)",
+      "item": "No sabe",
+      "note": "respuesta múltiple (variable dicotómica: menciona / no menciona)"
+    },
+    "P27_99": {
+      "code": "P27",
+      "question": "(TODOS/AS) Para terminar, ¿qué colectivos o familias considera usted que deberían ser prioritarios de las ayudas familiares públicas? (Señala dos opciones prioritarias)",
+      "item": "No contesta",
+      "note": "respuesta múltiple (variable dicotómica: menciona / no menciona)"
+    },
+    "P28": {
+      "code": "P28",
+      "question": "En términos generales, ¿en qué medida se considera usted una persona feliz o infeliz? Por favor, use una escala de 0 a 10, en la que 0 significa que se considera «Completamente infeliz» y 10 que se considera «Completamente feliz».",
+      "answers": [
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "escala de 0 a 10"
+    },
+    "P29": {
+      "code": "P29",
+      "question": "Cuando se habla de política se utilizan normalmente las expresiones izquierda y derecha. En esta tarjeta hay una serie de casillas que van de izquierda a derecha. ¿En qué casilla se colocaría usted, considerando que el 1 es la posición más a la izquierda y el 10 más a la derecha?",
+      "answers": [
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "escala de 1 a 10"
+    },
+    "P30": {
+      "code": "P30",
+      "question": "¿Y podría decirme a qué partido o coalición votó en las últimas elecciones al Parlamento de Andalucía? (RESPUESTA ESPONTÁNEA. SÓLO UNA RESPUESTA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Ciudadanos",
+        "4. Adelante Andalucía",
+        "5. Podemos",
+        "6. Vox",
+        "7. Otros partidos. ¿Cuál?",
+        "8. Voto nulo",
+        "9. En blanco",
+        "10. No voté porque no tenía edad",
+        "11. No fui a votar",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P31": {
+      "code": "P31",
+      "question": "¿Cuáles son los estudios de más alto nivel para los que usted ha obtenido el correspondiente título oficial?",
+      "answers": [
+        "1. Sin estudios",
+        "2. Inferior a primaria (menos de 5 años de escolarización)",
+        "3. Educación primaria",
+        "4. Educación secundaria (ESO)",
+        "5. Bachillerato",
+        "6. Formación profesional I (primer grado)",
+        "7. Formación profesional II (segundo grado)",
+        "8. Diplomatura",
+        "9. Licenciatura o Grado",
+        "10. Master",
+        "11. Doctorado",
+        "99. No contesta"
+      ]
+    },
+    "P32": {
+      "code": "P32",
+      "question": "¿Cómo se define usted en materia religiosa?...",
+      "answers": [
+        "1. Católico/a practicante (PASAR A P32B)",
+        "2. Católico/a no practicante (PASAR A P32B)",
+        "3. Creyente de otra religión (PASAR A P32A Y LUEGO A P32B)",
+        "4. Agnóstico",
+        "5. Indiferente, no creyente",
+        "6. Ateo/a",
+        "99. No contesta"
+      ]
+    },
+    "P32A": {
+      "code": "P32a",
+      "question": "(FILTRO: SOLO A LOS CREYENTES DE OTRA RELIGIÓN, P32=3) ¿Cuál?",
+      "answers": [
+        "1. Musulmana",
+        "2. Ortodoxa",
+        "3. Protestante (adventista, anglicana, reformista, luterana…)",
+        "4. Evangelista",
+        "5. Testigo de Jehová",
+        "6. Cristiana no católica",
+        "7. Judía",
+        "8. Otras (budista, creyente…)",
+        "99. No contesta"
+      ]
+    },
+    "P32B": {
+      "code": "P32b",
+      "question": "(FILTRO: SOLO P32= 1, 2 Y 3) ¿Con qué frecuencia asiste usted a misa u otros oficios religiosos, sin contar las ocasiones relacionadas con ceremonias de tipo social, por ejemplo, bodas, comuniones o funerales?",
+      "answers": [
+        "1. Nunca",
+        "2. Casi nunca",
+        "3. Varias veces al año",
+        "4. Alguna vez al mes",
+        "5. Casi todos los domingos y festivos",
+        "6. Varias veces a la semana",
+        "99. No contesta"
+      ]
+    },
+    "P33": {
+      "code": "P33",
+      "question": "¿Cuál es su estado civil?",
+      "answers": [
+        "1. Casado/a",
+        "2. Soltero/a",
+        "3. Viudo/a",
+        "4. Separado/a",
+        "5. Divorciado/a",
+        "99. No contesta"
+      ]
+    },
+    "P34": {
+      "code": "P34",
+      "question": "(FILTRO: SI AFIRMÓ ESTAR CASADO/A, VIUDO/A, SEPARADO/A, O DIVORCIADO/A. EN PX= 1, 3, 4 Y 5) ¿Su matrimonio es/ fue?",
+      "answers": [
+        "1. Exclusivamente civil",
+        "2. Civil y religioso",
+        "98. No lo recuerda",
+        "99. No contesta"
+      ]
+    },
+    "P35": {
+      "code": "P35",
+      "question": "¿En cuál de las siguientes situaciones se encuentra usted actualmente?",
+      "answers": [
+        "1. Trabaja",
+        "2. Jubilado o pensionista (anteriormente ha trabajado)",
+        "3. Pensionista (anteriormente no ha trabajado)",
+        "4. Parado/a y ha trabajado antes",
+        "5. Parado/a y busca su primer empleo",
+        "6. Estudiante",
+        "7. Trabajo doméstico no remunerado (tareas del hogar)",
+        "8. Otra situación:",
+        "99. No contesta"
+      ]
+    },
+    "P35A": {
+      "code": "P35a",
+      "question": "(FILTRO: SÓLO PARA LOS QUE HAN TRABAJAN, P35=1) ¿Usted es...?",
+      "answers": [
+        "1. Empresario o profesional con asalariados",
+        "2. Profesional o trabajador autónomo (sin asalariados)",
+        "3. Asalariado del sector privado",
+        "4. Asalariado del sector público",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P35B_CNO11": {
+      "code": "P35b",
+      "question": "(TODOS) ¿Y cual es/era su actual/última ocupación u oficio, es decir en que consiste/consistía específicamente su trabajo? (UTILIZAR CNO11)",
+      "note": "pregunta abierta codificada con la Clasificación Nacional de Ocupaciones (CNO-11)"
+    },
+    "P36": {
+      "code": "P36",
+      "question": "¿Quién es la persona que aporta más ingresos al hogar?",
+      "answers": [
+        "1. La persona entrevistada",
+        "2. Su pareja",
+        "3. Otra persona",
+        "4. (NO LEER) La persona entrevistada y otra casi a partes iguales",
+        "99. No contesta"
+      ]
+    },
+    "P37": {
+      "code": "P37",
+      "question": "Actualmente, entre todos/as los/as miembros del hogar (incluida la persona entrevistada) y por todos los conceptos, ¿de cuántos ingresos disponen por término medio en su hogar al mes, después de la deducción de impuestos (o sea, ingresos netos)?",
+      "answers": [
+        "1. No tiene/n ingresos de ningún tipo",
+        "2. Menos o igual a 300 €",
+        "3. De 301 a 600 €",
+        "4. De 601 a 900 €",
+        "5. De 901 a 1.200 €",
+        "6. De 1.201 a 1.800 €",
+        "7. De 1.801 a 2.400 €",
+        "8. De 2.401 a 3.000 €",
+        "9. De 3.001 a 4.500 €",
+        "10. De 4.501 a 6.000 €",
+        "11. Más de 6.000 €",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    }
+  },
+  "not_in_questionnaire": {
+    "ID": "identificador"
+  }
+}

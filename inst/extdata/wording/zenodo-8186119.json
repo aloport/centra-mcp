@@ -1,0 +1,394 @@
+{
+  "study": "zenodo-8186119",
+  "documents": [
+    "1_questionnaire_Cuestionario_Seguimiento_Tendencia_Actitudes_Andalucia_Abril_2023.docx"
+  ],
+  "variables": {
+    "C1": {
+      "code": "P.C.1",
+      "question": "Provincia (ANOTAR):",
+      "answers": [
+        "Almería",
+        "Cádiz",
+        "Córdoba",
+        "Granada",
+        "Huelva",
+        "Jaén",
+        "Málaga",
+        "Sevilla"
+      ]
+    },
+    "C3": {
+      "code": "P.C.3",
+      "question": "¿Podría indicarme cuál es su sexo? (anotar sin preguntar, sólo preguntar si hay dudas con respecto a la voz)",
+      "answers": [
+        "1. Hombre",
+        "2. Mujer"
+      ]
+    },
+    "C4": {
+      "code": "P.C.4",
+      "question": "¿Y qué edad cumplió en su último cumpleaños?",
+      "note": "edad en años (pregunta abierta)"
+    },
+    "C4_1": {
+      "code": "P.C.4",
+      "question": "¿Y qué edad cumplió en su último cumpleaños?",
+      "answers": [
+        "18-24",
+        "25-34",
+        "35-44",
+        "45-54",
+        "55-64",
+        "65-74",
+        "75 o más."
+      ],
+      "note": "recodificación de P.C.4: edad clasificada en tramos (ENCUESTADOR: ANOTAR EDAD Y LUEGO CLASIFICARLO)"
+    },
+    "P1": {
+      "code": null,
+      "question": "En una escala de 0 a 10, donde 0 significa nada y 10 mucho ¿Qué nivel de implicación cree usted que tiene la Junta de Andalucía en la protección del medio ambiente y la lucha contra la contaminación?",
+      "note": "escala de 0 (Nada, en absoluto) a 10 (Totalmente); 99 = No contesta; la pregunta no lleva número en el cuestionario"
+    },
+    "P2": {
+      "code": null,
+      "question": "En una escala de 0 a 10, donde 0 significa nada y 10 mucho ¿Qué nivel de implicación cree usted que tiene la Gobierno Central, en la protección del medio ambiente y la lucha contra la contaminación?",
+      "note": "escala de 0 (Nada, en absoluto) a 10 (Totalmente); 99 = No contesta; la pregunta no lleva número en el cuestionario"
+    },
+    "P3": {
+      "code": null,
+      "question": "¿Qué partido político cree Ud. que defiende mejor la protección del Medio Ambiente y la lucha contra la contaminación en Andalucía? (NO LEER OPCIONES DE RESPUESTA)",
+      "answers": [
+        "PP",
+        "Ciudadanos",
+        "PSOE",
+        "Unidas-Podemos",
+        "Más País Andalucía",
+        "Izquierda Unida",
+        "Adelante Andalucía",
+        "Otro: ¿cuál?",
+        "Ninguno",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero incluye además la categoría Vox, que no aparece en la lista impresa; la pregunta no lleva número en el cuestionario"
+    },
+    "P4": {
+      "code": null,
+      "question": "En una escala de 0 a 10, donde 0 fuese “nada ecologísta ” y 10 “muy ecologista” ¿dónde se ubicaría usted?",
+      "note": "escala de 0 (Nada ecologista) a 10 (Muy ecologista); 98 = No sabe, 99 = No contesta; la pregunta no lleva número en el cuestionario"
+    },
+    "P5_1": {
+      "code": null,
+      "question": "Si pensamos en medio ambiente y ecología, en Andalucía, ¿a qué partido le adjudicaría la etiqueta de “verde”? (multirespuesta) Elegir máximo 3 opciones",
+      "item": "PP",
+      "note": "variable dicotómica de respuesta múltiple (mencionado / no mencionado); la pregunta no lleva número en el cuestionario"
+    },
+    "P5_2": {
+      "code": null,
+      "question": "Si pensamos en medio ambiente y ecología, en Andalucía, ¿a qué partido le adjudicaría la etiqueta de “verde”? (multirespuesta) Elegir máximo 3 opciones",
+      "item": "PSOE",
+      "note": "variable dicotómica de respuesta múltiple (mencionado / no mencionado); la pregunta no lleva número en el cuestionario"
+    },
+    "P5_3": {
+      "code": null,
+      "question": "Si pensamos en medio ambiente y ecología, en Andalucía, ¿a qué partido le adjudicaría la etiqueta de “verde”? (multirespuesta) Elegir máximo 3 opciones",
+      "item": "Unidas-Podemos",
+      "note": "variable dicotómica de respuesta múltiple (mencionado / no mencionado); la pregunta no lleva número en el cuestionario"
+    },
+    "P5_4": {
+      "code": null,
+      "question": "Si pensamos en medio ambiente y ecología, en Andalucía, ¿a qué partido le adjudicaría la etiqueta de “verde”? (multirespuesta) Elegir máximo 3 opciones",
+      "item": "Más País Andalucía",
+      "note": "variable dicotómica de respuesta múltiple (mencionado / no mencionado); la pregunta no lleva número en el cuestionario"
+    },
+    "P5_5": {
+      "code": null,
+      "question": "Si pensamos en medio ambiente y ecología, en Andalucía, ¿a qué partido le adjudicaría la etiqueta de “verde”? (multirespuesta) Elegir máximo 3 opciones",
+      "item": "Sumar+",
+      "note": "variable dicotómica de respuesta múltiple (mencionado / no mencionado); la pregunta no lleva número en el cuestionario"
+    },
+    "P5_6": {
+      "code": null,
+      "question": "Si pensamos en medio ambiente y ecología, en Andalucía, ¿a qué partido le adjudicaría la etiqueta de “verde”? (multirespuesta) Elegir máximo 3 opciones",
+      "item": "Vox",
+      "note": "variable dicotómica de respuesta múltiple (mencionado / no mencionado); la pregunta no lleva número en el cuestionario"
+    },
+    "P5_7": {
+      "code": null,
+      "question": "Si pensamos en medio ambiente y ecología, en Andalucía, ¿a qué partido le adjudicaría la etiqueta de “verde”? (multirespuesta) Elegir máximo 3 opciones",
+      "item": "Ciudadanos",
+      "note": "variable dicotómica de respuesta múltiple (mencionado / no mencionado); la pregunta no lleva número en el cuestionario"
+    },
+    "P5_8": {
+      "code": null,
+      "question": "Si pensamos en medio ambiente y ecología, en Andalucía, ¿a qué partido le adjudicaría la etiqueta de “verde”? (multirespuesta) Elegir máximo 3 opciones",
+      "item": "A todos (no leer)",
+      "note": "variable dicotómica de respuesta múltiple (mencionado / no mencionado); la pregunta no lleva número en el cuestionario"
+    },
+    "P5_9": {
+      "code": null,
+      "question": "Si pensamos en medio ambiente y ecología, en Andalucía, ¿a qué partido le adjudicaría la etiqueta de “verde”? (multirespuesta) Elegir máximo 3 opciones",
+      "item": "A ninguno (no leer)",
+      "note": "variable dicotómica de respuesta múltiple (mencionado / no mencionado); la pregunta no lleva número en el cuestionario"
+    },
+    "P5_10": {
+      "code": null,
+      "question": "Si pensamos en medio ambiente y ecología, en Andalucía, ¿a qué partido le adjudicaría la etiqueta de “verde”? (multirespuesta) Elegir máximo 3 opciones",
+      "item": "Otro: ¿cuál?",
+      "note": "variable dicotómica de respuesta múltiple (mencionado / no mencionado); la pregunta no lleva número en el cuestionario"
+    },
+    "P5_98": {
+      "code": null,
+      "question": "Si pensamos en medio ambiente y ecología, en Andalucía, ¿a qué partido le adjudicaría la etiqueta de “verde”? (multirespuesta) Elegir máximo 3 opciones",
+      "item": "98. No sabe",
+      "note": "variable dicotómica de respuesta múltiple (mencionado / no mencionado); la pregunta no lleva número en el cuestionario"
+    },
+    "P5_99": {
+      "code": null,
+      "question": "Si pensamos en medio ambiente y ecología, en Andalucía, ¿a qué partido le adjudicaría la etiqueta de “verde”? (multirespuesta) Elegir máximo 3 opciones",
+      "item": "99. No contesta",
+      "note": "variable dicotómica de respuesta múltiple (mencionado / no mencionado); la pregunta no lleva número en el cuestionario"
+    },
+    "P6": {
+      "code": null,
+      "question": "En general, ¿Cree que Andalucía, actualmente está…?",
+      "answers": [
+        "Mejor que hace 4 años (ir a siguiente pregunta)",
+        "Peor que hace 4 años (saltar siguiente pregunta)",
+        "Igual que hace 4 años (no leer)",
+        "98.No sabe",
+        "99.No contesta"
+      ],
+      "note": "va precedida de la introducción del bloque: «En la prensa se está hablando de lo mucho o poco que Andalucía ha cambiado en los últimos cuatro años. Hay indicadores que dan información positiva sobre estos cambios y otros que dicen que no ha cambiado nada o ha empeorado. Queremos saber su opinión al respecto.»; la pregunta no lleva número en el cuestionario"
+    },
+    "P7": {
+      "code": null,
+      "question": "¿Y quién cree que es responsable de que este mejor? (Solo para quienes han contestado “Mejor que hace 4 años en la anterior pregunta).",
+      "answers": [
+        "La Junta de Andalucía",
+        "La sociedad andaluza",
+        "El Gobierno central",
+        "Juanma Moreno",
+        "Otro ¿Cuál?",
+        "98.No sabe",
+        "99.No contesta"
+      ],
+      "note": "la pregunta no lleva número en el cuestionario"
+    },
+    "P8": {
+      "code": null,
+      "question": "APLICAR FILTRO (Sólo Para los que dicen que peor). ¿Y quién cree que es responsable de que este peor?",
+      "answers": [
+        "La Junta de Andalucía",
+        "La sociedad andaluza",
+        "El Gobierno central",
+        "Juanma Moreno",
+        "Otro ¿Cuál?",
+        "98.No sabe",
+        "99.No contesta"
+      ],
+      "note": "la pregunta no lleva número en el cuestionario"
+    },
+    "P9_1": {
+      "code": null,
+      "question": "Con respecto a las siguientes áreas, dígame en su opinión, si han mejorado, empeorado o siguen igual que hace cuatro años.",
+      "item": "Igualdad",
+      "answers": [
+        "Ha empeorado",
+        "Sigue igual",
+        "Ha mejorado"
+      ],
+      "note": "la pregunta no lleva número en el cuestionario"
+    },
+    "P9_2": {
+      "code": null,
+      "question": "Con respecto a las siguientes áreas, dígame en su opinión, si han mejorado, empeorado o siguen igual que hace cuatro años.",
+      "item": "Sanidad",
+      "answers": [
+        "Ha empeorado",
+        "Sigue igual",
+        "Ha mejorado"
+      ],
+      "note": "la pregunta no lleva número en el cuestionario"
+    },
+    "P9_3": {
+      "code": null,
+      "question": "Con respecto a las siguientes áreas, dígame en su opinión, si han mejorado, empeorado o siguen igual que hace cuatro años.",
+      "item": "Educación",
+      "answers": [
+        "Ha empeorado",
+        "Sigue igual",
+        "Ha mejorado"
+      ],
+      "note": "la pregunta no lleva número en el cuestionario"
+    },
+    "P9_4": {
+      "code": null,
+      "question": "Con respecto a las siguientes áreas, dígame en su opinión, si han mejorado, empeorado o siguen igual que hace cuatro años.",
+      "item": "Empleo",
+      "answers": [
+        "Ha empeorado",
+        "Sigue igual",
+        "Ha mejorado"
+      ],
+      "note": "la pregunta no lleva número en el cuestionario"
+    },
+    "P9_5": {
+      "code": null,
+      "question": "Con respecto a las siguientes áreas, dígame en su opinión, si han mejorado, empeorado o siguen igual que hace cuatro años.",
+      "item": "Imagen Andalucía",
+      "answers": [
+        "Ha empeorado",
+        "Sigue igual",
+        "Ha mejorado"
+      ],
+      "note": "la pregunta no lleva número en el cuestionario"
+    },
+    "P9_6": {
+      "code": null,
+      "question": "Con respecto a las siguientes áreas, dígame en su opinión, si han mejorado, empeorado o siguen igual que hace cuatro años.",
+      "item": "Economía",
+      "answers": [
+        "Ha empeorado",
+        "Sigue igual",
+        "Ha mejorado"
+      ],
+      "note": "la pregunta no lleva número en el cuestionario"
+    },
+    "P9_7": {
+      "code": null,
+      "question": "Con respecto a las siguientes áreas, dígame en su opinión, si han mejorado, empeorado o siguen igual que hace cuatro años.",
+      "item": "Servicios sociales",
+      "answers": [
+        "Ha empeorado",
+        "Sigue igual",
+        "Ha mejorado"
+      ],
+      "note": "la pregunta no lleva número en el cuestionario"
+    },
+    "P9_8": {
+      "code": null,
+      "question": "Con respecto a las siguientes áreas, dígame en su opinión, si han mejorado, empeorado o siguen igual que hace cuatro años.",
+      "item": "Infraestructuras",
+      "answers": [
+        "Ha empeorado",
+        "Sigue igual",
+        "Ha mejorado"
+      ],
+      "note": "la pregunta no lleva número en el cuestionario"
+    },
+    "P9_9": {
+      "code": null,
+      "question": "Con respecto a las siguientes áreas, dígame en su opinión, si han mejorado, empeorado o siguen igual que hace cuatro años.",
+      "item": "Digitalización y tecnología",
+      "answers": [
+        "Ha empeorado",
+        "Sigue igual",
+        "Ha mejorado"
+      ],
+      "note": "la pregunta no lleva número en el cuestionario"
+    },
+    "P10_1": {
+      "code": null,
+      "question": "Dígame si está a favor o en contra de las siguientes afirmaciones:",
+      "item": "Desde hace cuatro años, Andalucía ha mejorado mucho.",
+      "note": "respuestas: a favor / en contra; la pregunta no lleva número en el cuestionario"
+    },
+    "P10_2": {
+      "code": null,
+      "question": "Dígame si está a favor o en contra de las siguientes afirmaciones:",
+      "item": "Andalucía sigue estando igual o peor que hace cuatro años.",
+      "note": "respuestas: a favor / en contra; la pregunta no lleva número en el cuestionario"
+    },
+    "P10_3": {
+      "code": null,
+      "question": "Dígame si está a favor o en contra de las siguientes afirmaciones:",
+      "item": "Aún queda mucho por hacer para igualarnos al resto de Comunidades Autónomas.",
+      "note": "respuestas: a favor / en contra; la pregunta no lleva número en el cuestionario"
+    },
+    "P10_4": {
+      "code": null,
+      "question": "Dígame si está a favor o en contra de las siguientes afirmaciones:",
+      "item": "No hay suficientes oportunidades para el desarrollo económico en su localidad.",
+      "note": "respuestas: a favor / en contra; la pregunta no lleva número en el cuestionario"
+    },
+    "P10_5": {
+      "code": null,
+      "question": "Dígame si está a favor o en contra de las siguientes afirmaciones:",
+      "item": "Andalucía tiene ahora más peso y protagonismo en España que hace cuatro años",
+      "note": "respuestas: a favor / en contra; la pregunta no lleva número en el cuestionario"
+    },
+    "P2008A": {
+      "code": "P2008a",
+      "question": "¿Y podría decirme a qué partido o coalición votó en las últimas elecciones andaluzas? ESPONTÁNEA. SÓLO UNA RESPUESTA",
+      "answers": [
+        "PP",
+        "PSOE",
+        "Ciudadanos",
+        "Adelante Andalucía",
+        "Por Andalucía",
+        "Vox",
+        "Otros partidos. ¿Cuál?",
+        "Voto nulo",
+        "En blanco",
+        "No fui a votar",
+        "No vote porque no tenía edad",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2009": {
+      "code": "P2009",
+      "question": "¿Cuál de las siguientes situaciones describe mejor cómo se siente respecto a los ingresos de su hogar en la actualidad?",
+      "answers": [
+        "1. Vivimos confortablemente con los ingresos actuales",
+        "2. Nos llega para vivir",
+        "3. Tenemos dificultades",
+        "4. Tenemos muchas dificultades",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2013": {
+      "code": "P2013",
+      "question": "¿Cuáles son los estudios de más alto nivel para el que Ud. ha obtenido el correspondiente título oficial?",
+      "answers": [
+        "1. Sin estudios",
+        "3. Inferior a primaria (menos de 5 años de escolarización)",
+        "4. Educación primaria",
+        "5. Educación secundaria (ESO)",
+        "6. Bachillerato",
+        "7. Formación profesional I (primer grado)",
+        "8. Formación profesional II (segundo grado)",
+        "9. Diplomatura",
+        "10. Licenciatura o Grado",
+        "11. Máster",
+        "12. Doctorado",
+        "99. No contesta"
+      ]
+    },
+    "P2014": {
+      "code": "P2014",
+      "question": "¿En cuál de las siguientes situaciones se encuentra usted actualmente?",
+      "answers": [
+        "Empresario o profesional con asalariados",
+        "Profesional o trabajador autónomo (sin asalariados)",
+        "Asalariado del sector privado",
+        "Asalariado del sector público",
+        "Jubilado o pensionista (anteriormente ha trabajado)",
+        "Pensionista (anteriormente no ha trabajado)",
+        "Parado/a y ha trabajado antes",
+        "Parado/a y busca su primer empleo",
+        "Estudiante",
+        "Trabajo doméstico no remunerado (tareas del hogar",
+        "Otra situación:",
+        "99. No contesta"
+      ],
+      "note": "en el cuestionario aparece como «14. P2014.»"
+    }
+  },
+  "not_in_questionnaire": {
+    "ID": "identificador del entrevistado"
+  }
+}

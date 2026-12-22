@@ -1,0 +1,1179 @@
+{
+  "study": "barometro-2023-06",
+  "documents": [
+    "1_full_report_BaroM_2023_junio.pdf"
+  ],
+  "variables": {
+    "C1": {
+      "code": "P.C.1",
+      "question": "Provincia (ANOTAR)",
+      "answers": [
+        "1. Almería",
+        "2. Cádiz",
+        "3. Córdoba",
+        "4. Granada",
+        "5. Huelva",
+        "6. Jaén",
+        "7. Málaga",
+        "8. Sevilla"
+      ],
+      "note": "en el fichero las provincias llevan su código INE (4 = Almería, 11 = Cádiz, 14 = Córdoba, 18 = Granada, 21 = Huelva, 23 = Jaén, 29 = Málaga, 41 = Sevilla), no la numeración 1-8 del cuestionario"
+    },
+    "C2": {
+      "code": "P.C.2",
+      "question": "Tamaño de hábitat (ANOTAR)",
+      "answers": [
+        "1. Menos de 10.000 habitantes",
+        "2. De 10.001 a 20.000 habitantes",
+        "3. De 20.001 a 50.000 habitantes",
+        "4. De 50.001 a 100.000 habitantes",
+        "5. De 100.000 habitantes o más"
+      ]
+    },
+    "C3": {
+      "code": "P.C.3",
+      "question": "Sexo",
+      "answers": [
+        "1. Hombre",
+        "2. Mujer"
+      ]
+    },
+    "C4": {
+      "code": "P.C.4",
+      "question": "¿Y qué edad cumplió en su último cumpleaños?",
+      "note": "edad en años, anotada por el encuestador (ANOTAR EDAD Y LUEGO CLASIFICARLO)"
+    },
+    "C4_1": {
+      "code": "P.C.4",
+      "question": "¿Y qué edad cumplió en su último cumpleaños?",
+      "answers": [
+        "1. 18-24",
+        "2. 25-34",
+        "3. 35-44",
+        "4. 45-54",
+        "5. 55-64",
+        "6. 65-74",
+        "7. 75 o más"
+      ],
+      "note": "recodificación de P.C.4 en tramos de edad"
+    },
+    "C7": {
+      "code": "P.C.7",
+      "question": "¿Me podría indicar si usted tiene nacionalidad española, nacionalidad española y otra, o no tiene nacionalidad española?",
+      "answers": [
+        "1. Sí, tengo la nacionalidad española",
+        "2. Sí, tengo nacionalidad española y otra… (INDICAR OTRA)",
+        "3. No, no tengo nacionalidad española (FINALIZAR ENTREVISTA)"
+      ]
+    },
+    "P1001_1": {
+      "code": "P1001",
+      "question": "Para comenzar, considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y 10 «Totalmente», dígame, por favor, si durante la última semana se ha sentido…",
+      "item": "Optimista respecto a su futuro",
+      "note": "ítem a de la batería; escala de 0 («Nada, en absoluto») a 10 («Totalmente»), más 99 No contesta"
+    },
+    "P1001_2": {
+      "code": "P1001",
+      "question": "Para comenzar, considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y 10 «Totalmente», dígame, por favor, si durante la última semana se ha sentido…",
+      "item": "Feliz",
+      "note": "ítem b de la batería; escala de 0 («Nada, en absoluto») a 10 («Totalmente»), más 99 No contesta"
+    },
+    "P1002": {
+      "code": "P1002",
+      "question": "¿Cuál es, a su juicio, el principal problema que existe actualmente en España?",
+      "note": "pregunta abierta (RESPUESTA ESPONTÁNEA); las categorías del fichero son una codificación posterior"
+    },
+    "P1005_1": {
+      "code": "P1005.1",
+      "question": "¿Qué partido político cree que puede dar una mejor respuesta a los problemas de España que me comentaba? (RESPUESTA ESPONTÁNEA. SÓLO A QUIENES HAN MENCIONADO ALGÚN PROBLEMA DE ESPAÑA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Vox",
+        "4. Sumar",
+        "5. Ciudadanos",
+        "6. Adelante Andalucía",
+        "7. Todos",
+        "8. Ninguno",
+        "9. Otro partido. ¿Cuál?",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero añade las categorías 'Podemos' e 'Izquierda Unida', codificadas a partir de 'Otro partido', y la numeración no coincide con la del cuestionario: en el fichero 5 = Podemos, 6 = Izquierda Unida, 7 = Ciudadanos, 8 = Adelante Andalucía, 9 = Otros (el 'Otro partido' del cuestionario), 10 = Todos, 11 = Ninguno"
+    },
+    "P1003": {
+      "code": "P1003",
+      "question": "¿Cuál es, a su juicio, el principal problema que existe actualmente en Andalucía? (RESPUESTA ESPONTÁNEA)",
+      "note": "pregunta abierta; las categorías del fichero son una codificación posterior"
+    },
+    "P1005_2": {
+      "code": "P1005.2",
+      "question": "¿Qué partido político cree que puede dar una mejor respuesta a los problemas de Andalucía que me comentaba? (RESPUESTA ESPONTÁNEA. SÓLO A QUIENES HAN MENCIONADO ALGÚN PROBLEMA DE ANDALUCÍA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Vox",
+        "4. Por Andalucía",
+        "5. Adelante Andalucía",
+        "6. Ciudadanos",
+        "7. Todos",
+        "8. Ninguno",
+        "9. Otro partido. ¿Cuál?",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero 7 = Otros (el 'Otro partido' del cuestionario), 8 = Todos, 9 = Ninguno"
+    },
+    "P1012": {
+      "code": "P1012",
+      "question": "Y, refiriéndose ahora a su economía personal, ¿cómo calificaría usted su situación económica personal: muy buena, buena, mala o muy mala?",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Ni buena ni mala (NO LEER)",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1013": {
+      "code": "P1013",
+      "question": "Y en cuanto a usted, ¿su situación económica personal es ahora mejor, igual o peor que la de hace un año?",
+      "answers": [
+        "1. Mejor",
+        "2. Igual",
+        "3. Peor",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1013_1": {
+      "code": "P1013.1",
+      "question": "Dentro de un año, ¿cree usted que su situación económica personal mejorará, se quedará igual o empeorará?",
+      "answers": [
+        "1. Mejorará",
+        "2. Se quedará igual",
+        "3. Empeorará",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1014": {
+      "code": "P1014",
+      "question": "Volvamos ahora a hablar de política. ¿Cómo calificaría usted la situación política actual de Andalucía: muy buena, buena, mala o muy mala?",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Ni buena ni mala (NO LEER)",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1015": {
+      "code": "P1015",
+      "question": "¿Diría usted que la situación política actual de Andalucía es mejor, igual o peor que la de hace un año?",
+      "answers": [
+        "1. Mejor",
+        "2. Igual",
+        "3. Peor",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1016": {
+      "code": "P1016",
+      "question": "Dentro de un año, ¿cree usted que la situación política de Andalucía mejorará, se quedará igual o empeorará?",
+      "answers": [
+        "1. Mejorará",
+        "2. Se quedará igual",
+        "3. Empeorará",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P11017": {
+      "code": "P11017",
+      "question": "Y en concreto, ¿cómo considera que irá la economía andaluza en los próximos meses respecto al conjunto de España: mucho mejor, mejor, peor o mucho peor?",
+      "answers": [
+        "1. Mucho mejor",
+        "2. Mejor",
+        "3. Ni mejor ni peor (NO LEER)",
+        "4. Peor",
+        "5. Mucho peor",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BAJEV01_1": {
+      "code": "BAJEV01",
+      "question": "Cuando oye hablar del mundo rural de Andalucía, ¿con qué dos ideas lo relaciona? (RESPUESTA ESPONTÁNEA. SEÑALAR DOS OPCIONES COMO MÁXIMO)",
+      "item": "Agricultura, campo",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BAJEV01_2": {
+      "code": "BAJEV01",
+      "question": "Cuando oye hablar del mundo rural de Andalucía, ¿con qué dos ideas lo relaciona? (RESPUESTA ESPONTÁNEA. SEÑALAR DOS OPCIONES COMO MÁXIMO)",
+      "item": "Forma de vida/calidad de vida/sociabilidad/convivencia",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BAJEV01_3": {
+      "code": "BAJEV01",
+      "question": "Cuando oye hablar del mundo rural de Andalucía, ¿con qué dos ideas lo relaciona? (RESPUESTA ESPONTÁNEA. SEÑALAR DOS OPCIONES COMO MÁXIMO)",
+      "item": "Falta de desarrollo/atraso/falta de industria/falta de servicios",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BAJEV01_4": {
+      "code": "BAJEV01",
+      "question": "Cuando oye hablar del mundo rural de Andalucía, ¿con qué dos ideas lo relaciona? (RESPUESTA ESPONTÁNEA. SEÑALAR DOS OPCIONES COMO MÁXIMO)",
+      "item": "Entorno/paisaje/aire puro/sol/medioambiente/naturaleza",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BAJEV01_5": {
+      "code": "BAJEV01",
+      "question": "Cuando oye hablar del mundo rural de Andalucía, ¿con qué dos ideas lo relaciona? (RESPUESTA ESPONTÁNEA. SEÑALAR DOS OPCIONES COMO MÁXIMO)",
+      "item": "Paro/trabajo temporal/precariedad laboral/PER/marginación/pobreza",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BAJEV01_6": {
+      "code": "BAJEV01",
+      "question": "Cuando oye hablar del mundo rural de Andalucía, ¿con qué dos ideas lo relaciona? (RESPUESTA ESPONTÁNEA. SEÑALAR DOS OPCIONES COMO MÁXIMO)",
+      "item": "Ocio/turismo/descanso/caza",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BAJEV01_7": {
+      "code": "BAJEV01",
+      "question": "Cuando oye hablar del mundo rural de Andalucía, ¿con qué dos ideas lo relaciona? (RESPUESTA ESPONTÁNEA. SEÑALAR DOS OPCIONES COMO MÁXIMO)",
+      "item": "Falta de iniciativa/poco interés/pasividad",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BAJEV01_8": {
+      "code": "BAJEV01",
+      "question": "Cuando oye hablar del mundo rural de Andalucía, ¿con qué dos ideas lo relaciona? (RESPUESTA ESPONTÁNEA. SEÑALAR DOS OPCIONES COMO MÁXIMO)",
+      "item": "Patrimonio/pueblos/cultura andaluza",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BAJEV01_9": {
+      "code": "BAJEV01",
+      "question": "Cuando oye hablar del mundo rural de Andalucía, ¿con qué dos ideas lo relaciona? (RESPUESTA ESPONTÁNEA. SEÑALAR DOS OPCIONES COMO MÁXIMO)",
+      "item": "Despoblación/pocos jóvenes/emigración",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BAJEV01_10": {
+      "code": "BAJEV01",
+      "question": "Cuando oye hablar del mundo rural de Andalucía, ¿con qué dos ideas lo relaciona? (RESPUESTA ESPONTÁNEA. SEÑALAR DOS OPCIONES COMO MÁXIMO)",
+      "item": "Tranquilidad/descanso",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BAJEV01_11": {
+      "code": "BAJEV01",
+      "question": "Cuando oye hablar del mundo rural de Andalucía, ¿con qué dos ideas lo relaciona? (RESPUESTA ESPONTÁNEA. SEÑALAR DOS OPCIONES COMO MÁXIMO)",
+      "item": "Desconfianza/gente no cumple/gente inculta/mentalidad",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BAJEV01_12": {
+      "code": "BAJEV01",
+      "question": "Cuando oye hablar del mundo rural de Andalucía, ¿con qué dos ideas lo relaciona? (RESPUESTA ESPONTÁNEA. SEÑALAR DOS OPCIONES COMO MÁXIMO)",
+      "item": "Aburrimiento/monotonía",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BAJEV01_13": {
+      "code": "BAJEV01",
+      "question": "Cuando oye hablar del mundo rural de Andalucía, ¿con qué dos ideas lo relaciona? (RESPUESTA ESPONTÁNEA. SEÑALAR DOS OPCIONES COMO MÁXIMO)",
+      "item": "Otra",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BAJEV01_98": {
+      "code": "BAJEV01",
+      "question": "Cuando oye hablar del mundo rural de Andalucía, ¿con qué dos ideas lo relaciona? (RESPUESTA ESPONTÁNEA. SEÑALAR DOS OPCIONES COMO MÁXIMO)",
+      "item": "No sabe",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BAJEV01_99": {
+      "code": "BAJEV01",
+      "question": "Cuando oye hablar del mundo rural de Andalucía, ¿con qué dos ideas lo relaciona? (RESPUESTA ESPONTÁNEA. SEÑALAR DOS OPCIONES COMO MÁXIMO)",
+      "item": "No contesta",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BAJEV02": {
+      "code": "BAJEV02",
+      "question": "¿Estaría dispuesto/a a vivir en un pueblo pequeño? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "3. Me da igual (NO LEER)",
+        "4. No me lo he planteado (NO LEER)",
+        "5. Estoy viviendo en un pueblo",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BAJEV03": {
+      "code": "BAJEV03",
+      "question": "¿Cuál es la principal condición que debería tener un pueblo pequeño para que viviera en él? ¿Y la segunda? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. Servicios sanitarios adecuados",
+        "2. Servicios educativos adecuados",
+        "3. Accesibilidad a la vivienda",
+        "4. Estar cerca de tu familia",
+        "5. Trasporte público adecuado",
+        "6. Proximidad a una gran ciudad",
+        "7. Oportunidad de trabajar en lo que he estudiado",
+        "8. Oferta de actividades culturales y de ocio",
+        "9. Acceso a internet",
+        "10. Otra. ¿Cuál?",
+        "11. Ninguna, nunca me iría a vivir a un pueblo",
+        "12. Ya vivo en un pueblo",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "primera mención (condición principal); el fichero añade las categorías 'Tranquilidad' (13) y 'Buena comunicaciones-redes de transporte' (14), codificadas a partir de 'Otra'"
+    },
+    "BAJEV03_1": {
+      "code": "BAJEV03",
+      "question": "¿Cuál es la principal condición que debería tener un pueblo pequeño para que viviera en él? ¿Y la segunda? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. Servicios sanitarios adecuados",
+        "2. Servicios educativos adecuados",
+        "3. Accesibilidad a la vivienda",
+        "4. Estar cerca de tu familia",
+        "5. Trasporte público adecuado",
+        "6. Proximidad a una gran ciudad",
+        "7. Oportunidad de trabajar en lo que he estudiado",
+        "8. Oferta de actividades culturales y de ocio",
+        "9. Acceso a internet",
+        "10. Otra. ¿Cuál?",
+        "11. Ninguna, nunca me iría a vivir a un pueblo",
+        "12. Ya vivo en un pueblo",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "segunda mención («¿Y la segunda?»), sólo a quienes han mencionado dos condiciones (según las tablas de frecuencia); el fichero añade las categorías 'Tranquilidad' (13) y 'Buena comunicaciones-redes de transporte' (14), codificadas a partir de 'Otra'"
+    },
+    "P1306": {
+      "code": "P1306",
+      "question": "¿Cómo se definiría en sus hábitos alimentarios? (LEER. SÓLO UNA RESPUESTA)",
+      "answers": [
+        "1. Vegano",
+        "2. Vegetariano",
+        "3. Comida ecológica",
+        "4. Comida dietética",
+        "5. Dieta paleo",
+        "6. Comida sana en general",
+        "7. No cuida su alimentación (como lo que me apetece)",
+        "8. Alimentación especial por alergia o enfermedad",
+        "9. Otro",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero 5 = Comida sana en general, 6 = Dieta paleo, 8 = Otro y 9 = Alimentación especial por alergia o enfermedad (el cuestionario imprime 5 = Dieta paleo, 6 = Comida sana en general, 8 = Alimentación especial por alergia o enfermedad y 9 = Otro)"
+    },
+    "PBEV2201": {
+      "code": "PBEV2201",
+      "question": "¿Considera que llevar este tipo de dieta le supone gastar más o menos que otras personas?",
+      "answers": [
+        "1. Mucho más",
+        "2. Algo más",
+        "3. Ni más ni menos (NO LEER)",
+        "4. Algo menos",
+        "5. Mucho menos",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BAJEV04": {
+      "code": "BAJEV04",
+      "question": "¿Usted o algún miembro de su familia, tiene alguna alergia o intolerancia alimentaria?",
+      "answers": [
+        "1. Leche",
+        "2. Huevo",
+        "3. Gluten",
+        "4. Alguna fruta",
+        "5. Frutos secos",
+        "6. Otro. ¿Cuál?",
+        "7. No tengo ninguna",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero añade la categoría 'Marisco' (8), codificada a partir de 'Otro'"
+    },
+    "BAJEV05": {
+      "code": "BAJEV05",
+      "question": "¿Y esta alimentación le supone un coste adicional en su cesta de la compra?",
+      "answers": [
+        "1. De unos 100 euros al mes",
+        "2. De entre 101 y 200 euros al mes",
+        "3. De entre 201 y 300 euros al mes",
+        "4. Más de 300 euros al mes",
+        "5. No le supone un coste",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "sólo a quienes tienen alguna alergia o intolerancia alimentaria (según las tablas de frecuencia)"
+    },
+    "BCHVC56000": {
+      "code": "BCHVC56000",
+      "question": "Independientemente de que usted practique o no deporte, ¿suele andar o pasear?",
+      "answers": [
+        "1. Sí, un día a la semana",
+        "2. Sí, dos o tres días a la semana",
+        "3. Sí, todos los días",
+        "4. No",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BCHVC57000": {
+      "code": "BCHVC57000",
+      "question": "¿Lo hace por una cuestión de salud o porque le gusta?",
+      "answers": [
+        "1. Por salud",
+        "2. Porque me gusta",
+        "3. Por las dos cosas",
+        "4. Por ninguna",
+        "5. Otra",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "en el fichero sólo responden quienes andan o pasean (BCHVC56000 = 1, 2 o 3); el cuestionario no imprime el filtro"
+    },
+    "BCHVC58000": {
+      "code": "BCHVC58000",
+      "question": "Sin incluir pasear, ¿practica usted actualmente algún deporte? Por favor, díganos si practica uno, varios o ninguno.",
+      "answers": [
+        "1. Practica uno",
+        "2. Practica varios",
+        "3. No practica ninguno",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BCHVC59000": {
+      "code": "BCHVC59000",
+      "question": "Por lo general, ¿con qué frecuencia suele practicar deporte? (SÓLO A QUIENES PRACTICAN DEPORTE)",
+      "answers": [
+        "1. Una o dos veces por semana",
+        "2. Tres veces o más por semana",
+        "3. Con mucha frecuencia",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BCHVC61000_1": {
+      "code": "BCHVC61000",
+      "question": "Y más en concreto, ¿qué deporte o deportes practica? (RESPUESTA ESPONTÁNEA. SÓLO LOS QUE PRACTICAN DEPORTE. MÁXIMO DOS DEPORTES)",
+      "item": "Aerobic, gimnasia rítmica, expresión corporal, gym-jazz, danza step, pilates",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC61000_2": {
+      "code": "BCHVC61000",
+      "question": "Y más en concreto, ¿qué deporte o deportes practica? (RESPUESTA ESPONTÁNEA. SÓLO LOS QUE PRACTICAN DEPORTE. MÁXIMO DOS DEPORTES)",
+      "item": "Artes marciales (judo, kárate, etc.)",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC61000_3": {
+      "code": "BCHVC61000",
+      "question": "Y más en concreto, ¿qué deporte o deportes practica? (RESPUESTA ESPONTÁNEA. SÓLO LOS QUE PRACTICAN DEPORTE. MÁXIMO DOS DEPORTES)",
+      "item": "Atletismo",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC61000_4": {
+      "code": "BCHVC61000",
+      "question": "Y más en concreto, ¿qué deporte o deportes practica? (RESPUESTA ESPONTÁNEA. SÓLO LOS QUE PRACTICAN DEPORTE. MÁXIMO DOS DEPORTES)",
+      "item": "Baloncesto, minibasket",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC61000_5": {
+      "code": "BCHVC61000",
+      "question": "Y más en concreto, ¿qué deporte o deportes practica? (RESPUESTA ESPONTÁNEA. SÓLO LOS QUE PRACTICAN DEPORTE. MÁXIMO DOS DEPORTES)",
+      "item": "Carrera a pie (jogging)",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC61000_6": {
+      "code": "BCHVC61000",
+      "question": "Y más en concreto, ¿qué deporte o deportes practica? (RESPUESTA ESPONTÁNEA. SÓLO LOS QUE PRACTICAN DEPORTE. MÁXIMO DOS DEPORTES)",
+      "item": "Ciclismo recreativo",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC61000_7": {
+      "code": "BCHVC61000",
+      "question": "Y más en concreto, ¿qué deporte o deportes practica? (RESPUESTA ESPONTÁNEA. SÓLO LOS QUE PRACTICAN DEPORTE. MÁXIMO DOS DEPORTES)",
+      "item": "Esquí y otros deportes de invierno",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC61000_8": {
+      "code": "BCHVC61000",
+      "question": "Y más en concreto, ¿qué deporte o deportes practica? (RESPUESTA ESPONTÁNEA. SÓLO LOS QUE PRACTICAN DEPORTE. MÁXIMO DOS DEPORTES)",
+      "item": "E-Sports (deportes en videojuegos)",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC61000_9": {
+      "code": "BCHVC61000",
+      "question": "Y más en concreto, ¿qué deporte o deportes practica? (RESPUESTA ESPONTÁNEA. SÓLO LOS QUE PRACTICAN DEPORTE. MÁXIMO DOS DEPORTES)",
+      "item": "Fútbol",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC61000_10": {
+      "code": "BCHVC61000",
+      "question": "Y más en concreto, ¿qué deporte o deportes practica? (RESPUESTA ESPONTÁNEA. SÓLO LOS QUE PRACTICAN DEPORTE. MÁXIMO DOS DEPORTES)",
+      "item": "Fútbol sala, futbito, fútbol 7 y fútbol playa",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC61000_11": {
+      "code": "BCHVC61000",
+      "question": "Y más en concreto, ¿qué deporte o deportes practica? (RESPUESTA ESPONTÁNEA. SÓLO LOS QUE PRACTICAN DEPORTE. MÁXIMO DOS DEPORTES)",
+      "item": "Gimnasia de mantenimiento en casa",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC61000_12": {
+      "code": "BCHVC61000",
+      "question": "Y más en concreto, ¿qué deporte o deportes practica? (RESPUESTA ESPONTÁNEA. SÓLO LOS QUE PRACTICAN DEPORTE. MÁXIMO DOS DEPORTES)",
+      "item": "Gimnasia de mantenimiento en centro deportivo",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC61000_13": {
+      "code": "BCHVC61000",
+      "question": "Y más en concreto, ¿qué deporte o deportes practica? (RESPUESTA ESPONTÁNEA. SÓLO LOS QUE PRACTICAN DEPORTE. MÁXIMO DOS DEPORTES)",
+      "item": "Montañismo/Escalada/Alpinismo",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC61000_14": {
+      "code": "BCHVC61000",
+      "question": "Y más en concreto, ¿qué deporte o deportes practica? (RESPUESTA ESPONTÁNEA. SÓLO LOS QUE PRACTICAN DEPORTE. MÁXIMO DOS DEPORTES)",
+      "item": "Calistenia, musculación, culturismo y halterofilia",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC61000_15": {
+      "code": "BCHVC61000",
+      "question": "Y más en concreto, ¿qué deporte o deportes practica? (RESPUESTA ESPONTÁNEA. SÓLO LOS QUE PRACTICAN DEPORTE. MÁXIMO DOS DEPORTES)",
+      "item": "Natación",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC61000_16": {
+      "code": "BCHVC61000",
+      "question": "Y más en concreto, ¿qué deporte o deportes practica? (RESPUESTA ESPONTÁNEA. SÓLO LOS QUE PRACTICAN DEPORTE. MÁXIMO DOS DEPORTES)",
+      "item": "Pesca",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC61000_17": {
+      "code": "BCHVC61000",
+      "question": "Y más en concreto, ¿qué deporte o deportes practica? (RESPUESTA ESPONTÁNEA. SÓLO LOS QUE PRACTICAN DEPORTE. MÁXIMO DOS DEPORTES)",
+      "item": "Senderismo/Excursionismo",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC61000_18": {
+      "code": "BCHVC61000",
+      "question": "Y más en concreto, ¿qué deporte o deportes practica? (RESPUESTA ESPONTÁNEA. SÓLO LOS QUE PRACTICAN DEPORTE. MÁXIMO DOS DEPORTES)",
+      "item": "Tenis",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC61000_19": {
+      "code": "BCHVC61000",
+      "question": "Y más en concreto, ¿qué deporte o deportes practica? (RESPUESTA ESPONTÁNEA. SÓLO LOS QUE PRACTICAN DEPORTE. MÁXIMO DOS DEPORTES)",
+      "item": "Tiro y caza",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC61000_20": {
+      "code": "BCHVC61000",
+      "question": "Y más en concreto, ¿qué deporte o deportes practica? (RESPUESTA ESPONTÁNEA. SÓLO LOS QUE PRACTICAN DEPORTE. MÁXIMO DOS DEPORTES)",
+      "item": "Voleibol, vóley playa y mini-vóley",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC61000_21": {
+      "code": "BCHVC61000",
+      "question": "Y más en concreto, ¿qué deporte o deportes practica? (RESPUESTA ESPONTÁNEA. SÓLO LOS QUE PRACTICAN DEPORTE. MÁXIMO DOS DEPORTES)",
+      "item": "Patinaje",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC61000_22": {
+      "code": "BCHVC61000",
+      "question": "Y más en concreto, ¿qué deporte o deportes practica? (RESPUESTA ESPONTÁNEA. SÓLO LOS QUE PRACTICAN DEPORTE. MÁXIMO DOS DEPORTES)",
+      "item": "Otro deporte",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC61000_23": {
+      "code": "BCHVC61000",
+      "question": "Y más en concreto, ¿qué deporte o deportes practica? (RESPUESTA ESPONTÁNEA. SÓLO LOS QUE PRACTICAN DEPORTE. MÁXIMO DOS DEPORTES)",
+      "item": "Pádel",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC61000_24": {
+      "code": "BCHVC61000",
+      "question": "Y más en concreto, ¿qué deporte o deportes practica? (RESPUESTA ESPONTÁNEA. SÓLO LOS QUE PRACTICAN DEPORTE. MÁXIMO DOS DEPORTES)",
+      "item": "Golf",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC61000_98": {
+      "code": "BCHVC61000",
+      "question": "Y más en concreto, ¿qué deporte o deportes practica? (RESPUESTA ESPONTÁNEA. SÓLO LOS QUE PRACTICAN DEPORTE. MÁXIMO DOS DEPORTES)",
+      "item": "No sabe",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC61000_99": {
+      "code": "BCHVC61000",
+      "question": "Y más en concreto, ¿qué deporte o deportes practica? (RESPUESTA ESPONTÁNEA. SÓLO LOS QUE PRACTICAN DEPORTE. MÁXIMO DOS DEPORTES)",
+      "item": "No contesta",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BAJEV06": {
+      "code": "BAJEV06",
+      "question": "¿Cómo valoraría usted que los comercios pudieran abrir libremente todos los domingos del año?",
+      "answers": [
+        "1. Muy bien",
+        "2. Bien",
+        "3. Ni bien ni mal (NO LEER)",
+        "4. Mal",
+        "5. Muy mal",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BAJEV06_1": {
+      "code": "BAJEV07",
+      "question": "Y en general, cuando están cerrados los comercios y tiene la necesidad de comprar algo, ¿espera a otro día que abran o compra por internet?",
+      "answers": [
+        "1. Espero a otro día a que esté abierto el comercio",
+        "2. Lo busco y lo compro por internet",
+        "3. Al final no lo compro",
+        "4. Otro",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "en el cuestionario es BAJEV07; en el fichero se llama BAJEV06_1"
+    },
+    "BCHVC73000": {
+      "code": "BCHVC73000",
+      "question": "En su opinión, ¿cómo de importante cree que es el medioambiente para su calidad de vida?",
+      "answers": [
+        "1. Muy importante",
+        "2. Bastante importante",
+        "3. Poco importante",
+        "4. Nada importante",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "PBEV2205_1_1": {
+      "code": "PBEV2205",
+      "question": "Refiriéndonos ahora a sus hábitos domésticos y de consumo, ¿tiene algún nuevo hábito que contribuya a la protección del medioambiente? (DOS BLOQUES DE PREGUNTAS. MÁXIMO DOS RESPUESTAS EN CADA BLOQUE)",
+      "item": "He instalado placas solares",
+      "note": "bloque 1; respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "PBEV2205_1_2": {
+      "code": "PBEV2205",
+      "question": "Refiriéndonos ahora a sus hábitos domésticos y de consumo, ¿tiene algún nuevo hábito que contribuya a la protección del medioambiente? (DOS BLOQUES DE PREGUNTAS. MÁXIMO DOS RESPUESTAS EN CADA BLOQUE)",
+      "item": "He instalado placas fotovoltaicas",
+      "note": "bloque 1; respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "PBEV2205_1_3": {
+      "code": "PBEV2205",
+      "question": "Refiriéndonos ahora a sus hábitos domésticos y de consumo, ¿tiene algún nuevo hábito que contribuya a la protección del medioambiente? (DOS BLOQUES DE PREGUNTAS. MÁXIMO DOS RESPUESTAS EN CADA BLOQUE)",
+      "item": "Tengo coche eléctrico",
+      "note": "bloque 1; respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "PBEV2205_1_4": {
+      "code": "PBEV2205",
+      "question": "Refiriéndonos ahora a sus hábitos domésticos y de consumo, ¿tiene algún nuevo hábito que contribuya a la protección del medioambiente? (DOS BLOQUES DE PREGUNTAS. MÁXIMO DOS RESPUESTAS EN CADA BLOQUE)",
+      "item": "Consumo bienes reciclados o sostenibles",
+      "note": "bloque 1; respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "PBEV2205_1_5": {
+      "code": "PBEV2205",
+      "question": "Refiriéndonos ahora a sus hábitos domésticos y de consumo, ¿tiene algún nuevo hábito que contribuya a la protección del medioambiente? (DOS BLOQUES DE PREGUNTAS. MÁXIMO DOS RESPUESTAS EN CADA BLOQUE)",
+      "item": "Otro. ¿Cuál?",
+      "note": "bloque 1; respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "PBEV2205_1_97": {
+      "code": "PBEV2205",
+      "question": "Refiriéndonos ahora a sus hábitos domésticos y de consumo, ¿tiene algún nuevo hábito que contribuya a la protección del medioambiente? (DOS BLOQUES DE PREGUNTAS. MÁXIMO DOS RESPUESTAS EN CADA BLOQUE)",
+      "item": "Ninguno",
+      "note": "bloque 1; respuesta múltiple: variable dicotómica (mencionado / no mencionado); la opción no figura en el cuestionario, sólo en las tablas de frecuencia"
+    },
+    "PBEV2205_1_98": {
+      "code": "PBEV2205",
+      "question": "Refiriéndonos ahora a sus hábitos domésticos y de consumo, ¿tiene algún nuevo hábito que contribuya a la protección del medioambiente? (DOS BLOQUES DE PREGUNTAS. MÁXIMO DOS RESPUESTAS EN CADA BLOQUE)",
+      "item": "No sabe",
+      "note": "bloque 1; respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "PBEV2205_1_99": {
+      "code": "PBEV2205",
+      "question": "Refiriéndonos ahora a sus hábitos domésticos y de consumo, ¿tiene algún nuevo hábito que contribuya a la protección del medioambiente? (DOS BLOQUES DE PREGUNTAS. MÁXIMO DOS RESPUESTAS EN CADA BLOQUE)",
+      "item": "No contesta",
+      "note": "bloque 1; respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "PBEV2205_2_1": {
+      "code": "PBEV2205",
+      "question": "Refiriéndonos ahora a sus hábitos domésticos y de consumo, ¿tiene algún nuevo hábito que contribuya a la protección del medioambiente? (DOS BLOQUES DE PREGUNTAS. MÁXIMO DOS RESPUESTAS EN CADA BLOQUE)",
+      "item": "Utilizo transporte público",
+      "note": "bloque 2; respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "PBEV2205_2_2": {
+      "code": "PBEV2205",
+      "question": "Refiriéndonos ahora a sus hábitos domésticos y de consumo, ¿tiene algún nuevo hábito que contribuya a la protección del medioambiente? (DOS BLOQUES DE PREGUNTAS. MÁXIMO DOS RESPUESTAS EN CADA BLOQUE)",
+      "item": "Gasto menos agua",
+      "note": "bloque 2; respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "PBEV2205_2_3": {
+      "code": "PBEV2205",
+      "question": "Refiriéndonos ahora a sus hábitos domésticos y de consumo, ¿tiene algún nuevo hábito que contribuya a la protección del medioambiente? (DOS BLOQUES DE PREGUNTAS. MÁXIMO DOS RESPUESTAS EN CADA BLOQUE)",
+      "item": "Gasto menos energía",
+      "note": "bloque 2; respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "PBEV2205_2_4": {
+      "code": "PBEV2205",
+      "question": "Refiriéndonos ahora a sus hábitos domésticos y de consumo, ¿tiene algún nuevo hábito que contribuya a la protección del medioambiente? (DOS BLOQUES DE PREGUNTAS. MÁXIMO DOS RESPUESTAS EN CADA BLOQUE)",
+      "item": "Reciclo",
+      "note": "bloque 2; respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "PBEV2205_2_5": {
+      "code": "PBEV2205",
+      "question": "Refiriéndonos ahora a sus hábitos domésticos y de consumo, ¿tiene algún nuevo hábito que contribuya a la protección del medioambiente? (DOS BLOQUES DE PREGUNTAS. MÁXIMO DOS RESPUESTAS EN CADA BLOQUE)",
+      "item": "Uso menos plástico",
+      "note": "bloque 2; respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "PBEV2205_2_6": {
+      "code": "PBEV2205",
+      "question": "Refiriéndonos ahora a sus hábitos domésticos y de consumo, ¿tiene algún nuevo hábito que contribuya a la protección del medioambiente? (DOS BLOQUES DE PREGUNTAS. MÁXIMO DOS RESPUESTAS EN CADA BLOQUE)",
+      "item": "Utilizo bicicleta o patinete eléctrico",
+      "note": "bloque 2; respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "PBEV2205_2_7": {
+      "code": "PBEV2205",
+      "question": "Refiriéndonos ahora a sus hábitos domésticos y de consumo, ¿tiene algún nuevo hábito que contribuya a la protección del medioambiente? (DOS BLOQUES DE PREGUNTAS. MÁXIMO DOS RESPUESTAS EN CADA BLOQUE)",
+      "item": "Otro. ¿Cuál?",
+      "note": "bloque 2; respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "PBEV2205_2_8": {
+      "code": "PBEV2205",
+      "question": "Refiriéndonos ahora a sus hábitos domésticos y de consumo, ¿tiene algún nuevo hábito que contribuya a la protección del medioambiente? (DOS BLOQUES DE PREGUNTAS. MÁXIMO DOS RESPUESTAS EN CADA BLOQUE)",
+      "item": "Voy andando",
+      "note": "bloque 2; respuesta múltiple: variable dicotómica (mencionado / no mencionado); la opción no figura en el cuestionario, sólo en las tablas de frecuencia (codificada a partir de 'Otro')"
+    },
+    "PBEV2205_2_97": {
+      "code": "PBEV2205",
+      "question": "Refiriéndonos ahora a sus hábitos domésticos y de consumo, ¿tiene algún nuevo hábito que contribuya a la protección del medioambiente? (DOS BLOQUES DE PREGUNTAS. MÁXIMO DOS RESPUESTAS EN CADA BLOQUE)",
+      "item": "Ninguno",
+      "note": "bloque 2; respuesta múltiple: variable dicotómica (mencionado / no mencionado); la opción no figura en el cuestionario, sólo en las tablas de frecuencia"
+    },
+    "PBEV2205_2_98": {
+      "code": "PBEV2205",
+      "question": "Refiriéndonos ahora a sus hábitos domésticos y de consumo, ¿tiene algún nuevo hábito que contribuya a la protección del medioambiente? (DOS BLOQUES DE PREGUNTAS. MÁXIMO DOS RESPUESTAS EN CADA BLOQUE)",
+      "item": "No sabe",
+      "note": "bloque 2; respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "PBEV2205_2_99": {
+      "code": "PBEV2205",
+      "question": "Refiriéndonos ahora a sus hábitos domésticos y de consumo, ¿tiene algún nuevo hábito que contribuya a la protección del medioambiente? (DOS BLOQUES DE PREGUNTAS. MÁXIMO DOS RESPUESTAS EN CADA BLOQUE)",
+      "item": "No contesta",
+      "note": "bloque 2; respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC72000_1": {
+      "code": "BCHVC72000",
+      "question": "Y para terminar con este bloque, ¿qué aspectos del medioambiente son más importantes para usted? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "La protección de los mares y océanos",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC72000_2": {
+      "code": "BCHVC72000",
+      "question": "Y para terminar con este bloque, ¿qué aspectos del medioambiente son más importantes para usted? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "La calidad del agua",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC72000_3": {
+      "code": "BCHVC72000",
+      "question": "Y para terminar con este bloque, ¿qué aspectos del medioambiente son más importantes para usted? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Las energías renovables",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC72000_4": {
+      "code": "BCHVC72000",
+      "question": "Y para terminar con este bloque, ¿qué aspectos del medioambiente son más importantes para usted? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "El reciclaje",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC72000_5": {
+      "code": "BCHVC72000",
+      "question": "Y para terminar con este bloque, ¿qué aspectos del medioambiente son más importantes para usted? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "La calidad del aire",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC72000_6": {
+      "code": "BCHVC72000",
+      "question": "Y para terminar con este bloque, ¿qué aspectos del medioambiente son más importantes para usted? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "El futuro",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC72000_7": {
+      "code": "BCHVC72000",
+      "question": "Y para terminar con este bloque, ¿qué aspectos del medioambiente son más importantes para usted? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Enfermedades",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC72000_8": {
+      "code": "BCHVC72000",
+      "question": "Y para terminar con este bloque, ¿qué aspectos del medioambiente son más importantes para usted? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Hay otras prioridades ahora",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC72000_9": {
+      "code": "BCHVC72000",
+      "question": "Y para terminar con este bloque, ¿qué aspectos del medioambiente son más importantes para usted? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Plantar más árboles y vegetación en zonas públicas",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC72000_98": {
+      "code": "BCHVC72000",
+      "question": "Y para terminar con este bloque, ¿qué aspectos del medioambiente son más importantes para usted? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "No sabe",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC72000_99": {
+      "code": "BCHVC72000",
+      "question": "Y para terminar con este bloque, ¿qué aspectos del medioambiente son más importantes para usted? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "No contesta",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "P2003": {
+      "code": "P2003",
+      "question": "Cuando se habla de política, normalmente se utilizan las expresiones izquierda y derecha. En una escala de 1 a 10, donde 1 fuese la «Extrema izquierda» y 10 la «Extrema derecha», ¿dónde se colocaría usted?",
+      "note": "escala de 1 («Extrema izquierda») a 10 («Extrema derecha»), más 98 No sabe y 99 No contesta"
+    },
+    "P2005": {
+      "code": "P2005",
+      "question": "¿Podría decirme por qué partido siente usted más simpatía o considera más cercano a sus propias ideas? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Vox",
+        "4. Por Andalucía",
+        "5. Adelante Andalucía",
+        "6. Ciudadanos",
+        "7. Sumar",
+        "8. Otro partido. ¿Cuál?",
+        "9. Ninguno (NO LEER)",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "PBEV2210RD": {
+      "code": "PBEV2210RD",
+      "question": "¿Y podría decirme a qué partido o coalición votó en las últimas elecciones municipales? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Vox",
+        "4. Podemos",
+        "5. Adelante Andalucía",
+        "6. Ciudadanos",
+        "7. Izquierda Unida",
+        "8. Otros partidos. ¿Cuál?",
+        "9. Voto nulo",
+        "10. En blanco",
+        "11. No voté porque no tenía edad",
+        "12. No fui a votar",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario en dos categorías: en el fichero 11 = No fui a votar y 12 = No voté porque no tenía edad (al revés que en el cuestionario)"
+    },
+    "P26X_DEC": {
+      "code": "P26X_DEC",
+      "question": "Y en estas elecciones municipales, ¿qué ha tenido más peso para decidir su voto? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. El partido político",
+        "2. El candidato/la candidata",
+        "3. El programa electoral",
+        "4. Su ideología",
+        "5. La gestión realizada",
+        "6. Las cuestiones nacionales",
+        "7. Otro. ¿Cuál?",
+        "8. Su interés/situación personal",
+        "9. La defensa de los intereses de mi localidad",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2007": {
+      "code": "P2007",
+      "question": "¿Si mañana se celebrasen elecciones al Parlamento de Andalucía, a qué partido votaría? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Vox",
+        "4. Por Andalucía",
+        "5. Adelante Andalucía",
+        "6. Ciudadanos",
+        "7. Sumar",
+        "8. Otro partido. ¿Cuál?",
+        "9. Nulo",
+        "10. En blanco",
+        "11. No votaría",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2008A": {
+      "code": "P2008A",
+      "question": "¿Y podría decirme a qué partido o coalición votó en las últimas elecciones al Parlamento de Andalucía? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Ciudadanos",
+        "4. Adelante andalucía",
+        "5. Por Andalucía",
+        "6. Vox",
+        "7. Otro partido. ¿Cuál?",
+        "8. Voto nulo",
+        "9. En blanco",
+        "10. No voté porque no tenía edad",
+        "11. No fui a votar",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero 3 = Vox, 4 = Por Andalucía, 5 = Adelante Andalucía, 6 = Ciudadanos (el cuestionario imprime 3 = Ciudadanos, 4 = Adelante andalucía, 5 = Por Andalucía, 6 = Vox); del 7 en adelante coinciden"
+    },
+    "BCHVC66000_1": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. MÁXIMO DOS RESPUESTAS)",
+      "item": "Prensa escrita",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC66000_2": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. MÁXIMO DOS RESPUESTAS)",
+      "item": "Prensa online",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC66000_3": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. MÁXIMO DOS RESPUESTAS)",
+      "item": "Familiares/amigos",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC66000_4": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. MÁXIMO DOS RESPUESTAS)",
+      "item": "Radio",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC66000_5": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. MÁXIMO DOS RESPUESTAS)",
+      "item": "Televisión",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC66000_6": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. MÁXIMO DOS RESPUESTAS)",
+      "item": "Facebook",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC66000_7": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. MÁXIMO DOS RESPUESTAS)",
+      "item": "Twitter",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC66000_8": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. MÁXIMO DOS RESPUESTAS)",
+      "item": "Instagram",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC66000_9": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. MÁXIMO DOS RESPUESTAS)",
+      "item": "Google",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC66000_10": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. MÁXIMO DOS RESPUESTAS)",
+      "item": "Internet",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC66000_11": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. MÁXIMO DOS RESPUESTAS)",
+      "item": "TikTok",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC66000_12": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. MÁXIMO DOS RESPUESTAS)",
+      "item": "Podcasts",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC66000_13": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. MÁXIMO DOS RESPUESTAS)",
+      "item": "Otro. ¿Cuál?",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC66000_14": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. MÁXIMO DOS RESPUESTAS)",
+      "item": "No suelo consumir noticias",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado); la opción no figura en el cuestionario, sólo en las tablas de frecuencia"
+    },
+    "BCHVC66000_98": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. MÁXIMO DOS RESPUESTAS)",
+      "item": "No sabe",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC66000_99": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. MÁXIMO DOS RESPUESTAS)",
+      "item": "No contesta",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC67000": {
+      "code": "BCHVC67000",
+      "question": "¿Y cuál es la red social que más usa a diario?",
+      "answers": [
+        "1. Facebook",
+        "2. Twitter",
+        "3. Instagram",
+        "4. TikTok",
+        "5. Ninguna",
+        "6. Otra. ¿Cuál?",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero añade las categorías 'WhatsApp' (6), 'Youtube' (7) y 'LinkedIn' (8), codificadas a partir de 'Otra', y pasa 'Otra' al código 9 con el nombre 'Otras'"
+    },
+    "BCHVC68000": {
+      "code": "BCHVC68000",
+      "question": "¿Con qué frecuencia usas las redes sociales (por ejemplo, Facebook, Twitter, Instagram, etc.)?",
+      "answers": [
+        "1. Todos los días, durante 3 horas o más",
+        "2. Todos los días, durante más de 1 hora, pero menos de 3 horas",
+        "3. Todos los días, durante menos de 1 hora",
+        "4. Cada dos días, con menos frecuencia",
+        "5. Nunca",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2009": {
+      "code": "P2009",
+      "question": "¿Cuál de las siguientes situaciones describe mejor cómo se siente respecto a los ingresos de su hogar en la actualidad?",
+      "answers": [
+        "1. Vivimos confortablemente con los ingresos actuales",
+        "2. Nos llega para vivir",
+        "3. Tenemos dificultades",
+        "4. Tenemos muchas dificultades",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2010": {
+      "code": "P2010",
+      "question": "En su opinión, ¿qué probabilidad hay de que en los próximos seis meses usted o alguien de su entorno familiar pueda perder el trabajo? ¿Es muy probable, bastante, poco o nada probable?",
+      "answers": [
+        "1. Muy probable",
+        "2. Bastante probable",
+        "3. Probable (NO LEER)",
+        "4. Poco probable",
+        "5. Nada probable",
+        "6. No procede, ya lo perdí (NO LEER)",
+        "98. No sabe"
+      ],
+      "note": "el fichero añade la categoría 'No contesta', que el cuestionario no imprime"
+    },
+    "P2012": {
+      "code": "P2012",
+      "question": "Con independencia de que profese o no alguna religión, ¿diría usted que es una persona nada religiosa, poco religiosa, algo religiosa o muy religiosa?",
+      "answers": [
+        "1. Nada religiosa",
+        "2. Poco religiosa",
+        "3. Algo religiosa",
+        "4. Religiosa",
+        "5. Muy religiosa",
+        "6. Atea (NO LEER)",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2013": {
+      "code": "P2013",
+      "question": "¿Cuáles son los estudios de más alto nivel para los que usted ha obtenido el correspondiente título oficial?",
+      "answers": [
+        "1. Sin estudios",
+        "2. Inferior a primaria (menos de 5 años de escolarización)",
+        "3. Educación primaria",
+        "4. Educación secundaria (ESO)",
+        "5. Bachillerato",
+        "6. Formación profesional I (primer grado)",
+        "7. Formación profesional II (segundo grado)",
+        "8. Diplomatura",
+        "9. Licenciatura o Grado",
+        "10. Máster",
+        "11. Doctorado",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: el fichero no usa el código 2, y desde 'Inferior a primaria' cada categoría lleva el número siguiente al impreso (3 = Inferior a primaria, 4 = Educación primaria, 5 = Educación secundaria (ESO), 6 = Bachillerato, 7 = Formación profesional I, 8 = Formación profesional II, 9 = Diplomatura, 10 = Licenciatura o Grado, 11 = Máster, 12 = Doctorado); 99 = No contesta"
+    },
+    "P2014": {
+      "code": "P2014",
+      "question": "¿En cuál de las siguientes situaciones se encuentra usted actualmente?",
+      "answers": [
+        "1. Trabaja",
+        "2. Jubilado o pensionista (anteriormente ha trabajado)",
+        "3. Pensionista (anteriormente no ha trabajado)",
+        "4. Parado/a y ha trabajado antes",
+        "5. Parado/a y busca su primer empleo",
+        "6. Estudiante",
+        "7. Trabajo doméstico no remunerado (tareas del hogar)",
+        "8. Otra situación. ¿Cuál?",
+        "99. No contesta"
+      ]
+    },
+    "P2015": {
+      "code": "P2015",
+      "question": "¿Usted es…? (LEER. SÓLO PARA LOS QUE HAN CONTESTADO QUE «TRABAJAN» EN LA P2014)",
+      "answers": [
+        "1. Empresario o profesional con asalariados",
+        "2. Profesional o trabajador autónomo (sin asalariados)",
+        "3. Asalariado del sector privado",
+        "4. Asalariado del sector público",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "PBEV2209": {
+      "code": "PBEV2209",
+      "question": "Le importaría decirme, de la siguiente lista, ¿dónde se sitúan sus ingresos netos mensuales? (LEER)",
+      "answers": [
+        "1. Menos de 1.000 €",
+        "2. Entre 1.000 € y 2.000 €",
+        "3. Entre 2.001 € y 3.000 €",
+        "4. Más de 3.001 €",
+        "5. No tengo ingresos",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "PBEV2209_1": {
+      "code": "PBEV2209_1",
+      "question": "¿Y los de su pareja? (LEER)",
+      "answers": [
+        "1. Menos de 1.000 €",
+        "2. Entre 1.000 € y 2.000 €",
+        "3. Entre 2.001 € y 3.000 €",
+        "4. Más de 3.001 €",
+        "5. No tengo pareja",
+        "6. Mi pareja no tiene ingresos",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    }
+  },
+  "not_in_questionnaire": {
+    "ID": "identificador",
+    "Peso": "ponderación"
+  }
+}

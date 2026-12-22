@@ -1,0 +1,1696 @@
+{
+  "study": "barometro-2021-06",
+  "documents": [
+    "Barometro_CENTRA_junio2021.pdf"
+  ],
+  "variables": {
+    "PC1": {
+      "code": "P.C.1",
+      "question": "Provincia (ANOTAR)",
+      "answers": [
+        "1. Almería",
+        "2. Cádiz",
+        "3. Córdoba",
+        "4. Granada",
+        "5. Huelva",
+        "6. Jaén",
+        "7. Málaga",
+        "8. Sevilla"
+      ],
+      "note": "en el fichero las provincias llevan su código INE: 4 Almería, 11 Cádiz, 14 Córdoba, 18 Granada, 21 Huelva, 23 Jaén, 29 Málaga, 41 Sevilla"
+    },
+    "PC2": {
+      "code": "P.C.2",
+      "question": "Tamaño de hábitat (ANOTAR)",
+      "answers": [
+        "1. Menos de 10.000 habitantes",
+        "2. De 10.001 a 20.000 habitantes",
+        "3. De 20.001 a 50.000 habitantes",
+        "4. De 50.001 a 100.000 habitantes",
+        "5. De 100.000 habitantes o más"
+      ]
+    },
+    "PC3": {
+      "code": "P.C.3",
+      "question": "¿Podría indicarme cuál es su sexo? (ANOTAR SIN PREGUNTAR)",
+      "answers": [
+        "1. Hombre",
+        "2. Mujer"
+      ]
+    },
+    "PC4": {
+      "code": "P.C.4",
+      "question": "¿Y qué edad cumplió en su último cumpleaños?",
+      "note": "edad en años"
+    },
+    "PC4_B": {
+      "code": "P.C.4",
+      "question": "¿Y qué edad cumplió en su último cumpleaños?",
+      "answers": [
+        "1. 18-24",
+        "2. 25-34",
+        "3. 35-44",
+        "4. 45-54",
+        "5. 55-64",
+        "6. 65-74",
+        "7. 75 o más"
+      ],
+      "note": "recodificación de la edad (PC4) en tramos"
+    },
+    "PC6": {
+      "code": "P.C.6",
+      "question": "¿Está usted empadronado/a en Andalucía?",
+      "answers": [
+        "1. Sí",
+        "2. No (FINALIZAR LA ENTREVISTA)"
+      ]
+    },
+    "PC7": {
+      "code": "P.C.7",
+      "question": "¿Me podría indicar si usted tiene nacionalidad española, nacionalidad española y otra, o no tiene nacionalidad española?",
+      "answers": [
+        "1. Sí, tengo la nacionalidad española",
+        "2. Sí, tengo nacionalidad española y otra… (INDICAR OTRA)",
+        "3. No, no tengo nacionalidad española (FINALIZAR ENTREVISTA)"
+      ]
+    },
+    "PC7_2": {
+      "code": "P.C.7_2",
+      "question": "Otra nacionalidad, ¿cuál?",
+      "note": "respuesta abierta; la etiqueta del fichero cita por error la P.C.6"
+    },
+    "PC8": {
+      "code": "P.C.8",
+      "question": "¿Tiene teléfono fijo e internet en su hogar? (ESPONTÁNEA. SÓLO UNA RESPUESTA)",
+      "answers": [
+        "1. Sí, tengo fijo e internet y uso los dos",
+        "2. Sí, tengo fijo e internet, pero no uso el fijo",
+        "3. Sí, sólo tengo internet",
+        "4. Sí, sólo tengo fijo",
+        "5. No, no tengo ni fijo ni internet en casa",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1001_1": {
+      "code": "P1001",
+      "question": "Para comenzar, considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y 10 «Totalmente», dígame, por favor, si durante la última semana se ha sentido…",
+      "item": "Optimista respecto a su futuro",
+      "note": "escala de 0 (Nada, en absoluto) a 10 (Totalmente); 99. No contesta"
+    },
+    "P1001_2": {
+      "code": "P1001",
+      "question": "Para comenzar, considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y 10 «Totalmente», dígame, por favor, si durante la última semana se ha sentido…",
+      "item": "Feliz",
+      "note": "escala de 0 (Nada, en absoluto) a 10 (Totalmente); 99. No contesta"
+    },
+    "P1003_1": {
+      "code": "P1003",
+      "question": "¿Cuál es, a su juicio, el principal problema que existe actualmente en Andalucía?",
+      "note": "respuesta espontánea codificada con el manual de codificación; primera mención"
+    },
+    "P1003_2": {
+      "code": "P1003.1",
+      "question": "¿Y el segundo?",
+      "note": "segundo problema; respuesta espontánea codificada"
+    },
+    "P1003_3": {
+      "code": "P1003.2",
+      "question": "¿Y el tercero?",
+      "note": "tercer problema; respuesta espontánea codificada"
+    },
+    "P1005_2": {
+      "code": "P1005.2",
+      "question": "¿Qué partido político cree que puede dar una mejor respuesta a los problemas de Andalucía que me comentaba? (FILTRADO POR AQUELLOS QUE NO HAN CONTESTADO «NO SABE»/«NO CONTESTA» EN LA P1003) (NO LEER)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Ciudadanos",
+        "4. Podemos",
+        "5. Vox",
+        "6. Adelante Andalucía",
+        "7. Izquierda Unida",
+        "8. PACMA",
+        "9. Otros partidos",
+        "10. Todos",
+        "11. Ninguno",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero numera las categorías de otra forma (6 Todos, 7 Ninguno, 8 Adelante Andalucía, 9 Izquierda Unida, 10 PACMA, 11 Otros partidos) y añade 'Mas País' (23)"
+    },
+    "P1009": {
+      "code": "P1009",
+      "question": "Respecto a Andalucía, ¿cómo valora la actual situación económica de Andalucía: muy buena, buena, mala o muy mala? (NO LEER. SÓLO UNA RESPUESTA)",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Ni buena ni mala (NO LEER)",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1010": {
+      "code": "P1010",
+      "question": "¿Diría que ahora la situación económica de Andalucía es mejor, igual o peor que la de hace un año? (NO LEER. SÓLO UNA RESPUESTA)",
+      "answers": [
+        "1. Mejor",
+        "2. Igual",
+        "3. Peor",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1011": {
+      "code": "P1011",
+      "question": "Dentro de un año, ¿cree usted que la situación económica de Andalucía mejorará, se quedará igual o empeorará? (NO LEER. SÓLO UNA RESPUESTA)",
+      "answers": [
+        "1. Mejorará",
+        "2. Se quedará igual",
+        "3. Empeorará",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1012": {
+      "code": "P1012",
+      "question": "Y, refiriéndose ahora a su economía personal, ¿cómo calificaría usted su situación económica personal: muy buena, buena, mala o muy mala? (NO LEER. SÓLO UNA RESPUESTA)",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Ni buena ni mala (NO LEER)",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1013": {
+      "code": "P1013",
+      "question": "Y en cuanto a usted, ¿su situación económica personal es ahora mejor, igual o peor que la de hace un año? (NO LEER. SÓLO UNA RESPUESTA)",
+      "answers": [
+        "1. Mejor",
+        "2. Igual",
+        "3. Peor",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1013_1": {
+      "code": "P1013.1",
+      "question": "Dentro de un año, ¿cree usted que su situación económica personal mejorará, se quedará igual o empeorará? (NO LEER. SÓLO UNA RESPUESTA)",
+      "answers": [
+        "1. Mejorará",
+        "2. Se quedará igual",
+        "3. Empeorará",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1017": {
+      "code": "P11017",
+      "question": "Y en concreto, ¿cómo considera que irá la economía andaluza en los próximos meses respecto al conjunto de España: mucho mejor, mejor, peor o mucho peor? (NO LEER. SÓLO UNA RESPUESTA)",
+      "answers": [
+        "1. Mucho mejor",
+        "2. Mejor",
+        "3. Ni mejor ni peor (NO LEER)",
+        "4. Peor",
+        "5. Mucho peor",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "en el cuestionario figura como P11017; la P1017 del cuestionario es la variable P1017_1 del fichero"
+    },
+    "P1303": {
+      "code": "P1303",
+      "question": "¿Le importaría decirnos en qué tipo de vivienda reside habitualmente? (LEER. SÓLO UNA RESPUESTA)",
+      "answers": [
+        "1. Piso",
+        "2. Ático",
+        "3. Casa adosada",
+        "4. Casa pareada",
+        "5. Casa independiente",
+        "6. Otra_____ (ANOTAR)",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero añade la categoría 'Casa de campo' (6) y pasa 'Otra' al código 7"
+    },
+    "P1304": {
+      "code": "P1304",
+      "question": "¿Cómo definiría la zona donde está su residencia? (LEER. SÓLO UNA RESPUESTA)",
+      "answers": [
+        "1. Centro ciudad",
+        "2. Núcleo urbano",
+        "3. Barriada",
+        "4. Zona residencial dentro de su ciudad",
+        "5. Zona residencial del área metropolitana",
+        "6. Pueblo pequeño",
+        "7. Pueblo",
+        "8. Casa individual en el campo",
+        "9. Otro",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero añade la categoría 'Playa' (9) y pasa 'Otro' al código 10"
+    },
+    "P1305": {
+      "code": "P1305",
+      "question": "Y tras la pandemia, ¿ha cambiado su lugar de residencia? (LEER. SÓLO UNA RESPUESTA)",
+      "answers": [
+        "1. Sí, a un piso más grande",
+        "2. Sí, a una casa",
+        "3. Sí, a una casa en las afueras",
+        "4. Sí, a una casa en el campo",
+        "5. Sí, a una en un pueblo",
+        "6. Todavía no, pero lo haré en unos meses",
+        "7. Todavía no, pero me gustaría",
+        "8. No",
+        "9. Otro",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero numera las categorías de otra forma (6 No, 11 Otro, 12 Todavía no, pero lo haré en unos meses, 13 Todavía no, pero me gustaría) y añade categorías recodificadas de 'Otro' (7 piso/casa más pequeño, 8 fuera de España, 9 otra ciudad, 10 con mis familiares)"
+    },
+    "P1306": {
+      "code": "P1306",
+      "question": "¿Cómo se definiría en sus hábitos alimentarios? (LEER. SÓLO UNA RESPUESTA)",
+      "answers": [
+        "1. Vegano",
+        "2. Vegetariano",
+        "3. Comida ecológica",
+        "4. Comida dietética",
+        "5. Dieta paleo",
+        "6. Comida sana en general",
+        "7. No cuida su alimentación (como lo que me apetece)",
+        "8. Otro",
+        "9. Alimentación especial por alergia o enfermedad",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero añade las categorías 'Mediterránea' (8) y 'Tradicional' (9) y pasa 'Otro' al código 10 y 'Alimentación especial por alergia o enfermedad' al 11"
+    },
+    "P1306_1": {
+      "code": "P1306.1",
+      "question": "¿Y ha cambiado o mantenido sus hábitos alimentarios con el confinamiento (durante la pandemia)? (LEER. SÓLO UNA RESPUESTA)",
+      "answers": [
+        "1. Sí, los he cambiado y mejorado",
+        "2. Sí, los he cambiado y empeorado",
+        "3. No, los he mantenido",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BCHVC56000": {
+      "code": "BCHVC56000",
+      "question": "Independientemente de que usted practique o no deporte, ¿suele andar o pasear?",
+      "answers": [
+        "1. Sí, un día a la semana",
+        "2. Sí, dos o tres días a la semana",
+        "3. Sí, todos los días",
+        "4. No",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BCHVC57000": {
+      "code": "BCHVC57000",
+      "question": "¿Lo hace por una cuestión de salud o por que le gusta?",
+      "answers": [
+        "1. Por salud",
+        "2. Porque me gusta",
+        "3. Por las dos cosas",
+        "4. Por ninguna",
+        "5. Otra",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BCHVC58000": {
+      "code": "BCHVC58000",
+      "question": "Sin incluir el paseo, ¿practica usted actualmente algún deporte? Por favor, díganos si practica uno, varios o ninguno.",
+      "answers": [
+        "1. Practica uno",
+        "2. Practica varios",
+        "3. No practica ninguno",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BCHVC59000": {
+      "code": "BCHVC59000",
+      "question": "(SÓLO LOS QUE PRACTICAN DEPORTE) Por lo general, ¿con qué frecuencia suele practicar deporte?",
+      "answers": [
+        "1. Una o dos veces por semana",
+        "2. Tres veces o más por semana",
+        "3. Con mucha frecuencia",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BCHVC60000": {
+      "code": "BCHVC60000",
+      "question": "(SÓLO LOS QUE PRACTICAN DEPORTE) ¿En qué lugar realiza habitualmente usted esta actividad deportiva? (SÓLO UNA OPCION DE RESPUESTA)",
+      "answers": [
+        "1. En mi casa",
+        "2. En un parque, plaza o lugar público",
+        "3. En una instalación deportiva y/o gimnasio",
+        "4. En el campo, al aire libre",
+        "5. Otro lugar, ¿cuál?",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BCHVC61000_1": {
+      "code": "BCHVC61000",
+      "question": "(SÓLO LOS QUE PRACTICAN DEPORTE) Y más en concreto, ¿qué deporte o deportes practica? (NO LEER. RESPUESTA MÚLTIPLE. MÁXIMO TRES DEPORTES)",
+      "item": "Aerobic, gimnasia rítmica, expresión corporal, gym-jazz, danza step, pilates…",
+      "note": "respuesta múltiple: variable dicotómica de esta opción"
+    },
+    "BCHVC61000_2": {
+      "code": "BCHVC61000",
+      "question": "(SÓLO LOS QUE PRACTICAN DEPORTE) Y más en concreto, ¿qué deporte o deportes practica? (NO LEER. RESPUESTA MÚLTIPLE. MÁXIMO TRES DEPORTES)",
+      "item": "Artes marciales (judo, kárate, etc.)",
+      "note": "respuesta múltiple: variable dicotómica de esta opción"
+    },
+    "BCHVC61000_3": {
+      "code": "BCHVC61000",
+      "question": "(SÓLO LOS QUE PRACTICAN DEPORTE) Y más en concreto, ¿qué deporte o deportes practica? (NO LEER. RESPUESTA MÚLTIPLE. MÁXIMO TRES DEPORTES)",
+      "item": "Atletismo",
+      "note": "respuesta múltiple: variable dicotómica de esta opción"
+    },
+    "BCHVC61000_4": {
+      "code": "BCHVC61000",
+      "question": "(SÓLO LOS QUE PRACTICAN DEPORTE) Y más en concreto, ¿qué deporte o deportes practica? (NO LEER. RESPUESTA MÚLTIPLE. MÁXIMO TRES DEPORTES)",
+      "item": "Baloncesto, minibasket",
+      "note": "respuesta múltiple: variable dicotómica de esta opción"
+    },
+    "BCHVC61000_5": {
+      "code": "BCHVC61000",
+      "question": "(SÓLO LOS QUE PRACTICAN DEPORTE) Y más en concreto, ¿qué deporte o deportes practica? (NO LEER. RESPUESTA MÚLTIPLE. MÁXIMO TRES DEPORTES)",
+      "item": "Carrera a pie (jogging)",
+      "note": "respuesta múltiple: variable dicotómica de esta opción"
+    },
+    "BCHVC61000_6": {
+      "code": "BCHVC61000",
+      "question": "(SÓLO LOS QUE PRACTICAN DEPORTE) Y más en concreto, ¿qué deporte o deportes practica? (NO LEER. RESPUESTA MÚLTIPLE. MÁXIMO TRES DEPORTES)",
+      "item": "Ciclismo recreativo",
+      "note": "respuesta múltiple: variable dicotómica de esta opción"
+    },
+    "BCHVC61000_7": {
+      "code": "BCHVC61000",
+      "question": "(SÓLO LOS QUE PRACTICAN DEPORTE) Y más en concreto, ¿qué deporte o deportes practica? (NO LEER. RESPUESTA MÚLTIPLE. MÁXIMO TRES DEPORTES)",
+      "item": "Esquí y otros deportes de invierno",
+      "note": "respuesta múltiple: variable dicotómica de esta opción"
+    },
+    "BCHVC61000_8": {
+      "code": "BCHVC61000",
+      "question": "(SÓLO LOS QUE PRACTICAN DEPORTE) Y más en concreto, ¿qué deporte o deportes practica? (NO LEER. RESPUESTA MÚLTIPLE. MÁXIMO TRES DEPORTES)",
+      "item": "E-Sports (deportes en videojuegos)",
+      "note": "respuesta múltiple: variable dicotómica de esta opción"
+    },
+    "BCHVC61000_9": {
+      "code": "BCHVC61000",
+      "question": "(SÓLO LOS QUE PRACTICAN DEPORTE) Y más en concreto, ¿qué deporte o deportes practica? (NO LEER. RESPUESTA MÚLTIPLE. MÁXIMO TRES DEPORTES)",
+      "item": "Fútbol",
+      "note": "respuesta múltiple: variable dicotómica de esta opción"
+    },
+    "BCHVC61000_10": {
+      "code": "BCHVC61000",
+      "question": "(SÓLO LOS QUE PRACTICAN DEPORTE) Y más en concreto, ¿qué deporte o deportes practica? (NO LEER. RESPUESTA MÚLTIPLE. MÁXIMO TRES DEPORTES)",
+      "item": "Fútbol sala, futbito, fútbol 7 y fútbol playa",
+      "note": "respuesta múltiple: variable dicotómica de esta opción"
+    },
+    "BCHVC61000_11": {
+      "code": "BCHVC61000",
+      "question": "(SÓLO LOS QUE PRACTICAN DEPORTE) Y más en concreto, ¿qué deporte o deportes practica? (NO LEER. RESPUESTA MÚLTIPLE. MÁXIMO TRES DEPORTES)",
+      "item": "Gimnasia de mantenimiento en casa",
+      "note": "respuesta múltiple: variable dicotómica de esta opción"
+    },
+    "BCHVC61000_12": {
+      "code": "BCHVC61000",
+      "question": "(SÓLO LOS QUE PRACTICAN DEPORTE) Y más en concreto, ¿qué deporte o deportes practica? (NO LEER. RESPUESTA MÚLTIPLE. MÁXIMO TRES DEPORTES)",
+      "item": "Gimnasia de mantenimiento en centro deportivo",
+      "note": "respuesta múltiple: variable dicotómica de esta opción"
+    },
+    "BCHVC61000_13": {
+      "code": "BCHVC61000",
+      "question": "(SÓLO LOS QUE PRACTICAN DEPORTE) Y más en concreto, ¿qué deporte o deportes practica? (NO LEER. RESPUESTA MÚLTIPLE. MÁXIMO TRES DEPORTES)",
+      "item": "Montañismo/Escalada/Alpinismo",
+      "note": "respuesta múltiple: variable dicotómica de esta opción"
+    },
+    "BCHVC61000_14": {
+      "code": "BCHVC61000",
+      "question": "(SÓLO LOS QUE PRACTICAN DEPORTE) Y más en concreto, ¿qué deporte o deportes practica? (NO LEER. RESPUESTA MÚLTIPLE. MÁXIMO TRES DEPORTES)",
+      "item": "Calistenia, musculación, culturismo y halterofilia",
+      "note": "respuesta múltiple: variable dicotómica de esta opción"
+    },
+    "BCHVC61000_15": {
+      "code": "BCHVC61000",
+      "question": "(SÓLO LOS QUE PRACTICAN DEPORTE) Y más en concreto, ¿qué deporte o deportes practica? (NO LEER. RESPUESTA MÚLTIPLE. MÁXIMO TRES DEPORTES)",
+      "item": "Natación",
+      "note": "respuesta múltiple: variable dicotómica de esta opción"
+    },
+    "BCHVC61000_16": {
+      "code": "BCHVC61000",
+      "question": "(SÓLO LOS QUE PRACTICAN DEPORTE) Y más en concreto, ¿qué deporte o deportes practica? (NO LEER. RESPUESTA MÚLTIPLE. MÁXIMO TRES DEPORTES)",
+      "item": "Pesca",
+      "note": "respuesta múltiple: variable dicotómica de esta opción"
+    },
+    "BCHVC61000_17": {
+      "code": "BCHVC61000",
+      "question": "(SÓLO LOS QUE PRACTICAN DEPORTE) Y más en concreto, ¿qué deporte o deportes practica? (NO LEER. RESPUESTA MÚLTIPLE. MÁXIMO TRES DEPORTES)",
+      "item": "Senderismo/Excursionismo",
+      "note": "respuesta múltiple: variable dicotómica de esta opción"
+    },
+    "BCHVC61000_18": {
+      "code": "BCHVC61000",
+      "question": "(SÓLO LOS QUE PRACTICAN DEPORTE) Y más en concreto, ¿qué deporte o deportes practica? (NO LEER. RESPUESTA MÚLTIPLE. MÁXIMO TRES DEPORTES)",
+      "item": "Tenis",
+      "note": "respuesta múltiple: variable dicotómica de esta opción"
+    },
+    "BCHVC61000_19": {
+      "code": "BCHVC61000",
+      "question": "(SÓLO LOS QUE PRACTICAN DEPORTE) Y más en concreto, ¿qué deporte o deportes practica? (NO LEER. RESPUESTA MÚLTIPLE. MÁXIMO TRES DEPORTES)",
+      "item": "Tiro y caza",
+      "note": "respuesta múltiple: variable dicotómica de esta opción"
+    },
+    "BCHVC61000_20": {
+      "code": "BCHVC61000",
+      "question": "(SÓLO LOS QUE PRACTICAN DEPORTE) Y más en concreto, ¿qué deporte o deportes practica? (NO LEER. RESPUESTA MÚLTIPLE. MÁXIMO TRES DEPORTES)",
+      "item": "Voleibol, vóley playa y mini-vóley",
+      "note": "respuesta múltiple: variable dicotómica de esta opción"
+    },
+    "BCHVC61000_21": {
+      "code": "BCHVC61000",
+      "question": "(SÓLO LOS QUE PRACTICAN DEPORTE) Y más en concreto, ¿qué deporte o deportes practica? (NO LEER. RESPUESTA MÚLTIPLE. MÁXIMO TRES DEPORTES)",
+      "item": "Patinaje",
+      "note": "respuesta múltiple: variable dicotómica de esta opción"
+    },
+    "BCHVC61000_22": {
+      "code": "BCHVC61000",
+      "question": "(SÓLO LOS QUE PRACTICAN DEPORTE) Y más en concreto, ¿qué deporte o deportes practica? (NO LEER. RESPUESTA MÚLTIPLE. MÁXIMO TRES DEPORTES)",
+      "item": "Otro deporte",
+      "note": "respuesta múltiple: variable dicotómica de esta opción"
+    },
+    "BCHVC61000_98": {
+      "code": "BCHVC61000",
+      "question": "(SÓLO LOS QUE PRACTICAN DEPORTE) Y más en concreto, ¿qué deporte o deportes practica? (NO LEER. RESPUESTA MÚLTIPLE. MÁXIMO TRES DEPORTES)",
+      "item": "No sabe",
+      "note": "respuesta múltiple: variable dicotómica de esta opción"
+    },
+    "BCHVC61000_99": {
+      "code": "BCHVC61000",
+      "question": "(SÓLO LOS QUE PRACTICAN DEPORTE) Y más en concreto, ¿qué deporte o deportes practica? (NO LEER. RESPUESTA MÚLTIPLE. MÁXIMO TRES DEPORTES)",
+      "item": "No contesta",
+      "note": "respuesta múltiple: variable dicotómica de esta opción"
+    },
+    "BCHVC62000": {
+      "code": "BCHVC62000",
+      "question": "¿Utiliza algún dispositivo electrónico/tecnológico mientras hace deporte, anda o pasea? (TODOS)",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "97. No procede (no anda, pasea ni hace deporte)",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BCHVC6300": {
+      "code": "BCHVC6300",
+      "question": "¿Cuál? (TODOS)",
+      "answers": [
+        "1. Móvil",
+        "2. Reloj digital",
+        "3. GPS",
+        "4. Otro, ¿cuál?",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero añade la categoría 'Ciclo computador'; según las tablas, solo a quienes utilizan algún dispositivo"
+    },
+    "BCHVC64000_1": {
+      "code": "BCHVC64000",
+      "question": "Y además de hacer llamadas y enviar mensajes, ¿para qué otras cosas usa usted el móvil? (LEER)",
+      "item": "Para comprar por Internet",
+      "answers": [
+        "97. No procede porque no tiene móvil",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "cada uso se registra como Sí/No; aparte se registran 97, 98 y 99"
+    },
+    "BCHVC64000_2": {
+      "code": "BCHVC64000",
+      "question": "Y además de hacer llamadas y enviar mensajes, ¿para qué otras cosas usa usted el móvil? (LEER)",
+      "item": "Para hacer operaciones con mi banco y gestionar mis ahorros",
+      "answers": [
+        "97. No procede porque no tiene móvil",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "cada uso se registra como Sí/No; aparte se registran 97, 98 y 99"
+    },
+    "BCHVC64000_3": {
+      "code": "BCHVC64000",
+      "question": "Y además de hacer llamadas y enviar mensajes, ¿para qué otras cosas usa usted el móvil? (LEER)",
+      "item": "Para buscar sitios de interés o llegar a ellos",
+      "answers": [
+        "97. No procede porque no tiene móvil",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "cada uso se registra como Sí/No; aparte se registran 97, 98 y 99"
+    },
+    "BCHVC64000_4": {
+      "code": "BCHVC64000",
+      "question": "Y además de hacer llamadas y enviar mensajes, ¿para qué otras cosas usa usted el móvil? (LEER)",
+      "item": "Para informarme y ver noticias",
+      "answers": [
+        "97. No procede porque no tiene móvil",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "cada uso se registra como Sí/No; aparte se registran 97, 98 y 99"
+    },
+    "BCHVC64000_5": {
+      "code": "BCHVC64000",
+      "question": "Y además de hacer llamadas y enviar mensajes, ¿para qué otras cosas usa usted el móvil? (LEER)",
+      "item": "Para leer libros, visitas virtuales a museos u otros lugares",
+      "answers": [
+        "97. No procede porque no tiene móvil",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "cada uso se registra como Sí/No; aparte se registran 97, 98 y 99"
+    },
+    "BCHVC64000_6": {
+      "code": "BCHVC64000",
+      "question": "Y además de hacer llamadas y enviar mensajes, ¿para qué otras cosas usa usted el móvil? (LEER)",
+      "item": "Para ver la tele, series o vídeos que me interesan",
+      "answers": [
+        "97. No procede porque no tiene móvil",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "cada uso se registra como Sí/No; aparte se registran 97, 98 y 99"
+    },
+    "BCHVC64000_7": {
+      "code": "BCHVC64000",
+      "question": "Y además de hacer llamadas y enviar mensajes, ¿para qué otras cosas usa usted el móvil? (LEER)",
+      "item": "Como medio de pago en vez de tarjeta bancaria",
+      "answers": [
+        "97. No procede porque no tiene móvil",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "cada uso se registra como Sí/No; aparte se registran 97, 98 y 99"
+    },
+    "BCHVC64000_8": {
+      "code": "BCHVC64000",
+      "question": "Y además de hacer llamadas y enviar mensajes, ¿para qué otras cosas usa usted el móvil? (LEER)",
+      "item": "Para controlar mi salud y mi alimentación",
+      "answers": [
+        "97. No procede porque no tiene móvil",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "cada uso se registra como Sí/No; aparte se registran 97, 98 y 99"
+    },
+    "BCHVC64000_9": {
+      "code": "BCHVC64000",
+      "question": "Y además de hacer llamadas y enviar mensajes, ¿para qué otras cosas usa usted el móvil? (LEER)",
+      "item": "Para subir cosas mías a redes sociales",
+      "answers": [
+        "97. No procede porque no tiene móvil",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "cada uso se registra como Sí/No; aparte se registran 97, 98 y 99"
+    },
+    "BCHVC64200": {
+      "code": "BCHVC64200",
+      "question": "¿Era usted usuario/a habitual de Internet antes del inicio de la pandemia del coronavirus COVID-19?",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BCHVC64300": {
+      "code": "BCHVC64300",
+      "question": "¿Ha aumentado o reducido, desde entonces, el tiempo empleado como usuario/a de Internet?",
+      "answers": [
+        "1. Ha reducido",
+        "2. Ha aumentado",
+        "3. Se mantiene igual",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BCHVC64400": {
+      "code": "BCHVC64400",
+      "question": "¿Cree usted que cuando termine la pandemia y volvamos a la normalidad, Internet y las tecnologías de la información serán más importantes en nuestras vidas, menos importantes o continuarán como antes?",
+      "answers": [
+        "1. Más importantes",
+        "2. Menos importancia",
+        "3. Continuarán igual",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BCHVC66000_1": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. 2 OPCIONES DE RESPUESTA COMO MÁXIMO. NO LEER LAS OPCIONES DE RESPUESTA)",
+      "item": "Prensa escrita",
+      "note": "primera mención"
+    },
+    "BCHVC66000_2": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. 2 OPCIONES DE RESPUESTA COMO MÁXIMO. NO LEER LAS OPCIONES DE RESPUESTA)",
+      "item": "Prensa online",
+      "note": "primera mención"
+    },
+    "BCHVC66000_3": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. 2 OPCIONES DE RESPUESTA COMO MÁXIMO. NO LEER LAS OPCIONES DE RESPUESTA)",
+      "item": "Familiares/amigos",
+      "note": "primera mención"
+    },
+    "BCHVC66000_4": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. 2 OPCIONES DE RESPUESTA COMO MÁXIMO. NO LEER LAS OPCIONES DE RESPUESTA)",
+      "item": "Radio",
+      "note": "primera mención"
+    },
+    "BCHVC66000_5": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. 2 OPCIONES DE RESPUESTA COMO MÁXIMO. NO LEER LAS OPCIONES DE RESPUESTA)",
+      "item": "Televisión",
+      "note": "primera mención"
+    },
+    "BCHVC66000_6": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. 2 OPCIONES DE RESPUESTA COMO MÁXIMO. NO LEER LAS OPCIONES DE RESPUESTA)",
+      "item": "Facebook",
+      "note": "primera mención"
+    },
+    "BCHVC66000_7": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. 2 OPCIONES DE RESPUESTA COMO MÁXIMO. NO LEER LAS OPCIONES DE RESPUESTA)",
+      "item": "Twitter",
+      "note": "primera mención"
+    },
+    "BCHVC66000_8": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. 2 OPCIONES DE RESPUESTA COMO MÁXIMO. NO LEER LAS OPCIONES DE RESPUESTA)",
+      "item": "Instagram",
+      "note": "primera mención"
+    },
+    "BCHVC66000_9": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. 2 OPCIONES DE RESPUESTA COMO MÁXIMO. NO LEER LAS OPCIONES DE RESPUESTA)",
+      "item": "Google",
+      "note": "primera mención"
+    },
+    "BCHVC66000_10": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. 2 OPCIONES DE RESPUESTA COMO MÁXIMO. NO LEER LAS OPCIONES DE RESPUESTA)",
+      "item": "Internet",
+      "note": "primera mención"
+    },
+    "BCHVC66000_11": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. 2 OPCIONES DE RESPUESTA COMO MÁXIMO. NO LEER LAS OPCIONES DE RESPUESTA)",
+      "item": "TikTok",
+      "note": "primera mención"
+    },
+    "BCHVC66000_12": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. 2 OPCIONES DE RESPUESTA COMO MÁXIMO. NO LEER LAS OPCIONES DE RESPUESTA)",
+      "item": "Podcasts",
+      "note": "primera mención"
+    },
+    "BCHVC66000_13": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. 2 OPCIONES DE RESPUESTA COMO MÁXIMO. NO LEER LAS OPCIONES DE RESPUESTA)",
+      "item": "Otro, ¿cuál?",
+      "note": "primera mención"
+    },
+    "BCHVC66000_14": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. 2 OPCIONES DE RESPUESTA COMO MÁXIMO. NO LEER LAS OPCIONES DE RESPUESTA)",
+      "item": "No sabe",
+      "note": "primera mención"
+    },
+    "BCHVC66000_15": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. 2 OPCIONES DE RESPUESTA COMO MÁXIMO. NO LEER LAS OPCIONES DE RESPUESTA)",
+      "item": "No contesta",
+      "note": "primera mención"
+    },
+    "BCHVC66000_1B": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. 2 OPCIONES DE RESPUESTA COMO MÁXIMO. NO LEER LAS OPCIONES DE RESPUESTA)",
+      "item": "Prensa escrita",
+      "note": "segunda mención"
+    },
+    "BCHVC66000_2B": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. 2 OPCIONES DE RESPUESTA COMO MÁXIMO. NO LEER LAS OPCIONES DE RESPUESTA)",
+      "item": "Prensa online",
+      "note": "segunda mención"
+    },
+    "BCHVC66000_3B": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. 2 OPCIONES DE RESPUESTA COMO MÁXIMO. NO LEER LAS OPCIONES DE RESPUESTA)",
+      "item": "Familiares/amigos",
+      "note": "segunda mención"
+    },
+    "BCHVC66000_4B": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. 2 OPCIONES DE RESPUESTA COMO MÁXIMO. NO LEER LAS OPCIONES DE RESPUESTA)",
+      "item": "Radio",
+      "note": "segunda mención"
+    },
+    "BCHVC66000_5B": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. 2 OPCIONES DE RESPUESTA COMO MÁXIMO. NO LEER LAS OPCIONES DE RESPUESTA)",
+      "item": "Televisión",
+      "note": "segunda mención"
+    },
+    "BCHVC66000_6B": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. 2 OPCIONES DE RESPUESTA COMO MÁXIMO. NO LEER LAS OPCIONES DE RESPUESTA)",
+      "item": "Facebook",
+      "note": "segunda mención"
+    },
+    "BCHVC66000_7B": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. 2 OPCIONES DE RESPUESTA COMO MÁXIMO. NO LEER LAS OPCIONES DE RESPUESTA)",
+      "item": "Twitter",
+      "note": "segunda mención"
+    },
+    "BCHVC66000_8B": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. 2 OPCIONES DE RESPUESTA COMO MÁXIMO. NO LEER LAS OPCIONES DE RESPUESTA)",
+      "item": "Instagram",
+      "note": "segunda mención"
+    },
+    "BCHVC66000_9B": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. 2 OPCIONES DE RESPUESTA COMO MÁXIMO. NO LEER LAS OPCIONES DE RESPUESTA)",
+      "item": "Google",
+      "note": "segunda mención"
+    },
+    "BCHVC66000_10B": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. 2 OPCIONES DE RESPUESTA COMO MÁXIMO. NO LEER LAS OPCIONES DE RESPUESTA)",
+      "item": "Internet",
+      "note": "segunda mención"
+    },
+    "BCHVC66000_11B": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. 2 OPCIONES DE RESPUESTA COMO MÁXIMO. NO LEER LAS OPCIONES DE RESPUESTA)",
+      "item": "TikTok",
+      "note": "segunda mención"
+    },
+    "BCHVC66000_12B": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. 2 OPCIONES DE RESPUESTA COMO MÁXIMO. NO LEER LAS OPCIONES DE RESPUESTA)",
+      "item": "Podcasts",
+      "note": "segunda mención"
+    },
+    "BCHVC66000_13B": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. 2 OPCIONES DE RESPUESTA COMO MÁXIMO. NO LEER LAS OPCIONES DE RESPUESTA)",
+      "item": "Otro, ¿cuál?",
+      "note": "segunda mención"
+    },
+    "BCHVC66000_14B": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. 2 OPCIONES DE RESPUESTA COMO MÁXIMO. NO LEER LAS OPCIONES DE RESPUESTA)",
+      "item": "No sabe",
+      "note": "segunda mención"
+    },
+    "BCHVC66000_15B": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. 2 OPCIONES DE RESPUESTA COMO MÁXIMO. NO LEER LAS OPCIONES DE RESPUESTA)",
+      "item": "No contesta",
+      "note": "segunda mención"
+    },
+    "BCHVC67000": {
+      "code": "BCHVC67000",
+      "question": "¿Y cuál es la red social que más usa a diario?",
+      "answers": [
+        "1. Facebook",
+        "2. Twitter",
+        "3. Instagram",
+        "4. TikTok",
+        "5. Ninguna",
+        "6. Otra, ¿cuál?",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero añade las categorías 'WhatsApp' (6), 'Linkedin' (7) y 'Telegram' (8) y pasa 'Otra, ¿cuál?' al código 9"
+    },
+    "BCHVC68000": {
+      "code": "BCHVC68000",
+      "question": "¿Con qué frecuencia usas las redes sociales (por ejemplo, Facebook, Twitter, Instagram, etc.)?",
+      "answers": [
+        "1. Todos los días, durante 3 horas o más",
+        "2. Todos los días, durante más de 1 hora, pero menos de 3 horas",
+        "3. Todos los días, durante menos de 1 hora",
+        "4. Cada dos días, con menos frecuencia",
+        "5. Nunca",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1315": {
+      "code": "P1315",
+      "question": "¿Suele salir de su residencia habitual para ir de vacaciones?",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1316": {
+      "code": "P1316",
+      "question": "(SÓLO LOS QUE CONTESTAN SÍ EN LA P1315) ¿Dónde disfruta habitualmente de sus vacaciones? (LEER. SÓLO UNA RESPUESTA)",
+      "answers": [
+        "1. Me voy a un piso a la playa de mi propiedad",
+        "2. Me alquilo un piso en la playa",
+        "3. Me voy a mi casa del pueblo",
+        "4. Alquilo una casa rural en el campo o montaña",
+        "5. Hago turismo cultural/gastronómico de interior",
+        "6. Me voy al extranjero, para conocer otras ciudades",
+        "7. Me voy al extranjero, para disfrutar de sus espacios naturales",
+        "8. Intercambio mi vivienda",
+        "9. Me voy a un camping",
+        "10. Viajo en autocaravana",
+        "11. Voy de crucero",
+        "12. Otros",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "las categorías del fichero no coinciden con las del cuestionario: distinguen misma provincia y otra provincia o CCAA y añaden recodificaciones de 'Otros'"
+    },
+    "BCHVC69000": {
+      "code": "BCHVC69000",
+      "question": "¿Y este verano…? (TODOS)",
+      "answers": [
+        "1. Retomará su destino habitual de vacaciones",
+        "2. Cambiará su destino debido a la pandemia",
+        "3. No irá de vacaciones",
+        "4. No, debido a esta crisis este año no nos iremos de vacaciones",
+        "5. Otros",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1317": {
+      "code": "P1317",
+      "question": "¿Se considera consumidor habitual de cultura?",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1318_1": {
+      "code": "P1318",
+      "question": "(SÓLO LOS QUE CONTESTAN SÍ EN LA P1317) ¿Y qué consume habitualmente? (MULTIRRESPUESTA. LEER)",
+      "item": "Teatro",
+      "note": "respuesta múltiple: variable dicotómica de esta opción"
+    },
+    "P1318_2": {
+      "code": "P1318",
+      "question": "(SÓLO LOS QUE CONTESTAN SÍ EN LA P1317) ¿Y qué consume habitualmente? (MULTIRRESPUESTA. LEER)",
+      "item": "Libros",
+      "note": "respuesta múltiple: variable dicotómica de esta opción"
+    },
+    "P1318_3": {
+      "code": "P1318",
+      "question": "(SÓLO LOS QUE CONTESTAN SÍ EN LA P1317) ¿Y qué consume habitualmente? (MULTIRRESPUESTA. LEER)",
+      "item": "Cine",
+      "note": "respuesta múltiple: variable dicotómica de esta opción"
+    },
+    "P1318_4": {
+      "code": "P1318",
+      "question": "(SÓLO LOS QUE CONTESTAN SÍ EN LA P1317) ¿Y qué consume habitualmente? (MULTIRRESPUESTA. LEER)",
+      "item": "Música",
+      "note": "respuesta múltiple: variable dicotómica de esta opción"
+    },
+    "P1318_5": {
+      "code": "P1318",
+      "question": "(SÓLO LOS QUE CONTESTAN SÍ EN LA P1317) ¿Y qué consume habitualmente? (MULTIRRESPUESTA. LEER)",
+      "item": "Conciertos",
+      "note": "respuesta múltiple: variable dicotómica de esta opción"
+    },
+    "P1318_6": {
+      "code": "P1318",
+      "question": "(SÓLO LOS QUE CONTESTAN SÍ EN LA P1317) ¿Y qué consume habitualmente? (MULTIRRESPUESTA. LEER)",
+      "item": "Museos/exposiciones",
+      "note": "opción que no figura en el cuestionario; texto de la tabla de frecuencias"
+    },
+    "P1318_7": {
+      "code": "P1318",
+      "question": "(SÓLO LOS QUE CONTESTAN SÍ EN LA P1317) ¿Y qué consume habitualmente? (MULTIRRESPUESTA. LEER)",
+      "item": "Espectáculo toros",
+      "note": "opción que no figura en el cuestionario; texto de la tabla de frecuencias"
+    },
+    "P1318_8": {
+      "code": "P1318",
+      "question": "(SÓLO LOS QUE CONTESTAN SÍ EN LA P1317) ¿Y qué consume habitualmente? (MULTIRRESPUESTA. LEER)",
+      "item": "TV",
+      "note": "opción que no figura en el cuestionario; texto de la tabla de frecuencias"
+    },
+    "P1318_9": {
+      "code": "P1318",
+      "question": "(SÓLO LOS QUE CONTESTAN SÍ EN LA P1317) ¿Y qué consume habitualmente? (MULTIRRESPUESTA. LEER)",
+      "item": "Prensa/revistas",
+      "note": "opción que no figura en el cuestionario; texto de la tabla de frecuencias"
+    },
+    "P1318_10": {
+      "code": "P1318",
+      "question": "(SÓLO LOS QUE CONTESTAN SÍ EN LA P1317) ¿Y qué consume habitualmente? (MULTIRRESPUESTA. LEER)",
+      "item": "Charlas/conferencias",
+      "note": "opción que no figura en el cuestionario; texto de la tabla de frecuencias"
+    },
+    "P1318_11": {
+      "code": "P1318",
+      "question": "(SÓLO LOS QUE CONTESTAN SÍ EN LA P1317) ¿Y qué consume habitualmente? (MULTIRRESPUESTA. LEER)",
+      "item": "Series",
+      "note": "opción que no figura en el cuestionario; texto de la tabla de frecuencias"
+    },
+    "P1318_12": {
+      "code": "P1318",
+      "question": "(SÓLO LOS QUE CONTESTAN SÍ EN LA P1317) ¿Y qué consume habitualmente? (MULTIRRESPUESTA. LEER)",
+      "item": "Monumentos/arquitectura",
+      "note": "opción que no figura en el cuestionario; texto de la tabla de frecuencias"
+    },
+    "P1318_13": {
+      "code": "P1318",
+      "question": "(SÓLO LOS QUE CONTESTAN SÍ EN LA P1317) ¿Y qué consume habitualmente? (MULTIRRESPUESTA. LEER)",
+      "item": "Documentales",
+      "note": "opción que no figura en el cuestionario; texto de la tabla de frecuencias"
+    },
+    "P1318_14": {
+      "code": "P1318",
+      "question": "(SÓLO LOS QUE CONTESTAN SÍ EN LA P1317) ¿Y qué consume habitualmente? (MULTIRRESPUESTA. LEER)",
+      "item": "Deportes",
+      "note": "opción que no figura en el cuestionario; texto de la tabla de frecuencias"
+    },
+    "P1318_15": {
+      "code": "P1318",
+      "question": "(SÓLO LOS QUE CONTESTAN SÍ EN LA P1317) ¿Y qué consume habitualmente? (MULTIRRESPUESTA. LEER)",
+      "item": "Viajes",
+      "note": "opción que no figura en el cuestionario; texto de la tabla de frecuencias"
+    },
+    "P1318_16": {
+      "code": "P1318",
+      "question": "(SÓLO LOS QUE CONTESTAN SÍ EN LA P1317) ¿Y qué consume habitualmente? (MULTIRRESPUESTA. LEER)",
+      "item": "Danza",
+      "note": "opción que no figura en el cuestionario; texto de la tabla de frecuencias"
+    },
+    "P1318_17": {
+      "code": "P1318",
+      "question": "(SÓLO LOS QUE CONTESTAN SÍ EN LA P1317) ¿Y qué consume habitualmente? (MULTIRRESPUESTA. LEER)",
+      "item": "Radio",
+      "note": "opción que no figura en el cuestionario; texto de la tabla de frecuencias"
+    },
+    "P1318_18": {
+      "code": "P1318",
+      "question": "(SÓLO LOS QUE CONTESTAN SÍ EN LA P1317) ¿Y qué consume habitualmente? (MULTIRRESPUESTA. LEER)",
+      "item": "Otro",
+      "note": "respuesta múltiple: variable dicotómica de esta opción"
+    },
+    "P1318_98": {
+      "code": "P1318",
+      "question": "(SÓLO LOS QUE CONTESTAN SÍ EN LA P1317) ¿Y qué consume habitualmente? (MULTIRRESPUESTA. LEER)",
+      "item": "No sabe",
+      "note": "respuesta múltiple: variable dicotómica de esta opción"
+    },
+    "P1318_99": {
+      "code": "P1318",
+      "question": "(SÓLO LOS QUE CONTESTAN SÍ EN LA P1317) ¿Y qué consume habitualmente? (MULTIRRESPUESTA. LEER)",
+      "item": "No contesta",
+      "note": "respuesta múltiple: variable dicotómica de esta opción"
+    },
+    "P1319": {
+      "code": "P1319.1",
+      "question": "(SÓLO PARA LOS QUE TIENEN MASCOTA) ¿Y ha adquirido una mascota durante el confinamiento?",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: P1319 del fichero es la P1319.1"
+    },
+    "P1319_1": {
+      "code": "P1319",
+      "question": "¿La importaría decirme si tiene mascota/s en casa? (MULTIRRESPUESTA)",
+      "item": "Tengo perro/s",
+      "note": "respuesta múltiple: variable dicotómica de esta opción"
+    },
+    "P1319_2": {
+      "code": "P1319",
+      "question": "¿La importaría decirme si tiene mascota/s en casa? (MULTIRRESPUESTA)",
+      "item": "Tengo gato/s",
+      "note": "respuesta múltiple: variable dicotómica de esta opción"
+    },
+    "P1319_3": {
+      "code": "P1319",
+      "question": "¿La importaría decirme si tiene mascota/s en casa? (MULTIRRESPUESTA)",
+      "item": "Tengo pájaros/s",
+      "note": "respuesta múltiple: variable dicotómica de esta opción"
+    },
+    "P1319_4": {
+      "code": "P1319",
+      "question": "¿La importaría decirme si tiene mascota/s en casa? (MULTIRRESPUESTA)",
+      "item": "Tengo peces/s",
+      "note": "respuesta múltiple: variable dicotómica de esta opción"
+    },
+    "P1319_5": {
+      "code": "P1319",
+      "question": "¿La importaría decirme si tiene mascota/s en casa? (MULTIRRESPUESTA)",
+      "item": "Otro",
+      "note": "respuesta múltiple: variable dicotómica de esta opción"
+    },
+    "P1319_6": {
+      "code": "P1319",
+      "question": "¿La importaría decirme si tiene mascota/s en casa? (MULTIRRESPUESTA)",
+      "item": "No",
+      "note": "respuesta múltiple: variable dicotómica de esta opción"
+    },
+    "P1319_7": {
+      "code": "P1319",
+      "question": "¿La importaría decirme si tiene mascota/s en casa? (MULTIRRESPUESTA)",
+      "item": "Tortuga",
+      "note": "opción que no figura en el cuestionario; texto de la tabla de frecuencias"
+    },
+    "P1319_8": {
+      "code": "P1319",
+      "question": "¿La importaría decirme si tiene mascota/s en casa? (MULTIRRESPUESTA)",
+      "item": "Conejo",
+      "note": "opción que no figura en el cuestionario; texto de la tabla de frecuencias"
+    },
+    "P1319_9": {
+      "code": "P1319",
+      "question": "¿La importaría decirme si tiene mascota/s en casa? (MULTIRRESPUESTA)",
+      "item": "Hámster",
+      "note": "opción que no figura en el cuestionario; texto de la tabla de frecuencias"
+    },
+    "P1319_10": {
+      "code": "P1319",
+      "question": "¿La importaría decirme si tiene mascota/s en casa? (MULTIRRESPUESTA)",
+      "item": "Cobaya",
+      "note": "opción que no figura en el cuestionario; texto de la tabla de frecuencias"
+    },
+    "P1319_11": {
+      "code": "P1319",
+      "question": "¿La importaría decirme si tiene mascota/s en casa? (MULTIRRESPUESTA)",
+      "item": "Caballo",
+      "note": "opción que no figura en el cuestionario; texto de la tabla de frecuencias"
+    },
+    "P1319_12": {
+      "code": "P1319",
+      "question": "¿La importaría decirme si tiene mascota/s en casa? (MULTIRRESPUESTA)",
+      "item": "Gallinas",
+      "note": "opción que no figura en el cuestionario; texto de la tabla de frecuencias"
+    },
+    "P1319_13": {
+      "code": "P1319",
+      "question": "¿La importaría decirme si tiene mascota/s en casa? (MULTIRRESPUESTA)",
+      "note": "opción 'Hurón' (respuesta múltiple), que no figura en el cuestionario ni en las tablas"
+    },
+    "P1319_98": {
+      "code": "P1319",
+      "question": "¿La importaría decirme si tiene mascota/s en casa? (MULTIRRESPUESTA)",
+      "item": "No sabe",
+      "note": "respuesta múltiple: variable dicotómica de esta opción"
+    },
+    "P1319_99": {
+      "code": "P1319",
+      "question": "¿La importaría decirme si tiene mascota/s en casa? (MULTIRRESPUESTA)",
+      "item": "No contesta",
+      "note": "respuesta múltiple: variable dicotómica de esta opción"
+    },
+    "BCHVC73000": {
+      "code": "BCHVC73000",
+      "question": "En su opinión ¿cómo de importante cree que es el medio ambiente para su calidad de vida?",
+      "answers": [
+        "1. Muy importante",
+        "2. Bastante importante",
+        "3. Poco importante",
+        "4. Nada importante",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BCHVC72000_1": {
+      "code": "BCHVC72000",
+      "question": "Y para terminar con este bloque, ¿qué aspectos del medioambiente son más importantes para usted? (DOS REPUESTAS MÁXIMO. NO LEER)",
+      "item": "La protección de los mares y océanos",
+      "note": "respuesta múltiple: variable dicotómica de esta opción"
+    },
+    "BCHVC72000_2": {
+      "code": "BCHVC72000",
+      "question": "Y para terminar con este bloque, ¿qué aspectos del medioambiente son más importantes para usted? (DOS REPUESTAS MÁXIMO. NO LEER)",
+      "item": "La calidad del agua",
+      "note": "respuesta múltiple: variable dicotómica de esta opción"
+    },
+    "BCHVC72000_3": {
+      "code": "BCHVC72000",
+      "question": "Y para terminar con este bloque, ¿qué aspectos del medioambiente son más importantes para usted? (DOS REPUESTAS MÁXIMO. NO LEER)",
+      "item": "Las energías renovables",
+      "note": "respuesta múltiple: variable dicotómica de esta opción"
+    },
+    "BCHVC72000_4": {
+      "code": "BCHVC72000",
+      "question": "Y para terminar con este bloque, ¿qué aspectos del medioambiente son más importantes para usted? (DOS REPUESTAS MÁXIMO. NO LEER)",
+      "item": "El reciclaje",
+      "note": "respuesta múltiple: variable dicotómica de esta opción"
+    },
+    "BCHVC72000_5": {
+      "code": "BCHVC72000",
+      "question": "Y para terminar con este bloque, ¿qué aspectos del medioambiente son más importantes para usted? (DOS REPUESTAS MÁXIMO. NO LEER)",
+      "item": "La calidad del aire",
+      "note": "respuesta múltiple: variable dicotómica de esta opción"
+    },
+    "BCHVC72000_6": {
+      "code": "BCHVC72000",
+      "question": "Y para terminar con este bloque, ¿qué aspectos del medioambiente son más importantes para usted? (DOS REPUESTAS MÁXIMO. NO LEER)",
+      "item": "El futuro",
+      "note": "respuesta múltiple: variable dicotómica de esta opción"
+    },
+    "BCHVC72000_7": {
+      "code": "BCHVC72000",
+      "question": "Y para terminar con este bloque, ¿qué aspectos del medioambiente son más importantes para usted? (DOS REPUESTAS MÁXIMO. NO LEER)",
+      "item": "Enfermedades",
+      "note": "respuesta múltiple: variable dicotómica de esta opción"
+    },
+    "BCHVC72000_8": {
+      "code": "BCHVC72000",
+      "question": "Y para terminar con este bloque, ¿qué aspectos del medioambiente son más importantes para usted? (DOS REPUESTAS MÁXIMO. NO LEER)",
+      "item": "Hay otras prioridades ahora",
+      "note": "respuesta múltiple: variable dicotómica de esta opción"
+    },
+    "BCHVC72000_98": {
+      "code": "BCHVC72000",
+      "question": "Y para terminar con este bloque, ¿qué aspectos del medioambiente son más importantes para usted? (DOS REPUESTAS MÁXIMO. NO LEER)",
+      "item": "No sabe",
+      "note": "respuesta múltiple: variable dicotómica de esta opción"
+    },
+    "BCHVC72000_99": {
+      "code": "BCHVC72000",
+      "question": "Y para terminar con este bloque, ¿qué aspectos del medioambiente son más importantes para usted? (DOS REPUESTAS MÁXIMO. NO LEER)",
+      "item": "No contesta",
+      "note": "respuesta múltiple: variable dicotómica de esta opción"
+    },
+    "BCVHV74000": {
+      "code": "BCVHV74000",
+      "question": "Y ahora que estamos sufriendo una pandemia, ¿esta importancia para usted…?",
+      "answers": [
+        "1. Ha aumentado",
+        "2. Sigue siendo igual que antes de la pandemia",
+        "3. Le importa menos que antes",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BCHVC75000": {
+      "code": "BCHVC75000",
+      "question": "¿Cree que la nueva tarifa de la luz va a modificar sus hábitos domésticos?",
+      "answers": [
+        "1. No, seguiré usando la electricidad de forma habitual",
+        "2. No, mayoritariamente uso energías renovables",
+        "3. Sí, intentaré adaptarme a los tramos horarios para pagar menos en mi factura",
+        "4. Sí, intentaré usar menos la energía eléctrica",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1017_1": {
+      "code": "P1017",
+      "question": "En términos generales, ¿cómo calificaría usted la gestión que ha realizado en estos últimos seis meses el Gobierno del PP y Ciudadanos en la Junta de Andalucía: muy buena, buena, mala o muy mala?",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Regular (NO LEER)",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: P1017_1 del fichero es la P1017"
+    },
+    "P1018": {
+      "code": "P1018",
+      "question": "Y, ¿cómo calificaría usted la gestión realizada por Juanma Moreno como presidente de la Junta de Andalucía: muy buena, buena, mala o muy mala?",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Regular (NO LEER)",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1019A": {
+      "code": "P1019a",
+      "question": "¿Considera usted que si Juan Espadas fuera presidente lo haría mejor?",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "97. No lo conozco (NO LEER)",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2003": {
+      "code": "P2003",
+      "question": "Cuando se habla de política, normalmente se utilizan las expresiones izquierda y derecha. En una escala de 1 a 10, donde 1 fuese la «Extrema izquierda» y 10 la «Extrema derecha», ¿dónde se colocaría usted?",
+      "note": "escala de 1 (Extrema izquierda) a 10 (Extrema derecha); 98. No sabe, 99. No contesta"
+    },
+    "P2002_CONOC_1": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Juanma Moreno",
+      "note": "conocimiento (Conoce Sí/No)"
+    },
+    "P2002_1": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Juanma Moreno",
+      "note": "valoración de 1 (Muy mal) a 10 (Muy bien), solo a quienes lo conocen; 98. No sabe, 99. No contesta"
+    },
+    "P2002_CONOC_4": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Juan Marín",
+      "note": "conocimiento (Conoce Sí/No)"
+    },
+    "P2002_3": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Juan Marín",
+      "note": "valoración de 1 (Muy mal) a 10 (Muy bien), solo a quienes lo conocen; 98. No sabe, 99. No contesta"
+    },
+    "P2002_CONOC_5": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Teresa Rodríguez",
+      "note": "conocimiento (Conoce Sí/No)"
+    },
+    "BVPCE10000": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Teresa Rodríguez",
+      "note": "valoración de 1 (Muy mal) a 10 (Muy bien), solo a quienes lo conocen; 98. No sabe, 99. No contesta"
+    },
+    "BVPCE97000": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Manuel Gavira",
+      "note": "conocimiento (Conoce Sí/No)"
+    },
+    "BVPCE99000": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Manuel Gavira",
+      "note": "valoración de 1 (Muy mal) a 10 (Muy bien), solo a quienes lo conocen; 98. No sabe, 99. No contesta"
+    },
+    "P2002A_6": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Martina Velarde",
+      "note": "conocimiento (Conoce Sí/No)"
+    },
+    "P2002A_6VAL": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Martina Velarde",
+      "note": "valoración de 1 (Muy mal) a 10 (Muy bien), solo a quienes lo conocen; 98. No sabe, 99. No contesta"
+    },
+    "BVPCE98000": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Juan Espadas",
+      "note": "conocimiento (Conoce Sí/No)"
+    },
+    "BVPCE101000": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Juan Espadas",
+      "note": "valoración de 1 (Muy mal) a 10 (Muy bien), solo a quienes lo conocen; 98. No sabe, 99. No contesta"
+    },
+    "P2002BC01": {
+      "code": "P2002.b",
+      "question": "Ahora voy a leerle una lista de los/as consejeros y consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿los conoce? Si es así valórelos de 1 a 10, sabiendo que 1 significa que lo/a valora «Muy mal» y 10 que lo/a valora «Muy bien».",
+      "item": "Elías Bendodo Benasayag",
+      "note": "conocimiento (Conoce Sí/No)"
+    },
+    "P2002B_1": {
+      "code": "P2002.b",
+      "question": "Ahora voy a leerle una lista de los/as consejeros y consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿los conoce? Si es así valórelos de 1 a 10, sabiendo que 1 significa que lo/a valora «Muy mal» y 10 que lo/a valora «Muy bien».",
+      "item": "Elías Bendodo Benasayag",
+      "note": "valoración de 1 (Muy mal) a 10 (Muy bien), solo a quienes lo/a conocen; 98. No sabe, 99. No contesta"
+    },
+    "P2002BC02": {
+      "code": "P2002.b",
+      "question": "Ahora voy a leerle una lista de los/as consejeros y consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿los conoce? Si es así valórelos de 1 a 10, sabiendo que 1 significa que lo/a valora «Muy mal» y 10 que lo/a valora «Muy bien».",
+      "item": "Rocío Blanco Eguren",
+      "note": "conocimiento (Conoce Sí/No)"
+    },
+    "P2002B_2": {
+      "code": "P2002.b",
+      "question": "Ahora voy a leerle una lista de los/as consejeros y consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿los conoce? Si es así valórelos de 1 a 10, sabiendo que 1 significa que lo/a valora «Muy mal» y 10 que lo/a valora «Muy bien».",
+      "item": "Rocío Blanco Eguren",
+      "note": "valoración de 1 (Muy mal) a 10 (Muy bien), solo a quienes lo/a conocen; 98. No sabe, 99. No contesta"
+    },
+    "P2002BC03": {
+      "code": "P2002.b",
+      "question": "Ahora voy a leerle una lista de los/as consejeros y consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿los conoce? Si es así valórelos de 1 a 10, sabiendo que 1 significa que lo/a valora «Muy mal» y 10 que lo/a valora «Muy bien».",
+      "item": "Marifrán Carazo Villalonga",
+      "note": "conocimiento (Conoce Sí/No)"
+    },
+    "P2002B_3": {
+      "code": "P2002.b",
+      "question": "Ahora voy a leerle una lista de los/as consejeros y consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿los conoce? Si es así valórelos de 1 a 10, sabiendo que 1 significa que lo/a valora «Muy mal» y 10 que lo/a valora «Muy bien».",
+      "item": "Marifrán Carazo Villalonga",
+      "note": "valoración de 1 (Muy mal) a 10 (Muy bien), solo a quienes lo/a conocen; 98. No sabe, 99. No contesta"
+    },
+    "P2002BC04": {
+      "code": "P2002.b",
+      "question": "Ahora voy a leerle una lista de los/as consejeros y consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿los conoce? Si es así valórelos de 1 a 10, sabiendo que 1 significa que lo/a valora «Muy mal» y 10 que lo/a valora «Muy bien».",
+      "item": "Patricia del Pozo Fernández",
+      "note": "conocimiento (Conoce Sí/No)"
+    },
+    "P2002B_4": {
+      "code": "P2002.b",
+      "question": "Ahora voy a leerle una lista de los/as consejeros y consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿los conoce? Si es así valórelos de 1 a 10, sabiendo que 1 significa que lo/a valora «Muy mal» y 10 que lo/a valora «Muy bien».",
+      "item": "Patricia del Pozo Fernández",
+      "note": "valoración de 1 (Muy mal) a 10 (Muy bien), solo a quienes lo/a conocen; 98. No sabe, 99. No contesta"
+    },
+    "P2002BC05": {
+      "code": "P2002.b",
+      "question": "Ahora voy a leerle una lista de los/as consejeros y consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿los conoce? Si es así valórelos de 1 a 10, sabiendo que 1 significa que lo/a valora «Muy mal» y 10 que lo/a valora «Muy bien».",
+      "item": "Juan Bravo Baena",
+      "note": "conocimiento (Conoce Sí/No)"
+    },
+    "P2002B_5": {
+      "code": "P2002.b",
+      "question": "Ahora voy a leerle una lista de los/as consejeros y consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿los conoce? Si es así valórelos de 1 a 10, sabiendo que 1 significa que lo/a valora «Muy mal» y 10 que lo/a valora «Muy bien».",
+      "item": "Juan Bravo Baena",
+      "note": "valoración de 1 (Muy mal) a 10 (Muy bien), solo a quienes lo/a conocen; 98. No sabe, 99. No contesta"
+    },
+    "P2002BC06": {
+      "code": "P2002.b",
+      "question": "Ahora voy a leerle una lista de los/as consejeros y consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿los conoce? Si es así valórelos de 1 a 10, sabiendo que 1 significa que lo/a valora «Muy mal» y 10 que lo/a valora «Muy bien».",
+      "item": "Rocío Ruiz Domínguez",
+      "note": "conocimiento (Conoce Sí/No)"
+    },
+    "P2002B_6": {
+      "code": "P2002.b",
+      "question": "Ahora voy a leerle una lista de los/as consejeros y consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿los conoce? Si es así valórelos de 1 a 10, sabiendo que 1 significa que lo/a valora «Muy mal» y 10 que lo/a valora «Muy bien».",
+      "item": "Rocío Ruiz Domínguez",
+      "note": "valoración de 1 (Muy mal) a 10 (Muy bien), solo a quienes lo/a conocen; 98. No sabe, 99. No contesta"
+    },
+    "P2002BC07": {
+      "code": "P2002.b",
+      "question": "Ahora voy a leerle una lista de los/as consejeros y consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿los conoce? Si es así valórelos de 1 a 10, sabiendo que 1 significa que lo/a valora «Muy mal» y 10 que lo/a valora «Muy bien».",
+      "item": "Carmen Crespo Díaz",
+      "note": "conocimiento (Conoce Sí/No)"
+    },
+    "P2002B_7": {
+      "code": "P2002.b",
+      "question": "Ahora voy a leerle una lista de los/as consejeros y consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿los conoce? Si es así valórelos de 1 a 10, sabiendo que 1 significa que lo/a valora «Muy mal» y 10 que lo/a valora «Muy bien».",
+      "item": "Carmen Crespo Díaz",
+      "note": "valoración de 1 (Muy mal) a 10 (Muy bien), solo a quienes lo/a conocen; 98. No sabe, 99. No contesta"
+    },
+    "P2002BC08": {
+      "code": "P2002.b",
+      "question": "Ahora voy a leerle una lista de los/as consejeros y consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿los conoce? Si es así valórelos de 1 a 10, sabiendo que 1 significa que lo/a valora «Muy mal» y 10 que lo/a valora «Muy bien».",
+      "item": "Rogelio Velasco Pérez",
+      "note": "conocimiento (Conoce Sí/No)"
+    },
+    "P2002B_8": {
+      "code": "P2002.b",
+      "question": "Ahora voy a leerle una lista de los/as consejeros y consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿los conoce? Si es así valórelos de 1 a 10, sabiendo que 1 significa que lo/a valora «Muy mal» y 10 que lo/a valora «Muy bien».",
+      "item": "Rogelio Velasco Pérez",
+      "note": "valoración de 1 (Muy mal) a 10 (Muy bien), solo a quienes lo/a conocen; 98. No sabe, 99. No contesta"
+    },
+    "P2002BC09": {
+      "code": "P2002.b",
+      "question": "Ahora voy a leerle una lista de los/as consejeros y consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿los conoce? Si es así valórelos de 1 a 10, sabiendo que 1 significa que lo/a valora «Muy mal» y 10 que lo/a valora «Muy bien».",
+      "item": "Jesús Aguirre Muñoz",
+      "note": "conocimiento (Conoce Sí/No)"
+    },
+    "P2002B_9": {
+      "code": "P2002.b",
+      "question": "Ahora voy a leerle una lista de los/as consejeros y consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿los conoce? Si es así valórelos de 1 a 10, sabiendo que 1 significa que lo/a valora «Muy mal» y 10 que lo/a valora «Muy bien».",
+      "item": "Jesús Aguirre Muñoz",
+      "note": "valoración de 1 (Muy mal) a 10 (Muy bien), solo a quienes lo/a conocen; 98. No sabe, 99. No contesta"
+    },
+    "P2002BC010": {
+      "code": "P2002.b",
+      "question": "Ahora voy a leerle una lista de los/as consejeros y consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿los conoce? Si es así valórelos de 1 a 10, sabiendo que 1 significa que lo/a valora «Muy mal» y 10 que lo/a valora «Muy bien».",
+      "item": "Javier Imbroda Ortiz",
+      "note": "conocimiento (Conoce Sí/No)"
+    },
+    "P2002B_10": {
+      "code": "P2002.b",
+      "question": "Ahora voy a leerle una lista de los/as consejeros y consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿los conoce? Si es así valórelos de 1 a 10, sabiendo que 1 significa que lo/a valora «Muy mal» y 10 que lo/a valora «Muy bien».",
+      "item": "Javier Imbroda Ortiz",
+      "note": "valoración de 1 (Muy mal) a 10 (Muy bien), solo a quienes lo/a conocen; 98. No sabe, 99. No contesta"
+    },
+    "P2101REC": {
+      "code": "P2101REC",
+      "question": "¿Y de los políticos que le acabo de mencionar, quien querría a usted que fuese el actual presidente de la Junta de Andalucía? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. Manuel Gavira (Vox)",
+        "2. Teresa Rodríguez (Adelante Andalucía)",
+        "3. Martina Velarde (Podemos)",
+        "4. Juan Marín (Ciudadanos)",
+        "5. Juanma Moreno (PP)",
+        "6. Susana Díaz (PSOE)",
+        "7. Juan Espadas (PSOE)",
+        "8. Otro",
+        "9. Ninguno",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2005": {
+      "code": "P2005",
+      "question": "¿Podría decirme por qué partido siente usted más simpatía o considera más cercano a sus propias ideas? (RESPUESTA ESPONTÁNEA, SÓLO UNA RESPUESTA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Adelante Andalucía/Andalucía no se Rinde",
+        "4. Podemos",
+        "5. Ciudadanos",
+        "6. Vox",
+        "7. Izquierda Unida",
+        "8. PACMA",
+        "9. Ninguno (NO LEER)",
+        "10. Otros partidos (ANOTAR):",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero numera las categorías de otra forma: 7 Otros partidos, 8 Ninguno, 9 Izquierda Unida, 10 PACMA"
+    },
+    "P2007": {
+      "code": "P2007",
+      "question": "Si mañana se celebrasen elecciones en el Parlamento de Andalucía, ¿a qué partido votaría? (ESPONTÁNEA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Ciudadanos",
+        "4. Adelante Andalucía/Andalucía no se Rinde",
+        "5. Podemos",
+        "6. Vox",
+        "7. Izquierda Unida",
+        "8. Otro partido. ¿Cuál?",
+        "9. Nulo",
+        "10. En blanco",
+        "11. No votaría",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BVPCE102000": {
+      "code": "BVPCE102000",
+      "question": "Independientemente de que usted fuera o no a votar en unas elecciones autonómicas, ¿qué partido o coalición cree que ganaría si hubiera elecciones en Andalucía?",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Ciudadanos",
+        "4. Adelante Andalucía/Andalucía no se Rinde",
+        "5. Podemos (UP)",
+        "6. Vox",
+        "7. Otro",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2008A": {
+      "code": "P2008A",
+      "question": "¿Y podría decirme a qué partido o coalición votó en las últimas elecciones al Parlamento de Andalucía? (ESPONTÁNEA. SÓLO UNA RESPUESTA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Ciudadanos",
+        "4. Adelante Andalucía/Andalucía no se Rinde",
+        "5. Vox",
+        "6. Otros partidos, ¿cuál?",
+        "7. Voto nulo",
+        "8. En blanco",
+        "9. No voté porque no tenía edad",
+        "10. No fui a votar",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "en el fichero los códigos desde Vox van uno por encima de los del cuestionario: 6 Vox, 7 Otros partidos, 8 Voto nulo, 9 En blanco, 10 No voté porque no tenía edad, 11 No fui a votar (no hay código 5)"
+    },
+    "P2105A": {
+      "code": "P2105A",
+      "question": "Y en las últimas elecciones al Congreso de los Diputados, ¿podría decirme a qué partido o coalición votó? (ESPONTÁNEA. SÓLO UNA RESPUESTA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Ciudadanos",
+        "4. Unidas Podemos",
+        "5. Vox",
+        "6. Otros partidos, ¿cuál?",
+        "7. Voto nulo",
+        "8. En blanco",
+        "9. No voté porque no tenía edad",
+        "10. No fui a votar",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2009": {
+      "code": "P2009",
+      "question": "¿Cuál de las siguientes situaciones describe mejor cómo se siente respecto a los ingresos de su hogar en la actualidad?",
+      "answers": [
+        "1. Vivimos confortablemente con los ingresos actuales",
+        "2. Nos llega para vivir",
+        "3. Tenemos dificultades",
+        "4. Tenemos muchas dificultades",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2010": {
+      "code": "P2010",
+      "question": "En su opinión, ¿qué probabilidad hay de que en los próximos seis meses usted o alguien de su entorno familiar pueda perder el trabajo? ¿Es muy probable, bastante, poco o nada probable?",
+      "answers": [
+        "1. Muy probable",
+        "2. Bastante probable",
+        "3. Probable (NO LEER)",
+        "4. Poco probable",
+        "5. Nada probable",
+        "6. No procede, ya lo perdí (NO LEER)",
+        "98. No sabe"
+      ]
+    },
+    "P2012": {
+      "code": "P2012",
+      "question": "Con independencia de que profese o no alguna religión, diría usted que es una persona nada religiosa, poco religiosa, algo religiosa o muy religiosa?",
+      "answers": [
+        "1. Nada religiosa",
+        "2. Poca religiosa",
+        "3. Algo religiosa",
+        "4. Religiosa",
+        "5. Muy religiosa",
+        "6. Atea (NO LEER)",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2013": {
+      "code": "P2013",
+      "question": "¿Cuáles son los estudios de más alto nivel para los que usted ha obtenido el correspondiente título oficial?",
+      "answers": [
+        "1. Sin estudios",
+        "3. Inferior a primaria (menos de 5 años de escolarización)",
+        "4. Educación primaria",
+        "5. Educación secundaria (ESO)",
+        "6. Bachillerato",
+        "7. Formación profesional I (primer grado)",
+        "8. Formación profesional II (segundo grado)",
+        "9. Diplomatura",
+        "10. Licenciatura o Grado",
+        "11. Máster",
+        "12. Doctorado",
+        "99. No contesta"
+      ],
+      "note": "el fichero numera las categorías del 1 al 11 sin el hueco del código 2: 2 Inferior a primaria, 3 Educación primaria, 4 ESO, 5 Bachillerato, 6 FP I, 7 FP II, 8 Diplomatura, 9 Licenciatura o Grado, 10 Máster, 11 Doctorado"
+    },
+    "P2014": {
+      "code": "P2014",
+      "question": "¿En cuál de las siguientes situaciones se encuentra usted actualmente?",
+      "answers": [
+        "1. Trabaja",
+        "2. Jubilado o pensionista (anteriormente ha trabajado)",
+        "3. Pensionista (anteriormente no ha trabajado)",
+        "4. Parado/a y ha trabajado antes",
+        "5. Parado/a y busca su primer empleo",
+        "6. Estudiante",
+        "7. Trabajo doméstico no remunerado (tareas del hogar)",
+        "8. Otra situación:",
+        "99. No contesta"
+      ],
+      "note": "el fichero añade la categoría 'De Baja' (8) y pasa 'Otra situación' al código 9 ('Otras')"
+    },
+    "P2015": {
+      "code": "P2015",
+      "question": "(SÓLO PARA LOS QUE HAN CONTESTADO QUE «TRABAJA» EN LA P2014) ¿Usted es? (LEER)",
+      "answers": [
+        "1. Empresario o profesional con asalariados",
+        "2. Profesional o trabajador autónomo (sin asalariados)",
+        "3. Asalariado del sector privado",
+        "4. Asalariado del sector público",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P10009": {
+      "code": "P10009",
+      "question": "¿Cómo le ha afectado laboralmente a usted la crisis del coronavirus? (SÓLO UNA RESPUESTA. SÓLO A LOS QUE ESTÁN TRABAJANDO) (LEER)",
+      "answers": [
+        "1. Estoy en un ERTE total",
+        "2. Estoy en un ERTE parcial",
+        "3. He estado en un ERTE, pero ya estoy trabajando",
+        "4. He estado en un ERTE, y estoy en un ERE",
+        "5. Me han bajado el sueldo",
+        "6. Me han despedido",
+        "7. Soy autónomo y tenido que suspender mi actividad (cerrar mi negocio)",
+        "8. Soy autónomo y he tenido que hacer un ERTE con mis trabajadores",
+        "9. Soy autónomo, pero estoy aguantando sin despedir a nadie",
+        "10. Me afecta, pero estoy trabajando desde casa",
+        "11. No me afecta estoy yendo a trabajar con normalidad",
+        "12. Otros",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero añade la categoría 'No procede' (13) y codifica No sabe como 14 y No contesta como 15"
+    }
+  },
+  "not_in_questionnaire": {
+    "ID_CUEST": "identificador",
+    "C_PESOS": "ponderación"
+  }
+}

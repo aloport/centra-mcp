@@ -1,0 +1,555 @@
+{
+  "study": "zenodo-8207465",
+  "documents": [
+    "2_questionnaire_Cuestionario_Seguimiento_Tendencias_Actitudes_Andalucia_Abril2_2022.docx.txt"
+  ],
+  "variables": {
+    "C1": {
+      "code": "C. 1",
+      "question": "Provincia",
+      "answers": [
+        "Almería",
+        "Cádiz",
+        "Córdoba",
+        "Granada",
+        "Huelva",
+        "Jaén",
+        "Málaga",
+        "Sevilla"
+      ]
+    },
+    "C2": {
+      "code": "C. 2",
+      "question": "Sexo",
+      "answers": [
+        "Hombre",
+        "Mujer",
+        "Prefiero no decirlo"
+      ],
+      "note": "la etiqueta del fichero la numera C3 (en el cuestionario, C. 2); la opción 'Prefiero no decirlo' no figura en el fichero"
+    },
+    "C3": {
+      "code": "C. 3",
+      "question": "Edad",
+      "note": "edad en años (el cuestionario indica 'Introduzca el número y después Codifique'); la etiqueta del fichero la numera C4 (en el cuestionario, C. 3)"
+    },
+    "C3_1": {
+      "code": "C. 3",
+      "question": "Edad",
+      "answers": [
+        "1. 18-24",
+        "2. 25-34",
+        "3. 35-44",
+        "4. 45-54",
+        "5. 55-64",
+        "6. 65-74",
+        "7. 75 o más."
+      ],
+      "note": "recodificación de C3 (edad en años) en tramos; la etiqueta del fichero la numera C4 (en el cuestionario, C. 3)"
+    },
+    "P1": {
+      "code": "1",
+      "question": "Señale del 0 al 10, donde 0 significa nada preocupado y 10 muy preocupado, el grado de preocupación qué tiene usted por la crisis del coronavirus.",
+      "answers": [
+        "0 Nada preocupado",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10 Muy preocupado",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "escala de 0 (Nada preocupado) a 10 (Muy preocupado)"
+    },
+    "P2": {
+      "code": "2",
+      "question": "Señale del 0 al 10, donde 0 significa nada preocupado y 10 muy preocupado, el grado de preocupación qué tiene usted por los precios.",
+      "answers": [
+        "0 Nada preocupado",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10 Muy preocupado",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "escala de 0 (Nada preocupado) a 10 (Muy preocupado)"
+    },
+    "P3": {
+      "code": "3",
+      "question": "Señale del 0 al 10, donde 0 significa nada preocupado y 10 muy preocupado, el grado de preocupación qué tiene usted por la guerra de Ucrania.",
+      "answers": [
+        "0 Nada preocupado",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10 Muy preocupado",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "escala de 0 (Nada preocupado) a 10 (Muy preocupado)"
+    },
+    "P4": {
+      "code": "4",
+      "question": "De estas tres preocupaciones, ¿cuál le afecta más personalmente?",
+      "answers": [
+        "El coronavirus",
+        "Los precios",
+        "Guerra de Ucrania",
+        "Ninguna",
+        "Otra (anotar)",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P5": {
+      "code": "5",
+      "question": "¿Conoce usted las medidas aprobadas por el Gobierno central para combatir la subida de precios?",
+      "answers": [
+        "Si",
+        "No",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P6": {
+      "code": "6",
+      "question": "(SOLO A LOS QUE CONTESTAN SÍ EN LA P6) Y, con respecto a estas medidas que ha tomado el Gobierno central, su opinión sobre ellas es que...",
+      "answers": [
+        "Son la solución al problema",
+        "Solucionan el problema temporalmente",
+        "Son las únicas que la Unión Europea les ha permitido tomar",
+        "No van a solucionar nada",
+        "Otra (No leer) ¿Cuál?",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el filtro cita la P6, que en el cuestionario es esta misma pregunta; se refiere a la anterior (5, conocimiento de las medidas): en el fichero solo contestan quienes responden 'Si' en P5 (427 casos)"
+    },
+    "P7": {
+      "code": "7",
+      "question": "¿Y es usted partidario o no de que se bajen los impuestos para controlar los precios?",
+      "answers": [
+        "Si",
+        "No",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P8": {
+      "code": "8",
+      "question": "¿Cuándo se bajan impuestos usted cree que...? (UNA OPCIÓN DE RESPUESTA)",
+      "answers": [
+        "1. Se pierde calidad en la prestación de los servicios públicos (salud, educación, asistencia social...)",
+        "2. Se ayuda solo a los ricos (a los que más tienen).",
+        "3. Se recauda menos",
+        "4. Se gestiona mejor el dinero público",
+        "5. Se recauda más",
+        "6. Otro",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P9": {
+      "code": "9",
+      "question": "¿Le genera algún sentimiento en especial esta subida de los precios? (NO LEER) UNA OPCIÓN DE RESPUESTA",
+      "answers": [
+        "Alegre",
+        "Esperanzado",
+        "Tranquilo",
+        "Triste",
+        "Preocupado",
+        "Enfadado",
+        "Indiferente",
+        "Otro (anotar)",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P10": {
+      "code": "10",
+      "question": "¿Quién cree que es el principal responsable de esta subida de precios? (LEER) UNA OPCIÓN DE RESPUESTA",
+      "answers": [
+        "La pandemia",
+        "El gobierno de Pedro Sánchez",
+        "La guerra de Ucrania",
+        "La Junta de Andalucía",
+        "Las grandes empresas",
+        "Nadie en particular",
+        "Otro",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P11": {
+      "code": "11",
+      "question": "¿Y quién cree que puede hacer más para contener e incluso bajar los precios? (LEER) UNA OPCIÓN DE RESPUESTA",
+      "answers": [
+        "La UE",
+        "El Gobierno Central",
+        "La Junta de Andalucía",
+        "Otro ¿quién?",
+        "Nadie",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P12": {
+      "code": "12",
+      "question": "¿Cómo cree que se puede solucionar esta subida de precios? (LEER) UNA OPCIÓN DE RESPUESTA",
+      "answers": [
+        "Estableciendo un límite máximo de precios",
+        "Con una bajada masiva de impuestos",
+        "Limitar el beneficio de las empresas",
+        "Aumentando los salarios",
+        "Nada va a parar la subida de precios",
+        "Otro ¿Cómo?",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P13_1": {
+      "code": "13",
+      "question": "En las últimas dos semanas, debido a esta subida de precios…(LEER) (MAX. DOS RESPUESTAS)",
+      "item": "He limitado el uso de la calefacción en casa y otros electrodomésticos (horno, vitrocerámica, lavadora, etc.…)",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "P13_2": {
+      "code": "13",
+      "question": "En las últimas dos semanas, debido a esta subida de precios…(LEER) (MAX. DOS RESPUESTAS)",
+      "item": "Utilizo menos el coche para mis desplazamientos de ocio",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "P13_3": {
+      "code": "13",
+      "question": "En las últimas dos semanas, debido a esta subida de precios…(LEER) (MAX. DOS RESPUESTAS)",
+      "item": "Voy al trabajo en transporte público",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "P13_4": {
+      "code": "13",
+      "question": "En las últimas dos semanas, debido a esta subida de precios…(LEER) (MAX. DOS RESPUESTAS)",
+      "item": "He aumentado mis jornadas de teletrabajo",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "P13_5": {
+      "code": "13",
+      "question": "En las últimas dos semanas, debido a esta subida de precios…(LEER) (MAX. DOS RESPUESTAS)",
+      "item": "Gasto menos en ocio (restaurantes, cines, etc…)",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "P13_6": {
+      "code": "13",
+      "question": "En las últimas dos semanas, debido a esta subida de precios…(LEER) (MAX. DOS RESPUESTAS)",
+      "item": "No me afecta la subida de precios.",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "P13_98": {
+      "code": "13",
+      "question": "En las últimas dos semanas, debido a esta subida de precios…(LEER) (MAX. DOS RESPUESTAS)",
+      "item": "98. No sabe",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "P13_99": {
+      "code": "13",
+      "question": "En las últimas dos semanas, debido a esta subida de precios…(LEER) (MAX. DOS RESPUESTAS)",
+      "item": "99. No contesta",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "P14_1": {
+      "code": "14",
+      "question": "Si esta subida de precios continúa, dígame si cree que podrá o no hacer frente a los siguientes pagos habituales: (LEER)",
+      "item": "Pagar el alquiler/hipoteca de su casa",
+      "answers": [
+        "Sí",
+        "No",
+        "No procede",
+        "No sabe",
+        "No contesta"
+      ]
+    },
+    "P14_2": {
+      "code": "14",
+      "question": "Si esta subida de precios continúa, dígame si cree que podrá o no hacer frente a los siguientes pagos habituales: (LEER)",
+      "item": "Llenar el depósito del vehículo",
+      "answers": [
+        "Sí",
+        "No",
+        "No procede",
+        "No sabe",
+        "No contesta"
+      ]
+    },
+    "P14_3": {
+      "code": "14",
+      "question": "Si esta subida de precios continúa, dígame si cree que podrá o no hacer frente a los siguientes pagos habituales: (LEER)",
+      "item": "Pagar los suministros básicos (agua, luz, gas)",
+      "answers": [
+        "Sí",
+        "No",
+        "No procede",
+        "No sabe",
+        "No contesta"
+      ]
+    },
+    "P14_4": {
+      "code": "14",
+      "question": "Si esta subida de precios continúa, dígame si cree que podrá o no hacer frente a los siguientes pagos habituales: (LEER)",
+      "item": "Pagar impuestos (IBI, IRPF, multas)",
+      "answers": [
+        "Sí",
+        "No",
+        "No procede",
+        "No sabe",
+        "No contesta"
+      ]
+    },
+    "P14_5": {
+      "code": "14",
+      "question": "Si esta subida de precios continúa, dígame si cree que podrá o no hacer frente a los siguientes pagos habituales: (LEER)",
+      "item": "Ayuda en el hogar (servicio doméstico, niñeras, ayudas a personas mayores)",
+      "answers": [
+        "Sí",
+        "No",
+        "No procede",
+        "No sabe",
+        "No contesta"
+      ]
+    },
+    "P14_6": {
+      "code": "14",
+      "question": "Si esta subida de precios continúa, dígame si cree que podrá o no hacer frente a los siguientes pagos habituales: (LEER)",
+      "item": "Comprar alimentos básicos",
+      "answers": [
+        "Sí",
+        "No",
+        "No procede",
+        "No sabe",
+        "No contesta"
+      ]
+    },
+    "P15": {
+      "code": "15",
+      "question": "Y respecto de la medida del Gobierno central para contener el precio de la gasolina de compensación de 20 cts. el litro, le parece:",
+      "answers": [
+        "Más que suficiente",
+        "Suficiente",
+        "Insuficiente",
+        "Muy insuficiente",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P16": {
+      "code": "16",
+      "question": "Y si la conoce, respecto la medida del gobierno central de la bajada del IVA para contener el recibo de la luz, le parece que es una medida:",
+      "answers": [
+        "Más que suficiente",
+        "Suficiente",
+        "Insuficiente",
+        "Muy insuficiente",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero añade la categoría 'No la conoce' (código 97), que no figura en el cuestionario"
+    },
+    "P17": {
+      "code": "17",
+      "question": "¿Podría decirme por qué partido siente Ud. más simpatía o lo considera más cercano a sus propias ideas? (RESPUESTA ESPONTÁNEA, SÓLO UNA RESPUESTA)",
+      "answers": [
+        "PP",
+        "PSOE",
+        "Adelante Andalucía",
+        "Podemos",
+        "Ciudadanos",
+        "Vox",
+        "Izquierda Unida",
+        "Otros partidos ¿Cuál?",
+        "Ninguno (NO LEER)",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario en las dos últimas opciones: 'Otros partidos' es 9 y 'Ninguno' 10 en el fichero (8 y 9 en el cuestionario)"
+    },
+    "P18": {
+      "code": "18",
+      "question": "¿Y podría decirme a qué partido o coalición votó en las últimas elecciones andaluzas? ESPONTÁNEA. SÓLO UNA RESPUESTA",
+      "answers": [
+        "PP",
+        "PSOE",
+        "Ciudadanos",
+        "Adelante Andalucía",
+        "Vox",
+        "Otros partidos. ¿Cuál?",
+        "Voto nulo",
+        "En blanco",
+        "No fui a votar",
+        "No vote porque no tenía edad",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "las últimas elecciones andaluzas antes del trabajo de campo (26-28 de abril de 2022) fueron las de diciembre de 2018"
+    },
+    "P19": {
+      "code": "19",
+      "question": "¿Cuáles son los estudios de más alto nivel para el que Ud. ha obtenido el correspondiente título oficial?",
+      "answers": [
+        "Sin estudios",
+        "Inferior a primaria (menos de 5 años de escolarización)",
+        "Educación primaria",
+        "Educación secundaria (ESO)",
+        "Bachillerato",
+        "Formación profesional I (primer grado)",
+        "Formación profesional II (segundo grado)",
+        "Diplomatura",
+        "Licenciatura o Grado",
+        "Máster",
+        "Doctorado",
+        "99. No contesta"
+      ]
+    },
+    "P20": {
+      "code": "20",
+      "question": "¿En cuál de las siguientes situaciones se encuentra usted actualmente?",
+      "answers": [
+        "Empresario o profesional con asalariados",
+        "Profesional o trabajador autónomo (sin asalariados)",
+        "Asalariado del sector privado",
+        "Asalariado del sector público",
+        "Jubilado o pensionista (anteriormente ha trabajado)",
+        "Pensionista (anteriormente no ha trabajado)",
+        "Parado/a y ha trabajado antes",
+        "Parado/a y busca su primer empleo",
+        "Estudiante",
+        "Trabajo doméstico no remunerado (tareas del hogar",
+        "Otra situación:",
+        "99. No contesta"
+      ]
+    },
+    "P21": {
+      "code": "P2009",
+      "question": "¿Cuál de las siguientes situaciones describe mejor cómo se siente respecto a los ingresos de su hogar en la actualidad?",
+      "answers": [
+        "1.Vivimos confortablemente con los ingresos actuales",
+        "2.Nos llega para vivir",
+        "3.Tenemos dificultades",
+        "4.Tenemos muchas dificultades",
+        "98.No sabe",
+        "99.No contesta"
+      ],
+      "note": "en el cuestionario es la pregunta 21 (numeración automática), con el código de serie P2009 delante del texto; en el fichero es P21"
+    },
+    "P22_1": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? NO LEER. DOS opciones de respuesta como máximo. NO LEER LAS OPCIONES DE RESPUESTA.",
+      "item": "Prensa escrita",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); en el cuestionario es la pregunta 22 (numeración automática), con el código de serie BCHVC66000 delante del texto"
+    },
+    "P22_2": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? NO LEER. DOS opciones de respuesta como máximo. NO LEER LAS OPCIONES DE RESPUESTA.",
+      "item": "Prensa online",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); en el cuestionario es la pregunta 22 (numeración automática), con el código de serie BCHVC66000 delante del texto"
+    },
+    "P22_3": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? NO LEER. DOS opciones de respuesta como máximo. NO LEER LAS OPCIONES DE RESPUESTA.",
+      "item": "Familiares/amigos",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); en el cuestionario es la pregunta 22 (numeración automática), con el código de serie BCHVC66000 delante del texto"
+    },
+    "P22_4": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? NO LEER. DOS opciones de respuesta como máximo. NO LEER LAS OPCIONES DE RESPUESTA.",
+      "item": "Radio",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); en el cuestionario es la pregunta 22 (numeración automática), con el código de serie BCHVC66000 delante del texto"
+    },
+    "P22_5": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? NO LEER. DOS opciones de respuesta como máximo. NO LEER LAS OPCIONES DE RESPUESTA.",
+      "item": "Televisión",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); en el cuestionario es la pregunta 22 (numeración automática), con el código de serie BCHVC66000 delante del texto"
+    },
+    "P22_6": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? NO LEER. DOS opciones de respuesta como máximo. NO LEER LAS OPCIONES DE RESPUESTA.",
+      "item": "Facebook",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); en el cuestionario es la pregunta 22 (numeración automática), con el código de serie BCHVC66000 delante del texto"
+    },
+    "P22_7": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? NO LEER. DOS opciones de respuesta como máximo. NO LEER LAS OPCIONES DE RESPUESTA.",
+      "item": "Twitter",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); en el cuestionario es la pregunta 22 (numeración automática), con el código de serie BCHVC66000 delante del texto"
+    },
+    "P22_8": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? NO LEER. DOS opciones de respuesta como máximo. NO LEER LAS OPCIONES DE RESPUESTA.",
+      "item": "Instagram",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); en el cuestionario es la pregunta 22 (numeración automática), con el código de serie BCHVC66000 delante del texto"
+    },
+    "P22_9": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? NO LEER. DOS opciones de respuesta como máximo. NO LEER LAS OPCIONES DE RESPUESTA.",
+      "item": "Google",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); en el cuestionario es la pregunta 22 (numeración automática), con el código de serie BCHVC66000 delante del texto"
+    },
+    "P22_10": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? NO LEER. DOS opciones de respuesta como máximo. NO LEER LAS OPCIONES DE RESPUESTA.",
+      "item": "Internet",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); en el cuestionario es la pregunta 22 (numeración automática), con el código de serie BCHVC66000 delante del texto"
+    },
+    "P22_11": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? NO LEER. DOS opciones de respuesta como máximo. NO LEER LAS OPCIONES DE RESPUESTA.",
+      "item": "Tik Tok",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); en el cuestionario es la pregunta 22 (numeración automática), con el código de serie BCHVC66000 delante del texto"
+    },
+    "P22_12": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? NO LEER. DOS opciones de respuesta como máximo. NO LEER LAS OPCIONES DE RESPUESTA.",
+      "item": "Podcast",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); en el cuestionario es la pregunta 22 (numeración automática), con el código de serie BCHVC66000 delante del texto"
+    },
+    "P22_13": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? NO LEER. DOS opciones de respuesta como máximo. NO LEER LAS OPCIONES DE RESPUESTA.",
+      "item": "Otro… ¿cuál?",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); en el cuestionario es la pregunta 22 (numeración automática), con el código de serie BCHVC66000 delante del texto"
+    },
+    "P22_98": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? NO LEER. DOS opciones de respuesta como máximo. NO LEER LAS OPCIONES DE RESPUESTA.",
+      "item": "98. No sabe",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); en el cuestionario es la pregunta 22 (numeración automática), con el código de serie BCHVC66000 delante del texto"
+    },
+    "P22_99": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? NO LEER. DOS opciones de respuesta como máximo. NO LEER LAS OPCIONES DE RESPUESTA.",
+      "item": "99. No contesta",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); en el cuestionario es la pregunta 22 (numeración automática), con el código de serie BCHVC66000 delante del texto"
+    }
+  },
+  "not_in_questionnaire": {
+    "ID": "identificador",
+    "PESOS": "ponderación"
+  }
+}

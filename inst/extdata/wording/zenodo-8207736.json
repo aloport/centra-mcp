@@ -1,0 +1,388 @@
+{
+  "study": "zenodo-8207736",
+  "documents": [
+    "2_questionnaire_Cuestionario_Seguimiento_Tendencias_Actitudes_Andalucia_Abril1_2022.docx"
+  ],
+  "variables": {
+    "C1": {
+      "code": "C. 1",
+      "question": "Provincia",
+      "answers": [
+        "Almería",
+        "Cádiz",
+        "Córdoba",
+        "Granada",
+        "Huelva",
+        "Jaén",
+        "Málaga",
+        "Sevilla"
+      ]
+    },
+    "C2": {
+      "code": "C. 2",
+      "question": "Sexo",
+      "answers": [
+        "Hombre",
+        "Mujer",
+        "Prefiero no decirlo"
+      ],
+      "note": "la numeración del fichero (etiqueta «C3. Sexo») no coincide con la del cuestionario (C. 2); la opción 'Prefiero no decirlo' no figura en el fichero"
+    },
+    "C3": {
+      "code": "C. 3",
+      "question": "Edad",
+      "note": "edad en años; la numeración del fichero (etiqueta «C4. Edad») no coincide con la del cuestionario (C. 3)"
+    },
+    "C3_1": {
+      "code": "C. 3",
+      "question": "Edad",
+      "answers": [
+        "1. 18-24",
+        "2. 25-34",
+        "3. 35-44",
+        "4. 45-54",
+        "5. 55-64",
+        "6. 65-74",
+        "7. 75 o más."
+      ],
+      "note": "edad codificada en tramos a partir de la edad anotada (C3), como indica «Introduzca el número y después Codifique»; la etiqueta del fichero la numera C4"
+    },
+    "P1": {
+      "code": "1",
+      "question": "Señale del 0 al 10, donde 0 significa nada preocupado y 10 muy preocupado, el grado de preocupación qué tiene usted por la crisis del coronavirus.",
+      "answers": [
+        "0 Nada preocupado",
+        "10 Muy preocupado",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "escala de 0 a 10"
+    },
+    "P2": {
+      "code": "2",
+      "question": "Señale del 0 al 10, donde 0 significa nada preocupado y 10 muy preocupado, el grado de preocupación qué tiene usted por los precios.",
+      "answers": [
+        "0 Nada preocupado",
+        "10 Muy preocupado",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "escala de 0 a 10"
+    },
+    "P3": {
+      "code": "3",
+      "question": "De estas dos preocupaciones, ¿cuál le afecta más personalmente?",
+      "answers": [
+        "1. El coronavirus",
+        "2. Los precios",
+        "3. Ninguna",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P4": {
+      "code": "4",
+      "question": "¿Conoce usted las medidas aprobadas por el Gobierno central para combatir la subida de precios?",
+      "answers": [
+        "Si",
+        "No",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P5": {
+      "code": "5",
+      "question": "(SOLO A LOS QUE CONTESTAN SÍ EN LA P6) Y, con respecto a estas medidas que ha tomado el Gobierno central, su opinión sobre ellas es que...",
+      "answers": [
+        "Son la solución al problema",
+        "Solucionan el problema temporalmente",
+        "Son las únicas que la Unión Europea les ha permitido tomar",
+        "No van a solucionar nada",
+        "Otro",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el filtro 'P6' del cuestionario es una errata: remite a la pregunta anterior (4, conocimiento de las medidas; P4 en el fichero); en el fichero solo la responden quienes contestan Sí en P4"
+    },
+    "P6": {
+      "code": "6",
+      "question": "¿Y es usted partidario o no de que se bajen los impuestos para controlar los precios?",
+      "answers": [
+        "Si",
+        "No",
+        "98. NS",
+        "99. NC"
+      ]
+    },
+    "P7": {
+      "code": "7",
+      "question": "¿Y le parece a usted bien o mal que el gobierno de España haya aprobado que los supermercados puedan limitar la venta de los productos básicos?",
+      "answers": [
+        "Muy bien",
+        "Bien",
+        "Ni bien ni mal (No leer)",
+        "Mal",
+        "Muy mal",
+        "98. NS",
+        "99. NC"
+      ],
+      "note": "en el fichero 'Muy bien' y 'Muy mal' llevan también la marca '(No leer)'"
+    },
+    "P8_1": {
+      "code": "8",
+      "question": "Dígame si está A FAVOR O EN CONTRA de las siguientes afirmaciones con respecto a la situación actual de Andalucía:",
+      "item": "La Junta de Andalucía tiene recursos suficientes para paliar los efectos de esta crisis.",
+      "answers": [
+        "A favor",
+        "En contra",
+        "No sabe",
+        "No contesta"
+      ]
+    },
+    "P8_2": {
+      "code": "8",
+      "question": "Dígame si está A FAVOR O EN CONTRA de las siguientes afirmaciones con respecto a la situación actual de Andalucía:",
+      "item": "La Junta de Andalucía no tiene competencias suficientes para luchar contra esta crisis.",
+      "answers": [
+        "A favor",
+        "En contra",
+        "No sabe",
+        "No contesta"
+      ]
+    },
+    "P9": {
+      "code": "9",
+      "question": "¿Y con qué probabilidad acudirá usted a votar cuando haya elecciones en Andalucía?",
+      "answers": [
+        "Muy probable",
+        "Algo probable",
+        "Poco probable",
+        "Nada probable",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P10": {
+      "code": "10",
+      "question": "¿Usted es de las personas que, a la hora de decidir votar por un partido u otro, normalmente…?",
+      "answers": [
+        "Lo decide mucho antes del inicio de la campaña electoral",
+        "Lo decide al comienzo de la campaña electoral",
+        "Lo decide durante la última semana de la campaña electoral",
+        "Lo decide durante la jornada de reflexión, la víspera de las elecciones",
+        "Lo decide el mismo día de las elecciones",
+        "Aún no ha votado en ningunas elecciones (NO LEER)",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P11": {
+      "code": "11",
+      "question": "A la hora de decidir su voto, ¿qué tiene más peso en su decisión?",
+      "answers": [
+        "El partido",
+        "El candidato",
+        "El programa electoral",
+        "Su ideología",
+        "Otro: ¿cuál?",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P12": {
+      "code": "12",
+      "question": "Cuando Ud. va a votar, ¿con cuál de las siguientes afirmaciones se siente más identificado? LEER HASTA LA 6.",
+      "answers": [
+        "Vota siempre por el mismo partido",
+        "Por lo general suele votar por el mismo partido",
+        "Según lo que decida en ese momento, voto por uno u otro",
+        "Lo decido en cada elección según mis intereses",
+        "Voto al que siento que conecta más con mis ideas",
+        "Si no le convence, no votan",
+        "Votan en blanco o nulo (NO LEER)",
+        "No suelen votar (NO LEER)",
+        "Es la primera vez que votan (NO LEER)",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P13": {
+      "code": "13",
+      "question": "¿Podría decirme por qué partido siente Ud. más simpatía o lo considera más cercano a sus propias ideas? (RESPUESTA ESPONTÁNEA, SÓLO UNA RESPUESTA)",
+      "answers": [
+        "Partido Popular (PP)",
+        "Partidos Socialista Obrero Español (PSOE)",
+        "Adelante Andalucía",
+        "Podemos",
+        "Ciudadanos",
+        "Vox",
+        "Izquierda Unida",
+        "Otros partidos (ANOTAR)",
+        "Ninguno (NO LEER)",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P14": {
+      "code": "14",
+      "question": "¿Y podría decirme a qué partido o coalición votó en las últimas elecciones andaluzas? ESPONTÁNEA. SÓLO UNA RESPUESTA",
+      "answers": [
+        "PP",
+        "PSOE",
+        "Ciudadanos",
+        "Adelante Andalucía",
+        "Vox",
+        "Otros partidos. ¿Cuál?",
+        "Voto nulo",
+        "En blanco",
+        "No fui a votar",
+        "No vote porque no tenía edad",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "voto en las elecciones andaluzas de 2018"
+    },
+    "P15": {
+      "code": "15",
+      "question": "¿Cuáles son los estudios de más alto nivel para el que Ud. ha obtenido el correspondiente título oficial?",
+      "answers": [
+        "Sin estudios",
+        "Inferior a primaria (menos de 5 años de escolarización)",
+        "Educación primaria",
+        "Educación secundaria (ESO)",
+        "Bachillerato",
+        "Formación profesional I (primer grado)",
+        "Formación profesional II (segundo grado)",
+        "Diplomatura",
+        "Licenciatura o Grado",
+        "Máster",
+        "Doctorado",
+        "99. No contesta"
+      ]
+    },
+    "P16": {
+      "code": "16",
+      "question": "¿En cuál de las siguientes situaciones se encuentra usted actualmente?",
+      "answers": [
+        "Empresario o profesional con asalariados",
+        "Profesional o trabajador autónomo (sin asalariados)",
+        "Asalariado del sector privado",
+        "Asalariado del sector público",
+        "Jubilado o pensionista (anteriormente ha trabajado)",
+        "Pensionista (anteriormente no ha trabajado)",
+        "Parado/a y ha trabajado antes",
+        "Parado/a y busca su primer empleo",
+        "Estudiante",
+        "Trabajo doméstico no remunerado (tareas del hogar",
+        "Otra situación:",
+        "99. No contesta"
+      ]
+    },
+    "P17": {
+      "code": "17",
+      "question": "¿Cuál de las siguientes situaciones describe mejor cómo se siente respecto a los ingresos de su hogar en la actualidad?",
+      "answers": [
+        "1.Vivimos confortablemente con los ingresos actuales",
+        "2.Nos llega para vivir",
+        "3.Tenemos dificultades",
+        "4.Tenemos muchas dificultades",
+        "98 .No sabe",
+        "99 .No contesta"
+      ]
+    },
+    "P18_1": {
+      "code": "18",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? NO LEER. DOS opciones de respuesta como máximo. NO LEER LAS OPCIONES DE RESPUESTA.",
+      "item": "Prensa escrita",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "P18_2": {
+      "code": "18",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? NO LEER. DOS opciones de respuesta como máximo. NO LEER LAS OPCIONES DE RESPUESTA.",
+      "item": "Prensa online",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "P18_3": {
+      "code": "18",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? NO LEER. DOS opciones de respuesta como máximo. NO LEER LAS OPCIONES DE RESPUESTA.",
+      "item": "Familiares/amigos",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "P18_4": {
+      "code": "18",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? NO LEER. DOS opciones de respuesta como máximo. NO LEER LAS OPCIONES DE RESPUESTA.",
+      "item": "Radio",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "P18_5": {
+      "code": "18",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? NO LEER. DOS opciones de respuesta como máximo. NO LEER LAS OPCIONES DE RESPUESTA.",
+      "item": "Televisión",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "P18_6": {
+      "code": "18",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? NO LEER. DOS opciones de respuesta como máximo. NO LEER LAS OPCIONES DE RESPUESTA.",
+      "item": "Facebook",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "P18_7": {
+      "code": "18",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? NO LEER. DOS opciones de respuesta como máximo. NO LEER LAS OPCIONES DE RESPUESTA.",
+      "item": "Twitter",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "P18_8": {
+      "code": "18",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? NO LEER. DOS opciones de respuesta como máximo. NO LEER LAS OPCIONES DE RESPUESTA.",
+      "item": "Instagram",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "P18_9": {
+      "code": "18",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? NO LEER. DOS opciones de respuesta como máximo. NO LEER LAS OPCIONES DE RESPUESTA.",
+      "item": "Google",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "P18_10": {
+      "code": "18",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? NO LEER. DOS opciones de respuesta como máximo. NO LEER LAS OPCIONES DE RESPUESTA.",
+      "item": "Internet",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "P18_11": {
+      "code": "18",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? NO LEER. DOS opciones de respuesta como máximo. NO LEER LAS OPCIONES DE RESPUESTA.",
+      "item": "Tik Tok",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "P18_12": {
+      "code": "18",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? NO LEER. DOS opciones de respuesta como máximo. NO LEER LAS OPCIONES DE RESPUESTA.",
+      "item": "Postcats",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); el cuestionario escribe 'Postcats', en el fichero 'Podcast'"
+    },
+    "P18_13": {
+      "code": "18",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? NO LEER. DOS opciones de respuesta como máximo. NO LEER LAS OPCIONES DE RESPUESTA.",
+      "item": "Otro… ¿cuál?",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "P18_98": {
+      "code": "18",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? NO LEER. DOS opciones de respuesta como máximo. NO LEER LAS OPCIONES DE RESPUESTA.",
+      "item": "98. No sabe",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "P18_99": {
+      "code": "18",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? NO LEER. DOS opciones de respuesta como máximo. NO LEER LAS OPCIONES DE RESPUESTA.",
+      "item": "99. No contesta",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    }
+  },
+  "not_in_questionnaire": {
+    "ID": "identificador",
+    "PESO": "ponderación"
+  }
+}

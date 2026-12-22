@@ -1,0 +1,1149 @@
+{
+  "study": "barometro-2021-09",
+  "documents": [
+    "1_full_report_Barometro_CENTRA_sep2021.pdf"
+  ],
+  "variables": {
+    "PC1": {
+      "code": "P.C.1",
+      "question": "Provincia (ANOTAR):",
+      "answers": [
+        "1. Almería",
+        "2. Cádiz",
+        "3. Córdoba",
+        "4. Granada",
+        "5. Huelva",
+        "6. Jaén",
+        "7. Málaga",
+        "8. Sevilla"
+      ]
+    },
+    "PC2": {
+      "code": "P.C.2",
+      "question": "Tamaño de hábitat (ANOTAR):",
+      "answers": [
+        "1. Menos de 10.000 habitantes",
+        "2. De 10.001 a 20.000 habitantes",
+        "3. De 20.001 a 50.000 habitantes",
+        "4. De 50.001 a 100.000 habitantes",
+        "5. De 100.000 habitantes o más"
+      ]
+    },
+    "PC3": {
+      "code": "P.C.3",
+      "question": "¿Podría indicarme cuál es su sexo? (ANOTAR SIN PREGUNTAR, SÓLO PREGUNTAR SI HAY DUDAS CON RESPECTO A LA VOZ)",
+      "answers": [
+        "1. Hombre",
+        "2. Mujer"
+      ]
+    },
+    "PC4": {
+      "code": "P.C.4",
+      "question": "¿Y qué edad cumplió en su último cumpleaños?",
+      "note": "edad en años"
+    },
+    "PC4_B": {
+      "code": "P.C.4",
+      "question": "¿Y qué edad cumplió en su último cumpleaños?",
+      "answers": [
+        "1. 18-24",
+        "2. 25-34",
+        "3. 35-44",
+        "4. 45-54",
+        "5. 55-64",
+        "6. 65-74",
+        "7. 75 o más"
+      ],
+      "note": "edad agrupada en tramos (clasificación de P.C.4)"
+    },
+    "PC7": {
+      "code": "P.C.7",
+      "question": "¿Me podría indicar si usted tiene nacionalidad española, nacionalidad española y otra, o no tiene nacionalidad española?",
+      "answers": [
+        "1. Sí, tengo la nacionalidad española",
+        "2. Sí, tengo nacionalidad española y otra… (INDICAR OTRA)",
+        "3. No, no tengo nacionalidad española (FINALIZAR ENTREVISTA)"
+      ]
+    },
+    "PC8": {
+      "code": "P.C.8",
+      "question": "¿Tiene teléfono fijo e internet en su hogar? (ESPONTÁNEA. SÓLO UNA RESPUESTA)",
+      "answers": [
+        "1. Sí, tengo fijo e internet y uso los dos",
+        "2. Sí, tengo fijo e internet, pero no uso el fijo",
+        "3. Sí, sólo tengo internet",
+        "4. Sí, sólo tengo fijo",
+        "5. No, no tengo ni fijo ni internet en casa",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "PBP11000": {
+      "code": "PBP11000",
+      "question": "¿Y tiene suficiente cobertura como para conectarse a internet con normalidad?",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "3. No tengo internet",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1001_1": {
+      "code": "P1001",
+      "question": "Para comenzar, considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y 10 «Totalmente», dígame, por favor, si durante la última semana se ha sentido…",
+      "item": "Optimista respecto a su futuro",
+      "note": "escala de 0 («Nada, en absoluto») a 10 («Totalmente»); el cuestionario codifica No contesta como 99, pero en el fichero es 11"
+    },
+    "P1001_2": {
+      "code": "P1001",
+      "question": "Para comenzar, considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y 10 «Totalmente», dígame, por favor, si durante la última semana se ha sentido…",
+      "item": "Feliz",
+      "note": "escala de 0 («Nada, en absoluto») a 10 («Totalmente»); el cuestionario codifica No contesta como 99, pero en el fichero es 11"
+    },
+    "P1003": {
+      "code": "P1003",
+      "question": "¿Cuál es, a su juicio, el principal problema que existe actualmente en Andalucía?",
+      "note": "respuesta espontánea, codificada con el manual de codificación; primera mención"
+    },
+    "P1003_1": {
+      "code": "P1003.1",
+      "question": "¿Y el segundo?",
+      "note": "segunda mención de P1003 («¿Cuál es, a su juicio, el principal problema que existe actualmente en Andalucía?»); respuesta espontánea codificada"
+    },
+    "P1003_2": {
+      "code": "P1003.2",
+      "question": "¿Y el tercero?",
+      "note": "tercera mención de P1003 («¿Cuál es, a su juicio, el principal problema que existe actualmente en Andalucía?»); respuesta espontánea codificada"
+    },
+    "P1005_2": {
+      "code": "P1005.2",
+      "question": "¿Qué partido político cree que puede dar una mejor respuesta a los problemas de Andalucía que me comentaba? (FILTRADO POR AQUELLOS QUE NO HAN CONTESTADO «NO SABE»/«NO CONTESTA» EN LA P1003) (NO LEER)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Ciudadanos",
+        "4. Podemos",
+        "5. Vox",
+        "6. Adelante Andalucía",
+        "7. Izquierda Unida",
+        "8. PACMA",
+        "9. Todos",
+        "10. Ninguno",
+        "11. Otros",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero 8 = Mas País (no figura en el cuestionario), 9 = PACMA, 10 = Otros partidos, 12 = Todos y 13 = Ninguno; 1-7, 98 y 99 coinciden"
+    },
+    "P1004": {
+      "code": "P1004",
+      "question": "¿Cuál es, a su juicio, el principal problema que a usted personalmente le afecta más?",
+      "note": "respuesta espontánea, codificada con el manual de codificación; primera mención"
+    },
+    "P1004_1": {
+      "code": "P1004.1",
+      "question": "¿Y el segundo?",
+      "note": "segunda mención de P1004 («¿Cuál es, a su juicio, el principal problema que a usted personalmente le afecta más?»); respuesta espontánea codificada"
+    },
+    "P1004_2": {
+      "code": "P1004.2",
+      "question": "¿Y el tercero?",
+      "note": "tercera mención de P1004 («¿Cuál es, a su juicio, el principal problema que a usted personalmente le afecta más?»); respuesta espontánea codificada"
+    },
+    "P1005_3": {
+      "code": "P1005.3",
+      "question": "¿Qué partido político cree que puede dar una mejor respuesta a los problemas que a usted más le afectan? (FILTRADO POR AQUELLOS QUE NO HAN CONTESTADO «NO SABE»/«NO CONTESTA» EN LA P1004. NO LEER)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Ciudadanos",
+        "4. Podemos",
+        "5. Vox",
+        "6. Adelante Andalucía",
+        "7. Izquierda Unida",
+        "8. PACMA",
+        "9. Todos",
+        "10. Ninguno",
+        "11. Otros",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero 8 = Mas País (no figura en el cuestionario), 9 = PACMA, 10 = Otros partidos, 12 = Todos y 13 = Ninguno; 1-7, 98 y 99 coinciden"
+    },
+    "P1009": {
+      "code": "P1009",
+      "question": "Respecto a Andalucía, ¿cómo valora la actual situación económica de Andalucía: muy buena, buena, mala o muy mala? (NO LEER. SÓLO UNA RESPUESTA)",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Ni buena ni mala (NO LEER)",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1010": {
+      "code": "P1010",
+      "question": "¿Diría que ahora la situación económica de Andalucía es mejor, igual o peor que la de hace un año? (NO LEER. SÓLO UNA RESPUESTA)",
+      "answers": [
+        "1. Mejor",
+        "2. Igual",
+        "3. Peor",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1011": {
+      "code": "P1011",
+      "question": "Dentro de un año, ¿cree usted que la situación económica de Andalucía mejorará, se quedará igual o empeorará? (NO LEER. SÓLO UNA RESPUESTA)",
+      "answers": [
+        "1. Mejorará",
+        "2. Se quedará igual",
+        "3. Empeorará",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1012": {
+      "code": "P1012",
+      "question": "Y, refiriéndose ahora a su economía personal, ¿cómo calificaría usted su situación económica personal: muy buena, buena, mala o muy mala? (NO LEER. SÓLO UNA RESPUESTA)",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Ni buena ni mala (NO LEER)",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1013": {
+      "code": "P1013",
+      "question": "Y en cuanto a usted, ¿su situación económica personal es ahora mejor, igual o peor que la de hace un año? (NO LEER. SÓLO UNA RESPUESTA)",
+      "answers": [
+        "1. Mejor",
+        "2. Igual",
+        "3. Peor",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1013_1": {
+      "code": "P1013.1",
+      "question": "Dentro de un año, ¿cree usted que su situación económica personal mejorará, se quedará igual o empeorará? (NO LEER. SÓLO UNA RESPUESTA)",
+      "answers": [
+        "1. Mejorará",
+        "2. Se quedará igual",
+        "3. Empeorará",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P11017": {
+      "code": "P11017",
+      "question": "Y en concreto, ¿cómo considera que irá la economía andaluza en los próximos meses respecto al conjunto de España: mucho mejor, mejor, peor o mucho peor? (NO LEER. SÓLO UNA RESPUESTA)",
+      "answers": [
+        "1. Mucho mejor",
+        "2. Mejor",
+        "3. Ni mejor ni peor (NO LEER)",
+        "4. Peor",
+        "5. Mucho peor",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "PBCHV56000": {
+      "code": "PBCHV56000",
+      "question": "(FILTRO) ¿Alguno de los miembros de su familia directa* va a cursar estudios en algún centro educativo durante este año?",
+      "answers": [
+        "1. Sí. ¿Cuál?",
+        "2. No",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "*FAMILIA DIRECTA: PERSONAS CON LAS QUE TIENE RELACIÓN COTIDIANA Y CERCANA (aclaración del cuestionario)"
+    },
+    "PBCHV56000_1": {
+      "code": "PBCHV56000",
+      "question": "¿Cuál?",
+      "answers": [
+        "1.1. Centro de infantil",
+        "1.2. Centro de primaria",
+        "1.3. Centro de secundaria (ESO, Bachillerato)",
+        "1.4. Centro de formación profesional",
+        "1.5. Centro de educación para mayores de 25 años",
+        "1.6. Universidad o escuela profesional"
+      ],
+      "note": "subpregunta de PBCHV56000 («¿Alguno de los miembros de su familia directa* va a cursar estudios en algún centro educativo durante este año?») para quienes responden «Sí»: tipo de centro; en el fichero las opciones 1.1 a 1.6 se codifican 1 a 6"
+    },
+    "PBCHVC58000_1": {
+      "code": "PBCHVC58000",
+      "question": "De los siguientes aspectos que le voy a leer, dígame si considera que está mejor que antes, está igual, se podría mejorar o está peor:",
+      "item": "Profesorado",
+      "answers": [
+        "Está mejor que antes",
+        "Está igual",
+        "Se podría mejorar",
+        "Está peor",
+        "No sabe",
+        "No contesta"
+      ],
+      "note": "solo a quienes tienen algún miembro de la familia directa en un centro educativo (PBCHV56000); opciones tomadas de las tablas de frecuencia"
+    },
+    "PBCHVC58000_2": {
+      "code": "PBCHVC58000",
+      "question": "De los siguientes aspectos que le voy a leer, dígame si considera que está mejor que antes, está igual, se podría mejorar o está peor:",
+      "item": "Aulas/colegios",
+      "answers": [
+        "Está mejor que antes",
+        "Está igual",
+        "Se podría mejorar",
+        "Está peor",
+        "No sabe",
+        "No contesta"
+      ],
+      "note": "solo a quienes tienen algún miembro de la familia directa en un centro educativo (PBCHV56000); opciones tomadas de las tablas de frecuencia"
+    },
+    "PBCHVC58000_3": {
+      "code": "PBCHVC58000",
+      "question": "De los siguientes aspectos que le voy a leer, dígame si considera que está mejor que antes, está igual, se podría mejorar o está peor:",
+      "item": "Medios técnicos",
+      "answers": [
+        "Está mejor que antes",
+        "Está igual",
+        "Se podría mejorar",
+        "Está peor",
+        "No sabe",
+        "No contesta"
+      ],
+      "note": "solo a quienes tienen algún miembro de la familia directa en un centro educativo (PBCHV56000); opciones tomadas de las tablas de frecuencia"
+    },
+    "PBCHVC58000_4": {
+      "code": "PBCHVC58000",
+      "question": "De los siguientes aspectos que le voy a leer, dígame si considera que está mejor que antes, está igual, se podría mejorar o está peor:",
+      "item": "Contenidos (temarios)",
+      "answers": [
+        "Está mejor que antes",
+        "Está igual",
+        "Se podría mejorar",
+        "Está peor",
+        "No sabe",
+        "No contesta"
+      ],
+      "note": "solo a quienes tienen algún miembro de la familia directa en un centro educativo (PBCHV56000); opciones tomadas de las tablas de frecuencia"
+    },
+    "PBCHVC58000_5": {
+      "code": "PBCHVC58000",
+      "question": "De los siguientes aspectos que le voy a leer, dígame si considera que está mejor que antes, está igual, se podría mejorar o está peor:",
+      "item": "Servicio de comedor",
+      "answers": [
+        "Está mejor que antes",
+        "Está igual",
+        "Se podría mejorar",
+        "Está peor",
+        "No sabe",
+        "No contesta"
+      ],
+      "note": "solo a quienes tienen algún miembro de la familia directa en un centro educativo (PBCHV56000); opciones tomadas de las tablas de frecuencia"
+    },
+    "PBCHVC58000_6": {
+      "code": "PBCHVC58000",
+      "question": "De los siguientes aspectos que le voy a leer, dígame si considera que está mejor que antes, está igual, se podría mejorar o está peor:",
+      "item": "Climatización de las aulas",
+      "answers": [
+        "Está mejor que antes",
+        "Está igual",
+        "Se podría mejorar",
+        "Está peor",
+        "No sabe",
+        "No contesta"
+      ],
+      "note": "solo a quienes tienen algún miembro de la familia directa en un centro educativo (PBCHV56000); opciones tomadas de las tablas de frecuencia"
+    },
+    "PBCHVC59000_1": {
+      "code": "PBCHVC59000",
+      "question": "¿Cree que el sistema educativo andaluz está preparado en la actualidad para impartir las siguientes competencias o conocimientos?",
+      "item": "Digitalización",
+      "answers": [
+        "Sí",
+        "No",
+        "No sabe",
+        "No contesta"
+      ],
+      "note": "la etiqueta del fichero repite por error el enunciado de PBCHVC58000; los valores (Sí/No) y las tablas de frecuencia corresponden a PBCHVC59000; solo a quienes tienen algún miembro de la familia directa en un centro educativo"
+    },
+    "PBCHVC59000_2": {
+      "code": "PBCHVC59000",
+      "question": "¿Cree que el sistema educativo andaluz está preparado en la actualidad para impartir las siguientes competencias o conocimientos?",
+      "item": "Sostenibilidad",
+      "answers": [
+        "Sí",
+        "No",
+        "No sabe",
+        "No contesta"
+      ],
+      "note": "la etiqueta del fichero repite por error el enunciado de PBCHVC58000; los valores (Sí/No) y las tablas de frecuencia corresponden a PBCHVC59000; solo a quienes tienen algún miembro de la familia directa en un centro educativo"
+    },
+    "PBCHVC59000_3": {
+      "code": "PBCHVC59000",
+      "question": "¿Cree que el sistema educativo andaluz está preparado en la actualidad para impartir las siguientes competencias o conocimientos?",
+      "item": "Igualdad",
+      "answers": [
+        "Sí",
+        "No",
+        "No sabe",
+        "No contesta"
+      ],
+      "note": "la etiqueta del fichero repite por error el enunciado de PBCHVC58000; los valores (Sí/No) y las tablas de frecuencia corresponden a PBCHVC59000; solo a quienes tienen algún miembro de la familia directa en un centro educativo"
+    },
+    "PBCHVC59000_4": {
+      "code": "PBCHVC59000",
+      "question": "¿Cree que el sistema educativo andaluz está preparado en la actualidad para impartir las siguientes competencias o conocimientos?",
+      "item": "Idiomas",
+      "answers": [
+        "Sí",
+        "No",
+        "No sabe",
+        "No contesta"
+      ],
+      "note": "la etiqueta del fichero repite por error el enunciado de PBCHVC58000; los valores (Sí/No) y las tablas de frecuencia corresponden a PBCHVC59000; solo a quienes tienen algún miembro de la familia directa en un centro educativo"
+    },
+    "PBCHVC59000_5": {
+      "code": "PBCHVC59000",
+      "question": "¿Cree que el sistema educativo andaluz está preparado en la actualidad para impartir las siguientes competencias o conocimientos?",
+      "item": "Bienestar emocional y psicológico",
+      "answers": [
+        "Sí",
+        "No",
+        "No sabe",
+        "No contesta"
+      ],
+      "note": "la etiqueta del fichero repite por error el enunciado de PBCHVC58000; los valores (Sí/No) y las tablas de frecuencia corresponden a PBCHVC59000; solo a quienes tienen algún miembro de la familia directa en un centro educativo"
+    },
+    "PBCHVC59000_6": {
+      "code": "PBCHVC59000",
+      "question": "¿Cree que el sistema educativo andaluz está preparado en la actualidad para impartir las siguientes competencias o conocimientos?",
+      "item": "Pensamiento crítico",
+      "answers": [
+        "Sí",
+        "No",
+        "No sabe",
+        "No contesta"
+      ],
+      "note": "la etiqueta del fichero repite por error el enunciado de PBCHVC58000; los valores (Sí/No) y las tablas de frecuencia corresponden a PBCHVC59000; solo a quienes tienen algún miembro de la familia directa en un centro educativo"
+    },
+    "PBCHVC59000_7": {
+      "code": "PBCHVC59000",
+      "question": "¿Cree que el sistema educativo andaluz está preparado en la actualidad para impartir las siguientes competencias o conocimientos?",
+      "item": "Habilidades sociales",
+      "answers": [
+        "Sí",
+        "No",
+        "No sabe",
+        "No contesta"
+      ],
+      "note": "la etiqueta del fichero repite por error el enunciado de PBCHVC58000; los valores (Sí/No) y las tablas de frecuencia corresponden a PBCHVC59000; solo a quienes tienen algún miembro de la familia directa en un centro educativo"
+    },
+    "PBCHVC60000": {
+      "code": "PBCHVC60000",
+      "question": "En términos generales, ¿cómo calificaría usted la gestión que ha realizado en este último año la Consejería de Educación y Deporte?",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Regular (NO LEER)",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "PBCHVC61000_1": {
+      "code": "PBCHVC61000",
+      "question": "Para facilitar la conciliación de la vida familiar y laboral, ¿qué medidas cree que deberían adoptarse? (DOS RESPUESTAS MÁXIMO)",
+      "item": "Adaptación de los horarios escolares a los laborales",
+      "note": "variable dicotómica de respuesta múltiple (mencionado / no mencionado)"
+    },
+    "PBCHVC61000_2": {
+      "code": "PBCHVC61000",
+      "question": "Para facilitar la conciliación de la vida familiar y laboral, ¿qué medidas cree que deberían adoptarse? (DOS RESPUESTAS MÁXIMO)",
+      "item": "Que el mes de julio también sea lectivo",
+      "note": "variable dicotómica de respuesta múltiple (mencionado / no mencionado)"
+    },
+    "PBCHVC61000_3": {
+      "code": "PBCHVC61000",
+      "question": "Para facilitar la conciliación de la vida familiar y laboral, ¿qué medidas cree que deberían adoptarse? (DOS RESPUESTAS MÁXIMO)",
+      "item": "Servicio de cuidado a domicilio en caso de enfermedad",
+      "note": "variable dicotómica de respuesta múltiple (mencionado / no mencionado)"
+    },
+    "PBCHVC61000_4": {
+      "code": "PBCHVC61000",
+      "question": "Para facilitar la conciliación de la vida familiar y laboral, ¿qué medidas cree que deberían adoptarse? (DOS RESPUESTAS MÁXIMO)",
+      "item": "Aumentar las plazas de comedor escolar",
+      "note": "variable dicotómica de respuesta múltiple (mencionado / no mencionado)"
+    },
+    "PBCHVC61000_98": {
+      "code": "PBCHVC61000",
+      "question": "Para facilitar la conciliación de la vida familiar y laboral, ¿qué medidas cree que deberían adoptarse? (DOS RESPUESTAS MÁXIMO)",
+      "item": "No sabe",
+      "note": "variable dicotómica de respuesta múltiple (mencionado / no mencionado)"
+    },
+    "PBCHVC61000_99": {
+      "code": "PBCHVC61000",
+      "question": "Para facilitar la conciliación de la vida familiar y laboral, ¿qué medidas cree que deberían adoptarse? (DOS RESPUESTAS MÁXIMO)",
+      "item": "No contesta",
+      "note": "variable dicotómica de respuesta múltiple (mencionado / no mencionado)"
+    },
+    "PBCHVC62000": {
+      "code": "PBCHVC62000",
+      "question": "¿Y se le ocurre alguna medida más?",
+      "note": "pregunta abierta (ABIERTA. CODIFICAR)"
+    },
+    "PBCHVC63000_1": {
+      "code": "PBCHVC63000",
+      "question": "Y para conciliar su vida familiar y laboral, ¿necesitaría alguno de los siguientes servicios? (RESPUESTA MÚLTIPLE)",
+      "item": "Comedor escolar",
+      "note": "variable dicotómica de respuesta múltiple (mencionado / no mencionado)"
+    },
+    "PBCHVC63000_2": {
+      "code": "PBCHVC63000",
+      "question": "Y para conciliar su vida familiar y laboral, ¿necesitaría alguno de los siguientes servicios? (RESPUESTA MÚLTIPLE)",
+      "item": "Aula matinal",
+      "note": "variable dicotómica de respuesta múltiple (mencionado / no mencionado)"
+    },
+    "PBCHVC63000_3": {
+      "code": "PBCHVC63000",
+      "question": "Y para conciliar su vida familiar y laboral, ¿necesitaría alguno de los siguientes servicios? (RESPUESTA MÚLTIPLE)",
+      "item": "Actividades extraescolares",
+      "note": "variable dicotómica de respuesta múltiple (mencionado / no mencionado)"
+    },
+    "PBCHVC63000_4": {
+      "code": "PBCHVC63000",
+      "question": "Y para conciliar su vida familiar y laboral, ¿necesitaría alguno de los siguientes servicios? (RESPUESTA MÚLTIPLE)",
+      "item": "Canguro-niñera",
+      "note": "variable dicotómica de respuesta múltiple (mencionado / no mencionado)"
+    },
+    "PBCHVC63000_5": {
+      "code": "PBCHVC63000",
+      "question": "Y para conciliar su vida familiar y laboral, ¿necesitaría alguno de los siguientes servicios? (RESPUESTA MÚLTIPLE)",
+      "item": "Familiar",
+      "note": "variable dicotómica de respuesta múltiple (mencionado / no mencionado)"
+    },
+    "PBCHVC63000_6": {
+      "code": "PBCHVC63000",
+      "question": "Y para conciliar su vida familiar y laboral, ¿necesitaría alguno de los siguientes servicios? (RESPUESTA MÚLTIPLE)",
+      "item": "Otros, ¿cuál?",
+      "note": "variable dicotómica de respuesta múltiple (mencionado / no mencionado)"
+    },
+    "PBCHVC63000_7": {
+      "code": "PBCHVC63000",
+      "question": "Y para conciliar su vida familiar y laboral, ¿necesitaría alguno de los siguientes servicios? (RESPUESTA MÚLTIPLE)",
+      "item": "Ninguno",
+      "note": "variable dicotómica de respuesta múltiple (mencionado / no mencionado)"
+    },
+    "PBCHVC63000_98": {
+      "code": "PBCHVC63000",
+      "question": "Y para conciliar su vida familiar y laboral, ¿necesitaría alguno de los siguientes servicios? (RESPUESTA MÚLTIPLE)",
+      "item": "No sabe",
+      "note": "variable dicotómica de respuesta múltiple (mencionado / no mencionado)"
+    },
+    "PBCHVC63000_99": {
+      "code": "PBCHVC63000",
+      "question": "Y para conciliar su vida familiar y laboral, ¿necesitaría alguno de los siguientes servicios? (RESPUESTA MÚLTIPLE)",
+      "item": "No contesta",
+      "note": "variable dicotómica de respuesta múltiple (mencionado / no mencionado)"
+    },
+    "PBCHVC66000_1": {
+      "code": "PBCHVC66000",
+      "question": "La educación es obligatoria hasta los 16 años. ¿Qué cree que debería enseñarse además de competencias en determinadas materias? (DOS RESPUESTAS MÁXIMO)",
+      "item": "Que sean mejores personas",
+      "note": "variable dicotómica de respuesta múltiple (mencionado / no mencionado)"
+    },
+    "PBCHVC66000_2": {
+      "code": "PBCHVC66000",
+      "question": "La educación es obligatoria hasta los 16 años. ¿Qué cree que debería enseñarse además de competencias en determinadas materias? (DOS RESPUESTAS MÁXIMO)",
+      "item": "Que adquieran capacidades para desarrollarse en la vida",
+      "note": "variable dicotómica de respuesta múltiple (mencionado / no mencionado)"
+    },
+    "PBCHVC66000_3": {
+      "code": "PBCHVC66000",
+      "question": "La educación es obligatoria hasta los 16 años. ¿Qué cree que debería enseñarse además de competencias en determinadas materias? (DOS RESPUESTAS MÁXIMO)",
+      "item": "Que los orienten a desarrollar una profesión que les guste",
+      "note": "variable dicotómica de respuesta múltiple (mencionado / no mencionado)"
+    },
+    "PBCHVC66000_4": {
+      "code": "PBCHVC66000",
+      "question": "La educación es obligatoria hasta los 16 años. ¿Qué cree que debería enseñarse además de competencias en determinadas materias? (DOS RESPUESTAS MÁXIMO)",
+      "item": "Que los capaciten para trabajar",
+      "note": "variable dicotómica de respuesta múltiple (mencionado / no mencionado)"
+    },
+    "PBCHVC66000_98": {
+      "code": "PBCHVC66000",
+      "question": "La educación es obligatoria hasta los 16 años. ¿Qué cree que debería enseñarse además de competencias en determinadas materias? (DOS RESPUESTAS MÁXIMO)",
+      "item": "Que eduquen en valores cívicos",
+      "note": "variable dicotómica de respuesta múltiple (mencionado / no mencionado); la numeración del fichero no coincide con la del cuestionario (opción 5 en el cuestionario)"
+    },
+    "PBCHVC66000_99": {
+      "code": "PBCHVC66000",
+      "question": "La educación es obligatoria hasta los 16 años. ¿Qué cree que debería enseñarse además de competencias en determinadas materias? (DOS RESPUESTAS MÁXIMO)",
+      "item": "Nada más",
+      "note": "variable dicotómica de respuesta múltiple (mencionado / no mencionado); la numeración del fichero no coincide con la del cuestionario (opción 6 en el cuestionario)"
+    },
+    "PBCHVC66000_100": {
+      "code": "PBCHVC66000",
+      "question": "La educación es obligatoria hasta los 16 años. ¿Qué cree que debería enseñarse además de competencias en determinadas materias? (DOS RESPUESTAS MÁXIMO)",
+      "item": "Otro",
+      "note": "variable dicotómica de respuesta múltiple (mencionado / no mencionado); la numeración del fichero no coincide con la del cuestionario (opción 7 en el cuestionario)"
+    },
+    "PBCHVC66000_101": {
+      "code": "PBCHVC66000",
+      "question": "La educación es obligatoria hasta los 16 años. ¿Qué cree que debería enseñarse además de competencias en determinadas materias? (DOS RESPUESTAS MÁXIMO)",
+      "item": "No sabe",
+      "note": "variable dicotómica de respuesta múltiple (mencionado / no mencionado); la numeración del fichero no coincide con la del cuestionario (opción 98 en el cuestionario)"
+    },
+    "PBCHVC66000_102": {
+      "code": "PBCHVC66000",
+      "question": "La educación es obligatoria hasta los 16 años. ¿Qué cree que debería enseñarse además de competencias en determinadas materias? (DOS RESPUESTAS MÁXIMO)",
+      "item": "No contesta",
+      "note": "variable dicotómica de respuesta múltiple (mencionado / no mencionado); la numeración del fichero no coincide con la del cuestionario (opción 99 en el cuestionario)"
+    },
+    "PBCHVC67000": {
+      "code": "PBCHVC67000",
+      "question": "Respecto al curso anterior, ¿considera necesario mantener, aumentar o disminuir las medias higiénico-sanitarias en los centros educativos?",
+      "answers": [
+        "1. Aumentar",
+        "2. Mantener",
+        "3. Disminuir",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "PBCHVC68000": {
+      "code": "PBCHVC68000",
+      "question": "¿Quién cree que debería asumir el gasto extra por el COVID-19 en las aulas? (limpieza, gel hidroalcohólico, desinfecciones…) (SÓLO UNA RESPUESTA)",
+      "answers": [
+        "1. El Gobierno central",
+        "2. La Junta de Andalucía",
+        "3. Los ayuntamientos",
+        "4. Todas las administraciones públicas por igual",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "PBCHVC69000": {
+      "code": "PBCHVC69000",
+      "question": "¿Y su nivel de satisfacción en general respecto al desarrollo del curso anterior fue…?",
+      "answers": [
+        "1. Muy satisfactoria",
+        "2. Satisfactoria",
+        "3. Ni satisfactoria ni insatisfactoria",
+        "4. Insatisfactoria",
+        "5. Muy insatisfactoria",
+        "6. (OTRO) No iba al colegio",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "PBCHVC70000": {
+      "code": "PBCHVC70000",
+      "question": "(TODOS, AQUÍ CONTINUARÍAN LOS QUE HAN CONTESTADO NO EN LA PBCHV56000) Cree usted que la educación que se imparte en Andalucía con respecto al resto de Comunidades Autónomas es…",
+      "answers": [
+        "1. Mucho mejor",
+        "2. Mejor",
+        "3. Igual",
+        "4. Peor",
+        "5. Mucho peor",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "PBCHVC71000": {
+      "code": "PBCHVC71000",
+      "question": "(TODOS) ¿Cree que la educación que recibió usted es mejor o peor de la que reciben ahora los alumnos/as andaluces?",
+      "answers": [
+        "1. Mejor",
+        "2. Igual (NO LEER)",
+        "3. Peor",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "PBCHVC72000_1": {
+      "code": "PBCHVC72000",
+      "question": "(TODOS) Dígame si está a favor o en contra de las siguientes afirmaciones:",
+      "item": "La Junta de Andalucía está invirtiendo más dinero en Educación",
+      "answers": [
+        "A favor",
+        "En contra",
+        "No sabe",
+        "No contesta"
+      ],
+      "note": "el cuestionario rotula las columnas «Sí / No»; las tablas de frecuencia y el fichero usan «A favor / En contra»"
+    },
+    "PBCHVC72000_2": {
+      "code": "PBCHVC72000",
+      "question": "(TODOS) Dígame si está a favor o en contra de las siguientes afirmaciones:",
+      "item": "La Junta de Andalucía dedica menos presupuesto a Educación",
+      "answers": [
+        "A favor",
+        "En contra",
+        "No sabe",
+        "No contesta"
+      ],
+      "note": "el cuestionario rotula las columnas «Sí / No»; las tablas de frecuencia y el fichero usan «A favor / En contra»"
+    },
+    "PBCHVC72000_5": {
+      "code": "PBCHVC72000",
+      "question": "(TODOS) Dígame si está a favor o en contra de las siguientes afirmaciones:",
+      "item": "La solución para mejorar la Educación es optimizar los recursos, no aumentar el presupuesto",
+      "answers": [
+        "A favor",
+        "En contra",
+        "No sabe",
+        "No contesta"
+      ],
+      "note": "el cuestionario rotula las columnas «Sí / No»; las tablas de frecuencia y el fichero usan «A favor / En contra»; la numeración del fichero no coincide con la del cuestionario (afirmación 3 en el cuestionario)"
+    },
+    "PBCHVC73000": {
+      "code": "PBCHVC73000",
+      "question": "(TODOS) Después de las vacaciones, ¿ha experimentado alguno de los siguientes cambios en su trabajo?",
+      "answers": [
+        "1. Vuelta a su lugar de trabajo todos días",
+        "2. Algunos días teletrabajo y otros días voy al trabajo",
+        "3. Teletrabajo todos los días",
+        "4. Me han reducido la jornada",
+        "5. Ninguna",
+        "6. Otra, ¿cuál?",
+        "7. No trabajo",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "PBCHVC74000_1": {
+      "code": "PBCHVC74000",
+      "question": "Y para los que han vuelto a la oficina. Dígame si esta a favor o en contra de las siguientes afirmaciones:",
+      "item": "Volver a mi lugar de trabajo cada día me ocasiona problemas con los atascos y el aparcamiento",
+      "answers": [
+        "A favor",
+        "En contra",
+        "No sabe",
+        "No contesta"
+      ],
+      "note": "opciones tomadas de las tablas de frecuencia (el cuestionario no las imprime)"
+    },
+    "PBCHVC74000_2": {
+      "code": "PBCHVC74000",
+      "question": "Y para los que han vuelto a la oficina. Dígame si esta a favor o en contra de las siguientes afirmaciones:",
+      "item": "Necesitaba volver a la presencialidad de mi puesto de trabajo",
+      "answers": [
+        "A favor",
+        "En contra",
+        "No sabe",
+        "No contesta"
+      ],
+      "note": "opciones tomadas de las tablas de frecuencia (el cuestionario no las imprime)"
+    },
+    "PBCHVC74000_3": {
+      "code": "PBCHVC74000",
+      "question": "Y para los que han vuelto a la oficina. Dígame si esta a favor o en contra de las siguientes afirmaciones:",
+      "item": "Creo que las empresas públicas y privadas deberían favorecer más el teletrabajo",
+      "answers": [
+        "A favor",
+        "En contra",
+        "No sabe",
+        "No contesta"
+      ],
+      "note": "opciones tomadas de las tablas de frecuencia (el cuestionario no las imprime)"
+    },
+    "PBCHVC75000": {
+      "code": "PBCHVC75000",
+      "question": "(FILTRO) ¿Tiene hijos entre 0 y 12 años?",
+      "answers": [
+        "1. Sí (CONTESTA A LA PBCHVC78000)",
+        "2. No",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "PBCHVC78000": {
+      "code": "PBCHVC78000",
+      "question": "(PARA LOS QUE HAN RESPONDIDO «SÍ» EN LA BCHVC75000) Si se inicia la campaña de vacunación en menores de 12 años, ¿vacunará usted a su hijo?",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No sabe",
+        "98. No contesta"
+      ],
+      "note": "el cuestionario numera por error «No contesta» como 98; en el fichero No sabe = 98 y No contesta = 99"
+    },
+    "PBCHVC76000": {
+      "code": "PBCHVC76000",
+      "question": "¿Tiene hijos entre 12 y 16 años?",
+      "answers": [
+        "1. Sí (CONTESTA A LA PBCHVC77000)",
+        "2. No",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la etiqueta del fichero y las tablas de frecuencia dicen «entre 13 y 16 años»; el cuestionario, «entre 12 y 16 años»"
+    },
+    "PBCHVC77000": {
+      "code": "PBCHVC77000",
+      "question": "(FILTRO) ¿Y se han vacunado ya contra el COVID-19?",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "se refiere a los hijos de 12 a 16 años (PBCHVC76000)"
+    },
+    "P1017_1": {
+      "code": "P1017",
+      "question": "En términos generales, ¿cómo calificaría usted la gestión que ha realizado en estos últimos seis meses el Gobierno del PP y Ciudadanos en la Junta de Andalucía: muy buena, buena, mala o muy mala?",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Regular (NO LEER)",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1018": {
+      "code": "P1018",
+      "question": "Y, ¿cómo calificaría usted la gestión realizada por Juanma Moreno como presidente de la Junta de Andalucía: muy buena, buena, mala o muy mala?",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Regular (NO LEER)",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1019A": {
+      "code": "P1019a",
+      "question": "¿Considera usted que si Juan Espadas fuera presidente lo haría mejor?",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "97. No lo conozco (NO LEER)",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2003": {
+      "code": "P2003",
+      "question": "Cuando se habla de política, normalmente se utilizan las expresiones izquierda y derecha. En una escala de 1 a 10, donde 1 fuese la «Extrema izquierda» y 10 la «Extrema derecha», ¿dónde se colocaría usted?",
+      "note": "escala de 1 («Extrema izquierda») a 10 («Extrema derecha»); 98 = No sabe, 99 = No contesta"
+    },
+    "P2002_CONOC_1": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Juanma Moreno",
+      "note": "conocimiento del líder (columna «Conoce (Sí/No)»)"
+    },
+    "P2002_1": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Juanma Moreno",
+      "note": "valoración de 1 («Muy mal») a 10 («Muy bien»), columna «Valora (1-10)»; 98 = No sabe, 99 = No contesta"
+    },
+    "P2002_CONOC_4": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Juan Marín",
+      "note": "conocimiento del líder (columna «Conoce (Sí/No)»); la numeración del fichero no coincide con la del cuestionario (líder 2 en el cuestionario)"
+    },
+    "P2002_3": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Juan Marín",
+      "note": "valoración de 1 («Muy mal») a 10 («Muy bien»), columna «Valora (1-10)»; 98 = No sabe, 99 = No contesta; la numeración del fichero no coincide con la del cuestionario (líder 2 en el cuestionario)"
+    },
+    "P2002_CONOC_5": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Teresa Rodríguez",
+      "note": "conocimiento del líder (columna «Conoce (Sí/No)»); la numeración del fichero no coincide con la del cuestionario (líder 3 en el cuestionario)"
+    },
+    "BVPCE10000": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Teresa Rodríguez",
+      "note": "valoración de 1 («Muy mal») a 10 («Muy bien»), columna «Valora (1-10)»; 98 = No sabe, 99 = No contesta; la numeración del fichero no coincide con la del cuestionario (líder 3 en el cuestionario)"
+    },
+    "BVPCE97000": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Manuel Gavira",
+      "note": "conocimiento del líder (columna «Conoce (Sí/No)»); la numeración del fichero no coincide con la del cuestionario (líder 4 en el cuestionario)"
+    },
+    "BVPCE99000": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Manuel Gavira",
+      "note": "valoración de 1 («Muy mal») a 10 («Muy bien»), columna «Valora (1-10)»; 98 = No sabe, 99 = No contesta; la numeración del fichero no coincide con la del cuestionario (líder 4 en el cuestionario)"
+    },
+    "P2002A_6": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Martina Velarde",
+      "note": "conocimiento del líder (columna «Conoce (Sí/No)»); la numeración del fichero no coincide con la del cuestionario (líder 5 en el cuestionario)"
+    },
+    "P2002A_6VAL": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Martina Velarde",
+      "note": "valoración de 1 («Muy mal») a 10 («Muy bien»), columna «Valora (1-10)»; 98 = No sabe, 99 = No contesta; la numeración del fichero no coincide con la del cuestionario (líder 5 en el cuestionario)"
+    },
+    "BVPCE98000": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Juan Espadas",
+      "note": "conocimiento del líder (columna «Conoce (Sí/No)»); la numeración del fichero no coincide con la del cuestionario (líder 6 en el cuestionario)"
+    },
+    "BVPCE101000": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Juan Espadas",
+      "note": "valoración de 1 («Muy mal») a 10 («Muy bien»), columna «Valora (1-10)»; 98 = No sabe, 99 = No contesta; la numeración del fichero no coincide con la del cuestionario (líder 6 en el cuestionario)"
+    },
+    "P2101REC": {
+      "code": "P2101REC",
+      "question": "¿Y de los políticos que le acabo de mencionar, quien querría usted que fuese el actual presidente de la Junta de Andalucía? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. Manuel Gavira (Vox)",
+        "2. Teresa Rodríguez (Adelante Andalucía)",
+        "3. Martina Velarde (Podemos)",
+        "4. Juan Marín (Ciudadanos)",
+        "5. Juanma Moreno (PP)",
+        "6. Juan Espadas (PSOE)",
+        "7. Otro",
+        "8. Ninguno",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2005": {
+      "code": "P2005",
+      "question": "¿Podría decirme por qué partido siente usted más simpatía o considera más cercano a sus propias ideas? (RESPUESTA ESPONTÁNEA, SÓLO UNA RESPUESTA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Adelante Andalucía/Andalucía no se Rinde (AnsR)",
+        "4. Podemos",
+        "5. Ciudadanos",
+        "6. Vox",
+        "7. Izquierda Unida",
+        "8. PACMA",
+        "9. Más País",
+        "10. Otros partidos (ANOTAR):",
+        "11. Ninguno (NO LEER)",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero no incluye la categoría «Más País» y la numeración no coincide con la del cuestionario: en el fichero 11 = Otros partidos y 12 = Ninguno (NO LEER); 1-8, 98 y 99 coinciden"
+    },
+    "P2007": {
+      "code": "P2007",
+      "question": "Si mañana se celebrasen elecciones en el Parlamento de Andalucía, ¿a qué partido votaría? (ESPONTÁNEA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Ciudadanos",
+        "4. Adelante Andalucía/Andalucía no se Rinde (AnsR)",
+        "5. Podemos",
+        "6. Vox",
+        "7. Izquierda Unida",
+        "8. PACMA",
+        "9. Más País",
+        "10. Otro partido. ¿Cuál?",
+        "11. Nulo",
+        "12. En blanco",
+        "13. No votaría",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero no incluye las categorías «PACMA» ni «Más País» y la numeración no coincide con la del cuestionario: en el fichero 8 = Otro partido, 9 = Nulo, 10 = En blanco y 11 = No votaría; 1-7, 98 y 99 coinciden"
+    },
+    "BVPCE102000": {
+      "code": "BVPCE105000",
+      "question": "Independientemente de que usted fuera o no a votar en unas elecciones autonómicas, ¿qué partido o coalición cree que ganaría si hubiera elecciones en Andalucía?",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Ciudadanos",
+        "4. Adelante Andalucía/Andalucía no se Rinde (AnsR)",
+        "5. Podemos (UP)",
+        "6. Vox",
+        "7. Izquierda Unida",
+        "8. PACMA",
+        "9. Más País",
+        "10. Otro",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el código del fichero (BVPCE102000) no coincide con el del cuestionario (BVPCE105000); el fichero solo conserva PP (1), PSOE (2), Ciudadanos (3), Vox (6), Otro partido (7; 10 en el cuestionario), No sabe (98) y No contesta (99)"
+    },
+    "P2008A": {
+      "code": "P2008A",
+      "question": "¿Y podría decirme a qué partido o coalición votó en las últimas elecciones al Parlamento de Andalucía? (ESPONTÁNEA. SÓLO UNA RESPUESTA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Ciudadanos",
+        "4. Adelante Andalucía/Andalucía no se Rinde (AnsR)",
+        "5. Podemos",
+        "6. Vox",
+        "7. Izquierda Unida",
+        "8. PACMA",
+        "9. Más País",
+        "10. Otros partidos. ¿Cuál?",
+        "11. Voto nulo",
+        "12. En blanco",
+        "13. No voté porque no tenía edad",
+        "14. No fui a votar",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero no incluye las categorías «Podemos», «Izquierda Unida», «PACMA» ni «Más País» y la numeración no coincide con la del cuestionario: en el fichero 5 = Vox, 6 = Otro partido, 7 = Voto nulo, 8 = En blanco, 9 = No voté porque no tenía edad y 10 = No fui a votar; 1-4, 98 y 99 coinciden"
+    },
+    "P2105A": {
+      "code": "P2105A",
+      "question": "Y en la últimas elecciones al Congreso de los Diputados. ¿ podría decirme a qué partido o coalición votó? (ESPONTÁNEA. SÓLO UNA RESPUESTA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Ciudadanos",
+        "4. Unidas Podemos",
+        "5. Vox",
+        "6. Izquierda Unida",
+        "7. PACMA",
+        "8. Más País",
+        "9. Otros partidos. ¿Cuál?",
+        "10. Voto nulo",
+        "11. En blanco",
+        "12. No voté porque no tenía edad",
+        "13. No fui a votar",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero no incluye las categorías «Izquierda Unida», «PACMA» ni «Más País» y la numeración no coincide con la del cuestionario: en el fichero 6 = Otro partido, 7 = Voto nulo, 8 = En blanco, 9 = No voté porque no tenía edad y 10 = No fui a votar; 1-5, 98 y 99 coinciden"
+    },
+    "P2009": {
+      "code": "P2009",
+      "question": "¿Cuál de las siguientes situaciones describe mejor cómo se siente respecto a los ingresos de su hogar en la actualidad?",
+      "answers": [
+        "1. Vivimos confortablemente con los ingresos actuales",
+        "2. Nos llega para vivir",
+        "3. Tenemos dificultades",
+        "4. Tenemos muchas dificultades",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2010": {
+      "code": "P2010",
+      "question": "En su opinión, ¿qué probabilidad hay de que en los próximos seis meses usted o alguien de su entorno familiar pueda perder el trabajo? ¿Es muy probable, bastante, poco o nada probable?",
+      "answers": [
+        "1. Muy probable",
+        "2. Bastante probable",
+        "3. Probable (NO LEER)",
+        "4. Poco probable",
+        "5. Nada probable",
+        "6. No procede, ya lo perdí (NO LEER)",
+        "98. No sabe"
+      ]
+    },
+    "P2012": {
+      "code": "P2012",
+      "question": "Con independencia de que profese o no alguna religión, diría usted que es una persona nada religiosa, poco religiosa, algo religiosa o muy religiosa?",
+      "answers": [
+        "1. Nada religiosa",
+        "2. Poca religiosa",
+        "3. Algo religiosa",
+        "4. Religiosa",
+        "5. Muy religiosa",
+        "6. Atea (NO LEER)",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2013": {
+      "code": "P2013",
+      "question": "¿Cuáles son los estudios de más alto nivel para los que usted ha obtenido el correspondiente título oficial?",
+      "answers": [
+        "1. Sin estudios",
+        "3. Inferior a primaria (menos de 5 años de escolarización)",
+        "4. Educación primaria",
+        "5. Educación secundaria (ESO)",
+        "6. Bachillerato",
+        "7. Formación profesional I (primer grado)",
+        "8. Formación profesional II (segundo grado)",
+        "9. Diplomatura",
+        "10. Licenciatura o Grado",
+        "11. Máster",
+        "12. Doctorado",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario, que salta el 2: en el fichero 1 = Sin estudios, 2 = Inferior a primaria, 3 = Educación primaria, 4 = Educación secundaria (ESO), 5 = Bachillerato, 6 = Formación profesional I, 7 = Formación profesional II, 8 = Diplomatura, 9 = Licenciatura o Grado, 10 = Máster, 11 = Doctorado y 99 = No contesta"
+    },
+    "P2014": {
+      "code": "P2014",
+      "question": "¿En cuál de las siguientes situaciones se encuentra usted actualmente?",
+      "answers": [
+        "1. Trabaja",
+        "2. Jubilado o pensionista (anteriormente ha trabajado)",
+        "3. Pensionista (anteriormente no ha trabajado)",
+        "4. Parado/a y ha trabajado antes",
+        "5. Parado/a y busca su primer empleo",
+        "6. Estudiante",
+        "7. Trabajo doméstico no remunerado (tareas del hogar)",
+        "8. Otra situación:",
+        "99. No contesta"
+      ],
+      "note": "el fichero agrupa los dos tipos de parado en «Parado/a» (4), añade la categoría «De Baja» (8) y codifica «Otras» (Otra situación) como 9; 1-3, 6, 7 y 99 coinciden con el cuestionario"
+    },
+    "P2015": {
+      "code": "P2015",
+      "question": "(SÓLO PARA LOS QUE HAN CONTESTADO QUE «TRABAJA» EN LA P2014) ¿Usted es? (LEER)",
+      "answers": [
+        "1. Empresario o profesional con asalariados",
+        "2. Profesional o trabajador autónomo (sin asalariados)",
+        "3. Asalariado del sector privado",
+        "4. Asalariado del sector público",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P10009": {
+      "code": "P10009",
+      "question": "¿Cómo le ha afectado laboralmente a usted la crisis del coronavirus? (SÓLO UNA RESPUESTA. SÓLO A LOS QUE ESTÁN TRABAJANDO) (LEER)",
+      "answers": [
+        "1. Estoy en un ERTE total",
+        "2. Estoy en un ERTE parcial",
+        "3. He estado en un ERTE, pero ya estoy trabajando",
+        "4. He estado en un ERTE, y estoy en un ERE",
+        "5. Me han bajado el sueldo",
+        "6. Me han despedido",
+        "7. Soy autónomo y tenido que suspender mi actividad (cerrar mi negocio)",
+        "8. Soy autónomo y he tenido que hacer un ERTE con mis trabajadores",
+        "9. Soy autónomo, pero estoy aguantando sin despedir a nadie",
+        "10. Me afecta, pero estoy trabajando desde casa",
+        "11. No me afecta estoy yendo a trabajar con normalidad",
+        "12. Otros",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    }
+  },
+  "not_in_questionnaire": {
+    "ID_CUEST": "identificador del cuestionario",
+    "Peso": "ponderación"
+  }
+}

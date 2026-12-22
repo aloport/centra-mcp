@@ -1,0 +1,847 @@
+{
+  "study": "barometro-2026-09",
+  "documents": [
+    "1_full_report_BaroM_2026_09.pdf"
+  ],
+  "variables": {
+    "C1": {
+      "code": "P.C.1",
+      "question": "Provincia",
+      "answers": [
+        "1. Almería",
+        "2. Cádiz",
+        "3. Córdoba",
+        "4. Granada",
+        "5. Huelva",
+        "6. Jaén",
+        "7. Málaga",
+        "8. Sevilla"
+      ]
+    },
+    "C2": {
+      "code": "P.C.2",
+      "question": "Tamaño de hábitat (ANOTAR):",
+      "answers": [
+        "1. Menos de 10.000 habitantes",
+        "2. De 10.001 a 20.000 habitantes",
+        "3. De 20.001 a 50.000 habitantes",
+        "4. De 50.001 a 100.000 habitantes",
+        "5. De 100.001 habitantes o más"
+      ]
+    },
+    "C3": {
+      "code": "P.C.3",
+      "question": "Sexo",
+      "answers": [
+        "1. Hombre",
+        "2. Mujer"
+      ]
+    },
+    "C4": {
+      "code": "P.C.4",
+      "question": "¿Y qué edad cumplió en su último cumpleaños?",
+      "note": "edad en años cumplidos"
+    },
+    "C4_1": {
+      "code": "P.C.4",
+      "question": "¿Y qué edad cumplió en su último cumpleaños?",
+      "answers": [
+        "1. 18-24",
+        "2. 25-34",
+        "3. 35-44",
+        "4. 45-54",
+        "5. 55-64",
+        "6. 65-74",
+        "7. 75 o más"
+      ],
+      "note": "recodificación de P.C.4 en tramos de edad"
+    },
+    "PC6": {
+      "code": "P.C.6",
+      "question": "¿Me podría indicar si usted tiene nacionalidad española, nacionalidad española y otra, o no tiene nacionalidad española?",
+      "answers": [
+        "1. Sí, tengo nacionalidad española",
+        "2. Sí, tengo nacionalidad española y otra… (INDICAR OTRA)",
+        "3. No, no tengo nacionalidad española (FINALIZAR ENTREVISTA)"
+      ]
+    },
+    "P1001_1": {
+      "code": "P1001",
+      "question": "Para comenzar, considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y 10 «Totalmente», dígame, por favor, si durante la última semana se ha sentido…",
+      "item": "Optimista respecto a su futuro",
+      "note": "escala de 0 («Nada, en absoluto») a 10 («Totalmente»); 99 No contesta; el fichero añade el código 98 No sabe, que no figura en el cuestionario"
+    },
+    "P1001_2": {
+      "code": "P1001",
+      "question": "Para comenzar, considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y 10 «Totalmente», dígame, por favor, si durante la última semana se ha sentido…",
+      "item": "Feliz",
+      "note": "escala de 0 («Nada, en absoluto») a 10 («Totalmente»); 99 No contesta; el fichero añade el código 98 No sabe, que no figura en el cuestionario"
+    },
+    "PCAV1220231": {
+      "code": "PCAV1220231",
+      "question": "Y, con su modo de vida actual, puntúe de 0 a 10 la percepción personal que tiene usted sobre su calidad de vida, siendo 0 «Muy mala» y 10 «Muy buena»",
+      "note": "escala de 0 («Muy mala») a 10 («Muy buena»); 99 No contesta; el fichero añade el código 98 No sabe, que no figura en el cuestionario"
+    },
+    "P1002": {
+      "code": "P1002",
+      "question": "¿Cuál es, a su juicio, el principal problema que existe actualmente en España? (RESPUESTA ESPONTÁNEA)",
+      "note": "pregunta abierta (respuesta espontánea) codificada a posteriori; las categorías figuran en las tablas de frecuencia"
+    },
+    "P1005_1": {
+      "code": "P1005.1",
+      "question": "¿Qué partido político cree que puede dar una mejor respuesta a los problemas de España que me comentaba? (RESPUESTA ESPONTÁNEA. SÓLO A QUIENES HAN MENCIONADO ALGÚN PROBLEMA DE ESPAÑA)",
+      "note": "pregunta abierta (respuesta espontánea) codificada a posteriori; las categorías figuran en las tablas de frecuencia"
+    },
+    "P1003": {
+      "code": "P1003",
+      "question": "¿Cuál es, a su juicio, el principal problema que existe actualmente en Andalucía? (RESPUESTA ESPONTÁNEA)",
+      "note": "pregunta abierta (respuesta espontánea) codificada a posteriori; las categorías figuran en las tablas de frecuencia"
+    },
+    "P1005_2": {
+      "code": "P1005.2",
+      "question": "¿Qué partido político cree que puede dar una mejor respuesta a los problemas de Andalucía que me comentaba? (RESPUESTA ESPONTÁNEA. SÓLO A QUIENES HAN MENCIONADO ALGÚN PROBLEMA DE ANDALUCÍA)",
+      "note": "pregunta abierta (respuesta espontánea) codificada a posteriori; las categorías figuran en las tablas de frecuencia"
+    },
+    "P1004": {
+      "code": "P1004",
+      "question": "¿Cuál es, a su juicio, el problema que a usted personalmente le afecta más? (RESPUESTA ESPONTÁNEA)",
+      "note": "pregunta abierta (respuesta espontánea) codificada a posteriori; las categorías figuran en las tablas de frecuencia"
+    },
+    "P1005_3": {
+      "code": "P1005.3",
+      "question": "¿Qué partido político cree que puede dar una mejor respuesta a los problemas que a usted más le afectan? (RESPUESTA ESPONTÁNEA. SÓLO A QUIENES HAN MENCIONADO ALGÚN PROBLEMA QUE LES AFECTA PERSONALMENTE)",
+      "note": "pregunta abierta (respuesta espontánea) codificada a posteriori; las categorías figuran en las tablas de frecuencia"
+    },
+    "P1012": {
+      "code": "P1012",
+      "question": "Y, refiriéndose ahora a su economía personal, ¿cómo calificaría usted su situación económica personal: muy buena, buena, mala o muy mala?",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Ni buena ni mala (NO LEER)",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1013": {
+      "code": "P1013",
+      "question": "¿Su situación económica personal es ahora mejor, igual o peor que la de hace un año?",
+      "answers": [
+        "1. Mejor",
+        "2. Igual",
+        "3. Peor",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P10131": {
+      "code": "P1013.1",
+      "question": "Dentro de un año, ¿cree usted que su situación económica personal mejorará, se quedará igual o empeorará?",
+      "answers": [
+        "1. Mejorará",
+        "2. Se quedará igual",
+        "3. Empeorará",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P11017": {
+      "code": "P11017",
+      "question": "Y, en concreto, ¿cómo considera que irá la economía andaluza en los próximos meses respecto al conjunto de España: mucho mejor, mejor, peor o mucho peor?",
+      "answers": [
+        "1. Mucho mejor",
+        "2. Mejor",
+        "3. Ni mejor ni peor (NO LEER)",
+        "4. Peor",
+        "5. Mucho peor",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BS58000": {
+      "code": "BS58000",
+      "question": "¿Y cree usted que la situación política andaluza es positiva o negativa para el futuro de Andalucía?",
+      "answers": [
+        "1. Positiva",
+        "2. Ni positiva ni negativa",
+        "3. Negativa",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BS58000B": {
+      "code": "BS58000B",
+      "question": "¿Y cree usted que la situación política española es positiva o negativa para el futuro de España?",
+      "answers": [
+        "1. Positiva",
+        "2. Ni positiva ni negativa",
+        "3. Negativa",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BS58000C": {
+      "code": "BS58000c",
+      "question": "¿Y para el futuro de Andalucía?",
+      "answers": [
+        "1. Positiva",
+        "2. Ni positiva ni negativa",
+        "3. Negativa",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "sigue a BS58000B: valoración de la situación política española para el futuro de Andalucía"
+    },
+    "BAREMER_1": {
+      "code": "BAREMER_1",
+      "question": "¿Cómo diría usted que se han gestionado desde la Junta de Andalucía los incendios este verano en Andalucía?",
+      "answers": [
+        "1. Muy bien",
+        "2. Bien",
+        "3. Ni bien ni mal (NO LEER)",
+        "4. Mal",
+        "5. Muy mal",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BAREMER_2": {
+      "code": "BAREMER_2",
+      "question": "¿Diría usted que los incendios en Andalucía han sido mejor o peor gestionados que en el resto de España?",
+      "answers": [
+        "1. Mucho mejor",
+        "2. Mejor",
+        "3. Igual (NO LEER)",
+        "4. Peor",
+        "5. Mucho peor",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BAREMER_3": {
+      "code": "BAREMER_3",
+      "question": "¿Cómo diría usted que se han atendido por parte de la Junta de Andalucía las emergencias por los terremotos principalmente en la provincia de Granada?",
+      "answers": [
+        "1. Muy bien",
+        "2. Bien",
+        "3. Ni bien ni mal (NO LEER)",
+        "4. Mal",
+        "5. Muy mal",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BAREMER_4": {
+      "code": "BAREMER_4",
+      "question": "¿Se ha visto usted, o alguien de su entorno, afectado por incendios o terremotos este verano?",
+      "answers": [
+        "1. Sí, por los incendios",
+        "2. Sí, por los terremotos",
+        "3. Sí, por los dos",
+        "4. No, por ninguno",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BAREMER5_1": {
+      "code": "BAREMER_5",
+      "question": "En una escala de 0 a 10, donde 0 significa «Ninguna preocupación» y 10 «Máxima preocupación», ¿cuál es su nivel de preocupación por las siguientes cuestiones?",
+      "item": "Incendios",
+      "note": "escala de 0 («Ninguna preocupación») a 10 («Máxima preocupación»); 98 No sabe, 99 No contesta"
+    },
+    "BAREMER5_2": {
+      "code": "BAREMER_5",
+      "question": "En una escala de 0 a 10, donde 0 significa «Ninguna preocupación» y 10 «Máxima preocupación», ¿cuál es su nivel de preocupación por las siguientes cuestiones?",
+      "item": "Terremotos",
+      "note": "escala de 0 («Ninguna preocupación») a 10 («Máxima preocupación»); 98 No sabe, 99 No contesta"
+    },
+    "BAREMER5_3": {
+      "code": "BAREMER_5",
+      "question": "En una escala de 0 a 10, donde 0 significa «Ninguna preocupación» y 10 «Máxima preocupación», ¿cuál es su nivel de preocupación por las siguientes cuestiones?",
+      "item": "Lluvias torrenciales o inundaciones",
+      "note": "escala de 0 («Ninguna preocupación») a 10 («Máxima preocupación»); 98 No sabe, 99 No contesta"
+    },
+    "BAREMER5_4": {
+      "code": "BAREMER_5",
+      "question": "En una escala de 0 a 10, donde 0 significa «Ninguna preocupación» y 10 «Máxima preocupación», ¿cuál es su nivel de preocupación por las siguientes cuestiones?",
+      "item": "Enfermedades, contagios o pandemias",
+      "note": "escala de 0 («Ninguna preocupación») a 10 («Máxima preocupación»); 98 No sabe, 99 No contesta"
+    },
+    "BARINST1_1": {
+      "code": "BARINST_1",
+      "question": "A continuación, voy a leerle una serie de instituciones. En una escala de 0 a 10, donde 0 significa «Ninguna confianza» y 10 «Mucha confianza», ¿qué grado de confianza le merece cada una de ellas?",
+      "item": "El Parlamento de Andalucía",
+      "note": "escala de 0 («Ninguna confianza») a 10 («Mucha confianza»); 98 No sabe, 99 No contesta"
+    },
+    "BARINST1_2": {
+      "code": "BARINST_1",
+      "question": "A continuación, voy a leerle una serie de instituciones. En una escala de 0 a 10, donde 0 significa «Ninguna confianza» y 10 «Mucha confianza», ¿qué grado de confianza le merece cada una de ellas?",
+      "item": "El Gobierno de la Junta de Andalucía",
+      "note": "escala de 0 («Ninguna confianza») a 10 («Mucha confianza»); 98 No sabe, 99 No contesta"
+    },
+    "BARINST1_3": {
+      "code": "BARINST_1",
+      "question": "A continuación, voy a leerle una serie de instituciones. En una escala de 0 a 10, donde 0 significa «Ninguna confianza» y 10 «Mucha confianza», ¿qué grado de confianza le merece cada una de ellas?",
+      "item": "El Congreso de los Diputados",
+      "note": "escala de 0 («Ninguna confianza») a 10 («Mucha confianza»); 98 No sabe, 99 No contesta"
+    },
+    "BARINST1_4": {
+      "code": "BARINST_1",
+      "question": "A continuación, voy a leerle una serie de instituciones. En una escala de 0 a 10, donde 0 significa «Ninguna confianza» y 10 «Mucha confianza», ¿qué grado de confianza le merece cada una de ellas?",
+      "item": "El Gobierno de España",
+      "note": "escala de 0 («Ninguna confianza») a 10 («Mucha confianza»); 98 No sabe, 99 No contesta"
+    },
+    "BARINST1_5": {
+      "code": "BARINST_1",
+      "question": "A continuación, voy a leerle una serie de instituciones. En una escala de 0 a 10, donde 0 significa «Ninguna confianza» y 10 «Mucha confianza», ¿qué grado de confianza le merece cada una de ellas?",
+      "item": "El Ayuntamiento de su municipio",
+      "note": "escala de 0 («Ninguna confianza») a 10 («Mucha confianza»); 98 No sabe, 99 No contesta"
+    },
+    "BARINST1_6": {
+      "code": "BARINST_1",
+      "question": "A continuación, voy a leerle una serie de instituciones. En una escala de 0 a 10, donde 0 significa «Ninguna confianza» y 10 «Mucha confianza», ¿qué grado de confianza le merece cada una de ellas?",
+      "item": "Los partidos políticos",
+      "note": "escala de 0 («Ninguna confianza») a 10 («Mucha confianza»); 98 No sabe, 99 No contesta"
+    },
+    "BARINST1_7": {
+      "code": "BARINST_1",
+      "question": "A continuación, voy a leerle una serie de instituciones. En una escala de 0 a 10, donde 0 significa «Ninguna confianza» y 10 «Mucha confianza», ¿qué grado de confianza le merece cada una de ellas?",
+      "item": "Los tribunales de Justicia",
+      "note": "escala de 0 («Ninguna confianza») a 10 («Mucha confianza»); 98 No sabe, 99 No contesta"
+    },
+    "BARINST1_8": {
+      "code": "BARINST_1",
+      "question": "A continuación, voy a leerle una serie de instituciones. En una escala de 0 a 10, donde 0 significa «Ninguna confianza» y 10 «Mucha confianza», ¿qué grado de confianza le merece cada una de ellas?",
+      "item": "Las Fuerzas y Cuerpos de Seguridad",
+      "note": "escala de 0 («Ninguna confianza») a 10 («Mucha confianza»); 98 No sabe, 99 No contesta"
+    },
+    "BARINST1_9": {
+      "code": "BARINST_1",
+      "question": "A continuación, voy a leerle una serie de instituciones. En una escala de 0 a 10, donde 0 significa «Ninguna confianza» y 10 «Mucha confianza», ¿qué grado de confianza le merece cada una de ellas?",
+      "item": "El Ejército",
+      "note": "escala de 0 («Ninguna confianza») a 10 («Mucha confianza»); 98 No sabe, 99 No contesta"
+    },
+    "BARINST1_10": {
+      "code": "BARINST_1",
+      "question": "A continuación, voy a leerle una serie de instituciones. En una escala de 0 a 10, donde 0 significa «Ninguna confianza» y 10 «Mucha confianza», ¿qué grado de confianza le merece cada una de ellas?",
+      "item": "La Unión Europea",
+      "note": "escala de 0 («Ninguna confianza») a 10 («Mucha confianza»); 98 No sabe, 99 No contesta"
+    },
+    "BARINST1_11": {
+      "code": "BARINST_1",
+      "question": "A continuación, voy a leerle una serie de instituciones. En una escala de 0 a 10, donde 0 significa «Ninguna confianza» y 10 «Mucha confianza», ¿qué grado de confianza le merece cada una de ellas?",
+      "item": "Los medios de comunicación",
+      "note": "escala de 0 («Ninguna confianza») a 10 («Mucha confianza»); 98 No sabe, 99 No contesta"
+    },
+    "BARFIN1": {
+      "code": "BARFIN_1",
+      "question": "Por lo que usted sabe, ¿considera que el nuevo modelo de financiación autonómica es justo o injusto para Andalucía?",
+      "answers": [
+        "1. Muy justo",
+        "2. Bastante justo",
+        "3. Bastante injusto",
+        "4. Muy injusto",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BARFIN2": {
+      "code": "BARFIN_2",
+      "question": "Con independencia de su valoración anterior, ¿cree que Andalucía debería aceptar o rechazar el nuevo modelo de financiación autonómica?",
+      "answers": [
+        "1. Debería aceptarlo",
+        "2. Debería rechazarlo",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BARFIN3": {
+      "code": "BARFIN_3",
+      "question": "En comparación con otras comunidades autónomas, ¿cree que, con el nuevo modelo de financiación autonómica, Andalucía recibe un trato mejor o peor que el de la mayoría?",
+      "answers": [
+        "1. Mejor que la mayoría",
+        "2. Parecido o igual al de la mayoría (NO LEER)",
+        "3. Peor que la mayoría",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BARCEU1": {
+      "code": "BARCEU_1",
+      "question": "¿Hasta qué punto diría usted que está informado/a sobre la situación actual de Ceuta?",
+      "answers": [
+        "1. Mucho",
+        "2. Bastante",
+        "3. Poco",
+        "4. Nada",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BARCEU2": {
+      "code": "BARCEU_2",
+      "question": "En una escala de 0 a 10, donde 0 significa «Con ninguna preocupación» y 10 «Máxima preocupación», ¿hasta qué punto le preocupa actualmente la situación de Ceuta?",
+      "note": "escala de 0 («Ninguna preocupación») a 10 («Máxima preocupación»); 98 No sabe, 99 No contesta"
+    },
+    "BARCEU3_1": {
+      "code": "BARCEU_3",
+      "question": "En su opinión, ¿qué medidas deberían adoptarse ante la situación de Ceuta? (RESPUESTA MÚLTIPLE)",
+      "item": "Aumento de efectivos militares",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARCEU3_2": {
+      "code": "BARCEU_3",
+      "question": "En su opinión, ¿qué medidas deberían adoptarse ante la situación de Ceuta? (RESPUESTA MÚLTIPLE)",
+      "item": "Expulsar a todos los inmigrantes",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARCEU3_3": {
+      "code": "BARCEU_3",
+      "question": "En su opinión, ¿qué medidas deberían adoptarse ante la situación de Ceuta? (RESPUESTA MÚLTIPLE)",
+      "item": "Mejorar la atención a los menores",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARCEU3_4": {
+      "code": "BARCEU_3",
+      "question": "En su opinión, ¿qué medidas deberían adoptarse ante la situación de Ceuta? (RESPUESTA MÚLTIPLE)",
+      "item": "Distribuir inmigrantes por el resto de la geografía española",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARCEU3_5": {
+      "code": "BARCEU_3",
+      "question": "En su opinión, ¿qué medidas deberían adoptarse ante la situación de Ceuta? (RESPUESTA MÚLTIPLE)",
+      "item": "Cuidar las relaciones con Marruecos",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARCEU3_6": {
+      "code": "BARCEU_3",
+      "question": "En su opinión, ¿qué medidas deberían adoptarse ante la situación de Ceuta? (RESPUESTA MÚLTIPLE)",
+      "item": "Mayor firmeza diplomática con Marruecos",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARCEU3_7": {
+      "code": "BARCEU_3",
+      "question": "En su opinión, ¿qué medidas deberían adoptarse ante la situación de Ceuta? (RESPUESTA MÚLTIPLE)",
+      "item": "Otra, ¿cuál?",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARCEU3_98": {
+      "code": "BARCEU_3",
+      "question": "En su opinión, ¿qué medidas deberían adoptarse ante la situación de Ceuta? (RESPUESTA MÚLTIPLE)",
+      "item": "No sabe",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARCEU3_99": {
+      "code": "BARCEU_3",
+      "question": "En su opinión, ¿qué medidas deberían adoptarse ante la situación de Ceuta? (RESPUESTA MÚLTIPLE)",
+      "item": "No contesta",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARCEU4": {
+      "code": "BARCEU_4",
+      "question": "¿En qué medida le preocupa que la situación de Ceuta pueda repercutir en Andalucía?",
+      "answers": [
+        "1. Mucho",
+        "2. Bastante",
+        "3. Poco",
+        "4. Nada",
+        "98. No lo sabe",
+        "99. No contesta"
+      ]
+    },
+    "BARCEU5": {
+      "code": "BARCEU_5",
+      "question": "En su opinión, lo ocurrido en Ceuta ha sido:",
+      "answers": [
+        "1. Una crisis migratoria",
+        "2. Una invasión",
+        "3. Una avalancha de inmigrantes",
+        "4. Un ataque a la soberanía española",
+        "5. Una crisis humanitaria",
+        "6. Otra ¿cuál?",
+        "98. No lo sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2003": {
+      "code": "P2003",
+      "question": "Cuando se habla de política, normalmente se utilizan las expresiones izquierda y derecha. En una escala de 1 a 10, donde 1 fuese la «Extrema izquierda» y 10 la «Extrema derecha», ¿dónde se colocaría usted?",
+      "note": "escala de 1 («Extrema izquierda») a 10 («Extrema derecha»); 98 No sabe, 99 No contesta"
+    },
+    "BVPCE100000": {
+      "code": "BVPCE100000",
+      "question": "En relación con estas cuestiones, ¿usted personalmente con cuál de los siguientes términos se identifica más?",
+      "answers": [
+        "1. Muy radical de izquierdas",
+        "2. Algo radical de izquierdas",
+        "3. Centro izquierda",
+        "4. Moderado de izquierda",
+        "5. Solo moderado",
+        "6. Solo de centro",
+        "7. Moderado de derecha",
+        "8. Centro derecha",
+        "9. Algo radical de derechas",
+        "10. Muy radical de derechas",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2002_CONOC_1": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce, y en el caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien» (PREGUNTAR DE FORMA ALEATORIA)",
+      "item": "Juanma Moreno",
+      "note": "conocimiento del líder (Sí/No)"
+    },
+    "P2002A_P2002VAL1": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce, y en el caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien» (PREGUNTAR DE FORMA ALEATORIA)",
+      "item": "Juanma Moreno",
+      "note": "valoración de 1 («Muy mal») a 10 («Muy bien»), sólo a quienes lo conocen; 98 No sabe, 99 No contesta"
+    },
+    "P2002_CONOC_9": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce, y en el caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien» (PREGUNTAR DE FORMA ALEATORIA)",
+      "item": "María Jesús Montero",
+      "note": "conocimiento del líder (Sí/No); la numeración del fichero no coincide con la del cuestionario (líder 2 en el cuestionario)"
+    },
+    "P2002A_P2002VAL9": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce, y en el caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien» (PREGUNTAR DE FORMA ALEATORIA)",
+      "item": "María Jesús Montero",
+      "note": "valoración de 1 («Muy mal») a 10 («Muy bien»), sólo a quienes lo conocen; 98 No sabe, 99 No contesta; la numeración del fichero no coincide con la del cuestionario (líder 2 en el cuestionario)"
+    },
+    "P2002_CONOC_3": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce, y en el caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien» (PREGUNTAR DE FORMA ALEATORIA)",
+      "item": "Manuel Gavira",
+      "note": "conocimiento del líder (Sí/No)"
+    },
+    "P2002A_P2002VAL3": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce, y en el caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien» (PREGUNTAR DE FORMA ALEATORIA)",
+      "item": "Manuel Gavira",
+      "note": "valoración de 1 («Muy mal») a 10 («Muy bien»), sólo a quienes lo conocen; 98 No sabe, 99 No contesta"
+    },
+    "P2002_CONOC_8": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce, y en el caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien» (PREGUNTAR DE FORMA ALEATORIA)",
+      "item": "José Ignacio García",
+      "note": "conocimiento del líder (Sí/No); la numeración del fichero no coincide con la del cuestionario (líder 4 en el cuestionario)"
+    },
+    "P2002A_P2002VAL8": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce, y en el caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien» (PREGUNTAR DE FORMA ALEATORIA)",
+      "item": "José Ignacio García",
+      "note": "valoración de 1 («Muy mal») a 10 («Muy bien»), sólo a quienes lo conocen; 98 No sabe, 99 No contesta; la numeración del fichero no coincide con la del cuestionario (líder 4 en el cuestionario)"
+    },
+    "P2002_CONOC_12": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce, y en el caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien» (PREGUNTAR DE FORMA ALEATORIA)",
+      "item": "Antonio Maíllo",
+      "note": "conocimiento del líder (Sí/No); la numeración del fichero no coincide con la del cuestionario (líder 5 en el cuestionario)"
+    },
+    "P2002_VAL_12": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce, y en el caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien» (PREGUNTAR DE FORMA ALEATORIA)",
+      "item": "Antonio Maíllo",
+      "note": "valoración de 1 («Muy mal») a 10 («Muy bien»); 98 No sabe, 99 No contesta; la numeración del fichero no coincide con la del cuestionario (líder 5 en el cuestionario); el cuestionario sólo la pregunta a quienes lo conocen, pero en el fichero también tienen valoración 904 personas que no responden «Sí» en P2002_CONOC_12 (833 No, 60 No sabe, 11 No contesta), y la tabla de frecuencias publicada las incluye"
+    },
+    "P1017": {
+      "code": "P1017",
+      "question": "En términos generales, ¿cómo calificaría usted la gestión que está realizando el Gobierno del PP y Vox en la Junta de Andalucía: muy buena, buena, mala o muy mala?",
+      "answers": [
+        "1. Muy Buena",
+        "2. Buena",
+        "3. Ni buena ni mala",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1018": {
+      "code": "P1018",
+      "question": "¿Y cómo calificaría usted la gestión realizada por Juanma Moreno como presidente de la Junta de Andalucía: muy buena, buena, mala o muy mala?",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Regular (NO LEER)",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P200110": {
+      "code": "P200110",
+      "question": "¿Y cómo calificaría la gestión de Pedro Sánchez al frente del Gobierno de España?",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Regular (NO LEER)",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2005": {
+      "code": "P2005",
+      "question": "¿Podría decirme por qué partido siente usted más simpatía o considera más cercano a sus propias ideas? (RESPUESTA ESPONTÁNEA)",
+      "note": "pregunta abierta (respuesta espontánea) codificada a posteriori; las categorías figuran en las tablas de frecuencia"
+    },
+    "P2007": {
+      "code": "P2007",
+      "question": "¿Si mañana se celebrasen elecciones al Parlamento de Andalucía, a qué partido votaría? (RESPUESTA ESPONTÁNEA)",
+      "note": "pregunta abierta (respuesta espontánea) codificada a posteriori; las categorías figuran en las tablas de frecuencia"
+    },
+    "P2008A": {
+      "code": "P2008A",
+      "question": "¿Y podría decirme a qué partido o coalición votó en las últimas elecciones al Parlamento de Andalucía? (RESPUESTA ESPONTÁNEA)",
+      "note": "pregunta abierta (respuesta espontánea) codificada a posteriori; las categorías figuran en las tablas de frecuencia"
+    },
+    "P2105A": {
+      "code": "P2105A",
+      "question": "Y en las últimas elecciones al Congreso Diputados, ¿podría decirme a qué partido o coalición votó? (RESPUESTA ESPONTÁNEA)",
+      "note": "pregunta abierta (respuesta espontánea) codificada a posteriori; las categorías figuran en las tablas de frecuencia"
+    },
+    "BAREPRE251": {
+      "code": "BAREPRE25_1",
+      "question": "¿Y quién le gustaría que fuera ahora el presidente o presidenta del Gobierno de España?",
+      "answers": [
+        "1. Pedro Sánchez",
+        "2. Alberto Núñez Feijóo",
+        "3. Yolanda Díaz",
+        "4. Santiago Abascal",
+        "5. Otro. ¿Quién?",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BCHVC66000_1": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Prensa escrita",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_2": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Prensa online",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_3": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Familiares/amigos",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_4": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Radio",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_5": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Televisión",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_6": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Facebook",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_7": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "X",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_8": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Instagram",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_9": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Google",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_10": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Internet",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_11": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "TikTok",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_12": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Podcasts",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_13": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Otro, ¿cuál?",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_14": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Ninguna",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); en el cuestionario la opción es «Ninguna» (en el fichero «Ninguno»)"
+    },
+    "BCHVC66000_98": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "No sabe",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_99": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "No contesta",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_16": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "YouTube",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); la categoría no figura en el cuestionario, se toma de las tablas de frecuencia"
+    },
+    "BCHVC67000": {
+      "code": "BCHVC67000",
+      "question": "¿Y cuál es la red social es la que más usa a diario?",
+      "answers": [
+        "1. Facebook",
+        "2. X",
+        "3. Instagram",
+        "4. TikTok",
+        "5. Ninguna",
+        "6. Otra, ¿cuál?",
+        "7. WhatsApp",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero añade categorías codificadas a posteriori que no figuran en el cuestionario (8 YouTube, 9 Telegram, 10 LinkedIn, 11 Todas, 12 Bluesky); los códigos 1 a 7, 98 y 99 coinciden"
+    },
+    "P221009": {
+      "code": "P221009",
+      "question": "¿En qué tipo de hogar reside?",
+      "answers": [
+        "1. Hogar unipersonal",
+        "2. Padre o madre solo/a que conviva con algún hijo/a",
+        "3. Pareja con hijos/as que convivan en el hogar",
+        "4. Pareja sin hijos que convivan en el hogar",
+        "5. Otro tipo de hogar"
+      ]
+    },
+    "P2009": {
+      "code": "P2009",
+      "question": "¿Cuál de las siguientes situaciones describe mejor cómo se siente respecto a los ingresos de su hogar en la actualidad?",
+      "answers": [
+        "1. Vivimos confortablemente con los ingresos actuales",
+        "2. Nos llega para vivir",
+        "3. Tenemos dificultades",
+        "4. Tenemos muchas dificultades",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2010": {
+      "code": "P2010",
+      "question": "En su opinión, ¿qué probabilidad hay de que en los próximos seis meses usted o alguien de su entorno familiar pueda perder el trabajo? ¿Es muy probable, bastante, poco o nada probable?",
+      "answers": [
+        "1. Muy probable",
+        "2. Bastante probable",
+        "3. Probable (NO LEER)",
+        "4. Poco probable",
+        "5. Nada probable",
+        "6. No procede, ya lo perdí (NO LEER)",
+        "98. No sabe"
+      ]
+    },
+    "P2013": {
+      "code": "P2013",
+      "question": "¿Cuáles son los estudios de más alto nivel para los que usted ha obtenido el correspondiente título oficial?",
+      "answers": [
+        "1. Sin estudios",
+        "2. Inferior a Primaria (menos de 5 años de escolarización)",
+        "3. Educación Primaria",
+        "4. Educación Secundaria (ESO)",
+        "5. Bachillerato",
+        "6. Formación Profesional I (Primer grado)",
+        "7. Formación Profesional II (Segundo grado)",
+        "8. Diplomatura",
+        "9. Licenciatura o Grado",
+        "10. Máster",
+        "11. Doctorado",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero no hay código 2 y las opciones 2 a 11 del cuestionario llevan los códigos 3 a 12 (3 = Inferior a Primaria, 4 = Educación Primaria, 5 = Educación Secundaria (ESO), 6 = Bachillerato, 7 = Formación Profesional I, 8 = Formación Profesional II, 9 = Diplomatura, 10 = Licenciatura o Grado, 11 = Máster, 12 = Doctorado); 1 Sin estudios y 99 No contesta coinciden"
+    },
+    "P2014": {
+      "code": "P2014",
+      "question": "¿En cuál de las siguientes situaciones se encuentra usted actualmente?",
+      "answers": [
+        "1. Trabaja",
+        "2. Jubilado o pensionista (anteriormente ha trabajado)",
+        "3. Pensionista (anteriormente no ha trabajado)",
+        "4. Parado/a y ha trabajado antes",
+        "5. Parado/a y busca su primer empleo",
+        "6. Estudiante",
+        "7. Trabajo doméstico no remunerado (tareas del hogar)",
+        "8. Otra situación:",
+        "99. No contesta"
+      ]
+    },
+    "P2015": {
+      "code": "P2015",
+      "question": "¿Usted es? (SOLO PARA LOS QUE HAN CONTESTADO QUE «TRABAJA» EN LA P2014)",
+      "answers": [
+        "1. Empresario o profesional con asalariados",
+        "2. Profesional o trabajador autónomo (sin asalariados)",
+        "3. Asalariado del sector privado",
+        "4. Asalariado del sector público",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BARSEP2514": {
+      "code": "BARSEC2514",
+      "question": "¿En qué sector trabaja usted más concretamente? (SOLO PARA LOS QUE HAN CONTESTADO QUE «TRABAJA» EN LA P2014)",
+      "answers": [
+        "1. Sector servicios profesionales (consultoría, asesoría, etc.)",
+        "2. Sector HORECA (hostelería, restauración y alimentación)",
+        "3. Comercio al por mayor y al por menor",
+        "4. Sector agrícola",
+        "5. Sector ganadero",
+        "6. Sector industrial (minería y otras actividades industriales)",
+        "7. Sector tecnológico",
+        "8. Sector de ocio y tiempo libre",
+        "9. Sector sanitario",
+        "10. Sector educativo",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el nombre en el fichero (BARSEP2514) difiere del código del cuestionario (BARSEC2514)"
+    }
+  },
+  "not_in_questionnaire": {
+    "ID": "identificador",
+    "Peso": "ponderación"
+  }
+}

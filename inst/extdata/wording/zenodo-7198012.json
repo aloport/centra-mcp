@@ -1,0 +1,811 @@
+{
+  "study": "zenodo-7198012",
+  "documents": [
+    "3_questionnaire_Cuestionario_Actitudes_Populistas_en_Catalun_a_final_esp.docx",
+    "2_questionnaire_Cuestionario_Actitudes_Populistas_en_Catalun_a_final_cat.docx"
+  ],
+  "variables": {
+    "IDIOMA": {
+      "code": null,
+      "question": "Vol respondre el qüestionari en català o en castellà?",
+      "note": "idioma de la entrevista; la pregunta solo figura en el cuestionario en catalán (el español da la instrucción '(Dependiendo de respuesta leer cuestionario en catalán o en español.)'); códigos confirmados con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012): 1 = castellano (987 casos), 2 = catalán (513), en orden inverso al de la pregunta"
+    },
+    "B1_1": {
+      "code": null,
+      "question": "Debido a las circunstancias en las que nos encontramos tras lo vivido durante este año y medio, valore su grado de acuerdo o desacuerdo con las siguientes afirmaciones sobre la Covid-19 en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "La prensa y los gobiernos manipulan la información sobre la COVID19",
+      "note": "Bloque 1: Pandemia de la COVID-19 y contexto internacional; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B1_2": {
+      "code": null,
+      "question": "Debido a las circunstancias en las que nos encontramos tras lo vivido durante este año y medio, valore su grado de acuerdo o desacuerdo con las siguientes afirmaciones sobre la Covid-19 en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "El coronavirus le interesa a los gobiernos para controlar al pueblo",
+      "note": "Bloque 1: Pandemia de la COVID-19 y contexto internacional; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B1_3": {
+      "code": null,
+      "question": "Debido a las circunstancias en las que nos encontramos tras lo vivido durante este año y medio, valore su grado de acuerdo o desacuerdo con las siguientes afirmaciones sobre la Covid-19 en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "Los expertos están al servicio del poder",
+      "note": "Bloque 1: Pandemia de la COVID-19 y contexto internacional; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B1_4": {
+      "code": null,
+      "question": "Debido a las circunstancias en las que nos encontramos tras lo vivido durante este año y medio, valore su grado de acuerdo o desacuerdo con las siguientes afirmaciones sobre la Covid-19 en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "El gobierno permite actos de terrorismo en el país ocultando su participación",
+      "note": "Bloque 1: Pandemia de la COVID-19 y contexto internacional; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B1_5": {
+      "code": null,
+      "question": "Debido a las circunstancias en las que nos encontramos tras lo vivido durante este año y medio, valore su grado de acuerdo o desacuerdo con las siguientes afirmaciones sobre la Covid-19 en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "Un pequeño grupo de personas secreto es responsable de las decisiones más importantes en el mundo",
+      "note": "en el cuestionario en catalán este ítem aparece por error como repetición del segundo ('El coronavirus li interessa als governs per a controlar al poble'); en las entrevistas en catalán las respuestas no se parecen a las de B1_2; Bloque 1: Pandemia de la COVID-19 y contexto internacional; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B1_6": {
+      "code": null,
+      "question": "Debido a las circunstancias en las que nos encontramos tras lo vivido durante este año y medio, valore su grado de acuerdo o desacuerdo con las siguientes afirmaciones sobre la Covid-19 en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "Al público se le oculta que hay organizaciones secretas que se comunican con extraterrestres",
+      "note": "Bloque 1: Pandemia de la COVID-19 y contexto internacional; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B1_7": {
+      "code": null,
+      "question": "Debido a las circunstancias en las que nos encontramos tras lo vivido durante este año y medio, valore su grado de acuerdo o desacuerdo con las siguientes afirmaciones sobre la Covid-19 en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "El contagio de ciertos virus y enfermedades es el resultado de los esfuerzos deliberados de algunas organizaciones",
+      "note": "Bloque 1: Pandemia de la COVID-19 y contexto internacional; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B1_8": {
+      "code": null,
+      "question": "Debido a las circunstancias en las que nos encontramos tras lo vivido durante este año y medio, valore su grado de acuerdo o desacuerdo con las siguientes afirmaciones sobre la Covid-19 en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "Grupos de científicos manipulan, inventan y ocultan información para engañar al público",
+      "note": "Bloque 1: Pandemia de la COVID-19 y contexto internacional; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B2_1": {
+      "code": null,
+      "question": "A continuación le voy a leer una batería de afirmaciones, divididas por bloques temáticos, en las que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "Las élites son enemigas del pueblo",
+      "note": "Bloque 2: La política y los ciudadanos. Bajo el título del bloque el cuestionario solo imprime el fragmento 'en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.'; se cita la introducción general de la batería; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B2_2": {
+      "code": null,
+      "question": "A continuación le voy a leer una batería de afirmaciones, divididas por bloques temáticos, en las que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "El pueblo debe estar unido y hablar con una sola voz",
+      "note": "Bloque 2: La política y los ciudadanos. Bajo el título del bloque el cuestionario solo imprime el fragmento 'en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.'; se cita la introducción general de la batería; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B2_3": {
+      "code": null,
+      "question": "A continuación le voy a leer una batería de afirmaciones, divididas por bloques temáticos, en las que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "Los poderosos nunca estarán del lado del pueblo",
+      "note": "Bloque 2: La política y los ciudadanos. Bajo el título del bloque el cuestionario solo imprime el fragmento 'en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.'; se cita la introducción general de la batería; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B2_4": {
+      "code": null,
+      "question": "A continuación le voy a leer una batería de afirmaciones, divididas por bloques temáticos, en las que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "El sistema está podrido, necesitamos un nuevo sistema completamente diferente",
+      "note": "Bloque 2: La política y los ciudadanos. Bajo el título del bloque el cuestionario solo imprime el fragmento 'en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.'; se cita la introducción general de la batería; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B2_5": {
+      "code": null,
+      "question": "A continuación le voy a leer una batería de afirmaciones, divididas por bloques temáticos, en las que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "El pueblo debe permanecer unido contra las élites",
+      "note": "Bloque 2: La política y los ciudadanos. Bajo el título del bloque el cuestionario solo imprime el fragmento 'en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.'; se cita la introducción general de la batería; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B2_6": {
+      "code": null,
+      "question": "A continuación le voy a leer una batería de afirmaciones, divididas por bloques temáticos, en las que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "Los políticos son inmorales e injustos",
+      "note": "Bloque 2: La política y los ciudadanos. Bajo el título del bloque el cuestionario solo imprime el fragmento 'en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.'; se cita la introducción general de la batería; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B2_7": {
+      "code": null,
+      "question": "A continuación le voy a leer una batería de afirmaciones, divididas por bloques temáticos, en las que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "Merece la pena alcanzar acuerdos con los adversarios políticos",
+      "note": "Bloque 2: La política y los ciudadanos. Bajo el título del bloque el cuestionario solo imprime el fragmento 'en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.'; se cita la introducción general de la batería; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B2_8": {
+      "code": null,
+      "question": "A continuación le voy a leer una batería de afirmaciones, divididas por bloques temáticos, en las que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "Es mejor reformar el sistema que tenemos que destruirlo",
+      "note": "Bloque 2: La política y los ciudadanos. Bajo el título del bloque el cuestionario solo imprime el fragmento 'en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.'; se cita la introducción general de la batería; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B2_9": {
+      "code": null,
+      "question": "A continuación le voy a leer una batería de afirmaciones, divididas por bloques temáticos, en las que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "La sociedad no se divide en bloques opuestos y por eso la política requiere moderación y consenso",
+      "note": "Bloque 2: La política y los ciudadanos. Bajo el título del bloque el cuestionario solo imprime el fragmento 'en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.'; se cita la introducción general de la batería; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B2_10": {
+      "code": null,
+      "question": "A continuación le voy a leer una batería de afirmaciones, divididas por bloques temáticos, en las que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "Es importante reconocer la legitimidad de nuestros adversarios políticos y escucharles",
+      "note": "Bloque 2: La política y los ciudadanos. Bajo el título del bloque el cuestionario solo imprime el fragmento 'en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.'; se cita la introducción general de la batería; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B2_11": {
+      "code": null,
+      "question": "A continuación le voy a leer una batería de afirmaciones, divididas por bloques temáticos, en las que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "La moderación y el consenso son la clave del éxito de la democracia",
+      "note": "Bloque 2: La política y los ciudadanos. Bajo el título del bloque el cuestionario solo imprime el fragmento 'en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.'; se cita la introducción general de la batería; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B2_12": {
+      "code": null,
+      "question": "A continuación le voy a leer una batería de afirmaciones, divididas por bloques temáticos, en las que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "Un buen líder político siempre debería escuchar a otros políticos, incluso si pertenecen a otros partidos",
+      "note": "Bloque 2: La política y los ciudadanos. Bajo el título del bloque el cuestionario solo imprime el fragmento 'en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.'; se cita la introducción general de la batería; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B2_13": {
+      "code": null,
+      "question": "A continuación le voy a leer una batería de afirmaciones, divididas por bloques temáticos, en las que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "Los líderes que defienden ideas opuestas a las mías también pueden tener razón",
+      "note": "Bloque 2: La política y los ciudadanos. Bajo el título del bloque el cuestionario solo imprime el fragmento 'en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.'; se cita la introducción general de la batería; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B2_14": {
+      "code": null,
+      "question": "A continuación le voy a leer una batería de afirmaciones, divididas por bloques temáticos, en las que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "Un líder fuerte es más importante que los partidos políticos",
+      "note": "Bloque 2: La política y los ciudadanos. Bajo el título del bloque el cuestionario solo imprime el fragmento 'en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.'; se cita la introducción general de la batería; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B2_15": {
+      "code": null,
+      "question": "A continuación le voy a leer una batería de afirmaciones, divididas por bloques temáticos, en las que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "Los grandes líderes deberían poder actuar sin interferencia de los partidos o de otras instituciones",
+      "note": "Bloque 2: La política y los ciudadanos. Bajo el título del bloque el cuestionario solo imprime el fragmento 'en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.'; se cita la introducción general de la batería; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B2_16": {
+      "code": null,
+      "question": "A continuación le voy a leer una batería de afirmaciones, divididas por bloques temáticos, en las que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "El pueblo tiene que permanecer unido contra quienes amenazan nuestros valores y nuestra forma de vida",
+      "note": "Bloque 2: La política y los ciudadanos. Bajo el título del bloque el cuestionario solo imprime el fragmento 'en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.'; se cita la introducción general de la batería; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B2_17": {
+      "code": null,
+      "question": "A continuación le voy a leer una batería de afirmaciones, divididas por bloques temáticos, en las que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "Los referéndums son una mejor manera de tomar decisiones políticas que las votaciones en el parlamento",
+      "note": "Bloque 2: La política y los ciudadanos. Bajo el título del bloque el cuestionario solo imprime el fragmento 'en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.'; se cita la introducción general de la batería; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B2_18": {
+      "code": null,
+      "question": "A continuación le voy a leer una batería de afirmaciones, divididas por bloques temáticos, en las que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "Los referéndums expresan la voluntad del pueblo y su resultado debe respetarse en todo caso",
+      "note": "Bloque 2: La política y los ciudadanos. Bajo el título del bloque el cuestionario solo imprime el fragmento 'en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.'; se cita la introducción general de la batería; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B2_19": {
+      "code": null,
+      "question": "A continuación le voy a leer una batería de afirmaciones, divididas por bloques temáticos, en las que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "Nuestra identidad y nuestra forma de vida deben ser preservadas a toda costa",
+      "note": "Bloque 2: La política y los ciudadanos. Bajo el título del bloque el cuestionario solo imprime el fragmento 'en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.'; se cita la introducción general de la batería; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B2_20": {
+      "code": null,
+      "question": "A continuación le voy a leer una batería de afirmaciones, divididas por bloques temáticos, en las que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "Los cambios en nuestra identidad, cultura o forma de vida son naturales y no debemos tenerles miedo",
+      "note": "Bloque 2: La política y los ciudadanos. Bajo el título del bloque el cuestionario solo imprime el fragmento 'en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.'; se cita la introducción general de la batería; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B2_21": {
+      "code": null,
+      "question": "A continuación le voy a leer una batería de afirmaciones, divididas por bloques temáticos, en las que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "Los parlamentarios tienen que seguir la voluntad del pueblo",
+      "note": "Bloque 2: La política y los ciudadanos. Bajo el título del bloque el cuestionario solo imprime el fragmento 'en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.'; se cita la introducción general de la batería; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B2_22": {
+      "code": null,
+      "question": "A continuación le voy a leer una batería de afirmaciones, divididas por bloques temáticos, en las que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "El pueblo, y no los políticos, debería tomar las decisiones más importantes",
+      "note": "Bloque 2: La política y los ciudadanos. Bajo el título del bloque el cuestionario solo imprime el fragmento 'en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.'; se cita la introducción general de la batería; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B2_23": {
+      "code": null,
+      "question": "A continuación le voy a leer una batería de afirmaciones, divididas por bloques temáticos, en las que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "Las diferencias entre la élite y el pueblo son mayores que las diferencias dentro del pueblo",
+      "note": "Bloque 2: La política y los ciudadanos. Bajo el título del bloque el cuestionario solo imprime el fragmento 'en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.'; se cita la introducción general de la batería; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B2_24": {
+      "code": null,
+      "question": "A continuación le voy a leer una batería de afirmaciones, divididas por bloques temáticos, en las que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "Preferiría ser representado por un ciudadano antes que por un político profesional",
+      "note": "Bloque 2: La política y los ciudadanos. Bajo el título del bloque el cuestionario solo imprime el fragmento 'en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.'; se cita la introducción general de la batería; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B2_25": {
+      "code": null,
+      "question": "A continuación le voy a leer una batería de afirmaciones, divididas por bloques temáticos, en las que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "Los políticos electos hablan mucho y hacen poco",
+      "note": "Bloque 2: La política y los ciudadanos. Bajo el título del bloque el cuestionario solo imprime el fragmento 'en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.'; se cita la introducción general de la batería; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B2_26": {
+      "code": null,
+      "question": "A continuación le voy a leer una batería de afirmaciones, divididas por bloques temáticos, en las que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "La política es fundamentalmente una lucha entre el bien y el mal",
+      "note": "Bloque 2: La política y los ciudadanos. Bajo el título del bloque el cuestionario solo imprime el fragmento 'en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.'; se cita la introducción general de la batería; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B2_27": {
+      "code": null,
+      "question": "A continuación le voy a leer una batería de afirmaciones, divididas por bloques temáticos, en las que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "Lo que la gente llama \"compromiso\" en política es realmente vender los principios de uno",
+      "note": "Bloque 2: La política y los ciudadanos. Bajo el título del bloque el cuestionario solo imprime el fragmento 'en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.'; se cita la introducción general de la batería; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B2_28": {
+      "code": null,
+      "question": "A continuación le voy a leer una batería de afirmaciones, divididas por bloques temáticos, en las que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "Los grupos de presión tienen demasiada influencia sobre las decisiones políticas.",
+      "note": "Bloque 2: La política y los ciudadanos. Bajo el título del bloque el cuestionario solo imprime el fragmento 'en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.'; se cita la introducción general de la batería; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B2_29": {
+      "code": null,
+      "question": "A continuación le voy a leer una batería de afirmaciones, divididas por bloques temáticos, en las que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "Uno puede saber si una persona es buena o mala conociendo el partido al que vota",
+      "note": "Bloque 2: La política y los ciudadanos. Bajo el título del bloque el cuestionario solo imprime el fragmento 'en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.'; se cita la introducción general de la batería; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B3_1": {
+      "code": null,
+      "question": "A continuación, le voy a leer una serie de afirmaciones relacionadas con Sociedad e Inmigración. Recuerde que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "La Unión Europea trata a Cataluña con desprecio",
+      "note": "Bloque 3: Cataluña (el enunciado del cuestionario en catalán dice 'afirmacions relacionades amb Catalunya' en lugar de 'Sociedad e Inmigración'); escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B3_2": {
+      "code": null,
+      "question": "A continuación, le voy a leer una serie de afirmaciones relacionadas con Sociedad e Inmigración. Recuerde que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "La gente del resto de España desprecia a los catalanes",
+      "note": "Bloque 3: Cataluña (el enunciado del cuestionario en catalán dice 'afirmacions relacionades amb Catalunya' en lugar de 'Sociedad e Inmigración'); escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B3_3": {
+      "code": null,
+      "question": "A continuación, le voy a leer una serie de afirmaciones relacionadas con Sociedad e Inmigración. Recuerde que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "Mi identidad está amenazada (se refiere a la suya, del encuestado)",
+      "note": "Bloque 3: Cataluña (el enunciado del cuestionario en catalán dice 'afirmacions relacionades amb Catalunya' en lugar de 'Sociedad e Inmigración'); escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B3_4": {
+      "code": null,
+      "question": "A continuación, le voy a leer una serie de afirmaciones relacionadas con Sociedad e Inmigración. Recuerde que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "La inmigración ha afectado negativamente nuestra cultura",
+      "note": "Bloque 3: Cataluña (el enunciado del cuestionario en catalán dice 'afirmacions relacionades amb Catalunya' en lugar de 'Sociedad e Inmigración'); escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B3_5": {
+      "code": null,
+      "question": "A continuación, le voy a leer una serie de afirmaciones relacionadas con Sociedad e Inmigración. Recuerde que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "Los inmigrantes nos roban nuestros trabajos",
+      "note": "Bloque 3: Cataluña (el enunciado del cuestionario en catalán dice 'afirmacions relacionades amb Catalunya' en lugar de 'Sociedad e Inmigración'); escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B3_6": {
+      "code": null,
+      "question": "A continuación, le voy a leer una serie de afirmaciones relacionadas con Sociedad e Inmigración. Recuerde que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "Es bueno que personas de otras partes de España vengan a vivir a Cataluña.",
+      "note": "Bloque 3: Cataluña (el enunciado del cuestionario en catalán dice 'afirmacions relacionades amb Catalunya' en lugar de 'Sociedad e Inmigración'); escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B3_7": {
+      "code": null,
+      "question": "A continuación, le voy a leer una serie de afirmaciones relacionadas con Sociedad e Inmigración. Recuerde que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "Es bueno que personas de otros países vengan a vivir a Cataluña.",
+      "note": "Bloque 3: Cataluña (el enunciado del cuestionario en catalán dice 'afirmacions relacionades amb Catalunya' en lugar de 'Sociedad e Inmigración'); escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B3_8": {
+      "code": null,
+      "question": "A continuación, le voy a leer una serie de afirmaciones relacionadas con Sociedad e Inmigración. Recuerde que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "Una persona puede sentirse a la vez catalana y española",
+      "note": "Bloque 3: Cataluña (el enunciado del cuestionario en catalán dice 'afirmacions relacionades amb Catalunya' en lugar de 'Sociedad e Inmigración'); escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B3_9": {
+      "code": null,
+      "question": "A continuación, le voy a leer una serie de afirmaciones relacionadas con Sociedad e Inmigración. Recuerde que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "Un andaluz que viene a vivir a Cataluña es un inmigrante",
+      "note": "Bloque 3: Cataluña (el enunciado del cuestionario en catalán dice 'afirmacions relacionades amb Catalunya' en lugar de 'Sociedad e Inmigración'); escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B3_10": {
+      "code": null,
+      "question": "A continuación, le voy a leer una serie de afirmaciones relacionadas con Sociedad e Inmigración. Recuerde que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "La inmigración castellanohablante es una amenaza para Cataluña",
+      "note": "Bloque 3: Cataluña (el enunciado del cuestionario en catalán dice 'afirmacions relacionades amb Catalunya' en lugar de 'Sociedad e Inmigración'); escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B3_11": {
+      "code": null,
+      "question": "A continuación, le voy a leer una serie de afirmaciones relacionadas con Sociedad e Inmigración. Recuerde que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "Los catalanes son más trabajadores que la gente de otras comunidades autónomas",
+      "note": "Bloque 3: Cataluña (el enunciado del cuestionario en catalán dice 'afirmacions relacionades amb Catalunya' en lugar de 'Sociedad e Inmigración'); escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B3_12": {
+      "code": null,
+      "question": "A continuación, le voy a leer una serie de afirmaciones relacionadas con Sociedad e Inmigración. Recuerde que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "Los catalanes aportan al Estado mucho más de lo que reciben.",
+      "note": "Bloque 3: Cataluña (el enunciado del cuestionario en catalán dice 'afirmacions relacionades amb Catalunya' en lugar de 'Sociedad e Inmigración'); escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B3_13": {
+      "code": null,
+      "question": "A continuación, le voy a leer una serie de afirmaciones relacionadas con Sociedad e Inmigración. Recuerde que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "En Cataluña, los catalanohablantes tienen derecho a ser atendidos en catalán",
+      "note": "Bloque 3: Cataluña (el enunciado del cuestionario en catalán dice 'afirmacions relacionades amb Catalunya' en lugar de 'Sociedad e Inmigración'); escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B3_14": {
+      "code": null,
+      "question": "A continuación, le voy a leer una serie de afirmaciones relacionadas con Sociedad e Inmigración. Recuerde que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "En Cataluña, los castellanohablantes tienen derecho a ser atendidos en español",
+      "note": "Bloque 3: Cataluña (el enunciado del cuestionario en catalán dice 'afirmacions relacionades amb Catalunya' en lugar de 'Sociedad e Inmigración'); escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B3_15": {
+      "code": null,
+      "question": "A continuación, le voy a leer una serie de afirmaciones relacionadas con Sociedad e Inmigración. Recuerde que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "En Cataluña los catalanohablantes tienen derecho a ser educados en catalán",
+      "note": "Bloque 3: Cataluña (el enunciado del cuestionario en catalán dice 'afirmacions relacionades amb Catalunya' en lugar de 'Sociedad e Inmigración'); escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B3_16": {
+      "code": null,
+      "question": "A continuación, le voy a leer una serie de afirmaciones relacionadas con Sociedad e Inmigración. Recuerde que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "En Cataluña los castellanohablantes tienen derecho a ser educados en español",
+      "note": "Bloque 3: Cataluña (el enunciado del cuestionario en catalán dice 'afirmacions relacionades amb Catalunya' en lugar de 'Sociedad e Inmigración'); escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B3_17": {
+      "code": null,
+      "question": "A continuación, le voy a leer una serie de afirmaciones relacionadas con Sociedad e Inmigración. Recuerde que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "El catalán debe ser considerado como requisito imprescindible para ser funcionario en Cataluña.",
+      "note": "Bloque 3: Cataluña (el enunciado del cuestionario en catalán dice 'afirmacions relacionades amb Catalunya' en lugar de 'Sociedad e Inmigración'); escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B3_18": {
+      "code": null,
+      "question": "A continuación, le voy a leer una serie de afirmaciones relacionadas con Sociedad e Inmigración. Recuerde que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "He pensado en irme de Cataluña por el contexto político",
+      "note": "Bloque 3: Cataluña (el enunciado del cuestionario en catalán dice 'afirmacions relacionades amb Catalunya' en lugar de 'Sociedad e Inmigración'); escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B3_19": {
+      "code": null,
+      "question": "A continuación, le voy a leer una serie de afirmaciones relacionadas con Sociedad e Inmigración. Recuerde que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "He pensado en irme de Cataluña por el contexto económico",
+      "note": "Bloque 3: Cataluña (el enunciado del cuestionario en catalán dice 'afirmacions relacionades amb Catalunya' en lugar de 'Sociedad e Inmigración'); escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B3_20": {
+      "code": null,
+      "question": "A continuación, le voy a leer una serie de afirmaciones relacionadas con Sociedad e Inmigración. Recuerde que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "Cataluña merece un trato especial",
+      "note": "Bloque 3: Cataluña (el enunciado del cuestionario en catalán dice 'afirmacions relacionades amb Catalunya' en lugar de 'Sociedad e Inmigración'); escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B3_21": {
+      "code": null,
+      "question": "A continuación, le voy a leer una serie de afirmaciones relacionadas con Sociedad e Inmigración. Recuerde que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "No estaré satisfecho hasta que Cataluña obtenga el reconocimiento que merece",
+      "note": "Bloque 3: Cataluña (el enunciado del cuestionario en catalán dice 'afirmacions relacionades amb Catalunya' en lugar de 'Sociedad e Inmigración'); escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B3_22": {
+      "code": null,
+      "question": "A continuación, le voy a leer una serie de afirmaciones relacionadas con Sociedad e Inmigración. Recuerde que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "Insisto en que Cataluña obtenga el respeto que le es debido",
+      "note": "Bloque 3: Cataluña (el enunciado del cuestionario en catalán dice 'afirmacions relacionades amb Catalunya' en lugar de 'Sociedad e Inmigración'); escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B3_23": {
+      "code": null,
+      "question": "A continuación, le voy a leer una serie de afirmaciones relacionadas con Sociedad e Inmigración. Recuerde que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "Me enfada de verdad que otros critiquen a Cataluña",
+      "note": "Bloque 3: Cataluña (el enunciado del cuestionario en catalán dice 'afirmacions relacionades amb Catalunya' en lugar de 'Sociedad e Inmigración'); escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B3_24": {
+      "code": null,
+      "question": "A continuación, le voy a leer una serie de afirmaciones relacionadas con Sociedad e Inmigración. Recuerde que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "Si Cataluña tuviera mayor peso en el mundo, el mundo sería un lugar mucho mejor",
+      "note": "Bloque 3: Cataluña (el enunciado del cuestionario en catalán dice 'afirmacions relacionades amb Catalunya' en lugar de 'Sociedad e Inmigración'); escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B3_25": {
+      "code": null,
+      "question": "A continuación, le voy a leer una serie de afirmaciones relacionadas con Sociedad e Inmigración. Recuerde que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "Poca gente parece entender de verdad la importancia de Cataluña",
+      "note": "Bloque 3: Cataluña (el enunciado del cuestionario en catalán dice 'afirmacions relacionades amb Catalunya' en lugar de 'Sociedad e Inmigración'); escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B3_26": {
+      "code": null,
+      "question": "A continuación, le voy a leer una serie de afirmaciones relacionadas con Sociedad e Inmigración. Recuerde que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "A una Cataluña independiente le iría mucho mejor",
+      "note": "Bloque 3: Cataluña (el enunciado del cuestionario en catalán dice 'afirmacions relacionades amb Catalunya' en lugar de 'Sociedad e Inmigración'); escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B4_1": {
+      "code": null,
+      "question": "De igual modo, indique su grado de acuerdo o desacuerdo con las siguientes afirmación relacionadas con la radicalización en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "La gente de mi entorno considera que es apropiado usar la violencia por una ideología.",
+      "note": "Bloque 4: Activismo político; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B4_2": {
+      "code": null,
+      "question": "De igual modo, indique su grado de acuerdo o desacuerdo con las siguientes afirmación relacionadas con la radicalización en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "La gente que conozco lucharía por una causa querida.",
+      "note": "Bloque 4: Activismo político; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B4_3": {
+      "code": null,
+      "question": "De igual modo, indique su grado de acuerdo o desacuerdo con las siguientes afirmación relacionadas con la radicalización en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "Conozco personalmente a alguien que apoya la violencia para el cambio político.",
+      "note": "Bloque 4: Activismo político; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B4_4": {
+      "code": null,
+      "question": "De igual modo, indique su grado de acuerdo o desacuerdo con las siguientes afirmación relacionadas con la radicalización en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "La violencia es necesaria para el cambio social.",
+      "note": "Bloque 4: Activismo político; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B4_5": {
+      "code": null,
+      "question": "De igual modo, indique su grado de acuerdo o desacuerdo con las siguientes afirmación relacionadas con la radicalización en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "Es aceptable tomar represalias contra alguien que insulte mis valores y creencias.",
+      "note": "Bloque 4: Activismo político; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B4_6": {
+      "code": null,
+      "question": "De igual modo, indique su grado de acuerdo o desacuerdo con las siguientes afirmación relacionadas con la radicalización en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "Nunca deberíamos usar la violencia como una forma de intentar cambiar la sociedad.",
+      "note": "Bloque 4: Activismo político; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B4_7": {
+      "code": null,
+      "question": "De igual modo, indique su grado de acuerdo o desacuerdo con las siguientes afirmación relacionadas con la radicalización en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "Hay formas efectivas de cambiar la sociedad sin tener que recurrir a la violencia.",
+      "note": "Bloque 4: Activismo político; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B5_1": {
+      "code": null,
+      "question": "En este bloque vamos a tratar algunos aspectos relacionados con la política en España. Por favor, valore su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "Los jueces y el Tribunal Constitucional deben respetar la voluntad popular",
+      "note": "Bloque 5: Leyes, instituciones y política española; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B5_2": {
+      "code": null,
+      "question": "En este bloque vamos a tratar algunos aspectos relacionados con la política en España. Por favor, valore su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "La voluntad del pueblo debe prevalecer sobre las leyes",
+      "note": "Bloque 5: Leyes, instituciones y política española; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B5_3": {
+      "code": null,
+      "question": "En este bloque vamos a tratar algunos aspectos relacionados con la política en España. Por favor, valore su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "Los derechos de las personas deben estar subordinados a los derechos grupos",
+      "note": "Bloque 5: Leyes, instituciones y política española; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B5_4": {
+      "code": null,
+      "question": "En este bloque vamos a tratar algunos aspectos relacionados con la política en España. Por favor, valore su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "No puede haber democracia sin respeto a la ley",
+      "note": "Bloque 5: Leyes, instituciones y política española; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B5_5": {
+      "code": null,
+      "question": "En este bloque vamos a tratar algunos aspectos relacionados con la política en España. Por favor, valore su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "La democracia debe está por encima de la ley",
+      "note": "Bloque 5: Leyes, instituciones y política española; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B5_6": {
+      "code": null,
+      "question": "En este bloque vamos a tratar algunos aspectos relacionados con la política en España. Por favor, valore su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "Los gobiernos deben poder restringir derechos fundamentales",
+      "note": "Bloque 5: Leyes, instituciones y política española; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B5_7": {
+      "code": null,
+      "question": "En este bloque vamos a tratar algunos aspectos relacionados con la política en España. Por favor, valore su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "Habría que descentralizar mucho más España",
+      "note": "Bloque 5: Leyes, instituciones y política española; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B5_8": {
+      "code": null,
+      "question": "En este bloque vamos a tratar algunos aspectos relacionados con la política en España. Por favor, valore su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "La izquierda ha traicionado a España",
+      "note": "Bloque 5: Leyes, instituciones y política española; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B5_9": {
+      "code": null,
+      "question": "En este bloque vamos a tratar algunos aspectos relacionados con la política en España. Por favor, valore su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "La derecha de este país es fascista",
+      "note": "Bloque 5: Leyes, instituciones y política española; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B5_10": {
+      "code": null,
+      "question": "En este bloque vamos a tratar algunos aspectos relacionados con la política en España. Por favor, valore su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "Todas las Comunidades Autónomas deberían poder tener las mismas competencias si así lo quieren",
+      "note": "Bloque 5: Leyes, instituciones y política española; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B5_11": {
+      "code": null,
+      "question": "En este bloque vamos a tratar algunos aspectos relacionados con la política en España. Por favor, valore su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "Madrid concentra demasiado poder",
+      "note": "Bloque 5: Leyes, instituciones y política española; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B5_12": {
+      "code": null,
+      "question": "En este bloque vamos a tratar algunos aspectos relacionados con la política en España. Por favor, valore su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "El crecimiento económico de Madrid se produce en detrimento del resto de comunidades",
+      "note": "Bloque 5: Leyes, instituciones y política española; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B5_13": {
+      "code": null,
+      "question": "En este bloque vamos a tratar algunos aspectos relacionados con la política en España. Por favor, valore su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "La transición española fue un engaño",
+      "note": "Bloque 5: Leyes, instituciones y política española; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B5_14": {
+      "code": null,
+      "question": "En este bloque vamos a tratar algunos aspectos relacionados con la política en España. Por favor, valore su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "La Constitución debe rehacerse porque la mayoría de la población actual no la votó",
+      "note": "Bloque 5: Leyes, instituciones y política española; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B5_15": {
+      "code": null,
+      "question": "En este bloque vamos a tratar algunos aspectos relacionados con la política en España. Por favor, valore su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "Globalmente la transición española ha sido positiva",
+      "note": "Bloque 5: Leyes, instituciones y política española; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B5_16": {
+      "code": null,
+      "question": "En este bloque vamos a tratar algunos aspectos relacionados con la política en España. Por favor, valore su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "Las élites no tuvieron en cuenta al pueblo durante la transición",
+      "note": "Bloque 5: Leyes, instituciones y política española; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B5_17": {
+      "code": null,
+      "question": "En este bloque vamos a tratar algunos aspectos relacionados con la política en España. Por favor, valore su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "El sistema está roto, debe ser reemplazado de manera radical",
+      "note": "Bloque 5: Leyes, instituciones y política española; escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; cat.csv no tiene etiquetas: ítem confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B6_1": {
+      "code": null,
+      "question": "Ahora me gustaría que me dijera cuál es la probabilidad de que usted vote a cada uno de los partidos que le voy a mencionar, utilizando para ello una escala de 0 a 10, sabiendo que el 0 que “con toda seguridad no lo votaría nunca” y el 10 “con toda seguridad lo votaría siempre”.",
+      "item": "CUP (Candidatura de Unidad Popular)",
+      "note": "Bloque 6: Otras variables; probabilidad de voto de 0 (con toda seguridad no lo votaría nunca) a 10 (con toda seguridad lo votaría siempre), 99 = NS/NC; cat.csv no tiene etiquetas: partido confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B6_2": {
+      "code": null,
+      "question": "Ahora me gustaría que me dijera cuál es la probabilidad de que usted vote a cada uno de los partidos que le voy a mencionar, utilizando para ello una escala de 0 a 10, sabiendo que el 0 que “con toda seguridad no lo votaría nunca” y el 10 “con toda seguridad lo votaría siempre”.",
+      "item": "En Comú Podem",
+      "note": "Bloque 6: Otras variables; probabilidad de voto de 0 (con toda seguridad no lo votaría nunca) a 10 (con toda seguridad lo votaría siempre), 99 = NS/NC; cat.csv no tiene etiquetas: partido confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B6_3": {
+      "code": null,
+      "question": "Ahora me gustaría que me dijera cuál es la probabilidad de que usted vote a cada uno de los partidos que le voy a mencionar, utilizando para ello una escala de 0 a 10, sabiendo que el 0 que “con toda seguridad no lo votaría nunca” y el 10 “con toda seguridad lo votaría siempre”.",
+      "item": "ERC (Esquerra Republicana de Catalunya)",
+      "note": "Bloque 6: Otras variables; probabilidad de voto de 0 (con toda seguridad no lo votaría nunca) a 10 (con toda seguridad lo votaría siempre), 99 = NS/NC; cat.csv no tiene etiquetas: partido confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B6_4": {
+      "code": null,
+      "question": "Ahora me gustaría que me dijera cuál es la probabilidad de que usted vote a cada uno de los partidos que le voy a mencionar, utilizando para ello una escala de 0 a 10, sabiendo que el 0 que “con toda seguridad no lo votaría nunca” y el 10 “con toda seguridad lo votaría siempre”.",
+      "item": "PSOE - PSC",
+      "note": "Bloque 6: Otras variables; probabilidad de voto de 0 (con toda seguridad no lo votaría nunca) a 10 (con toda seguridad lo votaría siempre), 99 = NS/NC; cat.csv no tiene etiquetas: partido confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B6_5": {
+      "code": null,
+      "question": "Ahora me gustaría que me dijera cuál es la probabilidad de que usted vote a cada uno de los partidos que le voy a mencionar, utilizando para ello una escala de 0 a 10, sabiendo que el 0 que “con toda seguridad no lo votaría nunca” y el 10 “con toda seguridad lo votaría siempre”.",
+      "item": "Ciudadanos / Ciutadans",
+      "note": "Bloque 6: Otras variables; probabilidad de voto de 0 (con toda seguridad no lo votaría nunca) a 10 (con toda seguridad lo votaría siempre), 99 = NS/NC; cat.csv no tiene etiquetas: partido confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B6_6": {
+      "code": null,
+      "question": "Ahora me gustaría que me dijera cuál es la probabilidad de que usted vote a cada uno de los partidos que le voy a mencionar, utilizando para ello una escala de 0 a 10, sabiendo que el 0 que “con toda seguridad no lo votaría nunca” y el 10 “con toda seguridad lo votaría siempre”.",
+      "item": "Junts per Catalunya",
+      "note": "Bloque 6: Otras variables; probabilidad de voto de 0 (con toda seguridad no lo votaría nunca) a 10 (con toda seguridad lo votaría siempre), 99 = NS/NC; cat.csv no tiene etiquetas: partido confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B6_7": {
+      "code": null,
+      "question": "Ahora me gustaría que me dijera cuál es la probabilidad de que usted vote a cada uno de los partidos que le voy a mencionar, utilizando para ello una escala de 0 a 10, sabiendo que el 0 que “con toda seguridad no lo votaría nunca” y el 10 “con toda seguridad lo votaría siempre”.",
+      "item": "PP",
+      "note": "Bloque 6: Otras variables; probabilidad de voto de 0 (con toda seguridad no lo votaría nunca) a 10 (con toda seguridad lo votaría siempre), 99 = NS/NC; cat.csv no tiene etiquetas: partido confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B6_8": {
+      "code": null,
+      "question": "Ahora me gustaría que me dijera cuál es la probabilidad de que usted vote a cada uno de los partidos que le voy a mencionar, utilizando para ello una escala de 0 a 10, sabiendo que el 0 que “con toda seguridad no lo votaría nunca” y el 10 “con toda seguridad lo votaría siempre”.",
+      "item": "VOX",
+      "note": "Bloque 6: Otras variables; probabilidad de voto de 0 (con toda seguridad no lo votaría nunca) a 10 (con toda seguridad lo votaría siempre), 99 = NS/NC; cat.csv no tiene etiquetas: partido confirmado con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "P7": {
+      "code": null,
+      "question": "¿Si mañana se celebrasen elecciones a qué partido votaría usted?",
+      "answers": [
+        "CUP (Candidatura de Unidad Popular)",
+        "En Comú Podem",
+        "ERC (Esquerra Republicana de Catalunya)",
+        "PSOE - PSC",
+        "Ciudadanos / Ciutadans",
+        "Junts per Catalunya",
+        "PP",
+        "VOX",
+        "Otros (anotar)",
+        "NS/NC"
+      ],
+      "note": "códigos confirmados con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012): 1 = CUP, 2 = En Comú Podem, 3 = ERC, 4 = PSOE - PSC, 5 = Ciudadanos / Ciutadans, 6 = Junts per Catalunya, 7 = PP, 8 = VOX, 9 = Otros (anotar), 99 = NS/NC (solo el código 9 tiene texto en P7_OTROS)"
+    },
+    "P7_OTROS": {
+      "code": null,
+      "question": "¿Si mañana se celebrasen elecciones a qué partido votaría usted?",
+      "item": "Otros (anotar)",
+      "note": "texto abierto de la opción 'Otros (anotar)' de P7; '-' cuando no procede"
+    },
+    "P8": {
+      "code": null,
+      "question": "Cuando se habla de política se utilizan normalmente las expresiones izquierda y derecha. ¿Dónde se se situaría usted considerando que el 0 es la posición más a la izquierda y el 10 la posición más a la derecha?",
+      "note": "escala de 0 (extrema izquierda) a 10 (extrema derecha), 99 = NS/NC (etiquetas de la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012))"
+    },
+    "P9": {
+      "code": null,
+      "question": "¿Con que lengua se siente más identificado?",
+      "answers": [
+        "Castellano/español",
+        "Catalán",
+        "Otro (escribir)",
+        "NS/NC"
+      ],
+      "note": "códigos de la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012): 1 = Castellano/español, 2 = Catalán, 3 = Ambos (opción que el cuestionario no imprime), 4 = Otro (escribir), 99 = NS/NC; solo el código 4 tiene texto en P9_OTROS"
+    },
+    "P9_OTROS": {
+      "code": null,
+      "question": "¿Con que lengua se siente más identificado?",
+      "item": "Otro (escribir)",
+      "note": "texto abierto de la opción 'Otro (escribir)' de P9 (código 4); '-' cuando no procede"
+    },
+    "P10": {
+      "code": null,
+      "question": "¿Cuál es su lengua materna?",
+      "answers": [
+        "Castellano/español",
+        "Catalán",
+        "Otra (escribir)",
+        "NS/NC"
+      ],
+      "note": "códigos de la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012): 1 = Castellano/español, 2 = Catalán, 3 = Ambos (opción que el cuestionario no imprime), 4 = Otra (escribir), 99 = NS/NC; solo el código 4 tiene texto en P10_OTROS"
+    },
+    "P10_OTROS": {
+      "code": null,
+      "question": "¿Cuál es su lengua materna?",
+      "item": "Otra (escribir)",
+      "note": "texto abierto de la opción 'Otra (escribir)' de P10 (código 4); '-' cuando no procede"
+    },
+    "P11_1": {
+      "code": null,
+      "question": "Si usted pudiese decidir el reparto de horas lectivas en la educación pública catalana, ¿qué porcentaje atribuiría a cada una de las siguientes lenguas: catalán, castellano, inglés y otras lenguas? (idealmente deberían sumar 100%):",
+      "item": "Catalán",
+      "note": "porcentaje de horas lectivas (0-100), 999 = NS/NC; lengua confirmada con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012), que llama a estas cuatro variables P11_1 a P11_4 (en los datos, las dos últimas se llaman P12_3 y P12_4)"
+    },
+    "P11_2": {
+      "code": null,
+      "question": "Si usted pudiese decidir el reparto de horas lectivas en la educación pública catalana, ¿qué porcentaje atribuiría a cada una de las siguientes lenguas: catalán, castellano, inglés y otras lenguas? (idealmente deberían sumar 100%):",
+      "item": "Castellano/español",
+      "note": "porcentaje de horas lectivas (0-100), 999 = NS/NC; lengua confirmada con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012), que llama a estas cuatro variables P11_1 a P11_4 (en los datos, las dos últimas se llaman P12_3 y P12_4)"
+    },
+    "P12_3": {
+      "code": null,
+      "question": "Si usted pudiese decidir el reparto de horas lectivas en la educación pública catalana, ¿qué porcentaje atribuiría a cada una de las siguientes lenguas: catalán, castellano, inglés y otras lenguas? (idealmente deberían sumar 100%):",
+      "item": "Inglés",
+      "note": "porcentaje de horas lectivas (0-100), 999 = NS/NC; lengua confirmada con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012), que llama a estas cuatro variables P11_1 a P11_4 (en los datos, las dos últimas se llaman P12_3 y P12_4)"
+    },
+    "P12_4": {
+      "code": null,
+      "question": "Si usted pudiese decidir el reparto de horas lectivas en la educación pública catalana, ¿qué porcentaje atribuiría a cada una de las siguientes lenguas: catalán, castellano, inglés y otras lenguas? (idealmente deberían sumar 100%):",
+      "item": "Otras (esta sección incluiría aranés, francés, alemán, etc.)",
+      "note": "porcentaje de horas lectivas (0-100), 999 = NS/NC; lengua confirmada con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012), que llama a estas cuatro variables P11_1 a P11_4 (en los datos, las dos últimas se llaman P12_3 y P12_4)"
+    },
+    "SEXO": {
+      "code": null,
+      "question": "Sexo:",
+      "answers": [
+        "Masculino",
+        "Femenino",
+        "NS/NC"
+      ],
+      "note": "códigos confirmados con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012): 1 = Masculino, 2 = Femenino, 99 = NS/NC"
+    },
+    "EDAD": {
+      "code": null,
+      "question": "Edad:",
+      "note": "edad en años"
+    },
+    "EDAD_COD": {
+      "code": null,
+      "question": "Edat Codificada:",
+      "answers": [
+        "18-24",
+        "25-34",
+        "35-44",
+        "45-54",
+        "55-64",
+        "65-74",
+        "75 o més",
+        "NS/NC"
+      ],
+      "note": "recodificación de EDAD en 7 tramos: 1 = 18-24, 2 = 25-34, 3 = 35-44, 4 = 45-54, 5 = 55-64, 6 = 65-74, 7 = 75 o más (etiquetas de la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)); solo figura en el cuestionario en catalán, el español pregunta solo la edad ('Edad:')"
+    },
+    "PROVINCIA": {
+      "code": null,
+      "question": "Provincia de residencia:",
+      "answers": [
+        "Barcelona",
+        "Gerona",
+        "Lérida",
+        "Tarragona"
+      ],
+      "note": "códigos confirmados con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012): 1 = Barcelona, 2 = Gerona, 3 = Lérida, 4 = Tarragona"
+    },
+    "ESTUDIOS": {
+      "code": null,
+      "question": "¿Cuál es el nivel de estudios más alto que ha completado?",
+      "answers": [
+        "Sin estudios",
+        "Educación primaria",
+        "Educación secundaria (incluyendo ESO, Formación Profesional y Bachillerato)",
+        "Educación Universitaria (incluyendo diplomaturas, grados, licenciaturas, masters y doctorados)",
+        "NS/NC"
+      ],
+      "note": "códigos confirmados con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012): 1 a 4 en el orden del cuestionario, 99 = NS/NC"
+    },
+    "OCUPACION": {
+      "code": null,
+      "question": "Profesión",
+      "answers": [
+        "Estudiante",
+        "Jubilado/a",
+        "Trabajo familiar no remunerado",
+        "Trabajador/a autónomo/a",
+        "Empleado/a sector público",
+        "Empleado/a sector privado",
+        "Actualmente en situación de desempleo",
+        "Otro",
+        "NS/NC"
+      ],
+      "note": "códigos confirmados con la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012): 1 a 8 en el orden del cuestionario, 99 = NS/NC (solo el código 8 tiene texto en OCUPACION_OTROS); el cuestionario indica marcar solo la ocupación principal"
+    },
+    "OCUPACION_OTROS": {
+      "code": null,
+      "question": "Profesión",
+      "item": "Otro",
+      "note": "texto abierto de la opción 'Otro' de OCUPACION; '-' cuando no procede"
+    },
+    "voto": {
+      "code": null,
+      "question": "¿Si mañana se celebrasen elecciones a qué partido votaría usted?",
+      "note": "recodificación de P7 añadida en cat.csv (no está en BBDD_POPULISMO_CATALUÑA.XLS), sin etiquetas, con otra numeración de los partidos (correspondencia exacta con los códigos de P7): 1 = En Comú Podem, 2 = PSOE - PSC, 3 = Ciudadanos, 4 = PP, 5 = VOX, 6 = CUP, 7 = ERC, 8 = Junts per Catalunya; Otros y NS/NC quedan como NA"
+    },
+    "B3_13and": {
+      "code": null,
+      "question": "A continuación, le voy a leer una serie de afirmaciones relacionadas con Sociedad e Inmigración. Recuerde que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "He pensado en irme de Cataluña por el contexto político",
+      "note": "copia idéntica de B3_18, añadida en cat.csv (no está en BBDD_POPULISMO_CATALUÑA.XLS) con el número del ítem equivalente de la encuesta de Andalucía (B3_13); Bloque 3: Cataluña (el enunciado del cuestionario en catalán dice 'afirmacions relacionades amb Catalunya' en lugar de 'Sociedad e Inmigración'); escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; ítem confirmado por el de B3_18 en la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B3_14and": {
+      "code": null,
+      "question": "A continuación, le voy a leer una serie de afirmaciones relacionadas con Sociedad e Inmigración. Recuerde que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "He pensado en irme de Cataluña por el contexto económico",
+      "note": "copia idéntica de B3_19, añadida en cat.csv (no está en BBDD_POPULISMO_CATALUÑA.XLS) con el número del ítem equivalente de la encuesta de Andalucía (B3_14); Bloque 3: Cataluña (el enunciado del cuestionario en catalán dice 'afirmacions relacionades amb Catalunya' en lugar de 'Sociedad e Inmigración'); escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; ítem confirmado por el de B3_19 en la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B3_15and": {
+      "code": null,
+      "question": "A continuación, le voy a leer una serie de afirmaciones relacionadas con Sociedad e Inmigración. Recuerde que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "Cataluña merece un trato especial",
+      "note": "copia idéntica de B3_20, añadida en cat.csv (no está en BBDD_POPULISMO_CATALUÑA.XLS) con el número del ítem equivalente de la encuesta de Andalucía (B3_15); Bloque 3: Cataluña (el enunciado del cuestionario en catalán dice 'afirmacions relacionades amb Catalunya' en lugar de 'Sociedad e Inmigración'); escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; ítem confirmado por el de B3_20 en la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B3_16and": {
+      "code": null,
+      "question": "A continuación, le voy a leer una serie de afirmaciones relacionadas con Sociedad e Inmigración. Recuerde que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "No estaré satisfecho hasta que Cataluña obtenga el reconocimiento que merece",
+      "note": "copia idéntica de B3_21, añadida en cat.csv (no está en BBDD_POPULISMO_CATALUÑA.XLS) con el número del ítem equivalente de la encuesta de Andalucía (B3_16); Bloque 3: Cataluña (el enunciado del cuestionario en catalán dice 'afirmacions relacionades amb Catalunya' en lugar de 'Sociedad e Inmigración'); escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; ítem confirmado por el de B3_21 en la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B3_17and": {
+      "code": null,
+      "question": "A continuación, le voy a leer una serie de afirmaciones relacionadas con Sociedad e Inmigración. Recuerde que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "Insisto en que Cataluña obtenga el respeto que le es debido",
+      "note": "copia idéntica de B3_22, añadida en cat.csv (no está en BBDD_POPULISMO_CATALUÑA.XLS) con el número del ítem equivalente de la encuesta de Andalucía (B3_17); Bloque 3: Cataluña (el enunciado del cuestionario en catalán dice 'afirmacions relacionades amb Catalunya' en lugar de 'Sociedad e Inmigración'); escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; ítem confirmado por el de B3_22 en la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B3_18and": {
+      "code": null,
+      "question": "A continuación, le voy a leer una serie de afirmaciones relacionadas con Sociedad e Inmigración. Recuerde que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "Me enfada de verdad que otros critiquen a Cataluña",
+      "note": "copia idéntica de B3_23, añadida en cat.csv (no está en BBDD_POPULISMO_CATALUÑA.XLS) con el número del ítem equivalente de la encuesta de Andalucía (B3_18); Bloque 3: Cataluña (el enunciado del cuestionario en catalán dice 'afirmacions relacionades amb Catalunya' en lugar de 'Sociedad e Inmigración'); escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; ítem confirmado por el de B3_23 en la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B3_19and": {
+      "code": null,
+      "question": "A continuación, le voy a leer una serie de afirmaciones relacionadas con Sociedad e Inmigración. Recuerde que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "Si Cataluña tuviera mayor peso en el mundo, el mundo sería un lugar mucho mejor",
+      "note": "copia idéntica de B3_24, añadida en cat.csv (no está en BBDD_POPULISMO_CATALUÑA.XLS) con el número del ítem equivalente de la encuesta de Andalucía (B3_19); Bloque 3: Cataluña (el enunciado del cuestionario en catalán dice 'afirmacions relacionades amb Catalunya' en lugar de 'Sociedad e Inmigración'); escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; ítem confirmado por el de B3_24 en la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B3_20and": {
+      "code": null,
+      "question": "A continuación, le voy a leer una serie de afirmaciones relacionadas con Sociedad e Inmigración. Recuerde que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "Poca gente parece entender de verdad la importancia de Cataluña",
+      "note": "copia idéntica de B3_25, añadida en cat.csv (no está en BBDD_POPULISMO_CATALUÑA.XLS) con el número del ítem equivalente de la encuesta de Andalucía (B3_20); Bloque 3: Cataluña (el enunciado del cuestionario en catalán dice 'afirmacions relacionades amb Catalunya' en lugar de 'Sociedad e Inmigración'); escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; ítem confirmado por el de B3_25 en la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    },
+    "B3_21and": {
+      "code": null,
+      "question": "A continuación, le voy a leer una serie de afirmaciones relacionadas con Sociedad e Inmigración. Recuerde que debe indicar su grado de acuerdo o desacuerdo con cada una ellas en una escala del 1 al 5, donde 1 es totalmente en desacuerdo y 5 totalmente de acuerdo.",
+      "item": "A una Cataluña independiente le iría mucho mejor",
+      "note": "copia idéntica de B3_26, añadida en cat.csv (no está en BBDD_POPULISMO_CATALUÑA.XLS) con el número del ítem equivalente de la encuesta de Andalucía (B3_21); Bloque 3: Cataluña (el enunciado del cuestionario en catalán dice 'afirmacions relacionades amb Catalunya' en lugar de 'Sociedad e Inmigración'); escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo), 99 = NS/NC; ítem confirmado por el de B3_26 en la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)"
+    }
+  },
+  "not_in_questionnaire": {
+    "": "identificador (número de fila de cat.csv)",
+    "ESTADO": "estado de la entrevista (1 = Finalizada, según la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012)), constante en todos los casos; no aparece en el cuestionario",
+    "FIN_GRAB": "idioma de grabación de la entrevista ('IDIOMA GRABACIÓN' en la hoja 'INFORMACIÓN VARIABLES' de BBDD_POPULISMO_CATALUÑA.XLS (Zenodo 7198012): 1 = Castellano/español, 2 = Catalán, 3 = Otro (escribir)), idéntica a IDIOMA en todos los casos; variable de control del campo, no aparece en el cuestionario",
+    "FIN_GRAB_OTROS": "texto abierto de la opción 'Otro (escribir)' de FIN_GRAB, vacío ('-') en todos los casos; no aparece en el cuestionario",
+    "ca": "comunidad autónoma (2 = Cataluña), variable añadida en cat.csv (no está en BBDD_POPULISMO_CATALUÑA.XLS), constante en todos los casos; no aparece en el cuestionario"
+  }
+}

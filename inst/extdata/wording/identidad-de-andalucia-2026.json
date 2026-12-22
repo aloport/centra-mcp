@@ -1,0 +1,773 @@
+{
+  "study": "identidad-de-andalucia-2026",
+  "documents": [
+    "1_frequencies_Identidad28F_202602.pdf"
+  ],
+  "variables": {
+    "C1": {
+      "code": "C1",
+      "question": "Provincia",
+      "answers": [
+        "1. Almería",
+        "2. Cádiz",
+        "3. Córdoba",
+        "4. Granada",
+        "5. Huelva",
+        "6. Jaén",
+        "7. Málaga",
+        "8. Sevilla"
+      ],
+      "note": "en el fichero las provincias llevan su código INE (4 Almería, 11 Cádiz, 14 Córdoba, 18 Granada, 21 Huelva, 23 Jaén, 29 Málaga, 41 Sevilla), no la numeración 1-8 del cuestionario"
+    },
+    "C2": {
+      "code": "C2",
+      "question": "Sexo",
+      "answers": [
+        "1. Hombre",
+        "2. Mujer"
+      ]
+    },
+    "C3": {
+      "code": "C4",
+      "question": "Edad",
+      "note": "edad en años (respuesta numérica); el cuestionario solo muestra la pregunta C4 Edad con los tramos de edad"
+    },
+    "C4": {
+      "code": "C4",
+      "question": "Edad",
+      "answers": [
+        "1. 18-24",
+        "2. 25-34",
+        "3. 35-44",
+        "4. 45-54",
+        "5. 55-64",
+        "6. 65-74",
+        "7. 75 o más",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "tramos de edad (recodificación de la edad en años, C3)"
+    },
+    "P1": {
+      "code": "1",
+      "question": "¿Dónde nació usted?",
+      "answers": [
+        "1. Lugar (DE ANDALUCÍA)",
+        "2. Otras comunidades autónomas",
+        "3. Un país de la Unión Europea. ¿Cuál?",
+        "4. Otro país del mundo. ¿Cuál?",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2": {
+      "code": "2",
+      "question": "¿Ha vivido fuera de Andalucía?",
+      "answers": [
+        "1. Sí (PASAR A 2.1)",
+        "2. No",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2_1": {
+      "code": "2.1",
+      "question": "¿Dónde?",
+      "answers": [
+        "1. En otra comunidad española",
+        "2. En un país de la Unión Europea",
+        "3. En otro país del mundo",
+        "4. No lo recuerda",
+        "5. No contesta"
+      ],
+      "note": "solo a quienes han vivido fuera de Andalucía"
+    },
+    "P3": {
+      "code": "3",
+      "question": "¿Cuántos años? (ANOTAR Y RECODIFICAR)",
+      "answers": [
+        "Un año o menos",
+        "Entre dos y cinco años",
+        "Entre seis y diez años",
+        "Entre once y veinte años",
+        "Más de veinte años"
+      ],
+      "note": "respuesta anotada en abierto y recodificada en tramos; las categorías proceden de la tabla de frecuencias; solo a quienes han vivido fuera de Andalucía"
+    },
+    "P4_1": {
+      "code": "4",
+      "question": "¿Y por qué motivo? (RESPUESTA MÚLTIPLE)",
+      "item": "Estudios",
+      "note": "variable dicotómica de respuesta múltiple; solo a quienes han vivido fuera de Andalucía"
+    },
+    "P4_2": {
+      "code": "4",
+      "question": "¿Y por qué motivo? (RESPUESTA MÚLTIPLE)",
+      "item": "Trabajo",
+      "note": "variable dicotómica de respuesta múltiple; solo a quienes han vivido fuera de Andalucía"
+    },
+    "P4_3": {
+      "code": "4",
+      "question": "¿Y por qué motivo? (RESPUESTA MÚLTIPLE)",
+      "item": "Familiares",
+      "note": "variable dicotómica de respuesta múltiple; solo a quienes han vivido fuera de Andalucía"
+    },
+    "P4_4": {
+      "code": "4",
+      "question": "¿Y por qué motivo? (RESPUESTA MÚLTIPLE)",
+      "item": "Otros. ¿Cuál?",
+      "note": "variable dicotómica de respuesta múltiple; solo a quienes han vivido fuera de Andalucía"
+    },
+    "P4_98": {
+      "code": "4",
+      "question": "¿Y por qué motivo? (RESPUESTA MÚLTIPLE)",
+      "item": "No lo recuerda",
+      "note": "variable dicotómica de respuesta múltiple; solo a quienes han vivido fuera de Andalucía"
+    },
+    "P4_99": {
+      "code": "4",
+      "question": "¿Y por qué motivo? (RESPUESTA MÚLTIPLE)",
+      "item": "No contesta",
+      "note": "variable dicotómica de respuesta múltiple; solo a quienes han vivido fuera de Andalucía"
+    },
+    "P1001_1": {
+      "code": "P1001",
+      "question": "Para comenzar, considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y 10 «Totalmente», dígame, por favor, si durante la última semana se ha sentido…",
+      "item": "Optimista respecto a su futuro",
+      "note": "escala de 0 a 10; 98 No sabe, 99 No contesta"
+    },
+    "P1001_2": {
+      "code": "P1001",
+      "question": "Para comenzar, considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y 10 «Totalmente», dígame, por favor, si durante la última semana se ha sentido…",
+      "item": "Feliz",
+      "note": "escala de 0 a 10; 98 No sabe, 99 No contesta"
+    },
+    "PCAV1220231": {
+      "code": "PCAV1220231",
+      "question": "Y, con su modo de vida actual, puntúe de 0 a 10 la percepción personal que tiene usted sobre su calidad de vida, siendo 0 «Muy mala» y 10 «Muy buena»",
+      "note": "escala de 0 a 10; 98 No sabe, 99 No contesta"
+    },
+    "P5": {
+      "code": "5",
+      "question": "La gente se enfrenta, a menudo, a riesgos cuando debe tomar decisiones económicas, profesionales o en otros aspectos de la vida. ¿Cómo se posicionaría usted en una escala de 0 a 10, teniendo en cuenta que 0 es «Nada dispuesto/a a asumir riesgos» y 10 «Totalmente dispuesto/a a asumir riesgos»?",
+      "note": "escala de 0 a 10; 98 No sabe, 99 No contesta"
+    },
+    "P6": {
+      "code": "6",
+      "question": "Me puede decir, siendo 0 «Nada andaluz» y 10 «Muy andaluz», ¿dónde se ubicaría?",
+      "note": "escala de 0 a 10; 98 No sabe, 99 No contesta"
+    },
+    "P7": {
+      "code": "7",
+      "question": "Y siendo 0 «Nada español» y 10 «Muy español», ¿dónde se ubicaría?",
+      "note": "escala de 0 a 10; 98 No sabe, 99 No contesta; en el cuestionario los extremos de la escala aparecen rotulados por error «Nada andaluz» y «Muy andaluz»"
+    },
+    "P8_1": {
+      "code": "8",
+      "question": "Dígame cuánto se identifica con… (LEER Y VALORAR CADA UNO DE LOS ÍTEMS RECOGIDOS A CONTINUACIÓN). Se siente usted, ¿muy identificado/a, identificado/a, poco o nada identificado/a?",
+      "item": "Bandera de España",
+      "answers": [
+        "Muy identificado/a",
+        "Identificado/a",
+        "Ni mucho ni poco identificado/a (NO LEER)",
+        "Poco identificado/a",
+        "Nada identificado/a",
+        "No sabe",
+        "No contesta"
+      ]
+    },
+    "P8_2": {
+      "code": "8",
+      "question": "Dígame cuánto se identifica con… (LEER Y VALORAR CADA UNO DE LOS ÍTEMS RECOGIDOS A CONTINUACIÓN). Se siente usted, ¿muy identificado/a, identificado/a, poco o nada identificado/a?",
+      "item": "Bandera de Andalucía",
+      "answers": [
+        "Muy identificado/a",
+        "Identificado/a",
+        "Ni mucho ni poco identificado/a (NO LEER)",
+        "Poco identificado/a",
+        "Nada identificado/a",
+        "No sabe",
+        "No contesta"
+      ]
+    },
+    "P8_3": {
+      "code": "8",
+      "question": "Dígame cuánto se identifica con… (LEER Y VALORAR CADA UNO DE LOS ÍTEMS RECOGIDOS A CONTINUACIÓN). Se siente usted, ¿muy identificado/a, identificado/a, poco o nada identificado/a?",
+      "item": "Bandera de Europa",
+      "answers": [
+        "Muy identificado/a",
+        "Identificado/a",
+        "Ni mucho ni poco identificado/a (NO LEER)",
+        "Poco identificado/a",
+        "Nada identificado/a",
+        "No sabe",
+        "No contesta"
+      ]
+    },
+    "P8_4": {
+      "code": "8",
+      "question": "Dígame cuánto se identifica con… (LEER Y VALORAR CADA UNO DE LOS ÍTEMS RECOGIDOS A CONTINUACIÓN). Se siente usted, ¿muy identificado/a, identificado/a, poco o nada identificado/a?",
+      "item": "Con su acento",
+      "answers": [
+        "Muy identificado/a",
+        "Identificado/a",
+        "Ni mucho ni poco identificado/a (NO LEER)",
+        "Poco identificado/a",
+        "Nada identificado/a",
+        "No sabe",
+        "No contesta"
+      ]
+    },
+    "P8_5": {
+      "code": "8",
+      "question": "Dígame cuánto se identifica con… (LEER Y VALORAR CADA UNO DE LOS ÍTEMS RECOGIDOS A CONTINUACIÓN). Se siente usted, ¿muy identificado/a, identificado/a, poco o nada identificado/a?",
+      "item": "Himno de Andalucía",
+      "answers": [
+        "Muy identificado/a",
+        "Identificado/a",
+        "Ni mucho ni poco identificado/a (NO LEER)",
+        "Poco identificado/a",
+        "Nada identificado/a",
+        "No sabe",
+        "No contesta"
+      ]
+    },
+    "P8_6": {
+      "code": "8",
+      "question": "Dígame cuánto se identifica con… (LEER Y VALORAR CADA UNO DE LOS ÍTEMS RECOGIDOS A CONTINUACIÓN). Se siente usted, ¿muy identificado/a, identificado/a, poco o nada identificado/a?",
+      "item": "Himno de España",
+      "answers": [
+        "Muy identificado/a",
+        "Identificado/a",
+        "Ni mucho ni poco identificado/a (NO LEER)",
+        "Poco identificado/a",
+        "Nada identificado/a",
+        "No sabe",
+        "No contesta"
+      ]
+    },
+    "P8_7": {
+      "code": "8",
+      "question": "Dígame cuánto se identifica con… (LEER Y VALORAR CADA UNO DE LOS ÍTEMS RECOGIDOS A CONTINUACIÓN). Se siente usted, ¿muy identificado/a, identificado/a, poco o nada identificado/a?",
+      "item": "Himno de Europa",
+      "answers": [
+        "Muy identificado/a",
+        "Identificado/a",
+        "Ni mucho ni poco identificado/a (NO LEER)",
+        "Poco identificado/a",
+        "Nada identificado/a",
+        "No sabe",
+        "No contesta"
+      ]
+    },
+    "P8_8": {
+      "code": "8",
+      "question": "Dígame cuánto se identifica con… (LEER Y VALORAR CADA UNO DE LOS ÍTEMS RECOGIDOS A CONTINUACIÓN). Se siente usted, ¿muy identificado/a, identificado/a, poco o nada identificado/a?",
+      "item": "Escudo de Andalucía",
+      "answers": [
+        "Muy identificado/a",
+        "Identificado/a",
+        "Ni mucho ni poco identificado/a (NO LEER)",
+        "Poco identificado/a",
+        "Nada identificado/a",
+        "No sabe",
+        "No contesta"
+      ]
+    },
+    "P9": {
+      "code": "9",
+      "question": "Y cuando hablamos de la bandera de Andalucía, ¿qué o quién se le viene a la cabeza? (ABIERTA. SOLO UNA RESPUESTA)",
+      "note": "respuesta abierta codificada en categorías (las categorías figuran en la tabla de frecuencias, no en el cuestionario)"
+    },
+    "P9_COD": {
+      "code": "9",
+      "question": "Y cuando hablamos de la bandera de Andalucía, ¿qué o quién se le viene a la cabeza? (ABIERTA. SOLO UNA RESPUESTA)",
+      "note": "texto literal de la respuesta abierta"
+    },
+    "P10": {
+      "code": "10",
+      "question": "Y cuando hablamos de la bandera de Andalucía, ¿piensa en alguna ideología o partido político concreto? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. Izquierda",
+        "2. Extrema izquierda",
+        "3. Andalucista",
+        "4. Derecha",
+        "5. Centro",
+        "6. PP",
+        "7. PSOE",
+        "8. IU",
+        "9. Partido Andalucista",
+        "10. Otros. ¿Cuál?",
+        "11. Ninguno (NO LEER)",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P11": {
+      "code": "11",
+      "question": "¿Hasta qué punto diría usted que se siente orgulloso de ser andaluz/a: muy orgulloso/a, bastante orgulloso/a, poco orgulloso/a o nada orgulloso/a?",
+      "answers": [
+        "1. Muy orgulloso/a",
+        "2. Bastante orgulloso/a",
+        "3. Ni mucho ni poco",
+        "4. Poco orgulloso/a",
+        "5. Nada orgulloso/a",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P12_1": {
+      "code": "12",
+      "question": "¿Por qué se siente orgulloso/a de ser andaluz/a? (MÁXIMO DOS RESPUESTAS. PERSONAS QUE HAN CONTESTADO QUE SE SIENTEN «MUY/BASTANTE ORGULLOSO/A DE SER ANDALUZ/A»)",
+      "item": "Por la gente",
+      "note": "variable dicotómica de respuesta múltiple; en el fichero también responden quienes se sienten «ni mucho ni poco» orgullosos (P11 = 3); la tabla publicada se limita a P11 = 1-2"
+    },
+    "P12_2": {
+      "code": "12",
+      "question": "¿Por qué se siente orgulloso/a de ser andaluz/a? (MÁXIMO DOS RESPUESTAS. PERSONAS QUE HAN CONTESTADO QUE SE SIENTEN «MUY/BASTANTE ORGULLOSO/A DE SER ANDALUZ/A»)",
+      "item": "Por la tierra",
+      "note": "variable dicotómica de respuesta múltiple; en el fichero también responden quienes se sienten «ni mucho ni poco» orgullosos (P11 = 3); la tabla publicada se limita a P11 = 1-2"
+    },
+    "P12_3": {
+      "code": "12",
+      "question": "¿Por qué se siente orgulloso/a de ser andaluz/a? (MÁXIMO DOS RESPUESTAS. PERSONAS QUE HAN CONTESTADO QUE SE SIENTEN «MUY/BASTANTE ORGULLOSO/A DE SER ANDALUZ/A»)",
+      "item": "Por la calidad de vida",
+      "note": "variable dicotómica de respuesta múltiple; en el fichero también responden quienes se sienten «ni mucho ni poco» orgullosos (P11 = 3); la tabla publicada se limita a P11 = 1-2"
+    },
+    "P12_4": {
+      "code": "12",
+      "question": "¿Por qué se siente orgulloso/a de ser andaluz/a? (MÁXIMO DOS RESPUESTAS. PERSONAS QUE HAN CONTESTADO QUE SE SIENTEN «MUY/BASTANTE ORGULLOSO/A DE SER ANDALUZ/A»)",
+      "item": "Por el medio ambiente",
+      "note": "variable dicotómica de respuesta múltiple; en el fichero también responden quienes se sienten «ni mucho ni poco» orgullosos (P11 = 3); la tabla publicada se limita a P11 = 1-2"
+    },
+    "P12_5": {
+      "code": "12",
+      "question": "¿Por qué se siente orgulloso/a de ser andaluz/a? (MÁXIMO DOS RESPUESTAS. PERSONAS QUE HAN CONTESTADO QUE SE SIENTEN «MUY/BASTANTE ORGULLOSO/A DE SER ANDALUZ/A»)",
+      "item": "Por la climatología",
+      "note": "variable dicotómica de respuesta múltiple; en el fichero también responden quienes se sienten «ni mucho ni poco» orgullosos (P11 = 3); la tabla publicada se limita a P11 = 1-2"
+    },
+    "P12_6": {
+      "code": "12",
+      "question": "¿Por qué se siente orgulloso/a de ser andaluz/a? (MÁXIMO DOS RESPUESTAS. PERSONAS QUE HAN CONTESTADO QUE SE SIENTEN «MUY/BASTANTE ORGULLOSO/A DE SER ANDALUZ/A»)",
+      "item": "Por las tradiciones y costumbres",
+      "note": "variable dicotómica de respuesta múltiple; en el fichero también responden quienes se sienten «ni mucho ni poco» orgullosos (P11 = 3); la tabla publicada se limita a P11 = 1-2"
+    },
+    "P12_7": {
+      "code": "12",
+      "question": "¿Por qué se siente orgulloso/a de ser andaluz/a? (MÁXIMO DOS RESPUESTAS. PERSONAS QUE HAN CONTESTADO QUE SE SIENTEN «MUY/BASTANTE ORGULLOSO/A DE SER ANDALUZ/A»)",
+      "item": "Otras. ¿Cuáles?",
+      "note": "variable dicotómica de respuesta múltiple; en el fichero también responden quienes se sienten «ni mucho ni poco» orgullosos (P11 = 3); la tabla publicada se limita a P11 = 1-2"
+    },
+    "P12_8": {
+      "code": "12",
+      "question": "¿Por qué se siente orgulloso/a de ser andaluz/a? (MÁXIMO DOS RESPUESTAS. PERSONAS QUE HAN CONTESTADO QUE SE SIENTEN «MUY/BASTANTE ORGULLOSO/A DE SER ANDALUZ/A»)",
+      "item": "Ninguna",
+      "note": "variable dicotómica de respuesta múltiple; en el fichero también responden quienes se sienten «ni mucho ni poco» orgullosos (P11 = 3); la tabla publicada se limita a P11 = 1-2"
+    },
+    "P12_9": {
+      "code": "12",
+      "question": "¿Por qué se siente orgulloso/a de ser andaluz/a? (MÁXIMO DOS RESPUESTAS. PERSONAS QUE HAN CONTESTADO QUE SE SIENTEN «MUY/BASTANTE ORGULLOSO/A DE SER ANDALUZ/A»)",
+      "item": "Todos",
+      "note": "variable dicotómica de respuesta múltiple; categoría «Todos» añadida en la codificación: no figura en el cuestionario, sí en la tabla de frecuencias; en el fichero también responden quienes se sienten «ni mucho ni poco» orgullosos (P11 = 3); la tabla publicada se limita a P11 = 1-2"
+    },
+    "P12_98": {
+      "code": "12",
+      "question": "¿Por qué se siente orgulloso/a de ser andaluz/a? (MÁXIMO DOS RESPUESTAS. PERSONAS QUE HAN CONTESTADO QUE SE SIENTEN «MUY/BASTANTE ORGULLOSO/A DE SER ANDALUZ/A»)",
+      "item": "No sabe",
+      "note": "variable dicotómica de respuesta múltiple; en el fichero también responden quienes se sienten «ni mucho ni poco» orgullosos (P11 = 3); la tabla publicada se limita a P11 = 1-2"
+    },
+    "P12_99": {
+      "code": "12",
+      "question": "¿Por qué se siente orgulloso/a de ser andaluz/a? (MÁXIMO DOS RESPUESTAS. PERSONAS QUE HAN CONTESTADO QUE SE SIENTEN «MUY/BASTANTE ORGULLOSO/A DE SER ANDALUZ/A»)",
+      "item": "No contesta",
+      "note": "variable dicotómica de respuesta múltiple; en el fichero también responden quienes se sienten «ni mucho ni poco» orgullosos (P11 = 3); la tabla publicada se limita a P11 = 1-2"
+    },
+    "P13": {
+      "code": "13",
+      "question": "Y en los últimos años, su orgullo de ser andaluz/a…",
+      "answers": [
+        "1. Ha aumentado",
+        "2. Ni ha aumentado ni disminuido, sigue igual (NO LEER)",
+        "3. Ha disminuido",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P14": {
+      "code": "14",
+      "question": "¿Y a qué se debe principalmente? (PERSONAS QUE HAN CONTESTADO QUE «HA AUMENTADO SU ORGULLO DE SER ANDALUZ/A») (ALTERNAR OPCIONES DE RESPUESTA)",
+      "answers": [
+        "1. A la gestión de la Junta de Andalucía",
+        "2. A la actitud y talento de los andaluces",
+        "3. Al reconocimiento exterior de Andalucía",
+        "4. A factores económicos",
+        "5. Otros. ¿Cuál?",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el filtro no está aplicado en el fichero: responden los 2.800 entrevistados, no solo quienes dicen que su orgullo ha aumentado; la tabla publicada se calcula solo sobre P13 = 1 (1.121 casos)"
+    },
+    "P15": {
+      "code": "15",
+      "question": "¿Hasta qué punto diría usted que se siente orgulloso/a de ser español/a: muy orgulloso/a, bastante orgulloso/a, poco orgulloso/a o nada orgulloso/a?",
+      "answers": [
+        "1. Muy orgulloso/a",
+        "2. Bastante orgulloso/a",
+        "3. Ni mucho ni poco",
+        "4. Poco orgulloso/a",
+        "5. Nada orgulloso/a",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P16_1": {
+      "code": "16",
+      "question": "¿Por qué se siente orgulloso/a de ser español/a?(MÁXIMO DOS RESPUESTAS. PERSONAS QUE HAN CONTESTADO QUE SE SIENTEN «MUY/BASTANTE ORGULLOSO/A DE SER ESPAÑOL/A»)",
+      "item": "Por la gente",
+      "note": "variable dicotómica de respuesta múltiple; en el fichero también responden quienes se sienten «ni mucho ni poco» orgullosos (P15 = 3); la tabla publicada se limita a P15 = 1-2"
+    },
+    "P16_2": {
+      "code": "16",
+      "question": "¿Por qué se siente orgulloso/a de ser español/a?(MÁXIMO DOS RESPUESTAS. PERSONAS QUE HAN CONTESTADO QUE SE SIENTEN «MUY/BASTANTE ORGULLOSO/A DE SER ESPAÑOL/A»)",
+      "item": "Por la tierra",
+      "note": "variable dicotómica de respuesta múltiple; en el fichero también responden quienes se sienten «ni mucho ni poco» orgullosos (P15 = 3); la tabla publicada se limita a P15 = 1-2"
+    },
+    "P16_3": {
+      "code": "16",
+      "question": "¿Por qué se siente orgulloso/a de ser español/a?(MÁXIMO DOS RESPUESTAS. PERSONAS QUE HAN CONTESTADO QUE SE SIENTEN «MUY/BASTANTE ORGULLOSO/A DE SER ESPAÑOL/A»)",
+      "item": "Por la calidad de vida",
+      "note": "variable dicotómica de respuesta múltiple; en el fichero también responden quienes se sienten «ni mucho ni poco» orgullosos (P15 = 3); la tabla publicada se limita a P15 = 1-2"
+    },
+    "P16_4": {
+      "code": "16",
+      "question": "¿Por qué se siente orgulloso/a de ser español/a?(MÁXIMO DOS RESPUESTAS. PERSONAS QUE HAN CONTESTADO QUE SE SIENTEN «MUY/BASTANTE ORGULLOSO/A DE SER ESPAÑOL/A»)",
+      "item": "Por el medioambiente",
+      "note": "variable dicotómica de respuesta múltiple; en el fichero también responden quienes se sienten «ni mucho ni poco» orgullosos (P15 = 3); la tabla publicada se limita a P15 = 1-2"
+    },
+    "P16_5": {
+      "code": "16",
+      "question": "¿Por qué se siente orgulloso/a de ser español/a?(MÁXIMO DOS RESPUESTAS. PERSONAS QUE HAN CONTESTADO QUE SE SIENTEN «MUY/BASTANTE ORGULLOSO/A DE SER ESPAÑOL/A»)",
+      "item": "Por la climatología",
+      "note": "variable dicotómica de respuesta múltiple; en el fichero también responden quienes se sienten «ni mucho ni poco» orgullosos (P15 = 3); la tabla publicada se limita a P15 = 1-2"
+    },
+    "P16_6": {
+      "code": "16",
+      "question": "¿Por qué se siente orgulloso/a de ser español/a?(MÁXIMO DOS RESPUESTAS. PERSONAS QUE HAN CONTESTADO QUE SE SIENTEN «MUY/BASTANTE ORGULLOSO/A DE SER ESPAÑOL/A»)",
+      "item": "Por las tradiciones y costumbres",
+      "note": "variable dicotómica de respuesta múltiple; en el fichero también responden quienes se sienten «ni mucho ni poco» orgullosos (P15 = 3); la tabla publicada se limita a P15 = 1-2"
+    },
+    "P16_7": {
+      "code": "16",
+      "question": "¿Por qué se siente orgulloso/a de ser español/a?(MÁXIMO DOS RESPUESTAS. PERSONAS QUE HAN CONTESTADO QUE SE SIENTEN «MUY/BASTANTE ORGULLOSO/A DE SER ESPAÑOL/A»)",
+      "item": "Por la cultura",
+      "note": "variable dicotómica de respuesta múltiple; la numeración del fichero no coincide con la del cuestionario (opción 8 en el cuestionario); en el fichero también responden quienes se sienten «ni mucho ni poco» orgullosos (P15 = 3); la tabla publicada se limita a P15 = 1-2"
+    },
+    "P16_8": {
+      "code": "16",
+      "question": "¿Por qué se siente orgulloso/a de ser español/a?(MÁXIMO DOS RESPUESTAS. PERSONAS QUE HAN CONTESTADO QUE SE SIENTEN «MUY/BASTANTE ORGULLOSO/A DE SER ESPAÑOL/A»)",
+      "item": "Por la historia y monumentos",
+      "note": "variable dicotómica de respuesta múltiple; la numeración del fichero no coincide con la del cuestionario (opción 9 en el cuestionario); en el fichero también responden quienes se sienten «ni mucho ni poco» orgullosos (P15 = 3); la tabla publicada se limita a P15 = 1-2"
+    },
+    "P16_9": {
+      "code": "16",
+      "question": "¿Por qué se siente orgulloso/a de ser español/a?(MÁXIMO DOS RESPUESTAS. PERSONAS QUE HAN CONTESTADO QUE SE SIENTEN «MUY/BASTANTE ORGULLOSO/A DE SER ESPAÑOL/A»)",
+      "item": "Otros. ¿Cuáles?",
+      "note": "variable dicotómica de respuesta múltiple; la numeración del fichero no coincide con la del cuestionario (opción 7 en el cuestionario); en el fichero también responden quienes se sienten «ni mucho ni poco» orgullosos (P15 = 3); la tabla publicada se limita a P15 = 1-2"
+    },
+    "P16_10": {
+      "code": "16",
+      "question": "¿Por qué se siente orgulloso/a de ser español/a?(MÁXIMO DOS RESPUESTAS. PERSONAS QUE HAN CONTESTADO QUE SE SIENTEN «MUY/BASTANTE ORGULLOSO/A DE SER ESPAÑOL/A»)",
+      "item": "Ninguna",
+      "note": "variable dicotómica de respuesta múltiple; en el fichero también responden quienes se sienten «ni mucho ni poco» orgullosos (P15 = 3); la tabla publicada se limita a P15 = 1-2"
+    },
+    "P16_11": {
+      "code": "16",
+      "question": "¿Por qué se siente orgulloso/a de ser español/a?(MÁXIMO DOS RESPUESTAS. PERSONAS QUE HAN CONTESTADO QUE SE SIENTEN «MUY/BASTANTE ORGULLOSO/A DE SER ESPAÑOL/A»)",
+      "item": "Todas",
+      "note": "variable dicotómica de respuesta múltiple; categoría «Todas» añadida en la codificación: no figura en el cuestionario, sí en la tabla de frecuencias; en el fichero también responden quienes se sienten «ni mucho ni poco» orgullosos (P15 = 3); la tabla publicada se limita a P15 = 1-2"
+    },
+    "P16_98": {
+      "code": "16",
+      "question": "¿Por qué se siente orgulloso/a de ser español/a?(MÁXIMO DOS RESPUESTAS. PERSONAS QUE HAN CONTESTADO QUE SE SIENTEN «MUY/BASTANTE ORGULLOSO/A DE SER ESPAÑOL/A»)",
+      "item": "No sabe",
+      "note": "variable dicotómica de respuesta múltiple; en el fichero también responden quienes se sienten «ni mucho ni poco» orgullosos (P15 = 3); la tabla publicada se limita a P15 = 1-2"
+    },
+    "P16_99": {
+      "code": "16",
+      "question": "¿Por qué se siente orgulloso/a de ser español/a?(MÁXIMO DOS RESPUESTAS. PERSONAS QUE HAN CONTESTADO QUE SE SIENTEN «MUY/BASTANTE ORGULLOSO/A DE SER ESPAÑOL/A»)",
+      "item": "No contesta",
+      "note": "variable dicotómica de respuesta múltiple; en el fichero también responden quienes se sienten «ni mucho ni poco» orgullosos (P15 = 3); la tabla publicada se limita a P15 = 1-2"
+    },
+    "P17": {
+      "code": "17",
+      "question": "En general, en cuanto a su sentimiento de pertenencia al territorio, ¿diría usted que…?",
+      "answers": [
+        "1. Sólo se siente andaluz/a",
+        "2. Se siente más andaluz/a que español/a",
+        "3. Se siente tan andaluz/a como español/a",
+        "4. Se siente más español/a que andaluz/a",
+        "5. Sólo se siente español/a",
+        "6. Ninguna de las anteriores",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "pertenencia andaluza frente a española"
+    },
+    "P18": {
+      "code": "18",
+      "question": "En general, en cuanto a su sentimiento de pertenencia al territorio, ¿diría usted que…?",
+      "answers": [
+        "1. Sólo se siente de (DECIR PROVINCIA)",
+        "2. Se siente más (DECIR GENTILICIO DE LA PROVINCIA) que andaluz/a",
+        "3. Se siente tan (GENTILICIO) como andaluz/a",
+        "4. Se siente más andaluz/a que (GENTILICIO)",
+        "5. Sólo se siente andaluz/a",
+        "6. Otro. ¿Cuál?",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "pertenencia provincial frente a andaluza; el código 6 del fichero es «Ninguna de las anteriores» (en el cuestionario, «Otro. ¿Cuál?»)"
+    },
+    "P19": {
+      "code": "19",
+      "question": "¿Cree que en el resto de España se habla bien o mal de Andalucía?",
+      "answers": [
+        "1. Bien",
+        "2. Ni bien ni mal (NO LEER)",
+        "3. Mal",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P20": {
+      "code": "20",
+      "question": "En el último año, ¿cree que la imagen de Andalucía ha mejorado o ha empeorado en el resto de España?",
+      "answers": [
+        "1. Mejorado",
+        "2. Empeorado",
+        "3. Igual (NO LEER)",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P21_1": {
+      "code": "21",
+      "question": "Dígame si está a favor o en contra de las siguientes cuestiones:",
+      "item": "Andalucía ya no se conforma con ir detrás de nadie",
+      "answers": [
+        "A favor",
+        "En contra"
+      ]
+    },
+    "P21_2": {
+      "code": "21",
+      "question": "Dígame si está a favor o en contra de las siguientes cuestiones:",
+      "item": "Hoy Andalucía no se hace respetar más que antes",
+      "answers": [
+        "A favor",
+        "En contra"
+      ]
+    },
+    "P21_3": {
+      "code": "21",
+      "question": "Dígame si está a favor o en contra de las siguientes cuestiones:",
+      "item": "Creo que Andalucía está mejor preparada para el futuro que hace unos años",
+      "answers": [
+        "A favor",
+        "En contra"
+      ]
+    },
+    "P21_4": {
+      "code": "21",
+      "question": "Dígame si está a favor o en contra de las siguientes cuestiones:",
+      "item": "Siento que Andalucía no tiene un rumbo claro",
+      "answers": [
+        "A favor",
+        "En contra"
+      ]
+    },
+    "P2005": {
+      "code": "22",
+      "question": "¿Podría decirme por qué partido siente usted más simpatía o lo considera más cercano a sus propias ideas? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Vox",
+        "4. Por Andalucía/Sumar",
+        "5. Adelante Andalucía",
+        "6. Ciudadanos",
+        "7. PACMA",
+        "8. Se acabó la fiesta",
+        "9. Otros partidos",
+        "10. Ninguno",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "en el fichero se llama P2005; en el cuestionario es la pregunta 22"
+    },
+    "P23": {
+      "code": "23",
+      "question": "¿En qué tipo de hogar reside?",
+      "answers": [
+        "1. Hogar unipersonal",
+        "2. Padre o madre solo/a que conviva con algún hijo/a",
+        "3. Pareja con hijos/as que convivan en el hogar",
+        "4. Pareja sin hijos que convivan en el hogar",
+        "5. Otro (ANOTAR)"
+      ]
+    },
+    "P24": {
+      "code": "24",
+      "question": "¿Cuál de las siguientes situaciones describe mejor cómo se siente respecto a los ingresos de su hogar en la actualidad?",
+      "answers": [
+        "1. Vivimos confortablemente con los ingresos actuales",
+        "2. Nos llega para vivir",
+        "3. Tenemos dificultades",
+        "4. Tenemos muchas dificultades",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P25": {
+      "code": "25",
+      "question": "¿Cuáles son los estudios de más alto nivel para los que usted ha obtenido el correspondiente título oficial?",
+      "answers": [
+        "1. Sin estudios",
+        "3. Inferior a Primaria (menos de 5 años de escolarización)",
+        "4. Educación Primaria",
+        "5. Educación Secundaria (ESO)",
+        "6. Bachillerato",
+        "7. Formación Profesional I (primer grado)",
+        "8. Formación Profesional II (segundo grado)",
+        "9. Diplomatura",
+        "10. Licenciatura o grado",
+        "11. Máster",
+        "12. Doctorado",
+        "99. No contesta"
+      ]
+    },
+    "P26": {
+      "code": "26",
+      "question": "¿En cuál de las siguientes situaciones se encuentra usted actualmente?",
+      "answers": [
+        "1. Empresario o profesional con asalariados",
+        "2. Profesional o trabajador autónomo (sin asalariados)",
+        "3. Asalariado del sector privado",
+        "4. Asalariado del sector público",
+        "5. Jubilado o pensionista (anteriormente ha trabajado)",
+        "6. Pensionista (anteriormente no ha trabajado)",
+        "7. Parado/a y ha trabajado antes",
+        "8. Parado/a y busca su primer empleo",
+        "9. Estudiante",
+        "10. Trabajo doméstico no remunerado (tareas del hogar)",
+        "11. Otra situación. ¿Cuál?",
+        "99. No contesta"
+      ]
+    },
+    "P27_1": {
+      "code": "27",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Prensa escrita",
+      "note": "variable dicotómica de respuesta múltiple"
+    },
+    "P27_2": {
+      "code": "27",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Prensa online",
+      "note": "variable dicotómica de respuesta múltiple"
+    },
+    "P27_3": {
+      "code": "27",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "X",
+      "note": "variable dicotómica de respuesta múltiple; etiqueta del fichero «Twitter»"
+    },
+    "P27_4": {
+      "code": "27",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Facebook",
+      "note": "variable dicotómica de respuesta múltiple"
+    },
+    "P27_5": {
+      "code": "27",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Instagram",
+      "note": "variable dicotómica de respuesta múltiple"
+    },
+    "P27_6": {
+      "code": "27",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Google u otros buscadores",
+      "note": "variable dicotómica de respuesta múltiple"
+    },
+    "P27_7": {
+      "code": "27",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Familiares/amigos",
+      "note": "variable dicotómica de respuesta múltiple"
+    },
+    "P27_8": {
+      "code": "27",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "WhatsApp",
+      "note": "variable dicotómica de respuesta múltiple"
+    },
+    "P27_9": {
+      "code": "27",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Telegram",
+      "note": "variable dicotómica de respuesta múltiple"
+    },
+    "P27_10": {
+      "code": "27",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Radio",
+      "note": "variable dicotómica de respuesta múltiple"
+    },
+    "P27_11": {
+      "code": "27",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Televisión",
+      "note": "variable dicotómica de respuesta múltiple"
+    },
+    "P27_12": {
+      "code": "27",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "YouTube",
+      "note": "variable dicotómica de respuesta múltiple; categoría añadida en la codificación: no figura en el cuestionario, sí en la tabla de frecuencias"
+    },
+    "P27_13": {
+      "code": "27",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "TikTok",
+      "note": "variable dicotómica de respuesta múltiple; categoría añadida en la codificación: no figura en el cuestionario, sí en la tabla de frecuencias"
+    },
+    "P27_14": {
+      "code": "27",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Otro. ¿Cuál?",
+      "note": "variable dicotómica de respuesta múltiple; la numeración del fichero no coincide con la del cuestionario (opción 13 en el cuestionario)"
+    },
+    "P27_15": {
+      "code": "27",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "No suelo informarme de las noticias",
+      "note": "variable dicotómica de respuesta múltiple; la numeración del fichero no coincide con la del cuestionario (opción 12 en el cuestionario)"
+    },
+    "P27_98": {
+      "code": "27",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "No sabe",
+      "note": "variable dicotómica de respuesta múltiple"
+    },
+    "P27_99": {
+      "code": "27",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "No contesta",
+      "note": "variable dicotómica de respuesta múltiple"
+    }
+  },
+  "not_in_questionnaire": {
+    "ID": "identificador de la encuesta"
+  }
+}

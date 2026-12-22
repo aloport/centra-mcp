@@ -1,0 +1,1499 @@
+{
+  "study": "los-cuidados-y-la-conciliacion-de-la-vida-laboral-y-familiar-en-andalucia",
+  "documents": [
+    "2_questionnaire_ENC_Conciliacion_Cuestionarios_20230525.pdf"
+  ],
+  "variables": {
+    "C1": {
+      "code": "C1",
+      "question": "Provincia:",
+      "answers": [
+        "1. Almería",
+        "2. Cádiz",
+        "3. Córdoba",
+        "4. Granada",
+        "5. Huelva",
+        "6. Jaén",
+        "7. Málaga",
+        "8. Sevilla"
+      ],
+      "note": "el fichero usa los códigos INE de provincia (4 Almería, 11 Cádiz, 14 Córdoba, 18 Granada, 21 Huelva, 23 Jaén, 29 Málaga, 41 Sevilla) y etiqueta la lista de provincias de España; el cuestionario numera de 1 a 8"
+    },
+    "C3": {
+      "code": "C3",
+      "question": "Tamaño de hábitat:",
+      "answers": [
+        "1. Menos de 5.000 habitantes",
+        "2. De 5.001 a 10.000 habitantes",
+        "3. De 10.001 a 20.000 habitantes",
+        "4. De 20.001 a 50.000 habitantes",
+        "5. Más de 50.000 habitantes",
+        "6. Capitales de provincia"
+      ],
+      "note": "el fichero añade el código 99 (NA)"
+    },
+    "C4": {
+      "code": "C4",
+      "question": "Sexo:",
+      "answers": [
+        "1. Hombre",
+        "2. Mujer"
+      ],
+      "note": "en el fichero la pregunta se formula «¿Eres...?» (encuesta online)"
+    },
+    "EDAD": {
+      "code": "C5",
+      "question": "¿Cuántos años cumplió usted en su último cumpleaños? (ENTREVISTADOR: ESTUDIO SOLO A PERSONAS ENTRE 30 Y 65 AÑOS)",
+      "answers": [
+        "99. No contesta"
+      ],
+      "note": "edad en años"
+    },
+    "REDAD": {
+      "code": "C5",
+      "question": "¿Cuántos años cumplió usted en su último cumpleaños? (ENTREVISTADOR: ESTUDIO SOLO A PERSONAS ENTRE 30 Y 65 AÑOS)",
+      "note": "recodificación de la edad (C5) en dos grupos: 30-45 y 46-65"
+    },
+    "C7B": {
+      "code": "C7b",
+      "question": "¿Me podría indicar si usted tiene nacionalidad española, nacionalidad española y otra, o no tiene nacionalidad española?",
+      "answers": [
+        "1. Sí, tengo la nacionalidad española",
+        "2. Sí, tengo nacionalidad española y otra… (INDICAR OTRA)",
+        "3. No, no tengo nacionalidad (FINALIZAR ENTREVISTA)"
+      ]
+    },
+    "P1_1": {
+      "code": "P1",
+      "question": "¿En qué medida se siente usted satisfecho/a con cada uno de los siguientes aspectos? Utilice para valorarlos una escala del 0 al 10, en la que 0 significa «Completamente insatisfecho/a» y 10 significa «Completamente satisfecho/a»",
+      "item": "Su vida familiar o relaciones familiares",
+      "answers": [
+        "0-10",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1_2": {
+      "code": "P1",
+      "question": "¿En qué medida se siente usted satisfecho/a con cada uno de los siguientes aspectos? Utilice para valorarlos una escala del 0 al 10, en la que 0 significa «Completamente insatisfecho/a» y 10 significa «Completamente satisfecho/a»",
+      "item": "Su situación económica",
+      "answers": [
+        "0-10",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1_3": {
+      "code": "P1",
+      "question": "¿En qué medida se siente usted satisfecho/a con cada uno de los siguientes aspectos? Utilice para valorarlos una escala del 0 al 10, en la que 0 significa «Completamente insatisfecho/a» y 10 significa «Completamente satisfecho/a»",
+      "item": "El trabajo que realiza/realizaba",
+      "answers": [
+        "0-10",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1_4": {
+      "code": "P1",
+      "question": "¿En qué medida se siente usted satisfecho/a con cada uno de los siguientes aspectos? Utilice para valorarlos una escala del 0 al 10, en la que 0 significa «Completamente insatisfecho/a» y 10 significa «Completamente satisfecho/a»",
+      "item": "Su relación de pareja",
+      "answers": [
+        "0-10",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1_5": {
+      "code": "P1",
+      "question": "¿En qué medida se siente usted satisfecho/a con cada uno de los siguientes aspectos? Utilice para valorarlos una escala del 0 al 10, en la que 0 significa «Completamente insatisfecho/a» y 10 significa «Completamente satisfecho/a»",
+      "item": "El tiempo libre del que dispone",
+      "answers": [
+        "0-10",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2_1": {
+      "code": "P2",
+      "question": "En los últimos seis meses, ¿ha prestado usted alguna de las siguientes ayudas a personas de su círculo social más próximo (familiar, amigo/a o vecino/a)?",
+      "item": "Ha cuidado a algún/a familiar, amigo/a o vecino/a por enfermedad",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No responde",
+        "99. No contesta"
+      ]
+    },
+    "P2_2": {
+      "code": "P2",
+      "question": "En los últimos seis meses, ¿ha prestado usted alguna de las siguientes ayudas a personas de su círculo social más próximo (familiar, amigo/a o vecino/a)?",
+      "item": "Ha prestado ayuda económica a algún/a familiar, amigo/a o vecino/a",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No responde",
+        "99. No contesta"
+      ]
+    },
+    "P2_3": {
+      "code": "P2",
+      "question": "En los últimos seis meses, ¿ha prestado usted alguna de las siguientes ayudas a personas de su círculo social más próximo (familiar, amigo/a o vecino/a)?",
+      "item": "Ha animado (apoyado emocionalmente) a algún/a familiar, amigo/a o vecino/a",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No responde",
+        "99. No contesta"
+      ]
+    },
+    "P2_4": {
+      "code": "P2",
+      "question": "En los últimos seis meses, ¿ha prestado usted alguna de las siguientes ayudas a personas de su círculo social más próximo (familiar, amigo/a o vecino/a)?",
+      "item": "Ha cuidado a los/as hijos/as menores de algún familiar, amigo/a o vecino/a",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No responde",
+        "99. No contesta"
+      ]
+    },
+    "P2A_1": {
+      "code": "P2a",
+      "question": "¿Y esa persona es o era...? (NOTA: EN EL CASO DE QUE MENCIONE VARIAS PERSONAS, INSISTIR EN LA PERSONA A LA QUE LE HAYA PRESTADO MÁS AYUDA)",
+      "item": "Ha cuidado a algún/a familiar, amigo/a o vecino/a por enfermedad",
+      "answers": [
+        "1. Un familiar",
+        "2. Un amigo",
+        "3. Un vecino",
+        "99. No contesta"
+      ],
+      "note": "solo a quienes prestaron esa ayuda en P2"
+    },
+    "P2A_2": {
+      "code": "P2a",
+      "question": "¿Y esa persona es o era...? (NOTA: EN EL CASO DE QUE MENCIONE VARIAS PERSONAS, INSISTIR EN LA PERSONA A LA QUE LE HAYA PRESTADO MÁS AYUDA)",
+      "item": "Ha prestado ayuda económica a algún/a familiar, amigo/a o vecino/a",
+      "answers": [
+        "1. Un familiar",
+        "2. Un amigo",
+        "3. Un vecino",
+        "99. No contesta"
+      ],
+      "note": "solo a quienes prestaron esa ayuda en P2"
+    },
+    "P2A_3": {
+      "code": "P2a",
+      "question": "¿Y esa persona es o era...? (NOTA: EN EL CASO DE QUE MENCIONE VARIAS PERSONAS, INSISTIR EN LA PERSONA A LA QUE LE HAYA PRESTADO MÁS AYUDA)",
+      "item": "Ha animado (apoyado emocionalmente) a algún/a familiar, amigo/a o vecino/a",
+      "answers": [
+        "1. Un familiar",
+        "2. Un amigo",
+        "3. Un vecino",
+        "99. No contesta"
+      ],
+      "note": "solo a quienes prestaron esa ayuda en P2"
+    },
+    "P2A_4": {
+      "code": "P2a",
+      "question": "¿Y esa persona es o era...? (NOTA: EN EL CASO DE QUE MENCIONE VARIAS PERSONAS, INSISTIR EN LA PERSONA A LA QUE LE HAYA PRESTADO MÁS AYUDA)",
+      "item": "Ha cuidado a los/as hijos/as menores de algún familiar, amigo/a o vecino/a",
+      "answers": [
+        "1. Un familiar",
+        "2. Un amigo",
+        "3. Un vecino",
+        "99. No contesta"
+      ],
+      "note": "solo a quienes prestaron esa ayuda en P2"
+    },
+    "P3_1": {
+      "code": "P3",
+      "question": "Y, en los últimos 6 meses, ¿ha recibido usted alguna de las siguientes ayudas procedente de personas de su círculo social más próximo (familiar, amigo/a o vecino/a)?",
+      "item": "Ha recibido ayuda para su cuidado de algún/a familiar, amigo/a o vecino/a por enfermedad",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No responde",
+        "99. No contesta"
+      ]
+    },
+    "P3_2": {
+      "code": "P3",
+      "question": "Y, en los últimos 6 meses, ¿ha recibido usted alguna de las siguientes ayudas procedente de personas de su círculo social más próximo (familiar, amigo/a o vecino/a)?",
+      "item": "Ha recibido ayuda económica de algún/a familiar, amigo/a o vecino/a",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No responde",
+        "99. No contesta"
+      ]
+    },
+    "P3_3": {
+      "code": "P3",
+      "question": "Y, en los últimos 6 meses, ¿ha recibido usted alguna de las siguientes ayudas procedente de personas de su círculo social más próximo (familiar, amigo/a o vecino/a)?",
+      "item": "Ha recibido ánimos (apoyo emocional) de algún/a familiar, amigo/a o vecino/a",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No responde",
+        "99. No contesta"
+      ]
+    },
+    "P3_4": {
+      "code": "P3",
+      "question": "Y, en los últimos 6 meses, ¿ha recibido usted alguna de las siguientes ayudas procedente de personas de su círculo social más próximo (familiar, amigo/a o vecino/a)?",
+      "item": "Sus hijos/as menores han recibido cuidados de algún/a familiar, amigo/a o vecino/a",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No responde",
+        "99. No contesta"
+      ]
+    },
+    "P3A_1": {
+      "code": "P3a",
+      "question": "¿Y esa persona es...?",
+      "item": "Ha recibido ayuda para su cuidado de algún/a familiar, amigo/a o vecino/a por enfermedad",
+      "answers": [
+        "1. Un familiar",
+        "2. Un amigo",
+        "3. Un vecino",
+        "99. No contesta"
+      ],
+      "note": "solo a quienes recibieron esa ayuda en P3; el fichero formula «Y esa persona es o era... En el caso de mencionar varias personas...»"
+    },
+    "P3A_2": {
+      "code": "P3a",
+      "question": "¿Y esa persona es...?",
+      "item": "Ha recibido ayuda económica de algún/a familiar, amigo/a o vecino/a",
+      "answers": [
+        "1. Un familiar",
+        "2. Un amigo",
+        "3. Un vecino",
+        "99. No contesta"
+      ],
+      "note": "solo a quienes recibieron esa ayuda en P3; el fichero formula «Y esa persona es o era... En el caso de mencionar varias personas...»"
+    },
+    "P3A_3": {
+      "code": "P3a",
+      "question": "¿Y esa persona es...?",
+      "item": "Ha recibido ánimos (apoyo emocional) de algún/a familiar, amigo/a o vecino/a",
+      "answers": [
+        "1. Un familiar",
+        "2. Un amigo",
+        "3. Un vecino",
+        "99. No contesta"
+      ],
+      "note": "solo a quienes recibieron esa ayuda en P3; el fichero formula «Y esa persona es o era... En el caso de mencionar varias personas...»"
+    },
+    "P3A_4": {
+      "code": "P3a",
+      "question": "¿Y esa persona es...?",
+      "item": "Sus hijos/as menores han recibido cuidados de algún/a familiar, amigo/a o vecino/a",
+      "answers": [
+        "1. Un familiar",
+        "2. Un amigo",
+        "3. Un vecino",
+        "99. No contesta"
+      ],
+      "note": "solo a quienes recibieron esa ayuda en P3; el fichero formula «Y esa persona es o era... En el caso de mencionar varias personas...»"
+    },
+    "P4": {
+      "code": "P4",
+      "question": "¿Cuenta/n en su casa con alguna persona que realice labores domésticas y/o atienda a personas de su hogar de forma remunerada, aunque sea unas pocas horas?",
+      "answers": [
+        "1. Sí, externo (una persona que va unas horas y después se va)",
+        "2. Sí, interno (una persona que se queda a dormir en casa)",
+        "3. No",
+        "99. No contesta"
+      ]
+    },
+    "P4A": {
+      "code": "P4a",
+      "question": "(FILTRO: SOLO A LOS QUE AYUDAN UNAS HORAS, OPCIÓN 1 EN P4) Aproximadamente, ¿cuántas horas a la semana trabaja en su casa esta persona?",
+      "answers": [
+        "1. Horas:",
+        "98. No lo recuerda",
+        "99. No contesta"
+      ],
+      "note": "número de horas a la semana"
+    },
+    "P5": {
+      "code": "P5",
+      "question": "En caso de que uno de los dos miembros de la pareja tenga que trabajar menos de forma remunerada, para ocuparse de las tareas del hogar y el cuidado de los hijos, ¿quién cree que debería ser, el hombre o la mujer? (UNA OPCIÓN)",
+      "answers": [
+        "1. El hombre",
+        "2. La mujer",
+        "3. (NO LEER) Quien gane menos",
+        "4. (NO LEER) Quien tenga un trabajo más precario",
+        "5. (NO LEER) Cualquiera de ellos",
+        "6. (NO LEER) Depende de otros factores",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P6": {
+      "code": "P6",
+      "question": "Para una pareja con un hijo menor de tres años ¿cuál es según su opinión la mejor forma de organizar su vida laboral y familiar? (UNA OPCIÓN)",
+      "answers": [
+        "1. Que la madre se quede en casa y el padre trabaje la jornada completa",
+        "2. Que la madre trabaje a tiempo parcial y el padre trabaje la jornada completa",
+        "3. Que ambos, la madre y el padre, trabajen la jornada completa",
+        "4. Que ambos, la madre y el padre, trabajen a tiempo parcial",
+        "5. Que el padre trabaje a tiempo parcial y la madre la jornada completa",
+        "6. Que el padre se quede en casa y la madre trabaje la jornada completa",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P7": {
+      "code": "P7",
+      "question": "Si tanto el padre como la madre trabajan, ¿cuál de las siguientes opciones cree que es mejor para el/la niño/a (menor de 3 años)? (UNA OPCIÓN)",
+      "answers": [
+        "1. Que vaya a la guardería",
+        "2. Que lo cuide una persona remunerada",
+        "3. Que lo cuiden los abuelos u otros familiares",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero etiqueta la opción 1 como «Que vaya a la guardería/escuela infantil»"
+    },
+    "P8": {
+      "code": "P8",
+      "question": "Piense ahora en personas que no pueden realizar sin ayuda actividades básicas de la vida cotidiana tales como ir al baño, ducharse o vestirse. ¿Cuál de las siguientes opciones considera usted mejor para organizar el cuidado de estas personas? (UNA OPCIÓN)",
+      "answers": [
+        "1. Vivir en un centro o residencia",
+        "2. Vivir con alguien de la familia",
+        "3. Vivir con un cuidador/a (persona remunerada)",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P9": {
+      "code": "P9",
+      "question": "En caso de que usted se encontrase en esa situación (o si ya se encuentra), ¿cuál es la opción que preferiría para usted? (UNA OPCIÓN)",
+      "answers": [
+        "1. Vivir en un centro o residencia",
+        "2. Vivir con alguien de la familia",
+        "3. Vivir con un cuidador/a (persona remunerada)",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P10": {
+      "code": "P10",
+      "question": "¿En cuál de las siguientes situaciones se encuentra usted? (UNA OPCIÓN)",
+      "answers": [
+        "1. Tiene pareja o cónyuge y comparten la misma vivienda",
+        "2. Tiene pareja o cónyuge, pero no comparten la misma vivienda",
+        "3. No tiene pareja o cónyuge",
+        "99. No contesta"
+      ]
+    },
+    "P10A_1": {
+      "code": "P10a",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN PAREJA Y CONVIVEN, OPCIÓN 1 EN P10) En relación a las tareas domésticas en su hogar ¿quién se hace cargo de las siguientes tareas?",
+      "item": "Hacer la limpieza",
+      "answers": [
+        "1. Siempre usted",
+        "2. Habitualmente usted",
+        "3. Mas o menos por igual, o ambos a la vez",
+        "4. Habitualmente su cónyuge/pareja",
+        "5. Siempre su cónyuge/pareja",
+        "6. Lo hace una tercera persona",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P10A_2": {
+      "code": "P10a",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN PAREJA Y CONVIVEN, OPCIÓN 1 EN P10) En relación a las tareas domésticas en su hogar ¿quién se hace cargo de las siguientes tareas?",
+      "item": "Preparar la comida",
+      "answers": [
+        "1. Siempre usted",
+        "2. Habitualmente usted",
+        "3. Mas o menos por igual, o ambos a la vez",
+        "4. Habitualmente su cónyuge/pareja",
+        "5. Siempre su cónyuge/pareja",
+        "6. Lo hace una tercera persona",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P10A_3": {
+      "code": "P10a",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN PAREJA Y CONVIVEN, OPCIÓN 1 EN P10) En relación a las tareas domésticas en su hogar ¿quién se hace cargo de las siguientes tareas?",
+      "item": "Cuidar a los miembros de la familia cuando se ponen enfermos",
+      "answers": [
+        "1. Siempre usted",
+        "2. Habitualmente usted",
+        "3. Mas o menos por igual, o ambos a la vez",
+        "4. Habitualmente su cónyuge/pareja",
+        "5. Siempre su cónyuge/pareja",
+        "6. Lo hace una tercera persona",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P10A_4": {
+      "code": "P10a",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN PAREJA Y CONVIVEN, OPCIÓN 1 EN P10) En relación a las tareas domésticas en su hogar ¿quién se hace cargo de las siguientes tareas?",
+      "item": "Hacer la compra",
+      "answers": [
+        "1. Siempre usted",
+        "2. Habitualmente usted",
+        "3. Mas o menos por igual, o ambos a la vez",
+        "4. Habitualmente su cónyuge/pareja",
+        "5. Siempre su cónyuge/pareja",
+        "6. Lo hace una tercera persona",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P10A_5": {
+      "code": "P10a",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN PAREJA Y CONVIVEN, OPCIÓN 1 EN P10) En relación a las tareas domésticas en su hogar ¿quién se hace cargo de las siguientes tareas?",
+      "item": "Ocuparse de la ropa",
+      "answers": [
+        "1. Siempre usted",
+        "2. Habitualmente usted",
+        "3. Mas o menos por igual, o ambos a la vez",
+        "4. Habitualmente su cónyuge/pareja",
+        "5. Siempre su cónyuge/pareja",
+        "6. Lo hace una tercera persona",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P10B_1": {
+      "code": "P10b",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN PAREJA Y CONVIVEN, OPCIÓN 1 EN P10) ¿Cómo toman las decisiones en relación a las siguientes tareas?",
+      "item": "Reparto de tareas domésticas",
+      "answers": [
+        "1. Lo hablan y tiende a prevalecer su decisión",
+        "2. Lo hablan y tiende a prevalecer la decisión de su pareja",
+        "3. Lo hablan y coinciden",
+        "4. No lo hablan y la decisión la toma usted",
+        "5. No lo hablan y la decisión la toma su pareja",
+        "97. No procede",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P10B_2": {
+      "code": "P10b",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN PAREJA Y CONVIVEN, OPCIÓN 1 EN P10) ¿Cómo toman las decisiones en relación a las siguientes tareas?",
+      "item": "Cuidado de los hijos/as",
+      "answers": [
+        "1. Lo hablan y tiende a prevalecer su decisión",
+        "2. Lo hablan y tiende a prevalecer la decisión de su pareja",
+        "3. Lo hablan y coinciden",
+        "4. No lo hablan y la decisión la toma usted",
+        "5. No lo hablan y la decisión la toma su pareja",
+        "97. No procede",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P10B_3": {
+      "code": "P10b",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN PAREJA Y CONVIVEN, OPCIÓN 1 EN P10) ¿Cómo toman las decisiones en relación a las siguientes tareas?",
+      "item": "Las compras habituales del hogar (comida, limpieza)",
+      "answers": [
+        "1. Lo hablan y tiende a prevalecer su decisión",
+        "2. Lo hablan y tiende a prevalecer la decisión de su pareja",
+        "3. Lo hablan y coinciden",
+        "4. No lo hablan y la decisión la toma usted",
+        "5. No lo hablan y la decisión la toma su pareja",
+        "97. No procede",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P10B_4": {
+      "code": "P10b",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN PAREJA Y CONVIVEN, OPCIÓN 1 EN P10) ¿Cómo toman las decisiones en relación a las siguientes tareas?",
+      "item": "Las compras ocasionales de cosas más caras (coche, TV, frigorífico)",
+      "answers": [
+        "1. Lo hablan y tiende a prevalecer su decisión",
+        "2. Lo hablan y tiende a prevalecer la decisión de su pareja",
+        "3. Lo hablan y coinciden",
+        "4. No lo hablan y la decisión la toma usted",
+        "5. No lo hablan y la decisión la toma su pareja",
+        "97. No procede",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P10B_5": {
+      "code": "P10b",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN PAREJA Y CONVIVEN, OPCIÓN 1 EN P10) ¿Cómo toman las decisiones en relación a las siguientes tareas?",
+      "item": "Cuidado de sus padres",
+      "answers": [
+        "1. Lo hablan y tiende a prevalecer su decisión",
+        "2. Lo hablan y tiende a prevalecer la decisión de su pareja",
+        "3. Lo hablan y coinciden",
+        "4. No lo hablan y la decisión la toma usted",
+        "5. No lo hablan y la decisión la toma su pareja",
+        "97. No procede",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P10C": {
+      "code": "P10c",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN PAREJA Y CONVIVEN, OPCIÓN 1 EN P10) ¿Cómo administran usted y su pareja los ingresos que perciben, uno/a de ustedes, o los dos? Por favor elija la opción que mas se acerque a su caso. (UNA OPCIÓN)",
+      "answers": [
+        "1. Usted administra todo el dinero y le da a su cónyuge/pareja una/su parte",
+        "2. Su cónyuge/pareja administra todo el dinero y le da a usted una/su parte",
+        "3. Juntan todo el dinero y cada uno toma lo que necesita",
+        "4. Juntan parte del dinero y mantienen el resto separado",
+        "5. Mantienen su dinero separado",
+        "99. No contesta"
+      ]
+    },
+    "P10D": {
+      "code": "P10d",
+      "question": "Teniendo en cuenta todos los ingresos mensuales ¿cuál diría usted que describe mejor la situación económica de su hogar? (UNA OPCIÓN)",
+      "answers": [
+        "1. Le resulta difícil llegar a final de mes, por lo que han tenido que contraer deudas",
+        "2. Le resulta difícil llegar a final de mes, por lo que han tenido que echar mano de sus ahorros",
+        "3. Llega justo a final de mes",
+        "4. Le sobra un poco de dinero cada mes",
+        "5. Le sobra bastante dinero cada mes",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P10D_A_1": {
+      "code": "P10d_a",
+      "question": "(FILTRO: SI P10D= 4 O 5) Principalmente, ¿a qué suele destinar ese dinero normalmente? ¿Y en segundo lugar?",
+      "item": "Ocio",
+      "note": "lugar en que se menciona la opción: 1 = en primer lugar, 2 = en segundo lugar (el fichero no etiqueta los valores)"
+    },
+    "P10D_A_2": {
+      "code": "P10d_a",
+      "question": "(FILTRO: SI P10D= 4 O 5) Principalmente, ¿a qué suele destinar ese dinero normalmente? ¿Y en segundo lugar?",
+      "item": "Caprichos",
+      "note": "lugar en que se menciona la opción: 1 = en primer lugar, 2 = en segundo lugar (el fichero no etiqueta los valores)"
+    },
+    "P10D_A_3": {
+      "code": "P10d_a",
+      "question": "(FILTRO: SI P10D= 4 O 5) Principalmente, ¿a qué suele destinar ese dinero normalmente? ¿Y en segundo lugar?",
+      "item": "Servicio doméstico",
+      "note": "lugar en que se menciona la opción: 1 = en primer lugar, 2 = en segundo lugar (el fichero no etiqueta los valores)"
+    },
+    "P10D_A_4": {
+      "code": "P10d_a",
+      "question": "(FILTRO: SI P10D= 4 O 5) Principalmente, ¿a qué suele destinar ese dinero normalmente? ¿Y en segundo lugar?",
+      "item": "Paga de los hijos",
+      "note": "lugar en que se menciona la opción: 1 = en primer lugar, 2 = en segundo lugar (el fichero no etiqueta los valores)"
+    },
+    "P10D_A_5": {
+      "code": "P10d_a",
+      "question": "(FILTRO: SI P10D= 4 O 5) Principalmente, ¿a qué suele destinar ese dinero normalmente? ¿Y en segundo lugar?",
+      "item": "Ahorro",
+      "note": "lugar en que se menciona la opción: 1 = en primer lugar, 2 = en segundo lugar (el fichero no etiqueta los valores)"
+    },
+    "P10D_A_6": {
+      "code": "P10d_a",
+      "question": "(FILTRO: SI P10D= 4 O 5) Principalmente, ¿a qué suele destinar ese dinero normalmente? ¿Y en segundo lugar?",
+      "item": "Inversión",
+      "note": "lugar en que se menciona la opción: 1 = en primer lugar, 2 = en segundo lugar (el fichero no etiqueta los valores)"
+    },
+    "P10D_A_7": {
+      "code": "P10d_a",
+      "question": "(FILTRO: SI P10D= 4 O 5) Principalmente, ¿a qué suele destinar ese dinero normalmente? ¿Y en segundo lugar?",
+      "item": "Otro",
+      "note": "lugar en que se menciona la opción: 1 = en primer lugar, 2 = en segundo lugar (el fichero no etiqueta los valores)"
+    },
+    "P10D_A_NO#98": {
+      "code": "P10d_a",
+      "question": "(FILTRO: SI P10D= 4 O 5) Principalmente, ¿a qué suele destinar ese dinero normalmente? ¿Y en segundo lugar?",
+      "item": "No sabe",
+      "note": "indicador de respuesta 98 (No sabe); 1 = sí"
+    },
+    "P10D_A_NO#99": {
+      "code": "P10d_a",
+      "question": "(FILTRO: SI P10D= 4 O 5) Principalmente, ¿a qué suele destinar ese dinero normalmente? ¿Y en segundo lugar?",
+      "item": "No contesta",
+      "note": "indicador de respuesta 99 (No contesta); 1 = sí"
+    },
+    "P10D_AR_1": {
+      "code": "P10d_a",
+      "question": "(FILTRO: SI P10D= 4 O 5) Principalmente, ¿a qué suele destinar ese dinero normalmente? ¿Y en segundo lugar?",
+      "answers": [
+        "1. Ocio",
+        "2. Caprichos",
+        "3. Servicio doméstico",
+        "4. Paga de los hijos",
+        "5. Ahorro",
+        "6. Inversión",
+        "7. Otro"
+      ],
+      "note": "primera mención (principalmente)"
+    },
+    "P10D_AR_2": {
+      "code": "P10d_a",
+      "question": "(FILTRO: SI P10D= 4 O 5) Principalmente, ¿a qué suele destinar ese dinero normalmente? ¿Y en segundo lugar?",
+      "answers": [
+        "1. Ocio",
+        "2. Caprichos",
+        "3. Servicio doméstico",
+        "4. Paga de los hijos",
+        "5. Ahorro",
+        "6. Inversión",
+        "7. Otro"
+      ],
+      "note": "segunda mención (¿Y en segundo lugar?)"
+    },
+    "P10E_1": {
+      "code": "P10e",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN PAREJA Y CONVIVEN, OPCIÓN 1 EN P10) En una escala de 0 a 10, donde 0 significa que está «Completamente insatisfecho/a» y 10 que está «Completamente satisfecho/a», ¿qué grado de satisfacción tiene usted actualmente respecto a...?",
+      "item": "El reparto de las tareas domésticas entre usted y su pareja",
+      "answers": [
+        "0-10",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P10E_2": {
+      "code": "P10e",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN PAREJA Y CONVIVEN, OPCIÓN 1 EN P10) En una escala de 0 a 10, donde 0 significa que está «Completamente insatisfecho/a» y 10 que está «Completamente satisfecho/a», ¿qué grado de satisfacción tiene usted actualmente respecto a...?",
+      "item": "La organización del dinero",
+      "answers": [
+        "0-10",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P10E_3": {
+      "code": "P10e",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN PAREJA Y CONVIVEN, OPCIÓN 1 EN P10) En una escala de 0 a 10, donde 0 significa que está «Completamente insatisfecho/a» y 10 que está «Completamente satisfecho/a», ¿qué grado de satisfacción tiene usted actualmente respecto a...?",
+      "item": "La convivencia dentro del hogar",
+      "answers": [
+        "0-10",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P10E_4": {
+      "code": "P10e",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN PAREJA Y CONVIVEN, OPCIÓN 1 EN P10) En una escala de 0 a 10, donde 0 significa que está «Completamente insatisfecho/a» y 10 que está «Completamente satisfecho/a», ¿qué grado de satisfacción tiene usted actualmente respecto a...?",
+      "item": "El tiempo dedicado por cada uno/a al cuidado y atención de los/as hijos/as",
+      "answers": [
+        "0-10",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P11": {
+      "code": "P11",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN PAREJA, OPCIÓN 1 Y 2 EN P10) ¿Su pareja actual es?",
+      "answers": [
+        "1. Un hombre",
+        "2. Una mujer",
+        "99. No contesta"
+      ]
+    },
+    "P11A": {
+      "code": "P11a",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN PAREJA, OPCIÓN 1 Y 2 EN P10) ¿Cuáles son los estudios de más alto nivel que ha obtenido su pareja?",
+      "answers": [
+        "1. Sin estudios",
+        "2. Inferior a primaria (menos de 5 años de escolarización)",
+        "3. Educación primaria",
+        "4. Educación secundaria (ESO)",
+        "5. Bachillerato",
+        "6. Formación profesional I (primer grado)",
+        "7. Formación profesional II (segundo grado)",
+        "8. Diplomatura",
+        "9. Licenciatura o Grado",
+        "10. Master",
+        "11. Doctorado",
+        "99. No contesta"
+      ]
+    },
+    "P11B": {
+      "code": "P11b",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN PAREJA, OPCIÓN 1 Y 2 EN P10) ¿En cuál de las siguientes situaciones se encuentra su pareja actualmente?",
+      "answers": [
+        "1. Trabaja",
+        "2. Jubilado o pensionista (anteriormente ha trabajado)",
+        "3. Pensionista (anteriormente no ha trabajado)",
+        "4. Parado/a y ha trabajado antes",
+        "5. Parado/a y busca su primer empleo",
+        "6. Estudiante",
+        "7. Trabajo doméstico no remunerado (tareas del hogar)",
+        "8. Otra situación:",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: el fichero añade la categoría 8 «ERTE» y codifica «Otra situación» como 96"
+    },
+    "P11C": {
+      "code": "P11c",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN PAREJA Y TRABAJA, OPCIÓN 1 Y 2 EN P10, Y OPCIÓN 1 EN P11) ¿Su pareja es?",
+      "answers": [
+        "1. Empresario o profesional con asalariados",
+        "2. Profesional o trabajador autónomo (sin asalariados)",
+        "3. Asalariado del sector privado",
+        "4. Asalariado del sector público",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P12": {
+      "code": "P12",
+      "question": "(TODOS) ¿Tiene usted o ha tenido hijos/as propios/as, ya sea biológicos/as, adoptados/as o acogidos/as?",
+      "answers": [
+        "1. Sí (PASAR A P13)",
+        "2. No (PASAR A P15)",
+        "99. No contesta"
+      ]
+    },
+    "P13": {
+      "code": "P13",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P12=1) ¿Cuántos hijos/as ha tenido usted?",
+      "answers": [
+        "99. No contesta"
+      ],
+      "note": "número de hijos/as"
+    },
+    "P13A": {
+      "code": "P13a",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P12=1) ¿Podría decirme cuál era su situación laboral al nacimiento de su primer hijo?",
+      "answers": [
+        "1. Trabajo a tiempo completo",
+        "2. Trabajo a tiempo parcial",
+        "3. No tenía trabajo remunerado",
+        "4. Estaba en paro",
+        "5. Otra situación",
+        "99. No contesta"
+      ],
+      "note": "en el fichero «Otra situación» tiene el código 96"
+    },
+    "P13B_1": {
+      "code": "P13b",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P12=1 Y TENIAN TRABAJO REMUNERADO, P13A= 1 Y 2) ¿Utilizó usted alguno de los siguientes permisos por el nacimiento de su primer hijo/a?",
+      "item": "(SOLO A MUJERES) Permiso de maternidad",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "99. No contesta"
+      ]
+    },
+    "P13B_2": {
+      "code": "P13b",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P12=1 Y TENIAN TRABAJO REMUNERADO, P13A= 1 Y 2) ¿Utilizó usted alguno de los siguientes permisos por el nacimiento de su primer hijo/a?",
+      "item": "(SOLO A HOMBRES) Permiso de paternidad",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "99. No contesta"
+      ]
+    },
+    "P13B_3": {
+      "code": "P13b",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P12=1 Y TENIAN TRABAJO REMUNERADO, P13A= 1 Y 2) ¿Utilizó usted alguno de los siguientes permisos por el nacimiento de su primer hijo/a?",
+      "item": "(A TODOS) Reducción de jornada",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "99. No contesta"
+      ]
+    },
+    "P13B_4": {
+      "code": "P13b",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P12=1 Y TENIAN TRABAJO REMUNERADO, P13A= 1 Y 2) ¿Utilizó usted alguno de los siguientes permisos por el nacimiento de su primer hijo/a?",
+      "item": "(A TODOS) Excedencia",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "99. No contesta"
+      ]
+    },
+    "P13C_1_años": {
+      "code": "P13c",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P12=1 Y TENIAN TRABAJO REMUNERADO, P13A= 1 Y 2 Y COGIERON EL PERMISO DE EXCEDENCIA O REDUCCIÓN DE JORNADA) ¿Durante cuantos meses o años utilizó la reducción de jornada o excedencia tras el nacimiento de su primer hijo/a?",
+      "item": "Reducción de jornada",
+      "answers": [
+        "98. No recuerda",
+        "99. No contesta"
+      ],
+      "note": "número de años (Años:)"
+    },
+    "P13C_1_meses": {
+      "code": "P13c",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P12=1 Y TENIAN TRABAJO REMUNERADO, P13A= 1 Y 2 Y COGIERON EL PERMISO DE EXCEDENCIA O REDUCCIÓN DE JORNADA) ¿Durante cuantos meses o años utilizó la reducción de jornada o excedencia tras el nacimiento de su primer hijo/a?",
+      "item": "Reducción de jornada",
+      "answers": [
+        "98. No recuerda",
+        "99. No contesta"
+      ],
+      "note": "número de meses (Meses:)"
+    },
+    "P13C_2_años": {
+      "code": "P13c",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P12=1 Y TENIAN TRABAJO REMUNERADO, P13A= 1 Y 2 Y COGIERON EL PERMISO DE EXCEDENCIA O REDUCCIÓN DE JORNADA) ¿Durante cuantos meses o años utilizó la reducción de jornada o excedencia tras el nacimiento de su primer hijo/a?",
+      "item": "Excedencia",
+      "answers": [
+        "98. No recuerda",
+        "99. No contesta"
+      ],
+      "note": "número de años (Años:)"
+    },
+    "P13C_2_meses": {
+      "code": "P13c",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P12=1 Y TENIAN TRABAJO REMUNERADO, P13A= 1 Y 2 Y COGIERON EL PERMISO DE EXCEDENCIA O REDUCCIÓN DE JORNADA) ¿Durante cuantos meses o años utilizó la reducción de jornada o excedencia tras el nacimiento de su primer hijo/a?",
+      "item": "Excedencia",
+      "answers": [
+        "98. No recuerda",
+        "99. No contesta"
+      ],
+      "note": "número de meses (Meses:)"
+    },
+    "P13D_1": {
+      "code": "P13d",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P12=1) Durante los tres primeros años de vida de su primer/a hijo/a, ¿quién se ocupa/ba fundamentalmente de su cuidado y atención? Señale en primer lugar y en segundo lugar.",
+      "answers": [
+        "1. El padre del/a niño/a",
+        "2. La madre del/a niño/a",
+        "3. La abuela del/a niño/a",
+        "4. El abuelo del/a niño/a",
+        "5. Otros/as familiares del/a niño/a",
+        "6. Lo/la cuida/ba una persona a la que pagan/ban por ello",
+        "7. Va/fue a una guardería",
+        "8. Otra respuesta",
+        "98. No sabe/No recuerda",
+        "99. No contesta"
+      ],
+      "note": "primera mención (en primer lugar); en el fichero «Otra respuesta» tiene el código 96"
+    },
+    "P13D_2": {
+      "code": "P13d",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P12=1) Durante los tres primeros años de vida de su primer/a hijo/a, ¿quién se ocupa/ba fundamentalmente de su cuidado y atención? Señale en primer lugar y en segundo lugar.",
+      "answers": [
+        "1. El padre del/a niño/a",
+        "2. La madre del/a niño/a",
+        "3. La abuela del/a niño/a",
+        "4. El abuelo del/a niño/a",
+        "5. Otros/as familiares del/a niño/a",
+        "6. Lo/la cuida/ba una persona a la que pagan/ban por ello",
+        "7. Va/fue a una guardería",
+        "8. Otra respuesta",
+        "98. No sabe/No recuerda",
+        "99. No contesta"
+      ],
+      "note": "segunda mención (en segundo lugar); en el fichero «Otra respuesta» tiene el código 96"
+    },
+    "P14": {
+      "code": "P14",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P12=1) ¿Alguno de sus hijos/as vive con usted, aunque sea solo días sueltos, fines de semana o por temporadas?",
+      "answers": [
+        "1. Sí (PASAR A P14A)",
+        "2. No (PASAR A P15)",
+        "99. No contesta"
+      ]
+    },
+    "P14A": {
+      "code": "P14a",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P12=1 Y CONVIVEN CON ELLOS, P14=1) ¿Cuántos/as hijos/as?",
+      "answers": [
+        "99. No contesta"
+      ],
+      "note": "número de hijos/as que conviven con el entrevistado"
+    },
+    "P14B_1_1": {
+      "code": "P14b",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P12=1 Y CONVIVEN CON ELLOS, P14=1) ¿Qué edad tienen los hijos/as que viven con usted en su hogar?, ¿el primero?, ¿el segundo? y ¿el tercero?",
+      "item": "El primer hijo",
+      "note": "edad en años"
+    },
+    "P14B_1_2": {
+      "code": "P14b",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P12=1 Y CONVIVEN CON ELLOS, P14=1) ¿Qué edad tienen los hijos/as que viven con usted en su hogar?, ¿el primero?, ¿el segundo? y ¿el tercero?",
+      "item": "El segundo hijo",
+      "note": "edad en años"
+    },
+    "P14B_1_3": {
+      "code": "P14b",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P12=1 Y CONVIVEN CON ELLOS, P14=1) ¿Qué edad tienen los hijos/as que viven con usted en su hogar?, ¿el primero?, ¿el segundo? y ¿el tercero?",
+      "item": "El tercer hijo",
+      "note": "edad en años"
+    },
+    "P14B_1_4": {
+      "code": "P14b",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P12=1 Y CONVIVEN CON ELLOS, P14=1) ¿Qué edad tienen los hijos/as que viven con usted en su hogar?, ¿el primero?, ¿el segundo? y ¿el tercero?",
+      "note": "edad en años del cuarto hijo/a; el cuestionario solo enumera hasta el tercero"
+    },
+    "P14B_1_5": {
+      "code": "P14b",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P12=1 Y CONVIVEN CON ELLOS, P14=1) ¿Qué edad tienen los hijos/as que viven con usted en su hogar?, ¿el primero?, ¿el segundo? y ¿el tercero?",
+      "note": "edad en años del quinto hijo/a; el cuestionario solo enumera hasta el tercero"
+    },
+    "P14B_1_6": {
+      "code": "P14b",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P12=1 Y CONVIVEN CON ELLOS, P14=1) ¿Qué edad tienen los hijos/as que viven con usted en su hogar?, ¿el primero?, ¿el segundo? y ¿el tercero?",
+      "note": "edad en años del sexto hijo/a; el cuestionario solo enumera hasta el tercero"
+    },
+    "P14C": {
+      "code": "P14c",
+      "question": "(FILTRO: SOLO A LOS QUE TIENEN HIJOS, P12=1, CONVIVEN CON ELLOS, P14=1 Y TIENEN EDADES ENTRE 3 Y 12 AÑOS) Aproximadamente, ¿cuál es el gasto mensual en el colegio de su/s hijo/a/s? (POR FAVOR INCLUYA TODOS LOS GASTOS, COMO COMEDOR, ACTIVIDADES EXTRAESCOLARES DEL COLEGIO, O TRANSPORTE, SI LOS HUBIERA.) (SUMAR TODO)",
+      "answers": [
+        "Anotar cantidad en euros:",
+        "97. Ninguno",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "cantidad en euros al mes"
+    },
+    "P15": {
+      "code": "P15",
+      "question": "¿En cuál de las siguientes situaciones se encuentra usted actualmente?",
+      "answers": [
+        "1. Trabaja",
+        "2. Jubilado o pensionista (anteriormente ha trabajado)",
+        "3. Pensionista (anteriormente no ha trabajado)",
+        "4. Parado/a y ha trabajado antes",
+        "5. Parado/a y busca su primer empleo",
+        "6. Estudiante",
+        "7. Trabajo doméstico no remunerado (tareas del hogar)",
+        "8. Otra situación:",
+        "99. No contesta"
+      ],
+      "note": "en el fichero «Otra situación» tiene el código 96"
+    },
+    "P15A": {
+      "code": "P15a",
+      "question": "(FILTRO: SÓLO PARA LOS QUE HAN TRABAJAN, P15=1) ¿Usted es?",
+      "answers": [
+        "1. Empresario o profesional con asalariados",
+        "2. Profesional o trabajador autónomo (sin asalariados)",
+        "3. Asalariado del sector privado",
+        "4. Asalariado del sector público",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "CNO2011_1": {
+      "code": "P15b",
+      "question": "(FILTRO: TODOS LOS QUE TRABAJAN O HAN TRABAJADO, P15= 1, 2, Y 4) ¿Y cual es/era su actual/última ocupación u oficio, es decir en que consiste/consistía específicamente su trabajo? (UTILIZAR CNO11)",
+      "note": "ocupación codificada con la CNO-11 a 1 dígito (grandes grupos); en la encuesta online el entrevistado la elegía de una clasificación"
+    },
+    "CNO211_3": {
+      "code": "P15b",
+      "question": "(FILTRO: TODOS LOS QUE TRABAJAN O HAN TRABAJADO, P15= 1, 2, Y 4) ¿Y cual es/era su actual/última ocupación u oficio, es decir en que consiste/consistía específicamente su trabajo? (UTILIZAR CNO11)",
+      "note": "ocupación codificada con la CNO-11 a 3 dígitos"
+    },
+    "CNO211_4": {
+      "code": "P15b",
+      "question": "(FILTRO: TODOS LOS QUE TRABAJAN O HAN TRABAJADO, P15= 1, 2, Y 4) ¿Y cual es/era su actual/última ocupación u oficio, es decir en que consiste/consistía específicamente su trabajo? (UTILIZAR CNO11)",
+      "note": "ocupación codificada con la CNO-11 a 4 dígitos"
+    },
+    "P16": {
+      "code": "P16",
+      "question": "(FILTRO: TODOS LOS QUE TRABAJAN O HAN TRABAJADO, P15= 1, 2, Y 4) En general ¿como valora usted el apoyo que ha recibido/ recibe por parte de su empresa u organización para conciliar su vida laboral y privada?",
+      "answers": [
+        "1. Muy alto",
+        "2. Alto",
+        "3. (NO LEER) Medio",
+        "4. Bajo",
+        "5. Muy bajo",
+        "97. No procede",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "en el fichero «No procede» tiene el código 7"
+    },
+    "P16A": {
+      "code": "P16a",
+      "question": "¿Y por parte de las administraciones públicas?",
+      "answers": [
+        "1. Muy alto",
+        "2. Alto",
+        "3. (NO LEER) Medio",
+        "4. Bajo",
+        "5. Muy bajo",
+        "97. No procede",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "continuación de P16: (FILTRO: TODOS LOS QUE TRABAJAN O HAN TRABAJADO, P15= 1, 2, Y 4) En general ¿como valora usted el apoyo que ha recibido/ recibe por parte de su empresa u organización para conciliar su vida laboral y privada?; en el fichero «No procede» tiene el código 7"
+    },
+    "P16B": {
+      "code": "P16b",
+      "question": "¿Y de su familia?",
+      "answers": [
+        "1. Muy alto",
+        "2. Alto",
+        "3. (NO LEER) Medio",
+        "4. Bajo",
+        "5. Muy bajo",
+        "97. No procede",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "continuación de P16: (FILTRO: TODOS LOS QUE TRABAJAN O HAN TRABAJADO, P15= 1, 2, Y 4) En general ¿como valora usted el apoyo que ha recibido/ recibe por parte de su empresa u organización para conciliar su vida laboral y privada?; en el fichero «No procede» tiene el código 7"
+    },
+    "P17_1": {
+      "code": "P17",
+      "question": "(FILTRO: TODOS LOS QUE TRABAJAN O HAN TRABAJADO, P15= 1, 2 Y, 4) A lo largo de su vida, por el cuidado de sus hijos o de otra persona de su familia ¿ha tenido que realizar alguna de las siguientes acciones durante su trayectoria profesional?",
+      "item": "Reducir el número de horas de trabajo",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "97. No procede",
+        "99. No contesta"
+      ],
+      "note": "en el fichero «Prefiero no contestar» tiene el código 3"
+    },
+    "P17_2": {
+      "code": "P17",
+      "question": "(FILTRO: TODOS LOS QUE TRABAJAN O HAN TRABAJADO, P15= 1, 2 Y, 4) A lo largo de su vida, por el cuidado de sus hijos o de otra persona de su familia ¿ha tenido que realizar alguna de las siguientes acciones durante su trayectoria profesional?",
+      "item": "Dejar de formarse (dejar de estudiar)",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "97. No procede",
+        "99. No contesta"
+      ],
+      "note": "en el fichero «Prefiero no contestar» tiene el código 3"
+    },
+    "P17_3": {
+      "code": "P17",
+      "question": "(FILTRO: TODOS LOS QUE TRABAJAN O HAN TRABAJADO, P15= 1, 2 Y, 4) A lo largo de su vida, por el cuidado de sus hijos o de otra persona de su familia ¿ha tenido que realizar alguna de las siguientes acciones durante su trayectoria profesional?",
+      "item": "Cambiar de puestos de trabajo o empresa para facilitar la conciliación",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "97. No procede",
+        "99. No contesta"
+      ],
+      "note": "en el fichero «Prefiero no contestar» tiene el código 3"
+    },
+    "P17_4": {
+      "code": "P17",
+      "question": "(FILTRO: TODOS LOS QUE TRABAJAN O HAN TRABAJADO, P15= 1, 2 Y, 4) A lo largo de su vida, por el cuidado de sus hijos o de otra persona de su familia ¿ha tenido que realizar alguna de las siguientes acciones durante su trayectoria profesional?",
+      "item": "Cambiar su hora de entrada y salida sin haber reducido el total de horas trabajadas",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "97. No procede",
+        "99. No contesta"
+      ],
+      "note": "en el fichero «Prefiero no contestar» tiene el código 3"
+    },
+    "P17_5": {
+      "code": "P17",
+      "question": "(FILTRO: TODOS LOS QUE TRABAJAN O HAN TRABAJADO, P15= 1, 2 Y, 4) A lo largo de su vida, por el cuidado de sus hijos o de otra persona de su familia ¿ha tenido que realizar alguna de las siguientes acciones durante su trayectoria profesional?",
+      "item": "Pedir a compañeros/as de trabajo que le ayudaran para poder conciliar",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "97. No procede",
+        "99. No contesta"
+      ],
+      "note": "en el fichero «Prefiero no contestar» tiene el código 3"
+    },
+    "P17_6": {
+      "code": "P17",
+      "question": "(FILTRO: TODOS LOS QUE TRABAJAN O HAN TRABAJADO, P15= 1, 2 Y, 4) A lo largo de su vida, por el cuidado de sus hijos o de otra persona de su familia ¿ha tenido que realizar alguna de las siguientes acciones durante su trayectoria profesional?",
+      "item": "Pedir algún favor a padres o madres del colegio de sus hijos para poder conciliar",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "97. No procede",
+        "99. No contesta"
+      ],
+      "note": "en el fichero «Prefiero no contestar» tiene el código 3"
+    },
+    "P18": {
+      "code": "P18",
+      "question": "(FILTRO: SOLO A LOS QUE TRABAJAN, P15=1) ¿Con qué frecuencia ha trabajado desde casa en el último mes? (UNA OPCIÓN)",
+      "answers": [
+        "1. A diario",
+        "2. Varias veces a la semana",
+        "3. Varias veces al mes",
+        "4. Con menos frecuencia",
+        "5. Nunca",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P18A_1": {
+      "code": "P18a",
+      "question": "(FILTRO: SOLO A LOS QUE TRABAJAN DESDE CASA, P18= 1,2 Y 3) ¿Trabajar desde casa le ha permitido dedicar más o menos tiempo a..?",
+      "item": "Realizar tareas domésticas",
+      "answers": [
+        "1. Dedicar más tiempo",
+        "2. (NO LEER) Dedicar el mismo tiempo",
+        "3. Dedicar menos tiempo",
+        "98. No lo sabe",
+        "99. No contesta"
+      ]
+    },
+    "P18A_2": {
+      "code": "P18a",
+      "question": "(FILTRO: SOLO A LOS QUE TRABAJAN DESDE CASA, P18= 1,2 Y 3) ¿Trabajar desde casa le ha permitido dedicar más o menos tiempo a..?",
+      "item": "Participar en los cuidados familiares",
+      "answers": [
+        "1. Dedicar más tiempo",
+        "2. (NO LEER) Dedicar el mismo tiempo",
+        "3. Dedicar menos tiempo",
+        "98. No lo sabe",
+        "99. No contesta"
+      ]
+    },
+    "P18A_3": {
+      "code": "P18a",
+      "question": "(FILTRO: SOLO A LOS QUE TRABAJAN DESDE CASA, P18= 1,2 Y 3) ¿Trabajar desde casa le ha permitido dedicar más o menos tiempo a..?",
+      "item": "Implicación en su trabajo",
+      "answers": [
+        "1. Dedicar más tiempo",
+        "2. (NO LEER) Dedicar el mismo tiempo",
+        "3. Dedicar menos tiempo",
+        "98. No lo sabe",
+        "99. No contesta"
+      ]
+    },
+    "P18A_4": {
+      "code": "P18a",
+      "question": "(FILTRO: SOLO A LOS QUE TRABAJAN DESDE CASA, P18= 1,2 Y 3) ¿Trabajar desde casa le ha permitido dedicar más o menos tiempo a..?",
+      "item": "Actividades de ocio",
+      "answers": [
+        "1. Dedicar más tiempo",
+        "2. (NO LEER) Dedicar el mismo tiempo",
+        "3. Dedicar menos tiempo",
+        "98. No lo sabe",
+        "99. No contesta"
+      ]
+    },
+    "P19_1": {
+      "code": "P19",
+      "question": "(FILTRO: SOLO A LOS QUE TRABAJAN, P15=1) ¿Podría decirme si tiene dificultad habitualmente, ocasionalmente o nunca para compaginar su trabajo con?...",
+      "item": "La realización de tareas domésticas (compra, limpieza, preparación de alimentos)",
+      "answers": [
+        "1. Habitualmente",
+        "2. Ocasionalmente",
+        "3. Nunca",
+        "4. No procede",
+        "99. No contesta"
+      ]
+    },
+    "P19_2": {
+      "code": "P19",
+      "question": "(FILTRO: SOLO A LOS QUE TRABAJAN, P15=1) ¿Podría decirme si tiene dificultad habitualmente, ocasionalmente o nunca para compaginar su trabajo con?...",
+      "item": "El cuidado de los/as hijos (acompañamiento a médicos, colegios, etc.)",
+      "answers": [
+        "1. Habitualmente",
+        "2. Ocasionalmente",
+        "3. Nunca",
+        "4. No procede",
+        "99. No contesta"
+      ]
+    },
+    "P19_3": {
+      "code": "P19",
+      "question": "(FILTRO: SOLO A LOS QUE TRABAJAN, P15=1) ¿Podría decirme si tiene dificultad habitualmente, ocasionalmente o nunca para compaginar su trabajo con?...",
+      "item": "El cuidado de personas de su familia que no pueden valerse por si mismas",
+      "answers": [
+        "1. Habitualmente",
+        "2. Ocasionalmente",
+        "3. Nunca",
+        "4. No procede",
+        "99. No contesta"
+      ]
+    },
+    "P20#1": {
+      "code": "P20",
+      "question": "(TODOS/AS) ¿Qué medidas considera usted que se deberían impulsar desde el gobierno para facilitar la conciliación? (SEÑALAR LAS DOS MÁS IMPORTANTES, ROTAR)",
+      "item": "Flexibilizar los horarios laborales",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P20#2": {
+      "code": "P20",
+      "question": "(TODOS/AS) ¿Qué medidas considera usted que se deberían impulsar desde el gobierno para facilitar la conciliación? (SEÑALAR LAS DOS MÁS IMPORTANTES, ROTAR)",
+      "item": "Centros escolares gratuitos de 0 a 3 años",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P20#3": {
+      "code": "P20",
+      "question": "(TODOS/AS) ¿Qué medidas considera usted que se deberían impulsar desde el gobierno para facilitar la conciliación? (SEÑALAR LAS DOS MÁS IMPORTANTES, ROTAR)",
+      "item": "Ayudar a las empresas/instituciones que facilitan la conciliación",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P20#4": {
+      "code": "P20",
+      "question": "(TODOS/AS) ¿Qué medidas considera usted que se deberían impulsar desde el gobierno para facilitar la conciliación? (SEÑALAR LAS DOS MÁS IMPORTANTES, ROTAR)",
+      "item": "Incentivar la participación masculina en las tareas domésticas",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P20#5": {
+      "code": "P20",
+      "question": "(TODOS/AS) ¿Qué medidas considera usted que se deberían impulsar desde el gobierno para facilitar la conciliación? (SEÑALAR LAS DOS MÁS IMPORTANTES, ROTAR)",
+      "item": "Ampliar horarios de los centros escolares",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P20#6": {
+      "code": "P20",
+      "question": "(TODOS/AS) ¿Qué medidas considera usted que se deberían impulsar desde el gobierno para facilitar la conciliación? (SEÑALAR LAS DOS MÁS IMPORTANTES, ROTAR)",
+      "item": "Ayudas económicas a familias con personas a su cargo",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P20#7": {
+      "code": "P20",
+      "question": "(TODOS/AS) ¿Qué medidas considera usted que se deberían impulsar desde el gobierno para facilitar la conciliación? (SEÑALAR LAS DOS MÁS IMPORTANTES, ROTAR)",
+      "item": "Cheque de servicios para la conciliación",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P20#8": {
+      "code": "P20",
+      "question": "(TODOS/AS) ¿Qué medidas considera usted que se deberían impulsar desde el gobierno para facilitar la conciliación? (SEÑALAR LAS DOS MÁS IMPORTANTES, ROTAR)",
+      "item": "Incentivar el uso de permisos para cuidados a menores o a mayores",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P20#9": {
+      "code": "P20",
+      "question": "(TODOS/AS) ¿Qué medidas considera usted que se deberían impulsar desde el gobierno para facilitar la conciliación? (SEÑALAR LAS DOS MÁS IMPORTANTES, ROTAR)",
+      "item": "Impulsar el teletrabajo",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P20#10": {
+      "code": "P20",
+      "question": "(TODOS/AS) ¿Qué medidas considera usted que se deberían impulsar desde el gobierno para facilitar la conciliación? (SEÑALAR LAS DOS MÁS IMPORTANTES, ROTAR)",
+      "item": "Ninguna",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P20#96": {
+      "code": "P20",
+      "question": "(TODOS/AS) ¿Qué medidas considera usted que se deberían impulsar desde el gobierno para facilitar la conciliación? (SEÑALAR LAS DOS MÁS IMPORTANTES, ROTAR)",
+      "item": "Otra, ¿cuál?",
+      "note": "respuesta múltiple (mencionada o no); opción 11 del cuestionario, codificada como 96 en el fichero"
+    },
+    "P20#98": {
+      "code": "P20",
+      "question": "(TODOS/AS) ¿Qué medidas considera usted que se deberían impulsar desde el gobierno para facilitar la conciliación? (SEÑALAR LAS DOS MÁS IMPORTANTES, ROTAR)",
+      "item": "No sabe",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P20#99": {
+      "code": "P20",
+      "question": "(TODOS/AS) ¿Qué medidas considera usted que se deberían impulsar desde el gobierno para facilitar la conciliación? (SEÑALAR LAS DOS MÁS IMPORTANTES, ROTAR)",
+      "item": "No contesta",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P21": {
+      "code": "P21",
+      "question": "En términos generales, ¿en qué medida se considera usted una persona feliz o infeliz? Por favor, use una escala de 0 a 10, en la que 0 significa que se considera «Completamente infeliz» y 10 que se considera «Completamente feliz».",
+      "answers": [
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P22": {
+      "code": "P22",
+      "question": "¿Cuántas personas viven en su hogar, incluido usted y el servicio doméstico, si duerme en casa?",
+      "answers": [
+        "1. Vive solo",
+        "2. Número de personas:",
+        "99. No contesta"
+      ]
+    },
+    "P22#2#value": {
+      "code": "P22",
+      "question": "¿Cuántas personas viven en su hogar, incluido usted y el servicio doméstico, si duerme en casa?",
+      "item": "Número de personas:",
+      "note": "número de personas del hogar anotado en la opción 2"
+    },
+    "P22A#1": {
+      "code": "P22a",
+      "question": "(FILTRO: SOLO A LAS QUE NO VIVEN SOLAS, P22=2) La persona o personas que conviven con usted habitualmente son… (MARCAR TODAS LAS QUE MENCIONE)",
+      "item": "Su cónyuge",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P22A#2": {
+      "code": "P22a",
+      "question": "(FILTRO: SOLO A LAS QUE NO VIVEN SOLAS, P22=2) La persona o personas que conviven con usted habitualmente son… (MARCAR TODAS LAS QUE MENCIONE)",
+      "item": "Su pareja (no casada)",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P22A#3": {
+      "code": "P22a",
+      "question": "(FILTRO: SOLO A LAS QUE NO VIVEN SOLAS, P22=2) La persona o personas que conviven con usted habitualmente son… (MARCAR TODAS LAS QUE MENCIONE)",
+      "item": "Su padre",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P22A#4": {
+      "code": "P22a",
+      "question": "(FILTRO: SOLO A LAS QUE NO VIVEN SOLAS, P22=2) La persona o personas que conviven con usted habitualmente son… (MARCAR TODAS LAS QUE MENCIONE)",
+      "item": "Su madre",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P22A#5": {
+      "code": "P22a",
+      "question": "(FILTRO: SOLO A LAS QUE NO VIVEN SOLAS, P22=2) La persona o personas que conviven con usted habitualmente son… (MARCAR TODAS LAS QUE MENCIONE)",
+      "item": "Sus hijo/a/s",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P22A#6": {
+      "code": "P22a",
+      "question": "(FILTRO: SOLO A LAS QUE NO VIVEN SOLAS, P22=2) La persona o personas que conviven con usted habitualmente son… (MARCAR TODAS LAS QUE MENCIONE)",
+      "item": "Sus Hermano/a/s",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P22A#7": {
+      "code": "P22a",
+      "question": "(FILTRO: SOLO A LAS QUE NO VIVEN SOLAS, P22=2) La persona o personas que conviven con usted habitualmente son… (MARCAR TODAS LAS QUE MENCIONE)",
+      "item": "Otra persona/s con parentesco (suegros/as, abuelos/as, nietos/as, cuñados/as, sobrinos/as, etc.)",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P22A#8": {
+      "code": "P22a",
+      "question": "(FILTRO: SOLO A LAS QUE NO VIVEN SOLAS, P22=2) La persona o personas que conviven con usted habitualmente son… (MARCAR TODAS LAS QUE MENCIONE)",
+      "item": "Otra/s persona/s no emparentada/s",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P22A#99": {
+      "code": "P22a",
+      "question": "(FILTRO: SOLO A LAS QUE NO VIVEN SOLAS, P22=2) La persona o personas que conviven con usted habitualmente son… (MARCAR TODAS LAS QUE MENCIONE)",
+      "item": "No contesta",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P23": {
+      "code": "P23",
+      "question": "Cuando se habla de política se utilizan normalmente las expresiones izquierda y derecha. En esta tarjeta hay una serie de casillas que van de izquierda a derecha. ¿En qué casilla se colocaría usted, considerando que el 1 es la posición más a la izquierda y el 10 más a la derecha?",
+      "answers": [
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el cuestionario dice del 1 al 10; el fichero usa una escala de 0 (izquierda) a 10 (derecha)"
+    },
+    "P24": {
+      "code": "P24",
+      "question": "¿Y podría decirme a qué partido o coalición votó en las últimas elecciones al Parlamento de Andalucía? (RESPUESTA ESPONTÁNEA. SÓLO UNA RESPUESTA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Ciudadanos",
+        "4. Adelante Andalucía",
+        "5. Podemos",
+        "6. Vox",
+        "7. Otros partidos. ¿Cuál?",
+        "8. Voto nulo",
+        "9. En blanco",
+        "10. No voté porque no tenía edad",
+        "11. No fui a votar",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: «No fui a votar» tiene el código 97 y no hay categoría «No voté porque no tenía edad»"
+    },
+    "P25": {
+      "code": "P25",
+      "question": "¿Cuáles son los estudios de más alto nivel para los que usted ha obtenido el correspondiente título oficial?",
+      "answers": [
+        "1. Sin estudios",
+        "2. Inferior a primaria (menos de 5 años de escolarización)",
+        "3. Educación primaria",
+        "4. Educación secundaria (ESO)",
+        "5. Bachillerato",
+        "6. Formación profesional I (primer grado)",
+        "7. Formación profesional II (segundo grado)",
+        "8. Diplomatura",
+        "9. Licenciatura o Grado",
+        "10. Master",
+        "11. Doctorado",
+        "99. No contesta"
+      ]
+    },
+    "P26": {
+      "code": "P26",
+      "question": "¿Cómo se define usted en materia religiosa?",
+      "answers": [
+        "1. Católico/a practicante (PASAR A P26A)",
+        "2. Católico/a no practicante (PASAR A P26A)",
+        "3. Creyente de otra religión (PASAR A P26A)",
+        "4. Agnóstico",
+        "5. Indiferente, no creyente",
+        "6. Ateo/a",
+        "99. No contesta"
+      ]
+    },
+    "P26A": {
+      "code": "P26a",
+      "question": "(FILTRO: SOLO P26= 1, 2 Y 3) ¿Con qué frecuencia asiste usted a misa u otros oficios religiosos, sin contar las ocasiones relacionadas con ceremonias de tipo social, por ejemplo, bodas, comuniones o funerales?",
+      "answers": [
+        "1. Nunca",
+        "2. Casi nunca",
+        "3. Varias veces al año",
+        "4. Alguna vez al mes",
+        "5. Casi todos los domingos y festivos",
+        "6. Varias veces a la semana",
+        "99. No contesta"
+      ]
+    },
+    "P27": {
+      "code": "P27",
+      "question": "¿Cuál es su estado civil?",
+      "answers": [
+        "1. Casado/a",
+        "2. Soltero/a",
+        "3. Viudo/a",
+        "4. Separado/a",
+        "5. Divorciado/a",
+        "99. No contesta"
+      ]
+    },
+    "P28": {
+      "code": "P28",
+      "question": "En los últimos doce meses, ¿diría que su estado de salud ha sido muy bueno, bueno, regular, malo o muy malo?",
+      "answers": [
+        "1. Muy bueno",
+        "2. Bueno",
+        "3. Regular",
+        "4. Malo",
+        "5. Muy malo",
+        "98. No lo sabe",
+        "99. No contesta"
+      ]
+    },
+    "P29": {
+      "code": "P29",
+      "question": "¿Quién es la persona que aporta más ingresos al hogar?",
+      "answers": [
+        "1. La persona entrevistada",
+        "2. Su pareja",
+        "3. Otra persona",
+        "4. (NO LEER) La persona entrevistada y otra casi a partes iguales",
+        "99. No contesta"
+      ]
+    },
+    "P30": {
+      "code": "P30",
+      "question": "Actualmente, entre todos/as los/as miembros del hogar (incluida la persona entrevistada) y por todos los conceptos, ¿de cuántos ingresos disponen por término medio en su hogar al mes, después de la deducción de impuestos (o sea, ingresos netos)?",
+      "answers": [
+        "1. No tiene/n ingresos de ningún tipo",
+        "2. Menos o igual a 300 €",
+        "3. De 301 a 600 €",
+        "4. De 601 a 900 €",
+        "5. De 901 a 1.200 €",
+        "6. De 1.201 a 1.800 €",
+        "7. De 1.801 a 2.400 €",
+        "8. De 2.401 a 3.000 €",
+        "9. De 3.001 a 4.500 €",
+        "10. De 4.501 a 6.000 €",
+        "11. Más de 6.000 €",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    }
+  },
+  "not_in_questionnaire": {
+    "ID": "identificador de la entrevista",
+    "P14B_2_1": "sexo del hijo/a 1 que convive en el hogar (niño/niña): no aparece en el cuestionario",
+    "P14B_2_2": "sexo del hijo/a 2 que convive en el hogar (niño/niña): no aparece en el cuestionario",
+    "P14B_2_3": "sexo del hijo/a 3 que convive en el hogar (niño/niña): no aparece en el cuestionario",
+    "P14B_2_4": "sexo del hijo/a 4 que convive en el hogar (niño/niña): no aparece en el cuestionario",
+    "P14B_2_5": "sexo del hijo/a 5 que convive en el hogar (niño/niña): no aparece en el cuestionario",
+    "P14B_2_6": "sexo del hijo/a 6 que convive en el hogar (niño/niña): no aparece en el cuestionario"
+  }
+}

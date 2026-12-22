@@ -1,0 +1,909 @@
+{
+  "study": "barometro-2023-03",
+  "documents": [
+    "1_full_report_Barometro_marzo_CENTRA_2023.pdf"
+  ],
+  "variables": {
+    "PC1": {
+      "code": "P.C.1",
+      "question": "Provincia (ANOTAR)",
+      "answers": [
+        "1. Almería",
+        "2. Cádiz",
+        "3. Córdoba",
+        "4. Granada",
+        "5. Huelva",
+        "6. Jaén",
+        "7. Málaga",
+        "8. Sevilla"
+      ],
+      "note": "la etiqueta del fichero recoge la pregunta telefónica ('¿Podría indicarme la Provincia, de Andalucía, a la que estoy llamando?'), que no figura en el cuestionario impreso"
+    },
+    "PC2": {
+      "code": "P.C.2",
+      "question": "Tamaño de hábitat (ANOTAR)",
+      "answers": [
+        "1. Menos de 10.000 habitantes",
+        "2. De 10.001 a 20.000 habitantes",
+        "3. De 20.001 a 50.000 habitantes",
+        "4. De 50.001 a 100.000 habitantes",
+        "5. De 100.000 habitantes o más"
+      ],
+      "note": "el fichero etiqueta la última categoría como 'De 100.001 habitantes o más'"
+    },
+    "PC3": {
+      "code": "P.C.3",
+      "question": "Sexo",
+      "answers": [
+        "1. Hombre",
+        "2. Mujer"
+      ],
+      "note": "la etiqueta del fichero añade '(anotar sin preguntar, sólo preguntar si hay dudas con respecto a la voz)', que no figura en el cuestionario impreso"
+    },
+    "PC4": {
+      "code": "P.C.4",
+      "question": "¿Y qué edad cumplió en su último cumpleaños?",
+      "note": "edad en años, anotada por el encuestador (ANOTAR EDAD Y LUEGO CLASIFICARLO)"
+    },
+    "PC4_B": {
+      "code": "P.C.4",
+      "question": "¿Y qué edad cumplió en su último cumpleaños?",
+      "answers": [
+        "1. 18-24",
+        "2. 25-34",
+        "3. 35-44",
+        "4. 45-54",
+        "5. 55-64",
+        "6. 65-74",
+        "7. 75 o más"
+      ],
+      "note": "recodificación de P.C.4 en tramos de edad"
+    },
+    "PC7": {
+      "code": "P.C.7",
+      "question": "¿Me podría indicar si usted tiene nacionalidad española, nacionalidad española y otra, o no tiene nacionalidad española?",
+      "answers": [
+        "1. Sí, tengo la nacionalidad española",
+        "2. Sí, tengo nacionalidad española y otra… (INDICAR OTRA)",
+        "3. No, no tengo nacionalidad española (FINALIZAR ENTREVISTA)"
+      ]
+    },
+    "P1001_1": {
+      "code": "P1001",
+      "question": "Para comenzar, considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y 10 «Totalmente», dígame, por favor, si durante la última semana se ha sentido…",
+      "item": "Optimista respecto a su futuro",
+      "note": "escala de 0 («Nada, en absoluto») a 10 («Totalmente»); 99 = No contesta"
+    },
+    "P1001_2": {
+      "code": "P1001",
+      "question": "Para comenzar, considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y 10 «Totalmente», dígame, por favor, si durante la última semana se ha sentido…",
+      "item": "Feliz",
+      "note": "escala de 0 («Nada, en absoluto») a 10 («Totalmente»); 99 = No contesta"
+    },
+    "P1003": {
+      "code": "P1003",
+      "question": "¿Cuál es, a su juicio, el principal problema que existe actualmente en Andalucía? (RESPUESTA ESPONTÁNEA)",
+      "note": "pregunta abierta, codificada a posteriori en categorías"
+    },
+    "P1005_2": {
+      "code": "P1005_2",
+      "question": "¿Qué partido político cree que puede dar una mejor respuesta a los problemas de Andalucía que me comentaba? (RESPUESTA ESPONTÁNEA. SÓLO A LOS QUE HAN MENCIONADO ALGÚN PROBLEMA DE ANDALUCÍA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Vox",
+        "4. Por Andalucía",
+        "5. Adelante Andalucía",
+        "6. Ciudadanos",
+        "7. Otro partido (ANOTAR)",
+        "8. Todos",
+        "9. Ninguno",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1004": {
+      "code": "P1004",
+      "question": "¿Cuál es, a su juicio, el principal problema que a usted personalmente le afecta más? (RESPUESTA ESPONTÁNEA)",
+      "note": "pregunta abierta, codificada a posteriori en categorías"
+    },
+    "P1005_3": {
+      "code": "P1005_3",
+      "question": "¿Qué partido político cree que puede dar una mejor respuesta a los problemas que a usted más le afectan? (RESPUESTA ESPONTÁNEA. SÓLO A LOS QUE HAN MENCIONADO ALGÚN PROBLEMA QUE LE AFECTA PERSONALMENTE)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Vox",
+        "4. Por Andalucía",
+        "5. Adelante Andalucía",
+        "6. Ciudadanos",
+        "7. Otro partido (ANOTAR)",
+        "8. Todos",
+        "9. Ninguno",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1012": {
+      "code": "P1012",
+      "question": "Y, refiriéndose ahora a su economía personal, ¿cómo calificaría usted su situación económica: muy buena, buena, mala o muy mala?",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Ni buena ni mala (NO LEER)",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1013": {
+      "code": "P1013",
+      "question": "Y en cuanto a usted, ¿su situación económica personal es ahora mejor, igual o peor que la de hace un año?",
+      "answers": [
+        "1. Mejor",
+        "2. Igual",
+        "3. Peor",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1013_1": {
+      "code": "P1013.1",
+      "question": "Dentro de un año, ¿cree usted que su situación económica personal mejorará, se quedará igual o empeorará?",
+      "answers": [
+        "1. Mejorará",
+        "2. Se quedará igual",
+        "3. Empeorará",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P11017": {
+      "code": "P11017",
+      "question": "Y en concreto, ¿cómo considera que irá la economía andaluza en los próximos meses respecto al conjunto de España: mucho mejor, mejor, peor o mucho peor?",
+      "answers": [
+        "1. Mucho mejor",
+        "2. Mejor",
+        "3. Ni mejor ni peor (NO LEER)",
+        "4. Peor",
+        "5. Mucho peor",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BAMJR1R1": {
+      "code": "BAMJR1",
+      "question": "De la siguiente lista, dígame las tres cosas que más le importan en este momento (TRES RESPUESTAS COMO MÁXIMO)",
+      "item": "La familia",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BAMJR1R2": {
+      "code": "BAMJR1",
+      "question": "De la siguiente lista, dígame las tres cosas que más le importan en este momento (TRES RESPUESTAS COMO MÁXIMO)",
+      "item": "El trabajo",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BAMJR1R3": {
+      "code": "BAMJR1",
+      "question": "De la siguiente lista, dígame las tres cosas que más le importan en este momento (TRES RESPUESTAS COMO MÁXIMO)",
+      "item": "El dinero",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BAMJR1R4": {
+      "code": "BAMJR1",
+      "question": "De la siguiente lista, dígame las tres cosas que más le importan en este momento (TRES RESPUESTAS COMO MÁXIMO)",
+      "item": "La posición social",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BAMJR1R5": {
+      "code": "BAMJR1",
+      "question": "De la siguiente lista, dígame las tres cosas que más le importan en este momento (TRES RESPUESTAS COMO MÁXIMO)",
+      "item": "La salud",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BAMJR1R6": {
+      "code": "BAMJR1",
+      "question": "De la siguiente lista, dígame las tres cosas que más le importan en este momento (TRES RESPUESTAS COMO MÁXIMO)",
+      "item": "La salud mental",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BAMJR1R7": {
+      "code": "BAMJR1",
+      "question": "De la siguiente lista, dígame las tres cosas que más le importan en este momento (TRES RESPUESTAS COMO MÁXIMO)",
+      "item": "El tiempo libre",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BAMJR1R97": {
+      "code": "BAMJR1",
+      "question": "De la siguiente lista, dígame las tres cosas que más le importan en este momento (TRES RESPUESTAS COMO MÁXIMO)",
+      "item": "Otro (ANOTAR)",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado); el fichero la etiqueta 'Otras' y la numera 97 (8 en el cuestionario)"
+    },
+    "BAMJR1R8": {
+      "code": "BAMJR1",
+      "question": "De la siguiente lista, dígame las tres cosas que más le importan en este momento (TRES RESPUESTAS COMO MÁXIMO)",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado); categoría 'La vivienda' codificada a posteriori a partir de «Otro (ANOTAR)»; no figura en el cuestionario ni en las tablas de frecuencia (la numeración del fichero no coincide con la del cuestionario)"
+    },
+    "BAMJR1R9": {
+      "code": "BAMJR1",
+      "question": "De la siguiente lista, dígame las tres cosas que más le importan en este momento (TRES RESPUESTAS COMO MÁXIMO)",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado); categoría 'Mis amigos/relaciones personales' codificada a posteriori a partir de «Otro (ANOTAR)»; no figura en el cuestionario ni en las tablas de frecuencia (la numeración del fichero no coincide con la del cuestionario)"
+    },
+    "BAMJR1R10": {
+      "code": "BAMJR1",
+      "question": "De la siguiente lista, dígame las tres cosas que más le importan en este momento (TRES RESPUESTAS COMO MÁXIMO)",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado); categoría 'Economía familiar' codificada a posteriori a partir de «Otro (ANOTAR)»; no figura en el cuestionario ni en las tablas de frecuencia (la numeración del fichero no coincide con la del cuestionario)"
+    },
+    "BAMJR1R11": {
+      "code": "BAMJR1",
+      "question": "De la siguiente lista, dígame las tres cosas que más le importan en este momento (TRES RESPUESTAS COMO MÁXIMO)",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado); categoría 'Educación / formación / estudios' codificada a posteriori a partir de «Otro (ANOTAR)»; no figura en el cuestionario ni en las tablas de frecuencia (la numeración del fichero no coincide con la del cuestionario)"
+    },
+    "BAMJR1R12": {
+      "code": "BAMJR1",
+      "question": "De la siguiente lista, dígame las tres cosas que más le importan en este momento (TRES RESPUESTAS COMO MÁXIMO)",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado); categoría 'Calidad vida / bienestar / felicidad' codificada a posteriori a partir de «Otro (ANOTAR)»; no figura en el cuestionario ni en las tablas de frecuencia (la numeración del fichero no coincide con la del cuestionario)"
+    },
+    "BAMJR1R13": {
+      "code": "BAMJR1",
+      "question": "De la siguiente lista, dígame las tres cosas que más le importan en este momento (TRES RESPUESTAS COMO MÁXIMO)",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado); categoría 'Economía general' codificada a posteriori a partir de «Otro (ANOTAR)»; no figura en el cuestionario ni en las tablas de frecuencia (la numeración del fichero no coincide con la del cuestionario)"
+    },
+    "BAMJR1R14": {
+      "code": "BAMJR1",
+      "question": "De la siguiente lista, dígame las tres cosas que más le importan en este momento (TRES RESPUESTAS COMO MÁXIMO)",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado); categoría 'Guerra Ucrania' codificada a posteriori a partir de «Otro (ANOTAR)»; no figura en el cuestionario ni en las tablas de frecuencia (la numeración del fichero no coincide con la del cuestionario)"
+    },
+    "BAMJR1R15": {
+      "code": "BAMJR1",
+      "question": "De la siguiente lista, dígame las tres cosas que más le importan en este momento (TRES RESPUESTAS COMO MÁXIMO)",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado); categoría 'Medio ambiente / sequía' codificada a posteriori a partir de «Otro (ANOTAR)»; no figura en el cuestionario ni en las tablas de frecuencia (la numeración del fichero no coincide con la del cuestionario)"
+    },
+    "BAMJR1R16": {
+      "code": "BAMJR1",
+      "question": "De la siguiente lista, dígame las tres cosas que más le importan en este momento (TRES RESPUESTAS COMO MÁXIMO)",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado); categoría 'Seguridad ciudadana' codificada a posteriori a partir de «Otro (ANOTAR)»; no figura en el cuestionario ni en las tablas de frecuencia (la numeración del fichero no coincide con la del cuestionario)"
+    },
+    "BAMJR1R17": {
+      "code": "BAMJR1",
+      "question": "De la siguiente lista, dígame las tres cosas que más le importan en este momento (TRES RESPUESTAS COMO MÁXIMO)",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado); categoría 'Divertirme' codificada a posteriori a partir de «Otro (ANOTAR)»; no figura en el cuestionario ni en las tablas de frecuencia (la numeración del fichero no coincide con la del cuestionario)"
+    },
+    "BAMJR1R18": {
+      "code": "BAMJR1",
+      "question": "De la siguiente lista, dígame las tres cosas que más le importan en este momento (TRES RESPUESTAS COMO MÁXIMO)",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado); categoría 'Animales /mascotas' codificada a posteriori a partir de «Otro (ANOTAR)»; no figura en el cuestionario ni en las tablas de frecuencia (la numeración del fichero no coincide con la del cuestionario)"
+    },
+    "BAMJR1R19": {
+      "code": "BAMJR1",
+      "question": "De la siguiente lista, dígame las tres cosas que más le importan en este momento (TRES RESPUESTAS COMO MÁXIMO)",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado); categoría 'Pensiones' codificada a posteriori a partir de «Otro (ANOTAR)»; no figura en el cuestionario ni en las tablas de frecuencia (la numeración del fichero no coincide con la del cuestionario)"
+    },
+    "BAMJR1R20": {
+      "code": "BAMJR1",
+      "question": "De la siguiente lista, dígame las tres cosas que más le importan en este momento (TRES RESPUESTAS COMO MÁXIMO)",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado); categoría 'Compañía' codificada a posteriori a partir de «Otro (ANOTAR)»; no figura en el cuestionario ni en las tablas de frecuencia (la numeración del fichero no coincide con la del cuestionario)"
+    },
+    "BAMJR1R21": {
+      "code": "BAMJR1",
+      "question": "De la siguiente lista, dígame las tres cosas que más le importan en este momento (TRES RESPUESTAS COMO MÁXIMO)",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado); categoría 'Situación mundial' codificada a posteriori a partir de «Otro (ANOTAR)»; no figura en el cuestionario ni en las tablas de frecuencia (la numeración del fichero no coincide con la del cuestionario)"
+    },
+    "BAMJR1R98": {
+      "code": "BAMJR1",
+      "question": "De la siguiente lista, dígame las tres cosas que más le importan en este momento (TRES RESPUESTAS COMO MÁXIMO)",
+      "item": "No sabe",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BAMJR1R99": {
+      "code": "BAMJR1",
+      "question": "De la siguiente lista, dígame las tres cosas que más le importan en este momento (TRES RESPUESTAS COMO MÁXIMO)",
+      "item": "No contesta",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BAMJR2": {
+      "code": "BAMJR2",
+      "question": "¿Qué importancia le da usted personalmente a la conciliación del trabajo y la vida personal? Utilice una escala de 0 a 10, sabiendo que 0 significa que no le importa «Nada en absoluto» y 10 que le importa «Totalmente».",
+      "note": "escala de 0 («Nada, en absoluto») a 10 («Totalmente»); 98 = No sabe, 99 = No contesta; el fichero no etiqueta el valor 3"
+    },
+    "BAMJR3": {
+      "code": "BAMJR3",
+      "question": "A la hora de conciliar la vida familiar o laboral, ¿cree que existen o no condiciones de igualdad para hombres y mujeres?",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BAMJR4": {
+      "code": "BAMJR4",
+      "question": "Cuando tiene que conciliar, ¿cuál es el primer obstáculo con el que se encuentra?",
+      "answers": [
+        "1. La falta de leyes que la respalden",
+        "2. Los horarios laborales",
+        "3. Los horarios de los centros educativos",
+        "4. La falta de medios económicos",
+        "5. La ayuda de mi pareja",
+        "6. Otra (ANOTAR)",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero añade 'Condiciones de las empresas', 'Falta de ayuda de familiares', 'Todos en general' y 'Ninguno /no tengo que conciliar', codificadas a posteriori a partir de 'Otra'"
+    },
+    "BAMJR5": {
+      "code": "BAMJR5",
+      "question": "A la hora de conciliar, ¿quién cree que sacrifica más de su vida?",
+      "answers": [
+        "1. El hombre",
+        "2. La mujer",
+        "3. Ninguno de los dos",
+        "4. Los dos por igual",
+        "5. Otro (ANOTAR)",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BAMJR6": {
+      "code": "BAMJR6",
+      "question": "¿Qué le parece que se apruebe por ley que existan cuotas obligatorias de hombres y mujeres en los consejos de administración de las empresas, en la política...?",
+      "answers": [
+        "1. Muy bien",
+        "2. Bien",
+        "3. Ni bien ni mal",
+        "4. Mal",
+        "5. Muy mal",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BAMJR8": {
+      "code": "BAMJR8",
+      "question": "¿Y qué entiende usted por feminismo?",
+      "answers": [
+        "1. La defensa de los derechos de las mujeres",
+        "2. La igualdad entre hombres y mujeres",
+        "3. La lucha contra el poder de los hombres",
+        "4. Otro (ANOTAR)",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero añade 'Superioridad / privilegios de la mujer frente al hombre' y 'Lo contrario del machismo', codificadas a posteriori a partir de 'Otro'"
+    },
+    "BAMJR9": {
+      "code": "BAMJR9",
+      "question": "Y cuando oye hablar de feminismo, ¿qué emoción le produce?",
+      "answers": [
+        "1. Entusiasmo",
+        "2. Tranquilidad",
+        "3. Ansiedad o preocupación",
+        "4. Rechazo",
+        "5. Otra (ANOTAR)",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero añade 'Esperanza /justicia', 'Normalidad', 'Indiferencia', 'Cansancio', 'Identificación / empatía', 'Depende de la situación o quien lo diga', 'Sobrevalorado', 'Confusión' y 'Ninguna', codificadas a posteriori a partir de 'Otra'"
+    },
+    "BAMJR10": {
+      "code": "BAMJR10",
+      "question": "El 8 de marzo se celebra el Día Internacional de la Mujer. ¿Cómo se siente de identificado/a con las reivindicaciones de este día?",
+      "answers": [
+        "1. Muy identificado/a",
+        "2. Identificado/a",
+        "3. Ni mucho ni poco (NO LEER)",
+        "4. Poco identificado/a",
+        "5. Nada identificado/a",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la etiqueta del fichero dice 'Día Internacional de la Mujer Trabajadora'; el cuestionario, 'Día Internacional de la Mujer'"
+    },
+    "BAMJR11": {
+      "code": "BAMJR11",
+      "question": "En cualquier caso, ¿qué partido político cree que puede solucionar mejor los problemas de las mujeres? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Ciudadanos",
+        "4. Podemos",
+        "5. Vox",
+        "6. Adelante Andalucía",
+        "7. Izquierda Unida",
+        "8. Todos",
+        "9. Ninguno",
+        "10. Otro (ANOTAR)",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el orden de las categorías del fichero (PP, PSOE, Vox, Podemos, Adelante Andalucía, Ciudadanos, Izquierda Unida, Otros partidos, Todos, Ninguno) no coincide con el del cuestionario"
+    },
+    "BAMJR12": {
+      "code": "BAMJR12",
+      "question": "¿Cree que existe o no una igualdad real entre hombres y mujeres?",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BAMJR13": {
+      "code": "BAMJR13",
+      "question": "¿Quién cree que puede hacer más para mejorar la igualdad?",
+      "answers": [
+        "1. La sociedad",
+        "2. Las empresas",
+        "3. La Junta de Andalucía",
+        "4. El Gobierno central",
+        "5. Los partidos políticos",
+        "6. Otro (ANOTAR)",
+        "7. Nadie (está bien como está)",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero añade 'Las mujeres', 'La educación /cultura', 'Las leyes', 'La familia' y 'Los hombres', codificadas a posteriori a partir de 'Otro', y dos etiquetas vacías"
+    },
+    "BAMJR14": {
+      "code": "BAMJR14",
+      "question": "¿Cree que las actuales políticas de igualdad en Andalucía mejoran o no la situación de las mujeres andaluzas?",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BAMJR15_1": {
+      "code": "BAMJR15",
+      "question": "Dígame si está a favor o en contra de las siguientes afirmaciones:",
+      "item": "El feminismo no responde a las demandas actuales de las mujeres",
+      "answers": [
+        "1. A favor",
+        "2. En contra",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BAMJR15_2": {
+      "code": "BAMJR15",
+      "question": "Dígame si está a favor o en contra de las siguientes afirmaciones:",
+      "item": "El movimiento feminista ha tenido como consecuencia que los hombres sean tratados de manera injusta",
+      "answers": [
+        "1. A favor",
+        "2. En contra",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BAMJR15_3": {
+      "code": "BAMJR15",
+      "question": "Dígame si está a favor o en contra de las siguientes afirmaciones:",
+      "item": "Los hombres son la principal causa de la desigualdad de las mujeres",
+      "answers": [
+        "1. A favor",
+        "2. En contra",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BAMJR15_4": {
+      "code": "BAMJR15",
+      "question": "Dígame si está a favor o en contra de las siguientes afirmaciones:",
+      "item": "Necesitamos leyes que garanticen la igualdad",
+      "answers": [
+        "1. A favor",
+        "2. En contra",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BAMJR16": {
+      "code": "BAMJR16",
+      "question": "Cuando se producen situaciones de desigualdad, ¿quién cree que es responsable de que se produzcan?",
+      "answers": [
+        "1. La sociedad en general",
+        "2. Los hombres",
+        "3. Las mujeres",
+        "4. La falta de leyes que garanticen la igualdad",
+        "5. Otros (ANOTAR)",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero añade 'De los políticos', 'Depende de la situación' (dos veces) y 'No se producen', codificadas a posteriori a partir de 'Otros'"
+    },
+    "BAMJR17": {
+      "code": "BAMJR17",
+      "question": "En este momento, ¿se siente usted más o menos feminista que hace cuatro años?",
+      "answers": [
+        "1. Más feminista que hace cuatro años",
+        "2. Ni más ni menos (NO LEER)",
+        "3. Menos feminista que hace cuatro años",
+        "4. Nunca me he considerado feminista",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1018": {
+      "code": "P1018",
+      "question": "¿Y cómo calificaría usted la gestión realizada por Juanma Moreno como presidente de la Junta de Andalucía: muy buena, buena, mala o muy mala?",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Regular (NO LEER)",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P200110": {
+      "code": "P200110",
+      "question": "En términos generales, ¿cómo calificaría usted la gestión que está realizando el Gobierno de Pedro Sánchez: muy buena, buena, mala o muy mala?",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Regular (NO LEER)",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2003": {
+      "code": "P2003",
+      "question": "Cuando se habla de política, normalmente se utilizan las expresiones izquierda y derecha. En una escala de 1 a 10, donde 1 fuese la «Extrema izquierda» y 10 la «Extrema derecha», ¿dónde se colocaría usted?",
+      "note": "escala de 1 («Extrema izquierda») a 10 («Extrema derecha»); 98 = No sabe, 99 = No contesta"
+    },
+    "P2002_CONOC_1": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en el caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien». (PREGUNTAR ALTERNANDO ORDEN DE FORMA ALEATORIA)",
+      "item": "Juanma Moreno",
+      "note": "columna 'Conoce (Sí/No)'"
+    },
+    "P2002_VAL_1": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en el caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien». (PREGUNTAR ALTERNANDO ORDEN DE FORMA ALEATORIA)",
+      "item": "Juanma Moreno",
+      "note": "columna 'Valoración (1-10)', solo a quienes conocen al líder; 98 = No sabe, 99 = No contesta"
+    },
+    "P2002_CONOC_2": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en el caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien». (PREGUNTAR ALTERNANDO ORDEN DE FORMA ALEATORIA)",
+      "item": "Juan Espadas",
+      "note": "columna 'Conoce (Sí/No)'"
+    },
+    "P2002_VAL_2": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en el caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien». (PREGUNTAR ALTERNANDO ORDEN DE FORMA ALEATORIA)",
+      "item": "Juan Espadas",
+      "note": "columna 'Valoración (1-10)', solo a quienes conocen al líder; 98 = No sabe, 99 = No contesta"
+    },
+    "P2002_CONOC_3": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en el caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien». (PREGUNTAR ALTERNANDO ORDEN DE FORMA ALEATORIA)",
+      "item": "Manuel Gavira",
+      "note": "columna 'Conoce (Sí/No)'"
+    },
+    "P2002_VAL_3": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en el caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien». (PREGUNTAR ALTERNANDO ORDEN DE FORMA ALEATORIA)",
+      "item": "Manuel Gavira",
+      "note": "columna 'Valoración (1-10)', solo a quienes conocen al líder; 98 = No sabe, 99 = No contesta"
+    },
+    "P2002_CONOC_4": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en el caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien». (PREGUNTAR ALTERNANDO ORDEN DE FORMA ALEATORIA)",
+      "item": "Inmaculada Nieto",
+      "note": "columna 'Conoce (Sí/No)'"
+    },
+    "P2002_VAL_4": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en el caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien». (PREGUNTAR ALTERNANDO ORDEN DE FORMA ALEATORIA)",
+      "item": "Inmaculada Nieto",
+      "note": "columna 'Valoración (1-10)', solo a quienes conocen al líder; 98 = No sabe, 99 = No contesta"
+    },
+    "P2002_CONOC_8": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en el caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien». (PREGUNTAR ALTERNANDO ORDEN DE FORMA ALEATORIA)",
+      "item": "José Ignacio García",
+      "note": "columna 'Conoce (Sí/No)'; la numeración del fichero (8) no coincide con la del cuestionario (5)"
+    },
+    "P2002_VAL_8": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en el caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien». (PREGUNTAR ALTERNANDO ORDEN DE FORMA ALEATORIA)",
+      "item": "José Ignacio García",
+      "note": "columna 'Valoración (1-10)', solo a quienes conocen al líder; 98 = No sabe, 99 = No contesta; la numeración del fichero (8) no coincide con la del cuestionario (5)"
+    },
+    "P2005": {
+      "code": "P2005",
+      "question": "¿Podría decirme por qué partido siente usted más simpatía o considera más cercano a sus propias ideas? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Vox",
+        "4. Por Andalucía",
+        "5. Adelante Andalucía",
+        "6. Ciudadanos",
+        "7. Otro partido (ANOTAR)",
+        "8. Ninguno",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2007": {
+      "code": "P2007",
+      "question": "Si mañana se celebrasen elecciones al Parlamento de Andalucía, ¿a qué partido votaría? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Vox",
+        "4. Por Andalucía",
+        "5. Adelante Andalucía",
+        "6. Ciudadanos",
+        "7. Otro partido (ANOTAR)",
+        "8. Voto nulo",
+        "9. En blanco",
+        "10. No votaría",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2008A": {
+      "code": "P2008A",
+      "question": "¿Y podría decirme a qué partido o coalición votó en las últimas elecciones al Parlamento de Andalucía?",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Vox",
+        "4. Por Andalucía",
+        "5. Adelante Andalucía",
+        "6. Ciudadanos",
+        "7. Otro partido (ANOTAR)",
+        "8. Voto nulo",
+        "9. En blanco",
+        "10. No voté porque no tenía edad",
+        "11. No fui a votar",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BCHVC66000R1": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "Prensa escrita",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC66000R2": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "Prensa online",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC66000R3": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "Familiares/amigos",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC66000R4": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "Radio",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC66000R5": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "Televisión",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC66000R6": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "Facebook",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC66000R7": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "Twitter",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC66000R8": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "Instagram",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC66000R9": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "Google",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC66000R10": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "Internet",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC66000R11": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "TikTok",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado); el fichero la etiqueta 'Tik Tok'"
+    },
+    "BCHVC66000R12": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "Podcast",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado); el fichero y las tablas la etiquetan 'Podcats'"
+    },
+    "BCHVC66000R13": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "Otro (ANOTAR)",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado); el fichero la etiqueta 'Otro'"
+    },
+    "BCHVC66000R14": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "Redes sociales en general",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado); categoría codificada a posteriori a partir de 'Otro'; no figura en el cuestionario, solo en las tablas de frecuencia (la numeración del fichero no coincide con la del cuestionario)"
+    },
+    "BCHVC66000R15": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "Youtube",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado); categoría codificada a posteriori a partir de 'Otro'; no figura en el cuestionario, solo en las tablas de frecuencia"
+    },
+    "BCHVC66000R16": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "WhatsApp/Telegram",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado); categoría codificada a posteriori a partir de 'Otro'; no figura en el cuestionario, solo en las tablas de frecuencia"
+    },
+    "BCHVC66000R17": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "No suelo consumir noticias",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado); el fichero y las tablas la etiquetan 'No me informo'; la numeración del fichero (17) no coincide con la del cuestionario (14)"
+    },
+    "BCHVC66000R98": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "No sabe",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC66000R99": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "No contesta",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "BCHVC67000": {
+      "code": "BCHVC67000",
+      "question": "¿Y cuál es la red social que más usa a diario?",
+      "answers": [
+        "1. Facebook",
+        "2. Twitter",
+        "3. Instagram",
+        "4. TikTok",
+        "5. WhatsApp",
+        "6. Ninguna",
+        "7. Otra (ANOTAR)",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero añade 'YouTube', 'Telegram', 'Internet / buscadores gral.', 'Prensa digital' y 'LinkedIn', codificadas a posteriori a partir de 'Otra'"
+    },
+    "BAMJR19": {
+      "code": "BAMJR19",
+      "question": "De las siguientes situaciones, ¿en cuál se encuentra usted?",
+      "answers": [
+        "1. Soltera/o",
+        "2. Casado/a",
+        "3. Actualmente tengo pareja",
+        "4. Viudo/a",
+        "5. Separado/a",
+        "6. Divorciado/a",
+        "7. Pareja de hecho",
+        "8. Otra (ANOTAR)",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la etiqueta del fichero recoge la frase de introducción del bloque sociodemográfico ('A continuación, para ir finalizando le voy a hacer una serie de preguntas de carácter sociodemográfico y socioeconómico'), no la pregunta"
+    },
+    "P2009": {
+      "code": "P2009",
+      "question": "¿Cuál de las siguientes situaciones describe mejor cómo se siente respecto a los ingresos de su hogar en la actualidad?",
+      "answers": [
+        "1. Vivimos confortablemente con los ingresos actuales",
+        "2. Nos llega para vivir",
+        "3. Tenemos dificultades",
+        "4. Tenemos muchas dificultades",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2010": {
+      "code": "P2010",
+      "question": "En su opinión, ¿qué probabilidad hay de que en los próximos seis meses usted o alguien de su entorno familiar pueda perder el trabajo? ¿Es muy probable, bastante, poco o nada probable?",
+      "answers": [
+        "1. Muy probable",
+        "2. Bastante probable",
+        "3. Probable (NO LEER)",
+        "4. Poco probable",
+        "5. Nada probable",
+        "6. No procede, ya lo perdí (NO LEER)",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2012": {
+      "code": "P2012",
+      "question": "Con independencia de que profese o no alguna religión, ¿diría usted que es una persona nada religiosa, poco religiosa, algo religiosa o muy religiosa?",
+      "answers": [
+        "1. Nada religiosa",
+        "2. Poca religiosa",
+        "3. Algo religiosa",
+        "4. Religiosa",
+        "5. Muy religiosa",
+        "6. Atea (NO LEER)",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2013": {
+      "code": "P2013",
+      "question": "¿Cuáles son los estudios de más alto nivel para los que usted ha obtenido el correspondiente título oficial?",
+      "answers": [
+        "1. Sin estudios",
+        "2. Inferior a primaria (menos de 5 años de escolarización)",
+        "3. Educación primaria",
+        "4. Educación secundaria (ESO)",
+        "5. Bachillerato",
+        "6. Formación profesional I (primer grado)",
+        "7. Formación profesional II (segundo grado)",
+        "8. Diplomatura",
+        "9. Licenciatura o Grado",
+        "10. Máster",
+        "11. Doctorado",
+        "99. No contesta"
+      ]
+    },
+    "P2014": {
+      "code": "P2014",
+      "question": "¿En cuál de las siguientes situaciones se encuentra usted actualmente?",
+      "answers": [
+        "1. Trabaja",
+        "2. Jubilado o pensionista (anteriormente ha trabajado)",
+        "3. Pensionista (anteriormente no ha trabajado)",
+        "4. Parado/a y ha trabajado antes",
+        "5. Parado/a y busca su primer empleo",
+        "6. Estudiante",
+        "7. Trabajo doméstico no remunerado (tareas del hogar)",
+        "8. Otra situación (ANOTAR)",
+        "99. No contesta"
+      ],
+      "note": "el fichero añade 'Situación ERTE', 'De baja' y 'Excedencia', codificadas a posteriori a partir de 'Otra situación'"
+    },
+    "P2015": {
+      "code": "P2015",
+      "question": "¿Usted es...? (LEER. SÓLO PARA LOS QUE HAN CONTESTADO QUE TRABAJAN)",
+      "answers": [
+        "1. Empresario o profesional con asalariados",
+        "2. Profesional o trabajador autónomo (sin asalariados)",
+        "3. Asalariado del sector privado",
+        "4. Asalariado del sector público",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    }
+  },
+  "not_in_questionnaire": {
+    "ID": "identificador",
+    "PESO": "ponderación"
+  }
+}

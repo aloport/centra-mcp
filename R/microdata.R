@@ -322,6 +322,7 @@ describe_variable <- function(ds, var, max_labels = 60) {
   info$multiple_answers <- multiple_answers_note(ds, var)
   vote <- vote_type(ds, var)
   if (!is.null(vote)) info$vote_notice <- VOTE_NOTICES[[vote]]
+  info$questionnaire <- questionnaire_wording(ds, var)
   if (is_design_only(var)) info$design_variable <- TRUE
   info
 }

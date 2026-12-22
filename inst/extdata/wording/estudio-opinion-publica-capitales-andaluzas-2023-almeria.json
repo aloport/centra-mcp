@@ -1,0 +1,261 @@
+{
+  "study": "estudio-opinion-publica-capitales-andaluzas-2023-almeria",
+  "documents": [
+    "1_frequencies_ENC_Capitales_Tablasfrecuencia.pdf"
+  ],
+  "variables": {
+    "P1": {
+      "code": "P.1",
+      "question": "Sexo",
+      "answers": [
+        "1. Hombre",
+        "2. Mujer"
+      ]
+    },
+    "P2": {
+      "code": "P.2",
+      "question": "En primer lugar, ¿me podría decir, por favor, entre cuál de los siguientes grupos de edad está comprendida la suya?",
+      "answers": [
+        "1. 18 a 24 años",
+        "2. 25 a 34 años",
+        "3. 35 a 45 años",
+        "4. 45 a 54 años",
+        "5. 55 a 64 años",
+        "6. 65 a 74 años",
+        "7. 75 o más"
+      ],
+      "note": "edad en tramos; el cuestionario modelo imprime '35 a 45 años', el fichero y la tabla de Almería dicen '35 a 44 años'"
+    },
+    "P3": {
+      "code": "P.3",
+      "question": "En general, ¿cómo calificaría usted la situación actual de la ciudad de Almería?",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Ni buena ni mala (NO LEER)",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "texto de la tabla de frecuencias de Almería; el cuestionario modelo (P.3) dice '[nombre de la capital]' en lugar de la ciudad"
+    },
+    "P4": {
+      "code": "P.4",
+      "question": "¿Y cree que la situación de Almería ahora es mejor, peor o está igual que hace dos años?",
+      "answers": [
+        "1. Mejor",
+        "2. Igual",
+        "3. Peor",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "texto de la tabla de frecuencias de Almería; el cuestionario modelo (P.4) dice '[nombre de la capital]' en lugar de la ciudad"
+    },
+    "P5": {
+      "code": "P.5",
+      "question": "Y, en general, ¿cómo calificaría usted la situación actual de su barrio o zona de residencia?",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Ni buena ni mala (NO LEER)",
+        "4. Mala",
+        "6. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el cuestionario numera 'Muy mala' como 6"
+    },
+    "P6": {
+      "code": "P.6",
+      "question": "Indíqueme por favor, cuál es, en su opinión, el principal problema que tiene Almería (RESPUESTA ESPONTÁNEA)",
+      "note": "pregunta abierta, codificada después en categorías; texto de la tabla de frecuencias de Almería; el cuestionario modelo (P.6) dice '[nombre de la capital]' en lugar de la ciudad"
+    },
+    "P7": {
+      "code": "P.7",
+      "question": "¿Cuál cree que es el principal reto de la ciudad de Almería en los próximos años?",
+      "answers": [
+        "1. Limpieza",
+        "2. Generación de empleo",
+        "3. Ciudad ecológica, digital y moderna",
+        "4. Mejora del turismo",
+        "5. Atracción de inversiones",
+        "6. Otro, ¿cuál?",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero añade la categoría 'Mejora de infraestructuras de comunicación y transporte', codificada a partir de 'Otro'; texto de la tabla de frecuencias de Almería; el cuestionario modelo (P.7) dice '[nombre de la capital]' en lugar de la ciudad"
+    },
+    "P8": {
+      "code": "P.8",
+      "question": "¿Y en su opinión, cómo cree que está gestionando la ciudad de Almería el actual equipo de gobierno del Ayuntamiento?",
+      "answers": [
+        "1. Muy bien",
+        "2. Bien",
+        "3. Regular (NO LEER)",
+        "4. Mal",
+        "5. Muy mal",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "texto de la tabla de frecuencias de Almería; el cuestionario modelo (P.8) dice '[nombre de la capital]' en lugar de la ciudad"
+    },
+    "P9": {
+      "code": "P.9",
+      "question": "Y si mañana se celebrasen elecciones municipales en Almería, ¿a qué partido votaría? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Ciudadanos",
+        "4. Vox",
+        "5. Podemos",
+        "6. Izquierda Unida",
+        "7. Adelante Andalucía",
+        "8. Otro (ANOTAR)",
+        "9. En blanco",
+        "10. Nulo",
+        "11. No irá a votar",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero de Almería no tiene la categoría Adelante Andalucía; texto de la tabla de frecuencias de Almería; el cuestionario modelo (P.9) dice '[nombre de la capital]' en lugar de la ciudad"
+    },
+    "P10": {
+      "code": "P.10",
+      "question": "¿Y podría decirme a qué partido político votó usted en las últimas elecciones municipales? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Ciudadanos",
+        "4. Vox",
+        "5. Adelante",
+        "6. Otro (ANOTAR)",
+        "7. En blanco",
+        "8. Nulo",
+        "9. No fue a votar",
+        "10. No fue a votar porque no tenía edad",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "lista del cuestionario modelo; el fichero y la tabla de Almería tienen Podemos e Izquierda Unida y no Adelante, y la numeración no coincide"
+    },
+    "P11_1": {
+      "code": "P.11",
+      "question": "A través de qué medio o medios se informa usted de las noticias relacionadas con la ciudad de Almería? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "Prensa escrita",
+      "note": "respuesta múltiple (variable dicotómica por opción); la numeración del cuestionario está repetida y no coincide con la del fichero; texto de la tabla de frecuencias de Almería; el cuestionario modelo (P.11) dice '[nombre de la capital]' en lugar de la ciudad"
+    },
+    "P11_2": {
+      "code": "P.11",
+      "question": "A través de qué medio o medios se informa usted de las noticias relacionadas con la ciudad de Almería? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "Prensa online",
+      "note": "respuesta múltiple (variable dicotómica por opción); la numeración del cuestionario está repetida y no coincide con la del fichero; texto de la tabla de frecuencias de Almería; el cuestionario modelo (P.11) dice '[nombre de la capital]' en lugar de la ciudad"
+    },
+    "P11_3": {
+      "code": "P.11",
+      "question": "A través de qué medio o medios se informa usted de las noticias relacionadas con la ciudad de Almería? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "Twitter",
+      "note": "respuesta múltiple (variable dicotómica por opción); la numeración del cuestionario está repetida y no coincide con la del fichero; texto de la tabla de frecuencias de Almería; el cuestionario modelo (P.11) dice '[nombre de la capital]' en lugar de la ciudad"
+    },
+    "P11_4": {
+      "code": "P.11",
+      "question": "A través de qué medio o medios se informa usted de las noticias relacionadas con la ciudad de Almería? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "Facebook",
+      "note": "respuesta múltiple (variable dicotómica por opción); la numeración del cuestionario está repetida y no coincide con la del fichero; texto de la tabla de frecuencias de Almería; el cuestionario modelo (P.11) dice '[nombre de la capital]' en lugar de la ciudad"
+    },
+    "P11_5": {
+      "code": "P.11",
+      "question": "A través de qué medio o medios se informa usted de las noticias relacionadas con la ciudad de Almería? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "Instagram",
+      "note": "respuesta múltiple (variable dicotómica por opción); la numeración del cuestionario está repetida y no coincide con la del fichero; texto de la tabla de frecuencias de Almería; el cuestionario modelo (P.11) dice '[nombre de la capital]' en lugar de la ciudad"
+    },
+    "P11_6": {
+      "code": "P.11",
+      "question": "A través de qué medio o medios se informa usted de las noticias relacionadas con la ciudad de Almería? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "Google u otros buscadores",
+      "note": "respuesta múltiple (variable dicotómica por opción); la numeración del cuestionario está repetida y no coincide con la del fichero; texto de la tabla de frecuencias de Almería; el cuestionario modelo (P.11) dice '[nombre de la capital]' en lugar de la ciudad"
+    },
+    "P11_7": {
+      "code": "P.11",
+      "question": "A través de qué medio o medios se informa usted de las noticias relacionadas con la ciudad de Almería? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "Familiares/amigos",
+      "note": "respuesta múltiple (variable dicotómica por opción); la numeración del cuestionario está repetida y no coincide con la del fichero; texto de la tabla de frecuencias de Almería; el cuestionario modelo (P.11) dice '[nombre de la capital]' en lugar de la ciudad"
+    },
+    "P11_8": {
+      "code": "P.11",
+      "question": "A través de qué medio o medios se informa usted de las noticias relacionadas con la ciudad de Almería? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "WhatsApp, Telegram, y aplicaciones de mensajería móvil",
+      "note": "respuesta múltiple (variable dicotómica por opción); la numeración del cuestionario está repetida y no coincide con la del fichero; texto de la tabla de frecuencias de Almería; el cuestionario modelo (P.11) dice '[nombre de la capital]' en lugar de la ciudad"
+    },
+    "P11_9": {
+      "code": "P.11",
+      "question": "A través de qué medio o medios se informa usted de las noticias relacionadas con la ciudad de Almería? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "Radio",
+      "note": "respuesta múltiple (variable dicotómica por opción); la numeración del cuestionario está repetida y no coincide con la del fichero; texto de la tabla de frecuencias de Almería; el cuestionario modelo (P.11) dice '[nombre de la capital]' en lugar de la ciudad"
+    },
+    "P11_10": {
+      "code": "P.11",
+      "question": "A través de qué medio o medios se informa usted de las noticias relacionadas con la ciudad de Almería? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "Televisión",
+      "note": "respuesta múltiple (variable dicotómica por opción); la numeración del cuestionario está repetida y no coincide con la del fichero; texto de la tabla de frecuencias de Almería; el cuestionario modelo (P.11) dice '[nombre de la capital]' en lugar de la ciudad"
+    },
+    "P11_11": {
+      "code": "P.11",
+      "question": "A través de qué medio o medios se informa usted de las noticias relacionadas con la ciudad de Almería? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "Otro, ¿cuál?",
+      "note": "respuesta múltiple (variable dicotómica por opción); la numeración del cuestionario está repetida y no coincide con la del fichero; texto de la tabla de frecuencias de Almería; el cuestionario modelo (P.11) dice '[nombre de la capital]' en lugar de la ciudad"
+    },
+    "P11_98": {
+      "code": "P.11",
+      "question": "A través de qué medio o medios se informa usted de las noticias relacionadas con la ciudad de Almería? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "No sabe",
+      "note": "respuesta múltiple (variable dicotómica por opción); la numeración del cuestionario está repetida y no coincide con la del fichero; texto de la tabla de frecuencias de Almería; el cuestionario modelo (P.11) dice '[nombre de la capital]' en lugar de la ciudad"
+    },
+    "P11_99": {
+      "code": "P.11",
+      "question": "A través de qué medio o medios se informa usted de las noticias relacionadas con la ciudad de Almería? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "No contesta",
+      "note": "respuesta múltiple (variable dicotómica por opción); la numeración del cuestionario está repetida y no coincide con la del fichero; texto de la tabla de frecuencias de Almería; el cuestionario modelo (P.11) dice '[nombre de la capital]' en lugar de la ciudad"
+    },
+    "P12": {
+      "code": "P.12",
+      "question": "¿Cuáles son los estudios de más alto nivel para los que usted ha obtenido el correspondiente título oficial?",
+      "answers": [
+        "1. Sin estudios",
+        "2. Inferior a primaria (menos de 5 años de escolarización)",
+        "3. Educación primaria",
+        "4. Educación secundaria (ESO)",
+        "5. Bachillerato",
+        "6. Formación profesional I (primer grado)",
+        "7. Formación profesional II (segundo grado)",
+        "8. Diplomatura",
+        "9. Licenciatura o Grado",
+        "10. Máster",
+        "11. Doctorado",
+        "99. No contesta"
+      ]
+    },
+    "P13": {
+      "code": "P.13",
+      "question": "¿En cuál de las siguientes situaciones se encuentra usted actualmente?",
+      "answers": [
+        "1. Empresario o profesional con asalariados",
+        "2. Profesional o trabajador autónomo (sin asalariados)",
+        "3. Asalariado del sector privado",
+        "4. Asalariado del sector público",
+        "5. Jubilado o pensionista (anteriormente ha trabajado)",
+        "6. Pensionista (anteriormente no ha trabajado)",
+        "7. Parado/a y ha trabajado antes",
+        "8. Parado/a y busca su primer empleo",
+        "9. Estudiante",
+        "10. Trabajo doméstico no remunerado (tareas del hogar)",
+        "11. Otra situación",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    }
+  },
+  "not_in_questionnaire": {
+    "ID": "identificador"
+  }
+}

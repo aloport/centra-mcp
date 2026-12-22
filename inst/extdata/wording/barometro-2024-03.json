@@ -1,0 +1,945 @@
+{
+  "study": "barometro-2024-03",
+  "documents": [
+    "1_full_report_BaroM_2024_marzo.pdf"
+  ],
+  "variables": {
+    "PC1": {
+      "code": "P.C.1",
+      "question": "Provincia",
+      "answers": [
+        "1. Almería",
+        "2. Cádiz",
+        "3. Córdoba",
+        "4. Granada",
+        "5. Huelva",
+        "6. Jaén",
+        "7. Málaga",
+        "8. Sevilla"
+      ]
+    },
+    "PC2": {
+      "code": "P.C.2",
+      "question": "Tamaño de hábitat",
+      "answers": [
+        "1. Menos de 10.000 habitantes",
+        "2. De 10.001 a 20.000 habitantes",
+        "3. De 20.001 a 50.000 habitantes",
+        "4. De 50.001 a 100.000 habitantes",
+        "5. De 100.000 habitantes o más"
+      ]
+    },
+    "PC3": {
+      "code": "P.C.3",
+      "question": "Sexo",
+      "answers": [
+        "1. Hombre",
+        "2. Mujer"
+      ]
+    },
+    "PC4": {
+      "code": "P.C.4",
+      "question": "¿Y qué edad cumplió en su último cumpleaños?",
+      "note": "edad en años cumplidos"
+    },
+    "PC4b": {
+      "code": "P.C.4",
+      "question": "¿Y qué edad cumplió en su último cumpleaños?",
+      "answers": [
+        "1. 18-24",
+        "2. 25-34",
+        "3. 35-44",
+        "4. 45-54",
+        "5. 55-64",
+        "6. 65-74",
+        "7. 75 o más"
+      ],
+      "note": "recodificación de P.C.4 en tramos de edad"
+    },
+    "PC6": {
+      "code": "P.C.6",
+      "question": "¿Me podría indicar si usted tiene nacionalidad española, nacionalidad española y otra, o no tiene nacionalidad española?",
+      "answers": [
+        "1. Sí, tengo la nacionalidad española",
+        "2. Sí, tengo nacionalidad española y otra… (INDICAR OTRA)",
+        "3. No, no tengo nacionalidad española (FINALIZAR ENTREVISTA)"
+      ],
+      "note": "el cuestionario no imprime la opción 99 No contesta, que sí está en el fichero"
+    },
+    "P1001a": {
+      "code": "P1001",
+      "question": "Para comenzar, considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y 10 «Totalmente», dígame, por favor, si durante la última semana se ha sentido…",
+      "item": "Optimista respecto a su futuro",
+      "note": "escala de 0 («Nada, en absoluto») a 10 («Totalmente»); 99 No contesta"
+    },
+    "P1001b": {
+      "code": "P1001",
+      "question": "Para comenzar, considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y 10 «Totalmente», dígame, por favor, si durante la última semana se ha sentido…",
+      "item": "Feliz",
+      "note": "escala de 0 («Nada, en absoluto») a 10 («Totalmente»); 99 No contesta"
+    },
+    "PCAV1220231": {
+      "code": "PCAV1220231",
+      "question": "Y, con su modo de vida actual, puntúe de 0 a 10 la percepción personal que tiene usted sobre su calidad de vida, siendo 0 «Muy mala» y 10 «Muy buena»",
+      "note": "escala de 0 («Muy mala») a 10 («Muy buena»); 99 No contesta"
+    },
+    "P1002": {
+      "code": "P1002",
+      "question": "¿Cuál es, a su juicio, el principal problema que existe actualmente en España? (RESPUESTA ESPONTÁNEA)",
+      "note": "pregunta abierta, codificada a posteriori en categorías"
+    },
+    "P1005_1": {
+      "code": "P1005.1",
+      "question": "¿Qué partido político cree que puede dar una mejor respuesta a los problemas de España que me comentaba? (RESPUESTA ESPONTÁNEA. SÓLO A LOS QUE HAN MENCIONADO ALGÚN PROBLEMA DE ESPAÑA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Vox",
+        "4. Sumar",
+        "5. Ciudadanos",
+        "6. Adelante Andalucía",
+        "7. Todos",
+        "8. Ninguno",
+        "9. Otro partido",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero 7 = Otros, 8 = Todos y 9 = Ninguno (9, 7 y 8 en el cuestionario)"
+    },
+    "P1003": {
+      "code": "P1003",
+      "question": "¿Cuál es, a su juicio, el principal problema que existe actualmente en Andalucía? (RESPUESTA ESPONTÁNEA)",
+      "note": "pregunta abierta, codificada a posteriori en categorías"
+    },
+    "P1005_2": {
+      "code": "P1005.2",
+      "question": "¿Qué partido político cree que puede dar una mejor respuesta a los problemas de Andalucía que me comentaba? (RESPUESTA ESPONTÁNEA. SÓLO A LOS QUE HAN MENCIONADO ALGÚN PROBLEMA DE ANDALUCÍA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Vox",
+        "4. Por Andalucía/Sumar",
+        "5. Adelante Andalucía",
+        "6. Ciudadanos",
+        "7. Otro partido",
+        "8. Todos",
+        "9. Ninguno",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1012": {
+      "code": "P1012",
+      "question": "Y, refiriéndose ahora a su economía personal, ¿cómo calificaría usted su situación económica personal: muy buena, buena, mala o muy mala?",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Ni buena ni mala (NO LEER)",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1013": {
+      "code": "P1013",
+      "question": "Y en cuanto a usted, ¿su situación económica personal es ahora mejor, igual o peor que la de hace un año?",
+      "answers": [
+        "1. Mejor",
+        "2. Igual",
+        "3. Peor",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1013_1": {
+      "code": "P1013.1",
+      "question": "Dentro de un año, ¿cree usted que su situación económica personal mejorará, se quedará igual o empeorará?",
+      "answers": [
+        "1. Mejorará",
+        "2. Se quedará igual",
+        "3. Empeorará",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1014": {
+      "code": "P1014",
+      "question": "Volvamos ahora a hablar de política, ¿cómo calificaría usted la situación actual de Andalucía: muy buena, buena, mala o muy mala?",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Ni buena ni mala (NO LEER)",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la etiqueta del fichero y la tabla de frecuencias del informe dicen «situación política actual de Andalucía»; el cuestionario dice «situación actual de Andalucía»"
+    },
+    "P1015": {
+      "code": "P1015",
+      "question": "¿Diría usted que la situación política actual de Andalucía es mejor, igual o peor que la de hace un año?",
+      "answers": [
+        "1. Mejor",
+        "2. Igual",
+        "3. Peor",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1016": {
+      "code": "P1016",
+      "question": "Dentro de un año, ¿cree usted que la situación política de Andalucía mejorará, se quedará igual o empeorará?",
+      "answers": [
+        "1. Mejorará",
+        "2. Se quedará igual",
+        "3. Empeorará",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BS58000": {
+      "code": "BS58000",
+      "question": "¿Y cree usted que la situación política andaluza es positiva o negativa para el futuro de Andalucía?",
+      "answers": [
+        "1. Positiva",
+        "2. Ni positiva ni negativa",
+        "3. Negativa",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero 1 = Ni positivo ni negativo y 2 = Positivo (2 y 1 en el cuestionario); 3 = Negativo coincide"
+    },
+    "BS58000b": {
+      "code": "BS58000b",
+      "question": "¿Y cree usted que la situación política española es positiva o negativa para el futuro de España?",
+      "answers": [
+        "1. Positiva",
+        "2. Ni positiva ni negativa",
+        "3. Negativa",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero 1 = Ni positivo ni negativo y 2 = Positivo (2 y 1 en el cuestionario); 3 = Negativo coincide"
+    },
+    "BS58000c": {
+      "code": "BS58000c",
+      "question": "¿Y para el futuro de Andalucía?",
+      "answers": [
+        "1. Positiva",
+        "2. Ni positiva ni negativa",
+        "3. Negativa",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "sigue a BS58000b (situación política española); la numeración del fichero no coincide con la del cuestionario: en el fichero 1 = Ni positivo ni negativo y 2 = Positivo (2 y 1 en el cuestionario); 3 = Negativo coincide"
+    },
+    "P11017": {
+      "code": "P11017",
+      "question": "Y en concreto, ¿cómo considera que irá la economía andaluza en los próximos meses respecto al conjunto de España: mucho mejor, mejor, peor o mucho peor?",
+      "answers": [
+        "1. Mucho mejor",
+        "2. Mejor",
+        "3. Ni mejor ni peor (NO LEER)",
+        "4. Peor",
+        "5. Mucho peor",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "IA1": {
+      "code": "IA1",
+      "question": "En los próximos cinco años, ¿cree que la inteligencia artificial cambiará mucho, algo, poco o nada su vida cotidiana?",
+      "answers": [
+        "1. Mucho",
+        "2. Algo",
+        "3. Poco",
+        "4. Nada",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "IA2": {
+      "code": "IA2",
+      "question": "¿Y este cambio mejorará o emporará su calidad de vida?",
+      "answers": [
+        "1. Mejorará",
+        "2. Ni mejorará ni empeorará (NO LEER)",
+        "3. Empeorará",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "sigue a IA1 (cambio de la inteligencia artificial en la vida cotidiana); en el fichero la categoría intermedia se llama «Se quedará igual»"
+    },
+    "IA3": {
+      "code": "IA3",
+      "question": "¿En qué área espera que la IA tenga el mayor impacto en su vida?",
+      "answers": [
+        "1. Trabajo",
+        "2. Hogar",
+        "3. Educación",
+        "4. Salud",
+        "5. Entretenimiento",
+        "6. Otro ¿cuál?",
+        "7. Ninguno",
+        "8. Todos",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "en el fichero la categoría 1 se llama «Trabajo y empleo»"
+    },
+    "IA4": {
+      "code": "IA4",
+      "question": "En una escala de 0 a 10, siendo 0 «Nada» y 10 «Mucho», ¿cuánto cree que necesitará en su día a día la inteligencia artificial en los próximos años?",
+      "note": "escala de 0 («Nada») a 10 («Mucho»); 98 No sabe, 99 No contesta"
+    },
+    "IA5": {
+      "code": "IA5",
+      "question": "¿Cómo cree que la inteligencia artificial afectará a su puesto de trabajo en el futuro?",
+      "answers": [
+        "1. A mi trabajo no le afectará",
+        "2. Mejorará la eficiencia",
+        "3. Eliminará mi puesto de trabajo",
+        "4. Nos obligará a formarnos",
+        "5. Otra, ¿cuál?",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero 3 = Nos obligará a formarnos y 4 = Eliminará mi puesto de trabajo (al revés que en el cuestionario), y «Otros» lleva el código 7 (5 en el cuestionario); el fichero añade categorías codificadas a posteriori: 5 = Afectará negativamente, 6 = Afectará pero no sabe cómo, 8 = Todas las opciones y 9 = Actualmente no trabaja"
+    },
+    "IA7": {
+      "code": "IA7",
+      "question": "Hasta ahora, ¿cuál ha sido su principal interacción con la inteligencia artificial? (LEER ALTERNANDO)",
+      "answers": [
+        "1. Asistentes de voz (como Alexa, Siri o Cortana)",
+        "2. Servicios de recomendación (películas, música, etc.)",
+        "3. Atención al cliente (Chatbots)",
+        "4. He buscado información y noticias",
+        "5. No he interactuado nunca con IA",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "IA7a": {
+      "code": "IA7A",
+      "question": "¿Considera que la inteligencia artificial que ha usado hasta ahora ha cumplido con sus expectativas? (SOLO LOS QUE RESPONDEN OPCIONES 1, 2, 3 Y 4 EN LA PREGUNTA ANTERIOR)",
+      "answers": [
+        "1. Sí",
+        "2. A medias (NO LEER)",
+        "3. No",
+        "4. No la he usado",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la pregunta anterior es IA7; la numeración del fichero no coincide con la del cuestionario: en el fichero 3 = A medias, 4 = No y 5 = No la he usado (2, 3 y 4 en el cuestionario), y el código 2 queda vacío; 0 = no procede (filtro)"
+    },
+    "IA7b": {
+      "code": "IA7B",
+      "question": "¿Qué grado de fiabilidad considera que le ha dado la información? (SOLO A LOS QUE RESPONDEN «HE BUSCADO INFORMACIÓN Y NOTICIAS» EN IA7)",
+      "answers": [
+        "1. Poca",
+        "2. Ni mucha ni poca (NO LEER)",
+        "3. Mucha",
+        "4. Ninguna",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "IA8": {
+      "code": "IA8",
+      "question": "¿Usted cree que necesario invertir en desarrollar inteligencia artificial?",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "IA9": {
+      "code": "IA9",
+      "question": "¿Quién? (SOLO A LOS QUE RESPONDEN «SÍ» EN LA PREGUNTA ANTERIOR)",
+      "answers": [
+        "1. Las empresas privadas que la utilicen",
+        "2. Las administraciones públicas",
+        "3. Los propios usuarios",
+        "4. Otros, ¿quién?",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la pregunta anterior es IA8; el fichero sustituye «Otros, ¿quién?» (4 en el cuestionario) por combinaciones codificadas a posteriori: 4 = Empresas y entidades públicas, 5 = Empresas y usuarios, 6 = Entidades públicas y usuarios y 7 = Todos; en el fichero 99 se llama «No especifica»; 0 = no procede (filtro)"
+    },
+    "IA10": {
+      "code": "IA10",
+      "question": "¿Cree que las empresas son muy transparentes, algo, poco o nada transparentes con el uso de los datos?",
+      "answers": [
+        "1. Muy transparentes",
+        "2. Algo transparentes",
+        "3. Poco",
+        "4. Nada",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "IA11": {
+      "code": "IA11",
+      "question": "¿Respecto de los contenidos generados por inteligencia artificial, considera que se debería...?",
+      "answers": [
+        "1. Hay que indicar siempre que se han generado por IA",
+        "2. No indicarlo",
+        "3. Depende del contenido que se genere",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "IA12": {
+      "code": "IA12",
+      "question": "¿Cree que la inteligencia artificial debería de estar limitada o accesible a todo el mundo?",
+      "answers": [
+        "1. Limitar su uso",
+        "2. Depende de la situación",
+        "3. Accesible a todo el mundo",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "IA13": {
+      "code": "IA13",
+      "question": "¿Hay algún aspecto de la inteligencia artificial que cree que el gobierno deba regular de forma más urgente o no?",
+      "answers": [
+        "1. Privacidad de los datos",
+        "2. Uso ético de la IA",
+        "3. El uso por menores de edad",
+        "4. Desarrollo y despliegue de tecnologías",
+        "5. Ninguno",
+        "6. Otro, ¿cuál?",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero añade la categoría 7 = Todos en general, codificada a posteriori"
+    },
+    "IA14": {
+      "code": "IA14",
+      "question": "¿Y qué tipo de gobierno debería ser el responsable de regularlo?",
+      "answers": [
+        "1. Gobierno de España",
+        "2. La Unión Europea",
+        "3. La Junta de Andalucía",
+        "4. Todos (NO LEER)",
+        "5. Ninguno",
+        "6. Otro, ¿cuál?",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "sigue a IA13 (aspectos de la inteligencia artificial que el gobierno debe regular)"
+    },
+    "IA15A": {
+      "code": "IA15",
+      "question": "Le voy a leer una serie de afirmaciones. Dígame si está a favor o en contra de cada una de ellas",
+      "item": "Las empresas tecnológicas de inteligencia artificial serán más poderosas en el futuro que los propios gobiernos de los países",
+      "answers": [
+        "A favor",
+        "En contra",
+        "No contesta"
+      ],
+      "note": "el cuestionario no imprime las opciones de respuesta; se toman de las tablas de frecuencia; en el fichero 1 = A favor, 2 = En contra y 3 = No contesta"
+    },
+    "IA15B": {
+      "code": "IA15",
+      "question": "Le voy a leer una serie de afirmaciones. Dígame si está a favor o en contra de cada una de ellas",
+      "item": "La inteligencia artificial creará más desempleo porque acabará con muchos trabajos",
+      "answers": [
+        "A favor",
+        "En contra",
+        "No contesta"
+      ],
+      "note": "el cuestionario no imprime las opciones de respuesta; se toman de las tablas de frecuencia; en el fichero 1 = A favor, 2 = En contra y 3 = No contesta"
+    },
+    "IA15C": {
+      "code": "IA15",
+      "question": "Le voy a leer una serie de afirmaciones. Dígame si está a favor o en contra de cada una de ellas",
+      "item": "En general, la inteligencia artificial hará más mal que bien a la sociedad actual y futura",
+      "answers": [
+        "A favor",
+        "En contra",
+        "No contesta"
+      ],
+      "note": "el cuestionario no imprime las opciones de respuesta; se toman de las tablas de frecuencia; en el fichero 1 = A favor, 2 = En contra y 3 = No contesta"
+    },
+    "IA15D": {
+      "code": "IA15",
+      "question": "Le voy a leer una serie de afirmaciones. Dígame si está a favor o en contra de cada una de ellas",
+      "item": "El desarrollo tecnológico y la inteligencia artificial mejorará nuestra calidad de vida a medio y largo plazo",
+      "answers": [
+        "A favor",
+        "En contra",
+        "No contesta"
+      ],
+      "note": "el cuestionario no imprime las opciones de respuesta; se toman de las tablas de frecuencia; en el fichero 1 = A favor, 2 = En contra y 3 = No contesta"
+    },
+    "IA17": {
+      "code": "IA17",
+      "question": "¿Cree que la inteligencia artificial debería poder tomar decisiones importantes que le afecten a usted sin la intervención de un humano o no?",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "IA16": {
+      "code": "IA16",
+      "question": "¿Cree que la legislación actual protege adecuadamente a la ciudadanía de los posibles riesgos potenciales de la inteligencia artificial o no?",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "IA19_1": {
+      "code": "IA19",
+      "question": "En los siguientes casos, dígame si le parece bien o mal que se utilice la inteligencia artificial (LEER ALTERNANDO)",
+      "item": "Asistencia médica (operaciones, pruebas...)",
+      "answers": [
+        "Bien",
+        "Mal",
+        "No sabe",
+        "No contesta"
+      ],
+      "note": "en el fichero 3 = No contesta (99 en el cuestionario) y no hay código para «No sabe»"
+    },
+    "IA19_2": {
+      "code": "IA19",
+      "question": "En los siguientes casos, dígame si le parece bien o mal que se utilice la inteligencia artificial (LEER ALTERNANDO)",
+      "item": "Trámites administrativos (licencias, subvenciones o permisos)",
+      "answers": [
+        "Bien",
+        "Mal",
+        "No sabe",
+        "No contesta"
+      ],
+      "note": "en el fichero 3 = No contesta (99 en el cuestionario) y no hay código para «No sabe»"
+    },
+    "IA19_3": {
+      "code": "IA19",
+      "question": "En los siguientes casos, dígame si le parece bien o mal que se utilice la inteligencia artificial (LEER ALTERNANDO)",
+      "item": "Vehículos sin conductor",
+      "answers": [
+        "Bien",
+        "Mal",
+        "No sabe",
+        "No contesta"
+      ],
+      "note": "en el fichero 3 = No contesta (99 en el cuestionario) y no hay código para «No sabe»"
+    },
+    "IA19_4": {
+      "code": "IA19",
+      "question": "En los siguientes casos, dígame si le parece bien o mal que se utilice la inteligencia artificial (LEER ALTERNANDO)",
+      "item": "Asistencia telefónica",
+      "answers": [
+        "Bien",
+        "Mal",
+        "No sabe",
+        "No contesta"
+      ],
+      "note": "en el fichero 3 = No contesta (99 en el cuestionario) y no hay código para «No sabe»"
+    },
+    "IA19_5": {
+      "code": "IA19",
+      "question": "En los siguientes casos, dígame si le parece bien o mal que se utilice la inteligencia artificial (LEER ALTERNANDO)",
+      "item": "Redacción de noticias",
+      "answers": [
+        "Bien",
+        "Mal",
+        "No sabe",
+        "No contesta"
+      ],
+      "note": "en el fichero 3 = No contesta (99 en el cuestionario) y no hay código para «No sabe»"
+    },
+    "IA19_6": {
+      "code": "IA19",
+      "question": "En los siguientes casos, dígame si le parece bien o mal que se utilice la inteligencia artificial (LEER ALTERNANDO)",
+      "item": "Selección de candidatos/as para un puesto trabajo",
+      "answers": [
+        "Bien",
+        "Mal",
+        "No sabe",
+        "No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: es el ítem 11 de IA19; en el fichero 3 = No contesta (99 en el cuestionario) y no hay código para «No sabe»"
+    },
+    "IA19_7": {
+      "code": "IA19",
+      "question": "En los siguientes casos, dígame si le parece bien o mal que se utilice la inteligencia artificial (LEER ALTERNANDO)",
+      "item": "Creación de publicidad",
+      "answers": [
+        "Bien",
+        "Mal",
+        "No sabe",
+        "No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: es el ítem 6 de IA19; en el fichero 3 = No contesta (99 en el cuestionario) y no hay código para «No sabe»"
+    },
+    "IA19_8": {
+      "code": "IA19",
+      "question": "En los siguientes casos, dígame si le parece bien o mal que se utilice la inteligencia artificial (LEER ALTERNANDO)",
+      "item": "Creación de imágenes",
+      "answers": [
+        "Bien",
+        "Mal",
+        "No sabe",
+        "No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: es el ítem 7 de IA19; en el fichero 3 = No contesta (99 en el cuestionario) y no hay código para «No sabe»"
+    },
+    "IA19_9": {
+      "code": "IA19",
+      "question": "En los siguientes casos, dígame si le parece bien o mal que se utilice la inteligencia artificial (LEER ALTERNANDO)",
+      "item": "Elaboración de textos o libros",
+      "answers": [
+        "Bien",
+        "Mal",
+        "No sabe",
+        "No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: es el ítem 8 de IA19; en el fichero 3 = No contesta (99 en el cuestionario) y no hay código para «No sabe»"
+    },
+    "IA19_10": {
+      "code": "IA19",
+      "question": "En los siguientes casos, dígame si le parece bien o mal que se utilice la inteligencia artificial (LEER ALTERNANDO)",
+      "item": "Elaboración de leyes",
+      "answers": [
+        "Bien",
+        "Mal",
+        "No sabe",
+        "No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: es el ítem 9 de IA19; en el fichero 3 = No contesta (99 en el cuestionario) y no hay código para «No sabe»"
+    },
+    "IA19_11": {
+      "code": "IA19",
+      "question": "En los siguientes casos, dígame si le parece bien o mal que se utilice la inteligencia artificial (LEER ALTERNANDO)",
+      "item": "Diseño edificios y estructuras de ingeniería",
+      "answers": [
+        "Bien",
+        "Mal",
+        "No sabe",
+        "No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: es el ítem 10 de IA19; en el fichero 3 = No contesta (99 en el cuestionario) y no hay código para «No sabe»"
+    },
+    "IA21": {
+      "code": "IA21",
+      "question": "¿Considera que la educación en inteligencia artificial debería ser una materia desde ya en los planes de estudios y en el sistema educativo?",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "3. Solo en niveles superiores (Universidades, Formación Profesional, etc.)",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "IA22": {
+      "code": "IA22",
+      "question": "¿Qué papel cree que juegan las grandes tecnológicas en el desarrollo responsable de la inteligencia artificial?",
+      "answers": [
+        "1. Sin estas empresas no habría desarrollo de la IA",
+        "2. Deberían tener menos influencia",
+        "3. El Gobierno debería liderar el desarrollo de la IA y no las empresas.",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2003": {
+      "code": "P2003",
+      "question": "Cuando se habla de política, normalmente se utilizan las expresiones izquierda y derecha. En una escala de 1 a 10, donde 1 fuese la «Extrema izquierda» y 10 la «Extrema derecha», ¿dónde se colocaría usted?",
+      "note": "escala de 1 («Extrema izquierda») a 10 («Extrema derecha»); 98 No sabe, 99 No contesta"
+    },
+    "BVPCE100000": {
+      "code": "BVPCE100000",
+      "question": "En relación con estas cuestiones, ¿usted personalmente con cuál de los siguientes términos se identifica más?",
+      "answers": [
+        "1. Muy radical de izquierdas",
+        "2. Algo radical de izquierdas",
+        "3. Centro Izquierda",
+        "4. Moderado de izquierda",
+        "5. Sólo moderado",
+        "6. Sólo de centro",
+        "7. Moderado de derecha",
+        "8. Centro derecha",
+        "9. Algo radical de derechas",
+        "10. Muy radical de derechas",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "sigue a P2003 (escala izquierda-derecha)"
+    },
+    "P2005": {
+      "code": "P2005",
+      "question": "¿Podría decirme por qué partido siente usted más simpatía o considera más cercano a sus propias ideas? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Vox",
+        "4. Sumar",
+        "5. Adelante Andalucía",
+        "6. Ciudadanos",
+        "7. Otros partidos",
+        "8. Ninguno",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2007": {
+      "code": "P2007",
+      "question": "Si mañana se celebrasen elecciones al Parlamento de Andalucía, ¿a qué partido votaría? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Vox",
+        "4. Por Andalucía/Sumar",
+        "5. Adelante Andalucía",
+        "6. Ciudadanos",
+        "7. Otros partidos",
+        "8. Voto nulo",
+        "9. En blanco",
+        "10. No votaría",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero añade la categoría 7 = Sumar (sin casos), separada de 4 = Por Andalucía/Sumar, y desde ahí la numeración va un número por delante: en el fichero 8 = Otros partidos, 9 = Voto nulo, 10 = En blanco y 11 = No votaría (7, 8, 9 y 10 en el cuestionario)"
+    },
+    "P2008A": {
+      "code": "P2008A",
+      "question": "¿Y podría decirme a qué partido o coalición votó en las últimas elecciones al Parlamento de Andalucía? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Vox",
+        "4. Por Andalucía/Sumar",
+        "5. Adelante Andalucía",
+        "6. Ciudadanos",
+        "7. Otros partidos",
+        "8. Voto nulo",
+        "9. En blanco",
+        "10. No votaría",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero sustituye «No votaría» (10 en el cuestionario) por 10 = No voté porque no tenía edad y 11 = No fui a votar; el código 8 se llama «Nulo»"
+    },
+    "BCHVC66000_1": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. MÁXIMO DOS RESPUESTAS)",
+      "item": "Prensa escrita",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_2": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. MÁXIMO DOS RESPUESTAS)",
+      "item": "Prensa online",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_3": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. MÁXIMO DOS RESPUESTAS)",
+      "item": "Familiares/amigos",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_4": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. MÁXIMO DOS RESPUESTAS)",
+      "item": "Radio",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_5": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. MÁXIMO DOS RESPUESTAS)",
+      "item": "Televisión",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_6": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. MÁXIMO DOS RESPUESTAS)",
+      "item": "Facebook",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_7": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. MÁXIMO DOS RESPUESTAS)",
+      "item": "Twitter",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_8": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. MÁXIMO DOS RESPUESTAS)",
+      "item": "Instagram",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_9": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. MÁXIMO DOS RESPUESTAS)",
+      "item": "Google",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_10": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. MÁXIMO DOS RESPUESTAS)",
+      "item": "Internet",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_11": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. MÁXIMO DOS RESPUESTAS)",
+      "item": "TikTok",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_12": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. MÁXIMO DOS RESPUESTAS)",
+      "item": "Podcast",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_13": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. MÁXIMO DOS RESPUESTAS)",
+      "item": "YouTube",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); la categoría no figura en el cuestionario, se toma de las tablas de frecuencia"
+    },
+    "BCHVC66000_14": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. MÁXIMO DOS RESPUESTAS)",
+      "item": "WhatsApp",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); la categoría no figura en el cuestionario, se toma de las tablas de frecuencia"
+    },
+    "BCHVC66000_15": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. MÁXIMO DOS RESPUESTAS)",
+      "item": "Otro",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); en el cuestionario es la opción 13"
+    },
+    "BCHVC66000_16": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. MÁXIMO DOS RESPUESTAS)",
+      "item": "Todos en general",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); la categoría no figura en el cuestionario, se toma de las tablas de frecuencia"
+    },
+    "BCHVC66000_98": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. MÁXIMO DOS RESPUESTAS)",
+      "item": "No sabe",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_99": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (NO LEER. MÁXIMO DOS RESPUESTAS)",
+      "item": "No contesta",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC67000": {
+      "code": "BCHVC67000",
+      "question": "¿Y cuál es la red social que más usa a diario?",
+      "answers": [
+        "1. Facebook",
+        "2. Twitter",
+        "3. Instagram",
+        "4. TikTok",
+        "5. Whatsapp",
+        "6. Ninguna",
+        "7. Otra",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: el fichero añade categorías codificadas a posteriori (6 = YouTube, 7 = LinkedIn, 8 = Telegram, 10 = Todas), «Otros» lleva el código 9 y «Ninguna» el 11 (7 y 6 en el cuestionario)"
+    },
+    "BCHVC68000": {
+      "code": "BCHVC68000",
+      "question": "¿Con qué frecuencia usa las redes sociales (por ejemplo, Facebook, Twitter, Instagram, etc.)?",
+      "answers": [
+        "1. Todos los días, durante 3 horas o más",
+        "2. Todos los días, durante más de 1 hora, pero menos de 3 horas",
+        "3. Todos los días, durante menos de 1 hora",
+        "4. Cada dos días, con menos frecuencia",
+        "5. Nunca",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "PFAM221009": {
+      "code": "P221009",
+      "question": "¿En qué tipo de hogar reside?",
+      "answers": [
+        "1. Hogar unipersonal",
+        "2. Padre o madre solo/a que conviva con algún hijo/a",
+        "3. Pareja con hijos/as que convivan en el hogar",
+        "4. Pareja sin hijos que convivan en el hogar",
+        "5. Otro (ANOTAR)"
+      ],
+      "note": "en el cuestionario la pregunta se llama P221009; el cuestionario no imprime la opción 99 No contesta, que sí está en el fichero"
+    },
+    "P2009": {
+      "code": "P2009",
+      "question": "¿Cuál de las siguientes situaciones describe mejor cómo se siente respecto a los ingresos de su hogar en la actualidad?",
+      "answers": [
+        "1. Vivimos confortablemente con los ingresos actuales",
+        "2. Nos llega para vivir",
+        "3. Tenemos dificultades",
+        "4. Tenemos muchas dificultades",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2010": {
+      "code": "P2010",
+      "question": "En su opinión, ¿qué probabilidad hay de que en los próximos seis meses usted o alguien de su entorno familiar pueda perder el trabajo: muy probable, bastante, poco o nada probable?",
+      "answers": [
+        "1. Muy probable",
+        "2. Bastante probable",
+        "3. Probable (NO LEER)",
+        "4. Poco probable",
+        "5. Nada probable",
+        "6. No procede, ya lo perdí (NO LEER)",
+        "98. No sabe"
+      ],
+      "note": "el cuestionario no imprime la opción 99 No contesta, que sí está en el fichero"
+    },
+    "P2012": {
+      "code": "P2012",
+      "question": "Con independencia de que profese o no alguna religión, ¿diría usted que es una persona nada religiosa, poco religiosa, algo religiosa o muy religiosa?",
+      "answers": [
+        "1. Nada religiosa",
+        "2. Poco religiosa",
+        "3. Algo religiosa",
+        "4. Religiosa",
+        "5. Muy religiosa",
+        "6. Atea (NO LEER)",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2013": {
+      "code": "P2013",
+      "question": "¿Cuáles son los estudios de más alto nivel para los que usted ha obtenido el correspondiente título oficial?",
+      "answers": [
+        "1. Sin estudios",
+        "3. Inferior a primaria (menos de 5 años de escolarización)",
+        "4. Educación primaria",
+        "5. Educación secundaria (ESO)",
+        "6. Bachillerato",
+        "7. Formación profesional I (primer grado)",
+        "8. Formación profesional II (segundo grado)",
+        "9. Diplomatura",
+        "10. Licenciatura o Grado",
+        "11. Máster",
+        "12. Doctorado",
+        "99. No contesta"
+      ]
+    }
+  },
+  "not_in_questionnaire": {
+    "ID": "identificador",
+    "PESO": "ponderación",
+    "PC7": "no aparece en el cuestionario ni en las tablas de frecuencia (pregunta de teléfono fijo e internet en el hogar)"
+  }
+}

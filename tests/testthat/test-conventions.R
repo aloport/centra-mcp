@@ -47,3 +47,13 @@ test_that("UTF-8 texts read as Latin-1 are restored, and true Latin-1 is kept", 
   expect_identical(centramcp:::repair_latin1(latin1), latin1)
   expect_identical(centramcp:::repair_latin1(c("PP", NA)), c("PP", NA))
 })
+
+test_that("the weight of June 2020 (Coefpond, 'Coeficiente Ponderación') is found", {
+  ds <- fake_barometer()
+  names(ds$loaded)[names(ds$loaded) == "Peso"] <- "Coefpond"
+  names(ds$meta)[names(ds$meta) == "Peso"] <- "Coefpond"
+  ds$variables <- names(ds$meta)
+  attr(ds$meta$Coefpond, "label") <- "Coeficiente Ponderación"
+  ds$weight_candidates <- NULL
+  expect_equal(centramcp:::detect_weight(ds), "Coefpond")
+})

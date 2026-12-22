@@ -1,0 +1,827 @@
+{
+  "study": "barometro-2021-03",
+  "documents": [
+    "1_full_report_Barometro_CENTRA_marzo2021.pdf"
+  ],
+  "variables": {
+    "PC1": {
+      "code": "PC1",
+      "question": "Provincia",
+      "answers": [
+        "1. Almería",
+        "2. Cádiz",
+        "3. Córdoba",
+        "4. Granada",
+        "5. Huelva",
+        "6. Jaén",
+        "7. Málaga",
+        "8. Sevilla"
+      ],
+      "note": "el cuestionario solo imprime este encabezado; la pregunta tal como se lee no figura en el documento"
+    },
+    "PC2": {
+      "code": "PC2",
+      "question": "Tamaño hábitat",
+      "answers": [
+        "1. Menos de 10.000 habitantes",
+        "2. De 10.001 a 20.000 habitantes",
+        "3. De 20.001 a 50.000 habitantes",
+        "4. De 50.001 a 100.000 habitantes",
+        "5. De 100.000 habitantes o más"
+      ]
+    },
+    "PC3": {
+      "code": "PC3",
+      "question": "Sexo",
+      "answers": [
+        "1. Mujer",
+        "2. Hombre"
+      ],
+      "note": "el cuestionario solo imprime este encabezado; la pregunta tal como se lee no figura en el documento. Los códigos del fichero están invertidos respecto al cuestionario: en el fichero 1 = Hombre y 2 = Mujer"
+    },
+    "PC4": {
+      "code": "PC4",
+      "question": "¿Y qué edad cumplió en su último cumpleaños?"
+    },
+    "PC4_B": {
+      "code": "PC4_B",
+      "question": "Rango de edad",
+      "answers": [
+        "1. 18-24",
+        "2. 25-34",
+        "3. 35-44",
+        "4. 45-54",
+        "5. 55-64",
+        "6. 65-74",
+        "7. 75 o más"
+      ],
+      "note": "recodificación de PC4 en tramos de edad"
+    },
+    "PC7": {
+      "code": "PC7",
+      "question": "Nacionalidad española",
+      "answers": [
+        "1. Sí, tengo la nacionalidad española",
+        "2. Sí, tengo nacionalidad y otra… (INDICAR OTRA)",
+        "3. No, no tengo nacionalidad española (FINALIZAR ENTREVISTA)"
+      ],
+      "note": "el cuestionario solo imprime este encabezado; la pregunta tal como se lee no figura en el documento"
+    },
+    "PC7_2": {
+      "code": "PC7_2",
+      "question": "Otra nacionalidad (ANOTAR)",
+      "note": "pregunta abierta; el fichero recoge la nacionalidad codificada; el cuestionario solo imprime este encabezado; la pregunta tal como se lee no figura en el documento"
+    },
+    "PC8": {
+      "code": "PC8",
+      "question": "¿Tiene teléfono fijo en su hogar?",
+      "answers": [
+        "1. Sí y lo utiliza",
+        "2. Sí, pero no lo utiliza",
+        "3. No"
+      ]
+    },
+    "P1001A": {
+      "code": "P1001A",
+      "question": "Para comenzar, considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y 10 «Totalmente», dígame, por favor, si durante la última semana se ha sentido optimista respecto a su futuro."
+    },
+    "P1001B": {
+      "code": "P1001B",
+      "question": "Para comenzar, considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y 10 «Totalmente», dígame, por favor, si durante la última semana se ha sentido feliz."
+    },
+    "P1003_1": {
+      "code": "P1003",
+      "question": "¿Cuál es, a su juicio, el principal problema que existe actualmente en Andalucía? (RESPUESTA ESPONTÁNEA)",
+      "note": "primera mención; respuesta abierta codificada en el fichero"
+    },
+    "P1003_2": {
+      "code": "P1003_1",
+      "question": "¿Y el segundo? (RESPUESTA ESPONTÁNEA)",
+      "note": "segunda mención del principal problema de Andalucía (P1003); en el cuestionario es P1003_1, la numeración del fichero no coincide"
+    },
+    "P1003_3": {
+      "code": "P1003_2",
+      "question": "¿Y el tercero? (RESPUESTA ESPONTÁNEA)",
+      "note": "tercera mención del principal problema de Andalucía (P1003); en el cuestionario es P1003_2, la numeración del fichero no coincide"
+    },
+    "P1004_1": {
+      "code": "P1004",
+      "question": "¿Cuál es, a su juicio, el principal problema que a usted personalmente le afecta más? (RESPUESTA ESPONTÁNEA)",
+      "note": "primera mención; respuesta abierta codificada en el fichero"
+    },
+    "P1004_2": {
+      "code": "P1004_1",
+      "question": "¿Y el segundo? (RESPUESTA ESPONTÁNEA)",
+      "note": "segunda mención del problema que más le afecta personalmente (P1004); en el cuestionario es P1004_1, la numeración del fichero no coincide"
+    },
+    "P1004_3": {
+      "code": "P1004_2",
+      "question": "¿Y el tercero? (RESPUESTA ESPONTÁNEA)",
+      "note": "tercera mención del problema que más le afecta personalmente (P1004); en el cuestionario es P1004_2, la numeración del fichero no coincide"
+    },
+    "P1005_2rec": {
+      "code": "P1005_2",
+      "question": "¿Qué partido político cree que puede dar una mejor respuesta a los problemas de Andalucía que me comentaba? (FILTRADO POR AQUELLOS QUE NO HAN CONTESTADO «NO SABE/NO CONTESTA» EN LA P1003)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Ciudadanos",
+        "4. Podemos",
+        "5. Vox",
+        "6. Todos",
+        "7. Ninguno",
+        "8. Adelante Andalucía/Andalucía no se Rinde",
+        "9. Izquierda Unida",
+        "10. Partido Animalista Contra el Maltrato Animal",
+        "11. Otros",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "versión recodificada de P1005_2; en el fichero 'Otros' lleva el código 21 (11 en el cuestionario)"
+    },
+    "P1005_3rec": {
+      "code": "P1005_3",
+      "question": "¿Qué partido político cree que puede dar una mejor respuesta a los problemas que a usted más le afectan? (FILTRADO POR AQUELLOS QUE NO HAN CONTESTADO «NO SABE/NO CONTESTA» EN LA P1004)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Ciudadanos",
+        "4. Podemos",
+        "5. Vox",
+        "6. Todos",
+        "7. Ninguno",
+        "8. Adelante Andalucía/Andalucía no se Rinde",
+        "9. Izquierda Unida",
+        "10. Partido Animalista Contra el Maltrato Animal",
+        "11. Otros",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "versión recodificada de P1005_3; en el fichero 'Otros' lleva el código 21 (11 en el cuestionario)"
+    },
+    "P1009": {
+      "code": "P1009",
+      "question": "Respecto a Andalucía, ¿usted cómo valora la actual situación económica: muy buena, buena, mala o muy mala?",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Ni buena ni mala",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1010": {
+      "code": "P1010",
+      "question": "¿Diría que ahora la situación económica de Andalucía es mejor, igual o peor que la de hace un año?",
+      "answers": [
+        "1. Mejor",
+        "2. Igual",
+        "3. Peor",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1011": {
+      "code": "P1011",
+      "question": "Dentro de un año, ¿cree usted que la situación económica de Andalucía mejorará, se quedará igual o empeorará?",
+      "answers": [
+        "1. Mejorará",
+        "2. Se quedará igual",
+        "3. Empeorará",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1014": {
+      "code": "P1014",
+      "question": "Volvamos ahora a hablar de política, ¿cómo calificaría usted la situación política actual de Andalucía: muy buena, buena, mala o muy mala?",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Ni buena ni mala",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "98. No contesta"
+      ],
+      "note": "en el cuestionario 'No contesta' aparece impreso con el código 98 (errata); en el fichero 98 = No sabe y 99 = No contesta"
+    },
+    "P1015": {
+      "code": "P1015",
+      "question": "¿Diría usted que la situación política actual de Andalucía es mejor, igual o peor que la de hace un año?",
+      "answers": [
+        "1. Mejor",
+        "2. Igual",
+        "3. Peor",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1016": {
+      "code": "P1016",
+      "question": "Dentro de un año, ¿cree usted que la situación política de Andalucía mejorará, se quedará igual o empeorará?",
+      "answers": [
+        "1. Mejorará",
+        "2. Se quedará igual",
+        "3. Empeorará",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BS58000": {
+      "code": "BS58000",
+      "question": "¿Y cree usted que el rumbo de la situación política andaluza es positivo o negativo para el futuro de Andalucía?",
+      "answers": [
+        "1. Positivo",
+        "2. Ni positivo ni negativo",
+        "3. Negativo",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BS58000a": {
+      "code": "BS58000a",
+      "question": "¿Y cree usted que el rumbo de la situación política española es positivo o negativo para el futuro de Andalucía?",
+      "answers": [
+        "1. Positivo",
+        "2. Ni positivo ni negativo",
+        "3. Negativo",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P11017": {
+      "code": "P11017",
+      "question": "Y en concreto, ¿cómo considera que irá la economía andaluza en los próximos meses respecto al conjunto de España: mucho mejor, mejor, peor o mucho peor? (SOLO UNA RESPUESTA)",
+      "answers": [
+        "1. Mucho mejor",
+        "2. Mejor",
+        "3. Ni mejor ni peor (NO LEER)",
+        "4. Peor",
+        "5. Mucho peor",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1017": {
+      "code": "P1017",
+      "question": "En términos generales, ¿cómo calificaría usted la gestión que ha realizado en estos últimos seis meses el Gobierno del PP y Ciudadanos en la Junta de Andalucía: muy buena, buena, regular, mala o muy mala?",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Ni buena ni mala",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BP60001": {
+      "code": "BP60001",
+      "question": "Y en su opinión, ¿considera que se deberían adelantar las elecciones en Andalucía para cambiar el Gobierno de la Junta?",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P200109": {
+      "code": "P200109",
+      "question": "En términos generales, ¿cómo calificaría usted la gestión que está realizando el Gobierno del PSOE y Podemos en el Gobierno de España: muy buena, buena, mala o muy mala?",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Ni buena ni mala",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P200110": {
+      "code": "P200110",
+      "question": "Y, ¿cómo calificaría usted la gestión realizada por Pedro Sánchez como presidente del Gobierno de España: muy buena, buena, mala o muy mala?",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Ni buena ni mala",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1018": {
+      "code": "P1018",
+      "question": "Y, ¿cómo calificaría usted la gestión realizada por Juanma Moreno como presidente de la Junta: muy buena, buena, mala o muy mala?",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Ni buena ni mala",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BS59000": {
+      "code": "BS59000",
+      "question": "¿Qué haría usted para salir de la crisis económica? (PREGUNTA ABIERTA, CODIFICAR DESPUÉS. SOLO UNA RESPUESTA)",
+      "note": "pregunta abierta codificada a posteriori; introducida por 'Y ahora, centrándonos en la crisis provocada por el coronavirus, me podría decir…'"
+    },
+    "BS60000": {
+      "code": "BS60000",
+      "question": "Y de las siguientes medidas, ¿cuál cree que es la más urgente para salir de la crisis?",
+      "answers": [
+        "Vacunación masiva",
+        "Rebajar impuestos",
+        "Flexibilizar al máximo las medias",
+        "Intensificar o aumentar las ayudas directas a empresas, comercios y autónomos",
+        "Intensificar o aumentar las ayudas sociales a los más afectados",
+        "Cambiar de gobierno",
+        "Otras",
+        "No sabe",
+        "No contesta"
+      ],
+      "note": "en el cuestionario la opción 'Intensificar o aumentar las ayudas directas a empresas, comercios y autónomos' aparece partida en dos líneas numeradas (4 y 5), por lo que la numeración impresa de las opciones siguientes está desplazada; el fichero añade categorías codificadas de 'Otras' (Generar empleo, Más estrictos con las restricciones, Cambio estilo vida, Control del gasto)"
+    },
+    "BS62000_1": {
+      "code": "BS62000",
+      "question": "Respecto a la situación política actual española, dígame en una escala de 0 a 10 donde se presentan dos posibilidades contrapuestas, cómo considera que es la situación política actual...",
+      "answers": [
+        "Valor mínimo: 0 Nada crispada",
+        "Valor máximo: 10 Muy crispada"
+      ],
+      "note": "batería BS62000 (situación política española), dimensión Nada crispada - Muy crispada; en el cuestionario el primer ítem lleva el código BS62000 sin sufijo"
+    },
+    "BS63000_1": {
+      "code": "BS63000_1",
+      "question": "¿Y respecto a la situación política andaluza? Dígame en una escala de 0 a 10 donde se presentan dos posibilidades contrapuestas, cómo considera que es la situación política actual…",
+      "answers": [
+        "Valor mínimo: 0 Nada crispada",
+        "Valor máximo: 10 Muy crispada"
+      ],
+      "note": "batería BS63000 (situación política andaluza), dimensión Nada crispada - Muy crispada"
+    },
+    "BS62000_2": {
+      "code": "BS62000_2",
+      "question": "Respecto a la situación política actual española, dígame en una escala de 0 a 10 donde se presentan dos posibilidades contrapuestas, cómo considera que es la situación política actual…",
+      "answers": [
+        "Valor mínimo: 0 Nada radical",
+        "Valor máximo: 10 Muy radical"
+      ],
+      "note": "batería BS62000 (situación política española), dimensión Nada radical - Muy radical"
+    },
+    "BS63000_2": {
+      "code": "BS63000_2",
+      "question": "¿Y respecto a la situación política andaluza? Dígame en una escala de 0 a 10 donde se presentan dos posibilidades contrapuestas, cómo considera que es la situación política actual…",
+      "answers": [
+        "Valor mínimo: 0 Nada radical",
+        "Valor máximo: 10 Muy radical"
+      ],
+      "note": "batería BS63000 (situación política andaluza), dimensión Nada radical - Muy radical"
+    },
+    "BS62000_3": {
+      "code": "BS62000_3",
+      "question": "Respecto a la situación política actual española, dígame en una escala de 0 a 10 donde se presentan dos posibilidades contrapuestas, cómo considera que es la situación política actual…",
+      "answers": [
+        "Valor mínimo: 0 Nulo nivel de consenso",
+        "Valor máximo: 10 Alto nivel de consenso"
+      ],
+      "note": "batería BS62000 (situación política española), dimensión Nulo nivel de consenso - Alto nivel de consenso"
+    },
+    "BS63000_3": {
+      "code": "BS63000_3",
+      "question": "¿Y respecto a la situación política andaluza? Dígame en una escala de 0 a 10 donde se presentan dos posibilidades contrapuestas, cómo considera que es la situación política actual…",
+      "answers": [
+        "Valor mínimo: 0 Nulo nivel de consenso",
+        "Valor máximo: 10 Alto nivel de consenso"
+      ],
+      "note": "batería BS63000 (situación política andaluza), dimensión Nulo nivel de consenso - Alto nivel de consenso"
+    },
+    "BS62000_4": {
+      "code": "BS62000_4",
+      "question": "Respecto a la situación política actual española, dígame en una escala de 0 a 10 donde se presentan dos posibilidades contrapuestas, cómo considera que es la situación política actual…",
+      "answers": [
+        "Valor mínimo: 0 Nada democrática",
+        "Valor máximo: 10 Muy democrática"
+      ],
+      "note": "batería BS62000 (situación política española), dimensión Nada democrática - Muy democrática"
+    },
+    "BS63000_4": {
+      "code": "BS63000_4",
+      "question": "¿Y respecto a la situación política andaluza? Dígame en una escala de 0 a 10 donde se presentan dos posibilidades contrapuestas, cómo considera que es la situación política actual…",
+      "answers": [
+        "Valor mínimo: 0 Nada democrática",
+        "Valor máximo: 10 Muy democrática"
+      ],
+      "note": "batería BS63000 (situación política andaluza), dimensión Nada democrática - Muy democrática"
+    },
+    "BS64000": {
+      "code": "BS64000",
+      "question": "(SOLO A LOS QUE HAYAN CONTESTADO POR ENCIMA DE 6 EN LA PREGUNTA BS63000_2 –0 NADA RADICAL/10 MUY RADICAL–) ¿Y en su opinión, esta radicalización beneficia a alguien en particular?",
+      "answers": [
+        "1. Sí, ¿a quién?",
+        "2. No",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero no recoge el Sí/No: codifica la respuesta abierta '¿a quién?' (1 = Vox, 2 = Podemos ... 16 = Al gobierno) y recoge el 'No' como 97 = 'No le beneficia a nadie'; los códigos 1 y 2 del fichero no significan Sí y No"
+    },
+    "P2003": {
+      "code": "P2003",
+      "question": "Cuando se habla de política, normalmente se utilizan las expresiones izquierda y derecha. En una escala de 1 a 10, donde 1 fuese la «Extrema izquierda» y 10 la «Extrema derecha», ¿dónde se colocaría usted?",
+      "note": "escala de autoubicación ideológica de 1 (Extrema izquierda) a 10 (Extrema derecha); 98 No sabe, 99 No contesta"
+    },
+    "P2004_1": {
+      "code": "P2004",
+      "question": "Cuando se habla de política, normalmente se utilizan las expresiones izquierda y derecha. En una escala de 1 a 10, donde 1 fuese la «Extrema izquierda» y 10 la «Extrema derecha», ¿dónde colocaría usted a los siguientes partidos?",
+      "item": "PP"
+    },
+    "P2004_2": {
+      "code": "P2004",
+      "question": "Cuando se habla de política, normalmente se utilizan las expresiones izquierda y derecha. En una escala de 1 a 10, donde 1 fuese la «Extrema izquierda» y 10 la «Extrema derecha», ¿dónde colocaría usted a los siguientes partidos?",
+      "item": "PSOE"
+    },
+    "P2004_3": {
+      "code": "P2004",
+      "question": "Cuando se habla de política, normalmente se utilizan las expresiones izquierda y derecha. En una escala de 1 a 10, donde 1 fuese la «Extrema izquierda» y 10 la «Extrema derecha», ¿dónde colocaría usted a los siguientes partidos?",
+      "item": "Adelante Andalucía/Andalucía no se Rinde"
+    },
+    "P2004_4": {
+      "code": "P2004",
+      "question": "Cuando se habla de política, normalmente se utilizan las expresiones izquierda y derecha. En una escala de 1 a 10, donde 1 fuese la «Extrema izquierda» y 10 la «Extrema derecha», ¿dónde colocaría usted a los siguientes partidos?",
+      "item": "Ciudadanos"
+    },
+    "P2004_5": {
+      "code": "P2004",
+      "question": "Cuando se habla de política, normalmente se utilizan las expresiones izquierda y derecha. En una escala de 1 a 10, donde 1 fuese la «Extrema izquierda» y 10 la «Extrema derecha», ¿dónde colocaría usted a los siguientes partidos?",
+      "item": "Vox"
+    },
+    "P2004_6": {
+      "code": "P2004",
+      "question": "Cuando se habla de política, normalmente se utilizan las expresiones izquierda y derecha. En una escala de 1 a 10, donde 1 fuese la «Extrema izquierda» y 10 la «Extrema derecha», ¿dónde colocaría usted a los siguientes partidos?",
+      "item": "Podemos"
+    },
+    "P2004_7": {
+      "code": "P2004",
+      "question": "Cuando se habla de política, normalmente se utilizan las expresiones izquierda y derecha. En una escala de 1 a 10, donde 1 fuese la «Extrema izquierda» y 10 la «Extrema derecha», ¿dónde colocaría usted a los siguientes partidos?",
+      "item": "Izquierda Unida"
+    },
+    "P2002_CONOC_1": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y, en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Juanma Moreno",
+      "note": "conocimiento del líder (columna 'Conoce')"
+    },
+    "P2002_1": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y, en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Juanma Moreno",
+      "note": "valoración de 1 a 10 (columna 'Valoración 1-10'), solo a quienes lo conocen"
+    },
+    "P2002_CONOC_2": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y, en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Susana Díaz",
+      "note": "conocimiento del líder (columna 'Conoce')"
+    },
+    "P2002_2": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y, en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Susana Díaz",
+      "note": "valoración de 1 a 10 (columna 'Valoración 1-10'), solo a quienes lo conocen"
+    },
+    "P2002_CONOC_4": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y, en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Juan Marín",
+      "note": "conocimiento del líder (columna 'Conoce')"
+    },
+    "P2002_3": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y, en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Juan Marín",
+      "note": "valoración de 1 a 10 (columna 'Valoración 1-10'), solo a quienes lo conocen"
+    },
+    "P2002_CONOC_5": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y, en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Teresa Rodríguez",
+      "note": "conocimiento del líder (columna 'Conoce')"
+    },
+    "P2002_4": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y, en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Teresa Rodríguez",
+      "note": "valoración de 1 a 10 (columna 'Valoración 1-10'), solo a quienes lo conocen"
+    },
+    "P2002A_5": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y, en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Alejandro Hernández",
+      "note": "conocimiento del líder (columna 'Conoce')"
+    },
+    "P2002_5": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y, en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Alejandro Hernández",
+      "note": "valoración de 1 a 10 (columna 'Valoración 1-10'), solo a quienes lo conocen"
+    },
+    "P2002A_6": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y, en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Martina Velarde",
+      "note": "conocimiento del líder (columna 'Conoce')"
+    },
+    "P2002_6": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y, en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Martina Velarde",
+      "note": "valoración de 1 a 10 (columna 'Valoración 1-10'), solo a quienes lo conocen"
+    },
+    "BVPCE97000": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y, en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Macarena Olona",
+      "note": "conocimiento del líder (columna 'Conoce')"
+    },
+    "BVPCE101000": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y, en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Macarena Olona",
+      "note": "valoración de 1 a 10 (columna 'Valoración 1-10'), solo a quienes lo conocen"
+    },
+    "BVPCE98000": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y, en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "María Jesús Montero",
+      "note": "conocimiento del líder (columna 'Conoce')"
+    },
+    "BVPCE102000": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y, en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "María Jesús Montero",
+      "note": "valoración de 1 a 10 (columna 'Valoración 1-10'), solo a quienes lo conocen"
+    },
+    "BVPCE99000": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y, en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Felipe Sicilia",
+      "note": "conocimiento del líder (columna 'Conoce')"
+    },
+    "BVPCE103000": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y, en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Felipe Sicilia",
+      "note": "valoración de 1 a 10 (columna 'Valoración 1-10'), solo a quienes lo conocen"
+    },
+    "BVPCE100000": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y, en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Juan Espadas",
+      "note": "conocimiento del líder (columna 'Conoce')"
+    },
+    "BVPCE104000": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y, en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Juan Espadas",
+      "note": "valoración de 1 a 10 (columna 'Valoración 1-10'), solo a quienes lo conocen"
+    },
+    "P2101REC": {
+      "code": "P2101REC",
+      "question": "Y de los políticos que le acabo de mencionar, ¿quién querría usted que fuese el actual presidente de la Junta de Andalucía? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. Alejandro Hernández (Vox)",
+        "2. Teresa Rodríguez (Adelante Andalucía)",
+        "3. Martina Velarde (Podemos)",
+        "4. Juan Marín (Ciudadanos)",
+        "5. Juanma Moreno (PP)",
+        "6. Susana Díaz (PSOE)",
+        "7. Macarena Olona (Vox)",
+        "8. Juan Espadas (PSOE)",
+        "9. María Jesús Montero (PSOE)",
+        "10. Felipe Sicilia (PSOE)",
+        "11. Otro",
+        "12. Ninguno",
+        "13. No sabe",
+        "14. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario a partir del 10: Felipe Sicilia no aparece, 11 = Ninguno, 19 = Otro, 98 = No sabe y 99 = No contesta (en el cuestionario 11 = Otro, 12 = Ninguno, 13 = No sabe, 14 = No contesta)"
+    },
+    "P2005rec": {
+      "code": "P2005",
+      "question": "¿Podría decirme por qué partido siente usted más simpatía o considera más cercano a sus propias ideas? (RESPUESTA ESPONTÁNEA, SOLO UNA RESPUESTA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Adelante Andalucía/Andalucía no se Rinde",
+        "4. Podemos",
+        "5. Ciudadanos",
+        "6. Vox",
+        "7. Otros partidos (ANOTAR):",
+        "8. Ninguno (NO LEER)",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "recodificación de P2005: el fichero añade Izquierda Unida y PACMA a partir de 'Otros partidos'"
+    },
+    "P2007rec": {
+      "code": "P2007",
+      "question": "Si mañana se celebrasen elecciones en el Parlamento de Andalucía, ¿a qué partido votaría? (ESPONTÁNEA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Ciudadanos",
+        "4. Adelante Andalucía/Andalucía no se Rinde",
+        "5. Unidas Podemos",
+        "6. Vox",
+        "7. Otro partido. ¿Cuál?",
+        "8. Nulo",
+        "9. En blanco",
+        "10. No votaría",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "recodificación de P2007: el fichero añade Izquierda Unida (7) a partir de 'Otro partido' y desplaza el resto: 8 = Otros, 9 = Nulo, 10 = En blanco, 11 = No votaría"
+    },
+    "BVPCE105000rec": {
+      "code": "BVPCE105000",
+      "question": "Independientemente de que usted fuera o no a votar en unas elecciones autonómicas, ¿qué partido o coalición cree que ganaría si hubiera elecciones en Andalucía?",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Ciudadanos",
+        "4. Adelante Andalucía/Andalucía no se Rinde",
+        "5. Podemos",
+        "6. Vox",
+        "7. Otro",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "recodificación de BVPCE105000: el fichero añade Izquierda Unida a partir de 'Otro'"
+    },
+    "P2008rec": {
+      "code": "P2008A",
+      "question": "¿Y podría decirme a qué partido o coalición votó en las últimas elecciones al Parlamento de Andalucía? (ESPONTÁNEA. SOLO UNA RESPUESTA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Ciudadanos",
+        "4. Adelante Andalucía",
+        "5. Vox",
+        "6. Otro partido. ¿Cuál?",
+        "7. Voto nulo",
+        "8. En blanco",
+        "9. No voté porque no tenía edad",
+        "10. No fui a votar",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "versión recodificada de P2008A; la numeración del fichero no coincide con la del cuestionario desde Vox: 6 = Vox, 7 = Otros, 8 = Voto nulo, 9 = En blanco, 10 = No voté porque no tenía edad, 11 = No fui a votar (el 5 no se usa)"
+    },
+    "P2105arec": {
+      "code": "P2105A",
+      "question": "¿Y podría decirme a qué partido o coalición votó en las últimas elecciones al Congreso de los Diputados (Gobierno de España)? (ESPONTÁNEA. SOLO UNA RESPUESTA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Ciudadanos",
+        "4. Unidas Podemos",
+        "5. Vox",
+        "6. Otro partido. ¿Cuál?",
+        "7. Voto nulo",
+        "8. En blanco",
+        "9. No voté porque no tenía edad",
+        "10. No fui a votar",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "versión recodificada de P2105A"
+    },
+    "BVPCE106000_1": {
+      "code": "BVPCE106000",
+      "question": "Como usted sabe, en Andalucía hay distintos partidos o coaliciones políticas a las que puede votar en unas elecciones. Me gustaría que me dijera cuál es la probabilidad de que usted vote a cada uno de los que le voy a mencionar, utilizando para ello una escala de 0 a 10, sabiendo que 0 significa «Con toda seguridad, no lo votaría nunca» y 10 significa «Con toda seguridad, lo votaría siempre».",
+      "item": "PP"
+    },
+    "BVPCE106000_2": {
+      "code": "BVPCE106000",
+      "question": "Como usted sabe, en Andalucía hay distintos partidos o coaliciones políticas a las que puede votar en unas elecciones. Me gustaría que me dijera cuál es la probabilidad de que usted vote a cada uno de los que le voy a mencionar, utilizando para ello una escala de 0 a 10, sabiendo que 0 significa «Con toda seguridad, no lo votaría nunca» y 10 significa «Con toda seguridad, lo votaría siempre».",
+      "item": "PSOE"
+    },
+    "BVPCE106000_3": {
+      "code": "BVPCE106000",
+      "question": "Como usted sabe, en Andalucía hay distintos partidos o coaliciones políticas a las que puede votar en unas elecciones. Me gustaría que me dijera cuál es la probabilidad de que usted vote a cada uno de los que le voy a mencionar, utilizando para ello una escala de 0 a 10, sabiendo que 0 significa «Con toda seguridad, no lo votaría nunca» y 10 significa «Con toda seguridad, lo votaría siempre».",
+      "item": "Ciudadanos"
+    },
+    "BVPCE106000_4": {
+      "code": "BVPCE106000",
+      "question": "Como usted sabe, en Andalucía hay distintos partidos o coaliciones políticas a las que puede votar en unas elecciones. Me gustaría que me dijera cuál es la probabilidad de que usted vote a cada uno de los que le voy a mencionar, utilizando para ello una escala de 0 a 10, sabiendo que 0 significa «Con toda seguridad, no lo votaría nunca» y 10 significa «Con toda seguridad, lo votaría siempre».",
+      "item": "Adelante Andalucía/Andalucía no se Rinde"
+    },
+    "BVPCE106000_5": {
+      "code": "BVPCE106000",
+      "question": "Como usted sabe, en Andalucía hay distintos partidos o coaliciones políticas a las que puede votar en unas elecciones. Me gustaría que me dijera cuál es la probabilidad de que usted vote a cada uno de los que le voy a mencionar, utilizando para ello una escala de 0 a 10, sabiendo que 0 significa «Con toda seguridad, no lo votaría nunca» y 10 significa «Con toda seguridad, lo votaría siempre».",
+      "item": "Unidas Podemos"
+    },
+    "BVPCE106000_6": {
+      "code": "BVPCE106000",
+      "question": "Como usted sabe, en Andalucía hay distintos partidos o coaliciones políticas a las que puede votar en unas elecciones. Me gustaría que me dijera cuál es la probabilidad de que usted vote a cada uno de los que le voy a mencionar, utilizando para ello una escala de 0 a 10, sabiendo que 0 significa «Con toda seguridad, no lo votaría nunca» y 10 significa «Con toda seguridad, lo votaría siempre».",
+      "item": "Vox"
+    },
+    "P2009": {
+      "code": "P2009",
+      "question": "¿Cuál de las siguientes situaciones describe mejor cómo se siente respecto a los ingresos de su hogar en la actualidad?",
+      "answers": [
+        "1. Vivimos confortablemente con los ingresos actuales",
+        "2. Nos llega para vivir",
+        "3. Tenemos dificultades",
+        "4. Tenemos muchas dificultades",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2010": {
+      "code": "P2010",
+      "question": "En su opinión, ¿qué probabilidad hay de que en los próximos seis meses usted o alguien de su entorno familiar pueda perder el trabajo: muy probable, bastante, poco o nada probable?",
+      "answers": [
+        "1. Muy probable",
+        "2. Bastante probable",
+        "3. Probable (NO LEER)",
+        "4. Poco probable",
+        "5. Nada probable",
+        "6. No procede, ya lo perdí (NO LEER)",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2012": {
+      "code": "P2012",
+      "question": "Con independencia de que profese o no alguna religión, ¿diría usted que es una persona nada religiosa, poco religiosa, algo religiosa o muy religiosa?",
+      "answers": [
+        "1. Nada religiosa",
+        "2. Poco religiosa",
+        "3. Algo religiosa",
+        "4. Religiosa",
+        "5. Muy religiosa",
+        "6. Atea (NO LEER)",
+        "99. No contesta"
+      ]
+    },
+    "P2013": {
+      "code": "P2013",
+      "question": "¿Cuáles son los estudios de más alto nivel para los que usted ha obtenido el correspondiente título oficial?",
+      "answers": [
+        "1. Sin estudios",
+        "3. Inferior a primaria (menos de 5 años de escolarización)",
+        "4. Educación primaria",
+        "5. Educación secundaria (ESO)",
+        "6. Bachillerato",
+        "7. Formación profesional I (primer grado)",
+        "8. Formación profesional II (segundo grado)",
+        "9. Diplomatura",
+        "10. Licenciatura o Grado",
+        "11. Máster",
+        "12. Doctorado",
+        "99. No contesta"
+      ],
+      "note": "el cuestionario salta el código 2, pero el fichero numera las categorías seguidas: desde 'Inferior a primaria' el código del fichero es uno menos que el impreso (2 = Inferior a primaria ... 11 = Doctorado)"
+    },
+    "P2014": {
+      "code": "P2014",
+      "question": "¿En cuál de las siguientes situaciones se encuentra usted actualmente?",
+      "answers": [
+        "1. Trabaja",
+        "2. Jubilado o pensionista (anteriormente ha trabajado)",
+        "3. Pensionista (anteriormente no ha trabajado)",
+        "4. Parado/a y ha trabajado antes",
+        "5. Parado/a y busca su primer empleo",
+        "6. Estudiante",
+        "7. Trabajo doméstico no remunerado (tareas del hogar)",
+        "8. Otra situación:",
+        "99. No contesta"
+      ],
+      "note": "el fichero añade categorías codificadas de 'Otra situación' y cambia la numeración desde el 8: 8 = De baja, 9 = Otras, 10 = En ERTE"
+    },
+    "P2015": {
+      "code": "P2015",
+      "question": "(SOLO PARA LOS QUE HAN CONTESTADO QUE TRABAJA EN LA P2014) ¿Usted es? (LEER)",
+      "answers": [
+        "1. Empresario o profesional con asalariados",
+        "2. Profesional o trabajador autónomo (sin asalariados)",
+        "3. Asalariado del sector privado",
+        "4. Asalariado del sector público",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    }
+  },
+  "not_in_questionnaire": {
+    "C_PESOS": "ponderación",
+    "CUEST_ID": "identificador del cuestionario",
+    "TEL": "tipo de teléfono llamado (fijo o móvil); variable de muestreo, no aparece en el cuestionario"
+  }
+}

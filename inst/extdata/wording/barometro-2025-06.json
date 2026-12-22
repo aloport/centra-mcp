@@ -1,0 +1,992 @@
+{
+  "study": "barometro-2025-06",
+  "documents": [
+    "1_full_report_BaroM_2025_junio.pdf"
+  ],
+  "variables": {
+    "C1": {
+      "code": "P.C.1",
+      "question": "Provincia",
+      "answers": [
+        "1. Almería",
+        "2. Cádiz",
+        "3. Córdoba",
+        "4. Granada",
+        "5. Huelva",
+        "6. Jaén",
+        "7. Málaga",
+        "8. Sevilla"
+      ],
+      "note": "el fichero usa los códigos INE de provincia (4 Almería, 11 Cádiz, 14 Córdoba, 18 Granada, 21 Huelva, 23 Jaén, 29 Málaga, 41 Sevilla), no la numeración 1-8 del cuestionario; elegir por la etiqueta, no por el número"
+    },
+    "C2": {
+      "code": "P.C.2",
+      "question": "Tamaño de hábitat",
+      "answers": [
+        "1. Menos de 10.000 habitantes",
+        "2. De 10.001 a 20.000 habitantes",
+        "3. De 20.001 a 50.000 habitantes",
+        "4. De 50.001 a 100.000 habitantes",
+        "5. De 100.000 habitantes o más"
+      ]
+    },
+    "C3": {
+      "code": "P.C.3",
+      "question": "Sexo",
+      "answers": [
+        "1. Hombre",
+        "2. Mujer"
+      ]
+    },
+    "C4": {
+      "code": "P.C.4",
+      "question": "¿Y qué edad cumplió en su último cumpleaños?",
+      "note": "edad en años, anotada por el encuestador (ENCUESTADOR: ANOTAR EDAD Y LUEGO CLASIFICARLO)"
+    },
+    "C4_1": {
+      "code": "P.C.4",
+      "question": "¿Y qué edad cumplió en su último cumpleaños?",
+      "answers": [
+        "1. 18-24",
+        "2. 25-34",
+        "3. 35-44",
+        "4. 45-54",
+        "5. 55-64",
+        "6. 65-74",
+        "7. 75 o más"
+      ],
+      "note": "recodificación de P.C.4 en tramos de edad"
+    },
+    "C6": {
+      "code": "P.C.6",
+      "question": "¿Me podría indicar si usted tiene nacionalidad española, nacionalidad española y otra, o no tiene nacionalidad española?",
+      "answers": [
+        "1. Sí, tengo la nacionalidad española",
+        "2. Sí, tengo nacionalidad española y otra (INDICAR OTRA)",
+        "3. No, no tengo nacionalidad española (FINALIZAR ENTREVISTA)"
+      ]
+    },
+    "P1001_1": {
+      "code": "P1001",
+      "question": "Para comenzar, considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y 10 «Totalmente», dígame, por favor, si durante la última semana se ha sentido…",
+      "item": "Optimista respecto a su futuro",
+      "note": "escala de 0 («Nada, en absoluto») a 10 («Totalmente»), más 99 No contesta"
+    },
+    "P1001_2": {
+      "code": "P1001",
+      "question": "Para comenzar, considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y 10 «Totalmente», dígame, por favor, si durante la última semana se ha sentido…",
+      "item": "Feliz",
+      "note": "escala de 0 («Nada, en absoluto») a 10 («Totalmente»), más 99 No contesta"
+    },
+    "P1002": {
+      "code": "P1002",
+      "question": "¿Cuál es, a su juicio, el principal problema que existe actualmente en España?",
+      "note": "pregunta abierta (RESPUESTA ESPONTÁNEA); las categorías del fichero son una codificación posterior"
+    },
+    "P1005_1": {
+      "code": "P1005.1",
+      "question": "¿Qué partido político cree que puede dar una mejor respuesta a los problemas de España que me comentaba? (RESPUESTA ESPONTÁNEA. SOLO A QUIENES HAN MENCIONADO ALGÚN PROBLEMA DE ESPAÑA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Vox",
+        "4. Sumar",
+        "5. Ciudadanos",
+        "6. Adelante Andalucía",
+        "7. Se acabó la fiesta",
+        "8. Todos",
+        "9. Ninguno",
+        "10. Otro partido",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero añade la categoría 'Podemos', que no figura en el cuestionario, y ordena las categorías de otra forma; elegir por la etiqueta, no por el número"
+    },
+    "P1003": {
+      "code": "P1003",
+      "question": "¿Cuál es, a su juicio, el principal problema que existe actualmente en Andalucía?",
+      "note": "pregunta abierta (RESPUESTA ESPONTÁNEA); las categorías del fichero son una codificación posterior"
+    },
+    "P1005_2": {
+      "code": "P1005.2",
+      "question": "¿Qué partido político cree que puede dar una mejor respuesta a los problemas de Andalucía que me comentaba? (RESPUESTA ESPONTÁNEA. SOLO A QUIENES HAN MENCIONADO ALGÚN PROBLEMA DE ANDALUCÍA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Vox",
+        "4. Por Andalucía/Sumar",
+        "5. Podemos",
+        "6. Adelante Andalucía",
+        "7. Ciudadanos",
+        "8. Se acabó la fiesta",
+        "9. Otro partido",
+        "10. Todos",
+        "11. Ninguno",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el cuestionario incluye 'Podemos', que no figura entre las categorías del fichero; la numeración del fichero no coincide con la del cuestionario"
+    },
+    "P1004": {
+      "code": "P1004",
+      "question": "¿Cuál es, a su juicio, el problema que a usted personalmente le afecta más? (RESPUESTA ESPONTÁNEA)",
+      "note": "pregunta abierta; las categorías del fichero son una codificación posterior"
+    },
+    "P1005_3": {
+      "code": "P1005.3",
+      "question": "¿Qué partido político cree que puede dar una mejor respuesta a los problemas que a usted más le afectan? (RESPUESTA ESPONTÁNEA. SOLO A QUIENES HAN MENCIONADO ALGÚN PROBLEMA QUE LES AFECTA PERSONALMENTE)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Vox",
+        "4. Por Andalucía/Sumar",
+        "5. Podemos",
+        "6. Adelante Andalucía",
+        "7. Ciudadanos",
+        "8. Se acabó la fiesta",
+        "9. Otro partido",
+        "10. Todos",
+        "11. Ninguno",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el cuestionario incluye 'Podemos', que no figura entre las categorías del fichero; la numeración del fichero no coincide con la del cuestionario"
+    },
+    "P1012": {
+      "code": "P1012",
+      "question": "Y, refiriéndose ahora a su economía personal, ¿cómo calificaría usted su situación económica personal: muy buena, buena, mala o muy mala?",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Ni buena ni mala (NO LEER)",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1013": {
+      "code": "P1013",
+      "question": "Y en cuanto a usted, ¿su situación económica personal es ahora mejor, igual o peor que la de hace un año?",
+      "answers": [
+        "1. Mejor",
+        "2. Igual",
+        "3. Peor",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1013_1": {
+      "code": "P1013.1",
+      "question": "Dentro de un año, ¿cree usted que su situación económica personal mejorará, se quedará igual o empeorará?",
+      "answers": [
+        "1. Mejorará",
+        "2. Se quedará igual",
+        "3. Empeorará",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1014": {
+      "code": "P1014",
+      "question": "Volvamos ahora a hablar de política. ¿Cómo calificaría usted la situación política actual de Andalucía: muy buena, buena, mala o muy mala?",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Ni buena ni mala (NO LEER)",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1015": {
+      "code": "P1015",
+      "question": "¿Diría usted que la situación política actual de Andalucía es mejor, igual o peor que la de hace un año?",
+      "answers": [
+        "1. Mejor",
+        "2. Igual",
+        "3. Peor",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1016": {
+      "code": "P1016",
+      "question": "Dentro de un año, ¿cree usted que la situación política de Andalucía mejorará, se quedará igual o empeorará?",
+      "answers": [
+        "1. Mejorará",
+        "2. Se quedará igual",
+        "3. Empeorará",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BS58000": {
+      "code": "BS58000",
+      "question": "¿Y cree usted que la situación política andaluza es positiva o negativa para el futuro de Andalucía?",
+      "answers": [
+        "1. Positiva",
+        "2. Ni positiva ni negativa",
+        "3. Negativa",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BS58000B": {
+      "code": "BS58000b",
+      "question": "¿Y cree usted que la situación política española es positiva o negativa para el futuro de España?",
+      "answers": [
+        "1. Positiva",
+        "2. Ni positiva ni negativa",
+        "3. Negativa",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BS58000C": {
+      "code": "BS58000c",
+      "question": "¿Y para el futuro de Andalucía?",
+      "answers": [
+        "1. Positiva",
+        "2. Ni positiva ni negativa",
+        "3. Negativa",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "sigue a BS58000b: se refiere a si la situación política española es positiva o negativa para el futuro de Andalucía"
+    },
+    "P11017": {
+      "code": "P11017",
+      "question": "Y en concreto, ¿cómo considera que irá la economía andaluza en los próximos meses respecto al conjunto de España: mucho mejor, mejor, peor o mucho peor?",
+      "answers": [
+        "1. Mucho mejor",
+        "2. Mejor",
+        "3. Ni mejor ni peor (NO LEER)",
+        "4. Peor",
+        "5. Mucho peor",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "PBARJUN25_1": {
+      "code": "BARJUN25_1",
+      "question": "¿Diría usted que tiene a alguien con quien hablar cuando necesita compartir sus problemas o preocupaciones personales?",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "PBARJUN25_2": {
+      "code": "BARJUN25_2",
+      "question": "¿Cree usted que hay personas que se preocupan sinceramente por usted?",
+      "answers": [
+        "1. Sí, muchas",
+        "2. Sí, algunas",
+        "3. Pocas",
+        "4. Ninguna",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "PBARJUN_3": {
+      "code": "BARJUN25_3",
+      "question": "Cuando necesita ayuda para hacer alguna gestión o resolver algún problema práctico, ¿tiene usted a alguien a quien recurrir?",
+      "answers": [
+        "1. Siempre",
+        "2. Algunas veces",
+        "3. Casi nunca o nunca",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el nombre del fichero omite el '25' del código del cuestionario"
+    },
+    "PBARJUN25_4": {
+      "code": "BARJUN25_4",
+      "question": "¿Con qué frecuencia se siente usted solo/a aunque preferiría estar acompañado/a?",
+      "answers": [
+        "1. Nunca",
+        "2. Rara vez",
+        "3. A veces",
+        "4. Frecuentemente",
+        "5. Siempre",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "PBARJUN25_5_1": {
+      "code": "BARJUN25_5",
+      "question": "A continuación, le voy a leer algunas afirmaciones. Por favor, dígame si está usted de acuerdo o en desacuerdo con cada una de ellas",
+      "item": "Siento que me falta compañía",
+      "answers": [
+        "Totalmente de acuerdo",
+        "De acuerdo",
+        "En desacuerdo",
+        "Totalmente en desacuerdo",
+        "No sabe/No contesta"
+      ],
+      "note": "escala impresa como cabecera de columnas: 1. Totalmente de acuerdo, 2. De acuerdo, 3. En desacuerdo, 4. Totalmente en desacuerdo, 98. No sabe/No contesta"
+    },
+    "PBARJUN25_5_2": {
+      "code": "BARJUN25_5",
+      "question": "A continuación, le voy a leer algunas afirmaciones. Por favor, dígame si está usted de acuerdo o en desacuerdo con cada una de ellas",
+      "item": "Hay suficientes personas en las que puedo confiar completamente",
+      "answers": [
+        "Totalmente de acuerdo",
+        "De acuerdo",
+        "En desacuerdo",
+        "Totalmente en desacuerdo",
+        "No sabe/No contesta"
+      ],
+      "note": "escala impresa como cabecera de columnas: 1. Totalmente de acuerdo, 2. De acuerdo, 3. En desacuerdo, 4. Totalmente en desacuerdo, 98. No sabe/No contesta"
+    },
+    "PBARJUN25_5_3": {
+      "code": "BARJUN25_5",
+      "question": "A continuación, le voy a leer algunas afirmaciones. Por favor, dígame si está usted de acuerdo o en desacuerdo con cada una de ellas",
+      "item": "A menudo me siento rechazado/a",
+      "answers": [
+        "Totalmente de acuerdo",
+        "De acuerdo",
+        "En desacuerdo",
+        "Totalmente en desacuerdo",
+        "No sabe/No contesta"
+      ],
+      "note": "escala impresa como cabecera de columnas: 1. Totalmente de acuerdo, 2. De acuerdo, 3. En desacuerdo, 4. Totalmente en desacuerdo, 98. No sabe/No contesta"
+    },
+    "PBARJUN25_5_4": {
+      "code": "BARJUN25_5",
+      "question": "A continuación, le voy a leer algunas afirmaciones. Por favor, dígame si está usted de acuerdo o en desacuerdo con cada una de ellas",
+      "item": "Hay suficientes personas a las que me siento cercano/a",
+      "answers": [
+        "Totalmente de acuerdo",
+        "De acuerdo",
+        "En desacuerdo",
+        "Totalmente en desacuerdo",
+        "No sabe/No contesta"
+      ],
+      "note": "escala impresa como cabecera de columnas: 1. Totalmente de acuerdo, 2. De acuerdo, 3. En desacuerdo, 4. Totalmente en desacuerdo, 98. No sabe/No contesta"
+    },
+    "PBARJUN25_5_5": {
+      "code": "BARJUN25_5",
+      "question": "A continuación, le voy a leer algunas afirmaciones. Por favor, dígame si está usted de acuerdo o en desacuerdo con cada una de ellas",
+      "item": "Me siento a menudo abandonado/a",
+      "answers": [
+        "Totalmente de acuerdo",
+        "De acuerdo",
+        "En desacuerdo",
+        "Totalmente en desacuerdo",
+        "No sabe/No contesta"
+      ],
+      "note": "escala impresa como cabecera de columnas: 1. Totalmente de acuerdo, 2. De acuerdo, 3. En desacuerdo, 4. Totalmente en desacuerdo, 98. No sabe/No contesta"
+    },
+    "PBARJUN25_5_6": {
+      "code": "BARJUN25_5",
+      "question": "A continuación, le voy a leer algunas afirmaciones. Por favor, dígame si está usted de acuerdo o en desacuerdo con cada una de ellas",
+      "item": "Hay muchas personas con las que me siento muy a gusto",
+      "answers": [
+        "Totalmente de acuerdo",
+        "De acuerdo",
+        "En desacuerdo",
+        "Totalmente en desacuerdo",
+        "No sabe/No contesta"
+      ],
+      "note": "escala impresa como cabecera de columnas: 1. Totalmente de acuerdo, 2. De acuerdo, 3. En desacuerdo, 4. Totalmente en desacuerdo, 98. No sabe/No contesta"
+    },
+    "PBARJUN25_6": {
+      "code": "BARJUN25_6",
+      "question": "Se acerca el periodo de vacaciones. ¿Tiene usted pensado irse de vacaciones este año?",
+      "answers": [
+        "1. Sí, ya están decididas y organizadas",
+        "2. Aún no, pero piensa hacerlo pronto",
+        "3. No, y probablemente no haga planes este verano",
+        "4. No tiene previsto tomar vacaciones este verano",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "PBARJUN25_7": {
+      "code": "BARJUN25_7",
+      "question": "Diría usted que, debido a la situación económica actual, este año afronta las vacaciones con... (TODOS EXCEPTO QUIENES CONTESTARON LA OPCIÓN 4 EN LA PREGUNTA BARJUN25_6)",
+      "answers": [
+        "1. Mayor presupuesto que el año pasado",
+        "2. Con el mismo presupuesto",
+        "3. Con menos",
+        "4. No me voy de vacaciones",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1316": {
+      "code": "P1316",
+      "question": "¿Dónde disfruta habitualmente de sus vacaciones? (SOLO LOS QUE CONTESTAN LAS OPCIONES 1 Y 2 EN LA PREGUNTA BARJUN25_6)",
+      "answers": [
+        "1. Me voy a un piso en la playa de mi propiedad",
+        "2. Me alquilo un piso en la playa",
+        "3. Me voy a mi casa del pueblo",
+        "4. Alquilo una casa rural en el campo o montaña",
+        "5. Hago turismo cultural/gastronómico de interior",
+        "6. Me voy al extranjero para conocer otras ciudades",
+        "7. Me voy al extranjero para disfrutar de sus espacios naturales",
+        "8. Intercambio mi vivienda",
+        "9. Me voy a un camping",
+        "10. Viajo en autocaravana",
+        "11. Voy de crucero",
+        "12. Otros",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "PBARJUN25_8": {
+      "code": "BARJUN25_8",
+      "question": "¿Usted cree que existe el cambio climático o no?",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "introducida por: 'Ahora nos gustaría hacerle algunas preguntas sobre el cambio climático.'"
+    },
+    "PCIBD225": {
+      "code": "PCIBD225",
+      "question": "En relación con el cambio climático, de 0 a 10, ¿cómo es de importante el cambio climático para usted? Siendo 0 «Nada importante» y 10 «Muy importante»",
+      "note": "escala de 0 («Nada importante») a 10 («Muy importante»), más 98 No sabe y 99 No contesta"
+    },
+    "PBARJUN25_9": {
+      "code": "BARJUN25_9",
+      "question": "¿Cree usted que, ante las políticas sobre medioambiente...?",
+      "answers": [
+        "1. Debe priorizarse la economía y el desarrollo industrial",
+        "2. Debe existir un equilibrio entre protección del medioambiente y desarrollo",
+        "3. Deben prevalecer el medioambiente, en cualquier caso",
+        "4. Otro",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "PBARJUN25_10": {
+      "code": "BARJUN25_10",
+      "question": "Cuando ve un huerto solar o una planta eólica ve: (ALTERNAR RESPUESTAS)",
+      "answers": [
+        "1. Más protección del medioambiente y energía verde",
+        "2. Más desarrollo económico para la zona",
+        "3. Un daño contra el paisaje y la agricultura",
+        "4. Más contaminación en la zona",
+        "5. Otros",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "PBARJUN25_11": {
+      "code": "BARJUN25_11",
+      "question": "Después del apagón eléctrico que se produjo en España el pasado 28 de abril, ¿considera que para tener energía de forma estable se debe apostar por....?",
+      "answers": [
+        "1. Mayor peso de energía nuclear",
+        "2. Una mezcla de energía nuclear, renovables y combustibles fósiles",
+        "3. Solo energías renovables",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la etiqueta del fichero dice 'el pasado mayo'; el cuestionario dice 'el pasado 28 de abril'"
+    },
+    "BCHVC73000": {
+      "code": "BCHVC73000",
+      "question": "En su opinión, ¿cómo de importante cree que es el medioambiente para su calidad de vida?",
+      "answers": [
+        "1. Muy importante",
+        "2. Bastante importante",
+        "3. Poco importante",
+        "4. Nada importante",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "PBARJUN25_12": {
+      "code": "BARJUN25_12",
+      "question": "Tras las últimas lluvias que se han producido en Andalucía...",
+      "answers": [
+        "1. Cree que hay suficiente agua para todo",
+        "2. Cree que hay suficiente agua, pero hay que seguir siendo prudentes con el consumo",
+        "3. Cree que sigue faltando agua, aunque ha llovido en muchas zonas",
+        "4. Cree que seguimos en sequía y debemos controlar mucho el consumo de agua",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2003": {
+      "code": "P2003",
+      "question": "Cuando se habla de política, normalmente se utilizan las expresiones izquierda y derecha. En una escala de 1 a 10, donde 1 fuese la «Extrema izquierda» y 10 la «Extrema derecha», ¿dónde se colocaría usted?",
+      "note": "escala de 1 («Extrema izquierda») a 10 («Extrema derecha»), más 98 No sabe y 99 No contesta"
+    },
+    "BVPCE100000": {
+      "code": "BVPCE100000",
+      "question": "En relación con estas cuestiones, ¿usted personalmente con cuál de los siguientes términos se identifica más?",
+      "answers": [
+        "1. Muy radical de izquierdas",
+        "2. Algo radical de izquierdas",
+        "3. Centro izquierda",
+        "4. Moderado de izquierda",
+        "5. Solo moderado",
+        "6. Solo de centro",
+        "7. Moderado de derecha",
+        "8. Centro derecha",
+        "9. Algo radical de derechas",
+        "10. Muy radical de derechas",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "PBARJUN25_13_1": {
+      "code": "BARJUN25_13",
+      "question": "Y hablando ahora de instituciones, ¿podría decirme cuáles son las dos que le inspiran más confianza? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "La Corona",
+      "note": "respuesta múltiple: 1 = mencionado; sin valor (perdido) si no se mencionó"
+    },
+    "PBARJUN25_13_2": {
+      "code": "BARJUN25_13",
+      "question": "Y hablando ahora de instituciones, ¿podría decirme cuáles son las dos que le inspiran más confianza? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "El Gobierno de España",
+      "note": "respuesta múltiple: 1 = mencionado; sin valor (perdido) si no se mencionó"
+    },
+    "PBARJUN25_13_3": {
+      "code": "BARJUN25_13",
+      "question": "Y hablando ahora de instituciones, ¿podría decirme cuáles son las dos que le inspiran más confianza? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "El sistema judicial",
+      "note": "respuesta múltiple: 1 = mencionado; sin valor (perdido) si no se mencionó"
+    },
+    "PBARJUN25_13_4": {
+      "code": "BARJUN25_13",
+      "question": "Y hablando ahora de instituciones, ¿podría decirme cuáles son las dos que le inspiran más confianza? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "El Congreso de los Diputados",
+      "note": "respuesta múltiple: 1 = mencionado; sin valor (perdido) si no se mencionó"
+    },
+    "PBARJUN25_13_5": {
+      "code": "BARJUN25_13",
+      "question": "Y hablando ahora de instituciones, ¿podría decirme cuáles son las dos que le inspiran más confianza? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "El Senado",
+      "note": "respuesta múltiple: 1 = mencionado; sin valor (perdido) si no se mencionó"
+    },
+    "PBARJUN25_13_6": {
+      "code": "BARJUN25_13",
+      "question": "Y hablando ahora de instituciones, ¿podría decirme cuáles son las dos que le inspiran más confianza? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "El Ejército",
+      "note": "respuesta múltiple: 1 = mencionado; sin valor (perdido) si no se mencionó"
+    },
+    "PBARJUN25_13_7": {
+      "code": "BARJUN25_13",
+      "question": "Y hablando ahora de instituciones, ¿podría decirme cuáles son las dos que le inspiran más confianza? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "La Unión Europea",
+      "note": "respuesta múltiple: 1 = mencionado; sin valor (perdido) si no se mencionó"
+    },
+    "PBARJUN25_13_8": {
+      "code": "BARJUN25_13",
+      "question": "Y hablando ahora de instituciones, ¿podría decirme cuáles son las dos que le inspiran más confianza? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "El Gobierno de la Junta de Andalucía",
+      "note": "respuesta múltiple: 1 = mencionado; sin valor (perdido) si no se mencionó"
+    },
+    "PBARJUN25_13_9": {
+      "code": "BARJUN25_13",
+      "question": "Y hablando ahora de instituciones, ¿podría decirme cuáles son las dos que le inspiran más confianza? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "El Parlamento andaluz",
+      "note": "respuesta múltiple: 1 = mencionado; sin valor (perdido) si no se mencionó"
+    },
+    "PBARJUN25_13_10": {
+      "code": "BARJUN25_13",
+      "question": "Y hablando ahora de instituciones, ¿podría decirme cuáles son las dos que le inspiran más confianza? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "La Policía Nacional",
+      "note": "respuesta múltiple: 1 = mencionado; sin valor (perdido) si no se mencionó"
+    },
+    "PBARJUN25_13_11": {
+      "code": "BARJUN25_13",
+      "question": "Y hablando ahora de instituciones, ¿podría decirme cuáles son las dos que le inspiran más confianza? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "La Guardia Civil",
+      "note": "respuesta múltiple: 1 = mencionado; sin valor (perdido) si no se mencionó"
+    },
+    "PBARJUN25_13_12": {
+      "code": "BARJUN25_13",
+      "question": "Y hablando ahora de instituciones, ¿podría decirme cuáles son las dos que le inspiran más confianza? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Los partidos políticos",
+      "note": "respuesta múltiple: 1 = mencionado; sin valor (perdido) si no se mencionó"
+    },
+    "PBARJUN25_13_13": {
+      "code": "BARJUN25_13",
+      "question": "Y hablando ahora de instituciones, ¿podría decirme cuáles son las dos que le inspiran más confianza? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "La Diputación de su provincia",
+      "note": "respuesta múltiple: 1 = mencionado; sin valor (perdido) si no se mencionó"
+    },
+    "PBARJUN25_13_14": {
+      "code": "BARJUN25_13",
+      "question": "Y hablando ahora de instituciones, ¿podría decirme cuáles son las dos que le inspiran más confianza? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "El ayuntamiento de su municipio",
+      "note": "respuesta múltiple: 1 = mencionado; sin valor (perdido) si no se mencionó"
+    },
+    "PBARJUN25_13_15": {
+      "code": "BARJUN25_13",
+      "question": "Y hablando ahora de instituciones, ¿podría decirme cuáles son las dos que le inspiran más confianza? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Otra",
+      "note": "respuesta múltiple: 1 = mencionado; sin valor (perdido) si no se mencionó"
+    },
+    "PBARJUN25_13_16": {
+      "code": "BARJUN25_13",
+      "question": "Y hablando ahora de instituciones, ¿podría decirme cuáles son las dos que le inspiran más confianza? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Ninguna",
+      "note": "respuesta múltiple: 1 = mencionado; sin valor (perdido) si no se mencionó"
+    },
+    "PBARJUN25_13_98": {
+      "code": "BARJUN25_13",
+      "question": "Y hablando ahora de instituciones, ¿podría decirme cuáles son las dos que le inspiran más confianza? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "No sabe",
+      "note": "respuesta múltiple: 1 = mencionado; sin valor (perdido) si no se mencionó"
+    },
+    "PBARJUN25_13_99": {
+      "code": "BARJUN25_13",
+      "question": "Y hablando ahora de instituciones, ¿podría decirme cuáles son las dos que le inspiran más confianza? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "No contesta",
+      "note": "respuesta múltiple: 1 = mencionado; sin valor (perdido) si no se mencionó"
+    },
+    "PBARJUN25_14": {
+      "code": "BARJUN25_14",
+      "question": "¿Y quién le gustaría que fuera ahora presidente/a de la Junta de Andalucía? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. Juanma Moreno",
+        "2. María Jesús Montero",
+        "3. Manuel Gavira",
+        "4. José Ignacio García",
+        "5. Inmaculada Nieto",
+        "6. Antonio Maíllo",
+        "7. Otro/a. ¿Quién?",
+        "8. Ninguno/a",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero codifica 'Ninguno' con el 97 (8 en el cuestionario); elegir por la etiqueta, no por el número"
+    },
+    "P2005": {
+      "code": "P2005",
+      "question": "¿Podría decirme por qué partido siente usted más simpatía o considera más cercano a sus propias ideas? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Vox",
+        "4. Por Andalucía/Sumar",
+        "5. Podemos",
+        "6. Adelante Andalucía",
+        "7. Ciudadanos",
+        "8. PACMA",
+        "9. Se acabó la fiesta",
+        "10. Otro partido",
+        "11. Ninguno",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el cuestionario incluye 'Podemos', que no figura entre las categorías del fichero; la numeración del fichero no coincide con la del cuestionario"
+    },
+    "P2007": {
+      "code": "P2007",
+      "question": "Si mañana se celebrasen elecciones al Parlamento de Andalucía, ¿a qué partido votaría? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Vox",
+        "4. Por Andalucía/Sumar",
+        "5. Podemos",
+        "6. Adelante Andalucía",
+        "7. Ciudadanos",
+        "8. Se acabó la fiesta",
+        "9. Otro partido",
+        "10. Voto nulo",
+        "11. En blanco",
+        "12. No votaría",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el cuestionario incluye 'Podemos', que no figura entre las categorías del fichero; la numeración del fichero no coincide con la del cuestionario"
+    },
+    "P2008A": {
+      "code": "P2008A",
+      "question": "¿Y podría decirme a qué partido o coalición votó en las últimas elecciones al Parlamento de Andalucía? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Vox",
+        "4. Por Andalucía/Sumar",
+        "5. Adelante Andalucía",
+        "6. Ciudadanos",
+        "7. Otros partidos",
+        "8. Voto nulo",
+        "9. En blanco",
+        "10. No votaría",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el cuestionario imprime '10. No votaría'; el fichero distingue 'No voté porque no tenía edad' y 'No fui a votar'"
+    },
+    "PBARJUN25_15": {
+      "code": "BARJUN25_15",
+      "question": "¿Y quién le gustaría que fuera ahora el presidente o presidenta del Gobierno de España? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. Pedro Sánchez",
+        "2. Alberto Núñez Feijóo",
+        "3. Yolanda Díaz",
+        "4. Santiago Abascal",
+        "5. Otro/a. ¿Quién?",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero añade la categoría 'Ninguno/a' (código 97), que no figura en el cuestionario"
+    },
+    "PBARJUN25_16": {
+      "code": "BARJUN25_16",
+      "question": "En general, considera que los medios de comunicación normalmente:",
+      "answers": [
+        "1. Responden, con sus publicaciones, a intereses partidistas y políticos",
+        "2. Se limitan a informar sobre la actividad de gobiernos y partidos",
+        "3. Generan opinión a favor o en contra de determinados gobiernos y partidos",
+        "4. Todo lo anterior",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "introducida por: 'Pasamos ahora a hablar sobre medios de comunicación.'"
+    },
+    "PBARJUN25_17": {
+      "code": "BARJUN25_17",
+      "question": "Con respecto a la información de actualidad y política, ¿cuáles de los siguientes tipos de noticias le suelen interesar normalmente? (ALTERNAR RESPUESTAS)",
+      "answers": [
+        "1. Noticias locales sobre mi provincia o localidad",
+        "2. Noticias de ámbito nacional",
+        "3. Noticias de Andalucía",
+        "4. Suelo evitar las noticias",
+        "5. Otras",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero añade las categorías 'Noticias internacionales' y 'Todas', que no figuran en el cuestionario; la numeración del fichero no coincide con la del cuestionario"
+    },
+    "BCHVC66000_1": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Prensa escrita",
+      "note": "respuesta múltiple: 1 = mencionado; sin valor (perdido) si no se mencionó"
+    },
+    "BCHVC66000_2": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Prensa online",
+      "note": "respuesta múltiple: 1 = mencionado; sin valor (perdido) si no se mencionó"
+    },
+    "BCHVC66000_3": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Familiares/amigos",
+      "note": "respuesta múltiple: 1 = mencionado; sin valor (perdido) si no se mencionó"
+    },
+    "BCHVC66000_4": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Radio",
+      "note": "respuesta múltiple: 1 = mencionado; sin valor (perdido) si no se mencionó"
+    },
+    "BCHVC66000_5": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Televisión",
+      "note": "respuesta múltiple: 1 = mencionado; sin valor (perdido) si no se mencionó"
+    },
+    "BCHVC66000_6": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Facebook",
+      "note": "respuesta múltiple: 1 = mencionado; sin valor (perdido) si no se mencionó"
+    },
+    "BCHVC66000_7": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "X (antes Twitter)",
+      "note": "respuesta múltiple: 1 = mencionado; sin valor (perdido) si no se mencionó"
+    },
+    "BCHVC66000_8": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Instagram",
+      "note": "respuesta múltiple: 1 = mencionado; sin valor (perdido) si no se mencionó"
+    },
+    "BCHVC66000_9": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Google",
+      "note": "respuesta múltiple: 1 = mencionado; sin valor (perdido) si no se mencionó"
+    },
+    "BCHVC66000_10": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Internet",
+      "note": "respuesta múltiple: 1 = mencionado; sin valor (perdido) si no se mencionó"
+    },
+    "BCHVC66000_11": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "TikTok",
+      "note": "respuesta múltiple: 1 = mencionado; sin valor (perdido) si no se mencionó"
+    },
+    "BCHVC66000_12": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Podcasts",
+      "note": "respuesta múltiple: 1 = mencionado; sin valor (perdido) si no se mencionó"
+    },
+    "BCHVC66000_13": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Otro. ¿Cuál?",
+      "note": "respuesta múltiple: 1 = mencionado; sin valor (perdido) si no se mencionó"
+    },
+    "BCHVC66000_14": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Ninguna",
+      "note": "respuesta múltiple: 1 = mencionado; sin valor (perdido) si no se mencionó"
+    },
+    "BCHVC66000_15": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Telegram",
+      "note": "respuesta múltiple: 1 = mencionado; sin valor (perdido) si no se mencionó; categoría añadida en el fichero, codificada a partir de 'Otro. ¿Cuál?': no figura en el cuestionario, sí en las tablas de frecuencia"
+    },
+    "BCHVC66000_16": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "YouTube",
+      "note": "respuesta múltiple: 1 = mencionado; sin valor (perdido) si no se mencionó; categoría añadida en el fichero, codificada a partir de 'Otro. ¿Cuál?': no figura en el cuestionario, sí en las tablas de frecuencia"
+    },
+    "BCHVC66000_98": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "No sabe",
+      "note": "respuesta múltiple: 1 = mencionado; sin valor (perdido) si no se mencionó"
+    },
+    "BCHVC66000_99": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "No contesta",
+      "note": "respuesta múltiple: 1 = mencionado; sin valor (perdido) si no se mencionó"
+    },
+    "BCHVC67000": {
+      "code": "BCHVC67000",
+      "question": "¿Y cuál es la red social que más usa a diario?",
+      "answers": [
+        "1. Facebook",
+        "2. X (antes Twitter)",
+        "3. Instagram",
+        "4. TikTok",
+        "5. Ninguna",
+        "6. Otra. ¿Cuál?",
+        "7. Whatsapp",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero añade las categorías 'YouTube', 'Telegram', 'LinkdIn', 'Todas' y 'Bluesky', codificadas a partir de 'Otra'"
+    },
+    "BCHVC68000": {
+      "code": "BCHVC68000",
+      "question": "¿Con qué frecuencia usa las redes sociales (por ejemplo, WhatsApp, Facebook, X (antes Twitter), Instagram, etc.)?",
+      "answers": [
+        "1. Todos los días, durante tres horas o más",
+        "2. Todos los días, durante más de una hora, pero menos de tres horas",
+        "3. Todos los días, durante menos de una hora",
+        "4. Cada dos días, con menos frecuencia",
+        "5. Nunca",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P221009": {
+      "code": "P221009",
+      "question": "¿En qué tipo de hogar reside?",
+      "answers": [
+        "1. Hogar unipersonal",
+        "2. Padre o madre solo/a que conviva con algún hijo/a",
+        "3. Pareja con hijos/as que convivan en el hogar",
+        "4. Pareja sin hijos que convivan en el hogar",
+        "5. Otro (ANOTAR)"
+      ],
+      "note": "introducida por: 'A continuación, para ir finalizando le voy a hacer una serie de preguntas de carácter sociodemográfico y socioeconómico.'; el fichero añade No sabe y No contesta"
+    },
+    "P2009": {
+      "code": "P2009",
+      "question": "¿Cuál de las siguientes situaciones describe mejor cómo se siente respecto a los ingresos de su hogar en la actualidad?",
+      "answers": [
+        "1. Vivimos confortablemente con los ingresos actuales",
+        "2. Nos llega para vivir",
+        "3. Tenemos dificultades",
+        "4. Tenemos muchas dificultades",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2010": {
+      "code": "P2010",
+      "question": "En su opinión, ¿qué probabilidad hay de que en los próximos seis meses usted o alguien de su entorno familiar pueda perder el trabajo? ¿Es muy probable, bastante, poco o nada probable?",
+      "answers": [
+        "1. Muy probable",
+        "2. Bastante probable",
+        "3. Probable (NO LEER)",
+        "4. Poco probable",
+        "5. Nada probable",
+        "6. No procede, ya lo perdí (NO LEER)",
+        "98. No sabe"
+      ],
+      "note": "el fichero añade 'No contesta', que no figura en el cuestionario"
+    },
+    "P2013": {
+      "code": "P2013",
+      "question": "¿Cuáles son los estudios de más alto nivel para los que usted ha obtenido el correspondiente título oficial?",
+      "answers": [
+        "1. Sin estudios",
+        "3. Inferior a primaria (menos de 5 años de escolarización)",
+        "4. Educación primaria",
+        "5. Educación secundaria (ESO)",
+        "6. Bachillerato",
+        "7. Formación profesional I (primer grado)",
+        "8. Formación profesional II (segundo grado)",
+        "9. Diplomatura",
+        "10. Licenciatura o Grado",
+        "11. Máster",
+        "12. Doctorado",
+        "99. No contesta"
+      ],
+      "note": "la numeración del cuestionario salta del 1 al 3"
+    },
+    "P2014": {
+      "code": "P2014",
+      "question": "¿En cuál de las siguientes situaciones se encuentra usted actualmente?",
+      "answers": [
+        "1. Trabaja",
+        "2. Jubilado o pensionista (anteriormente ha trabajado)",
+        "3. Pensionista (anteriormente no ha trabajado)",
+        "4. Parado/a y ha trabajado antes",
+        "5. Parado/a y busca su primer empleo",
+        "6. Estudiante",
+        "7. Trabajo doméstico no remunerado (tareas del hogar)",
+        "8. Otra situación",
+        "99. No contesta"
+      ]
+    },
+    "P2015": {
+      "code": "P2015",
+      "question": "¿Usted es…? (SOLO PARA LOS QUE HAN CONTESTADO QUE «TRABAJA» EN LA P2014)",
+      "answers": [
+        "1. Empresario o profesional con asalariados",
+        "2. Profesional o trabajador autónomo (sin asalariados)",
+        "3. Asalariado del sector privado",
+        "4. Asalariado del sector público",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    }
+  },
+  "not_in_questionnaire": {
+    "ID": "identificador"
+  }
+}

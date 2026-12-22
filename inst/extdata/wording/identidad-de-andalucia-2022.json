@@ -1,0 +1,962 @@
+{
+  "study": "identidad-de-andalucia-2022",
+  "documents": [
+    "2_questionnaire_CU_ENC_Ident_Andalucia_2022.pdf",
+    "1_frequencies_Identidad28F2022_TabFrec_20220302.pdf"
+  ],
+  "variables": {
+    "C1": {
+      "code": "C1",
+      "question": "Provincia",
+      "answers": [
+        "1. Almería",
+        "2. Cádiz",
+        "3. Córdoba",
+        "4. Granada",
+        "5. Huelva",
+        "6. Jaén",
+        "7. Málaga",
+        "8. Sevilla"
+      ]
+    },
+    "C3": {
+      "code": "C3",
+      "question": "Sexo",
+      "answers": [
+        "1. Hombre",
+        "2. Mujer"
+      ]
+    },
+    "C4": {
+      "code": "C4",
+      "question": "Edad",
+      "note": "edad en años"
+    },
+    "C4_1": {
+      "code": "C4",
+      "question": "Edad",
+      "answers": [
+        "1. 18-24",
+        "2. 25-34",
+        "3. 35-44",
+        "4. 45-54",
+        "5. 55-64",
+        "6. 65-74",
+        "7. 75 o más."
+      ],
+      "note": "recodificación de C4 (edad) en tramos; en el cuestionario los tramos se anotan en C5 («Por favor seleccione sólo una de las siguientes opciones:»)"
+    },
+    "P0_A": {
+      "code": "P0A",
+      "question": "Señale del 0 al 10, donde 0 significa nada preocupado y 10 muy preocupado, el grado de preocupación qué tiene usted por la crisis del coronavirus.",
+      "answers": [
+        "0 Nada preocupado",
+        "10 Muy preocupado",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1": {
+      "code": "P1",
+      "question": "Me puede decir, siendo 0 nada andaluz y 10 muy andaluz. ¿Dónde se ubicaría? SÓLO UNA RESPUESTA",
+      "answers": [
+        "98. No lo sabe",
+        "99. No contesta"
+      ],
+      "note": "escala de 0 a 10"
+    },
+    "P2": {
+      "code": "P2",
+      "question": "Y, siendo 0 nada español y 10 muy español, ¿Dónde se ubicaría? SÓLO UNA RESPUESTA",
+      "answers": [
+        "98. No lo sabe",
+        "99. No contesta"
+      ],
+      "note": "escala de 0 a 10"
+    },
+    "P3": {
+      "code": "P3",
+      "question": "¿Cree usted que su sentimiento de andaluz es mayor o menor que antes de la pandemia?",
+      "answers": [
+        "1. Mayor",
+        "2. Igual",
+        "3. Menor",
+        "99. No sabe/No contesta"
+      ],
+      "note": "la etiqueta del fichero y las tablas de frecuencias dicen 'mayor o menor que hace dos años' en lugar de 'que antes de la pandemia'"
+    },
+    "P4_1": {
+      "code": "P4",
+      "question": "Dígame cuanto se identifica con… (leer y valorar cada uno de los ítems recogidos a continuación), ¿muy identificado o nada identificado?",
+      "item": "Bandera España",
+      "answers": [
+        "Muy identificado",
+        "Identificado",
+        "Ni mucho ni poco identificado (no leer)",
+        "Poco identificado",
+        "Nada identificado",
+        "No sabe/No contesta"
+      ],
+      "note": "categorías de respuesta tomadas de las tablas de frecuencias"
+    },
+    "P4_2": {
+      "code": "P4",
+      "question": "Dígame cuanto se identifica con… (leer y valorar cada uno de los ítems recogidos a continuación), ¿muy identificado o nada identificado?",
+      "item": "Bandera Andalucía",
+      "answers": [
+        "Muy identificado",
+        "Identificado",
+        "Ni mucho ni poco identificado (no leer)",
+        "Poco identificado",
+        "Nada identificado",
+        "No sabe/No contesta"
+      ],
+      "note": "categorías de respuesta tomadas de las tablas de frecuencias"
+    },
+    "P4_3": {
+      "code": "P4",
+      "question": "Dígame cuanto se identifica con… (leer y valorar cada uno de los ítems recogidos a continuación), ¿muy identificado o nada identificado?",
+      "item": "Bandera de Europa",
+      "answers": [
+        "Muy identificado",
+        "Identificado",
+        "Ni mucho ni poco identificado (no leer)",
+        "Poco identificado",
+        "Nada identificado",
+        "No sabe/No contesta"
+      ],
+      "note": "categorías de respuesta tomadas de las tablas de frecuencias"
+    },
+    "P4_4": {
+      "code": "P4",
+      "question": "Dígame cuanto se identifica con… (leer y valorar cada uno de los ítems recogidos a continuación), ¿muy identificado o nada identificado?",
+      "item": "Con su acento",
+      "answers": [
+        "Muy identificado",
+        "Identificado",
+        "Ni mucho ni poco identificado (no leer)",
+        "Poco identificado",
+        "Nada identificado",
+        "No sabe/No contesta"
+      ],
+      "note": "categorías de respuesta tomadas de las tablas de frecuencias"
+    },
+    "P4_5": {
+      "code": "P4",
+      "question": "Dígame cuanto se identifica con… (leer y valorar cada uno de los ítems recogidos a continuación), ¿muy identificado o nada identificado?",
+      "item": "Himno de Andalucía",
+      "answers": [
+        "Muy identificado",
+        "Identificado",
+        "Ni mucho ni poco identificado (no leer)",
+        "Poco identificado",
+        "Nada identificado",
+        "No sabe/No contesta"
+      ],
+      "note": "categorías de respuesta tomadas de las tablas de frecuencias"
+    },
+    "P4_6": {
+      "code": "P4",
+      "question": "Dígame cuanto se identifica con… (leer y valorar cada uno de los ítems recogidos a continuación), ¿muy identificado o nada identificado?",
+      "item": "Himno de España",
+      "answers": [
+        "Muy identificado",
+        "Identificado",
+        "Ni mucho ni poco identificado (no leer)",
+        "Poco identificado",
+        "Nada identificado",
+        "No sabe/No contesta"
+      ],
+      "note": "categorías de respuesta tomadas de las tablas de frecuencias"
+    },
+    "P4_7": {
+      "code": "P4",
+      "question": "Dígame cuanto se identifica con… (leer y valorar cada uno de los ítems recogidos a continuación), ¿muy identificado o nada identificado?",
+      "item": "Himno Europa",
+      "answers": [
+        "Muy identificado",
+        "Identificado",
+        "Ni mucho ni poco identificado (no leer)",
+        "Poco identificado",
+        "Nada identificado",
+        "No sabe/No contesta"
+      ],
+      "note": "categorías de respuesta tomadas de las tablas de frecuencias"
+    },
+    "P4_8": {
+      "code": "P4",
+      "question": "Dígame cuanto se identifica con… (leer y valorar cada uno de los ítems recogidos a continuación), ¿muy identificado o nada identificado?",
+      "item": "Escudo de Andalucía",
+      "answers": [
+        "Muy identificado",
+        "Identificado",
+        "Ni mucho ni poco identificado (no leer)",
+        "Poco identificado",
+        "Nada identificado",
+        "No sabe/No contesta"
+      ],
+      "note": "categorías de respuesta tomadas de las tablas de frecuencias"
+    },
+    "P5": {
+      "code": "P5",
+      "question": "¿Y cuando hablamos de la bandera de Andalucía piensa en alguna ideología o partido político concreto? (Respuesta espontánea)",
+      "answers": [
+        "1. Izquierda",
+        "2. Extrema izquierda",
+        "3. Andalucista",
+        "4. Derecha",
+        "5. Centro",
+        "6. PP",
+        "7. PSOE",
+        "8. IU",
+        "9. PA",
+        "10. Otros ¿Cuál?",
+        "11. Ninguno",
+        "98. No sabe",
+        "99. Non contesta"
+      ]
+    },
+    "P6": {
+      "code": "P6",
+      "question": "¿Y cuándo hablamos de la bandera de Andalucía, qué o quién se le viene a la cabeza?",
+      "note": "pregunta abierta; en el fichero, respuestas codificadas en categorías"
+    },
+    "P7": {
+      "code": "P7",
+      "question": "¿Cuál de las frases siguientes describe mejor lo que siente cuando ve la bandera andaluza o escucha el himno de Andalucía en un acto o ceremonia?",
+      "answers": [
+        "1. Siento una emoción fuerte",
+        "2. Siento algo de emoción",
+        "3. Siento muy poca emoción",
+        "4. No siento nada especial",
+        "5. Depende del acto o ceremonia de que se trate",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P8": {
+      "code": null,
+      "question": "¿Hasta qué punto diría Vd. que se siente orgulloso de ser andaluz/a: muy orgulloso o nada orgulloso?",
+      "answers": [
+        "1. Muy orgulloso/a",
+        "2. Bastante orgulloso/a",
+        "3. Ni mucho ni poco",
+        "4. Poco orgulloso /a",
+        "5. Nada orgulloso /a",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "pregunta sin número en el cuestionario (entre P7 y P8); a partir de aquí la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P9": {
+      "code": "P8",
+      "question": "¿Hasta qué punto diría Vd. que se siente orgulloso/a de ser español/a: muy orgulloso/a o nada orgulloso/a?",
+      "answers": [
+        "1. Muy orgulloso/a",
+        "2. Bastante orgulloso/a",
+        "3. Ni mucho ni poco",
+        "4. Poco orgulloso /a",
+        "5. Nada orgulloso /a",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P10": {
+      "code": "P9",
+      "question": "En general, en cuanto a su sentimiento de pertenencia al territorio ¿diría Ud. que…? (LEER)",
+      "answers": [
+        "1. Sólo se siente andaluz",
+        "2. Se siente más andaluz que español",
+        "3. Se siente tan andaluz como español",
+        "4. Se siente más español que andaluz",
+        "5. Sólo se siente español",
+        "6. Ninguna de las anteriores",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P11": {
+      "code": "P10",
+      "question": "¿Y en concreto, pensando en Andalucía, Vd. qué preferiría? (SOLO UNA RESPUESTA)",
+      "answers": [
+        "1. Que dejara de ser una Comunidad Autónoma y formara parte de un Estado con un único Gobierno Central",
+        "2. Que siguiera siendo una Comunidad Autónoma, como ahora",
+        "3. Que siguiera siendo una Comunidad Autónoma, pero aumentando sus competencias",
+        "4. Que pudiera ejercer el derecho de autodeterminación para llegar a ser un Estado independiente",
+        "5. Otro",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P12": {
+      "code": "P11",
+      "question": "Por lo que se refiere a las relaciones entre Andalucía y España, ¿cree que Andalucía ha alcanzado...? (Leer opciones de respuesta - SOLO UNA RESPUESTA",
+      "answers": [
+        "1. Demasiada autonomía",
+        "2. Un nivel suficiente de autonomía",
+        "3. Un nivel insuficiente de autonomía",
+        "98. No lo sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P13_1": {
+      "code": "P12",
+      "question": "A continuación, voy a leerle varias opiniones sobre el desarrollo del Estado de las Autonomías y quisiera que me dijera su grado de acuerdo con cada una de ellas. Las Comunidades Autónomas...",
+      "item": "Han contribuido a acercar la gestión de los asuntos públicos a los ciudadanos",
+      "answers": [
+        "Muy de acuerdo",
+        "Más bien de acuerdo",
+        "Ni de acuerdo ni en desacuerdo",
+        "Más bien en desacuerdo",
+        "Muy en desacuerdo",
+        "No sabe",
+        "No contesta"
+      ],
+      "note": "la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P13_2": {
+      "code": "P12",
+      "question": "A continuación, voy a leerle varias opiniones sobre el desarrollo del Estado de las Autonomías y quisiera que me dijera su grado de acuerdo con cada una de ellas. Las Comunidades Autónomas...",
+      "item": "Han contribuido a aumentar el gasto público, sin mejorar los servicios públicos",
+      "answers": [
+        "Muy de acuerdo",
+        "Más bien de acuerdo",
+        "Ni de acuerdo ni en desacuerdo",
+        "Más bien en desacuerdo",
+        "Muy en desacuerdo",
+        "No sabe",
+        "No contesta"
+      ],
+      "note": "la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P13_3": {
+      "code": "P12",
+      "question": "A continuación, voy a leerle varias opiniones sobre el desarrollo del Estado de las Autonomías y quisiera que me dijera su grado de acuerdo con cada una de ellas. Las Comunidades Autónomas...",
+      "item": "Han contribuido a una mejor convivencia entre las distintas regiones y nacionalidades",
+      "answers": [
+        "Muy de acuerdo",
+        "Más bien de acuerdo",
+        "Ni de acuerdo ni en desacuerdo",
+        "Más bien en desacuerdo",
+        "Muy en desacuerdo",
+        "No sabe",
+        "No contesta"
+      ],
+      "note": "la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P13_4": {
+      "code": "P12",
+      "question": "A continuación, voy a leerle varias opiniones sobre el desarrollo del Estado de las Autonomías y quisiera que me dijera su grado de acuerdo con cada una de ellas. Las Comunidades Autónomas...",
+      "item": "Han contribuido al desarrollo de los separatismos",
+      "answers": [
+        "Muy de acuerdo",
+        "Más bien de acuerdo",
+        "Ni de acuerdo ni en desacuerdo",
+        "Más bien en desacuerdo",
+        "Muy en desacuerdo",
+        "No sabe",
+        "No contesta"
+      ],
+      "note": "la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P14": {
+      "code": "P13",
+      "question": "¿Piensa Vd. que la autonomía ha sido beneficiosa para todas las provincias de Andalucía por igual, ha sido beneficiosa para todas, pero no por igual, ha sido beneficiosa para unas y perjudicial para otras o ha sido perjudicial para todas?",
+      "answers": [
+        "1. Beneficiosas para todas por igual",
+        "2. Beneficiosas para todas, pero no por igual",
+        "3. Beneficiosas para unas y perjudicial para otras",
+        "4. Perjudicial para todas",
+        "98. NS",
+        "99.NC"
+      ],
+      "note": "la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P15_4": {
+      "code": "P14",
+      "question": "¿Qué provincia o provincias han resultado las más beneficiadas por la autonomía? (MENCIONAR DOS COMO MÁXIMO).",
+      "item": "Almería",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); el sufijo es el código INE de la provincia; la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P15_11": {
+      "code": "P14",
+      "question": "¿Qué provincia o provincias han resultado las más beneficiadas por la autonomía? (MENCIONAR DOS COMO MÁXIMO).",
+      "item": "Cádiz",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); el sufijo es el código INE de la provincia; la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P15_14": {
+      "code": "P14",
+      "question": "¿Qué provincia o provincias han resultado las más beneficiadas por la autonomía? (MENCIONAR DOS COMO MÁXIMO).",
+      "item": "Córdoba",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); el sufijo es el código INE de la provincia; la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P15_18": {
+      "code": "P14",
+      "question": "¿Qué provincia o provincias han resultado las más beneficiadas por la autonomía? (MENCIONAR DOS COMO MÁXIMO).",
+      "item": "Granada",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); el sufijo es el código INE de la provincia; la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P15_21": {
+      "code": "P14",
+      "question": "¿Qué provincia o provincias han resultado las más beneficiadas por la autonomía? (MENCIONAR DOS COMO MÁXIMO).",
+      "item": "Huelva",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); el sufijo es el código INE de la provincia; la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P15_23": {
+      "code": "P14",
+      "question": "¿Qué provincia o provincias han resultado las más beneficiadas por la autonomía? (MENCIONAR DOS COMO MÁXIMO).",
+      "item": "Jaén",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); el sufijo es el código INE de la provincia; la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P15_29": {
+      "code": "P14",
+      "question": "¿Qué provincia o provincias han resultado las más beneficiadas por la autonomía? (MENCIONAR DOS COMO MÁXIMO).",
+      "item": "Málaga",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); el sufijo es el código INE de la provincia; la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P15_41": {
+      "code": "P14",
+      "question": "¿Qué provincia o provincias han resultado las más beneficiadas por la autonomía? (MENCIONAR DOS COMO MÁXIMO).",
+      "item": "Sevilla",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); el sufijo es el código INE de la provincia; la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P16": {
+      "code": "P15",
+      "question": "¿Y podría decirme dónde nació usted?",
+      "note": "pregunta abierta, codificada en el fichero (provincia andaluza, otra comunidad autónoma u otro país); la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P17A": {
+      "code": "P16",
+      "question": "¿Y podría decirme en qué comunidad autónoma nació su padre y su madre? ¿y su cónyuge o pareja?",
+      "item": "su padre",
+      "note": "pregunta abierta, codificada por comunidad autónoma; la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P17B": {
+      "code": "P16",
+      "question": "¿Y podría decirme en qué comunidad autónoma nació su padre y su madre? ¿y su cónyuge o pareja?",
+      "item": "su madre",
+      "note": "pregunta abierta, codificada por comunidad autónoma; la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P17C": {
+      "code": "P16",
+      "question": "¿Y podría decirme en qué comunidad autónoma nació su padre y su madre? ¿y su cónyuge o pareja?",
+      "item": "su cónyuge o pareja",
+      "note": "pregunta abierta, codificada por comunidad autónoma; el fichero incluye la categoría 'No tiene cónyuge o pareja'; la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P18_1": {
+      "code": "P17",
+      "question": "¿Dígame si se siente muy identificado, identificado, poco o nada identificado con los siguientes lugares?",
+      "item": "Su pueblo o ciudad de nacimiento",
+      "answers": [
+        "Muy identificado",
+        "Identificado",
+        "Poco identificado",
+        "Nada identificado",
+        "No sabe",
+        "No contesta"
+      ],
+      "note": "categorías de respuesta tomadas de las tablas de frecuencias (el cuestionario incluye además 'Ni mucho ni poco identificado (no leer)'; el fichero añade 'No procede'); la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P18_2": {
+      "code": "P17",
+      "question": "¿Dígame si se siente muy identificado, identificado, poco o nada identificado con los siguientes lugares?",
+      "item": "La provincia en la que nació",
+      "answers": [
+        "Muy identificado",
+        "Identificado",
+        "Poco identificado",
+        "Nada identificado",
+        "No sabe",
+        "No contesta"
+      ],
+      "note": "categorías de respuesta tomadas de las tablas de frecuencias (el cuestionario incluye además 'Ni mucho ni poco identificado (no leer)'; el fichero añade 'No procede'); la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P18_3": {
+      "code": "P17",
+      "question": "¿Dígame si se siente muy identificado, identificado, poco o nada identificado con los siguientes lugares?",
+      "item": "La comunidad autónoma en la que nació",
+      "answers": [
+        "Muy identificado",
+        "Identificado",
+        "Poco identificado",
+        "Nada identificado",
+        "No sabe",
+        "No contesta"
+      ],
+      "note": "categorías de respuesta tomadas de las tablas de frecuencias (el cuestionario incluye además 'Ni mucho ni poco identificado (no leer)'; el fichero añade 'No procede'); la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P18_4": {
+      "code": "P17",
+      "question": "¿Dígame si se siente muy identificado, identificado, poco o nada identificado con los siguientes lugares?",
+      "item": "El pueblo o ciudad donde reside (si es distinta de donde nació)",
+      "answers": [
+        "Muy identificado",
+        "Identificado",
+        "Poco identificado",
+        "Nada identificado",
+        "No sabe",
+        "No contesta"
+      ],
+      "note": "categorías de respuesta tomadas de las tablas de frecuencias (el cuestionario incluye además 'Ni mucho ni poco identificado (no leer)'; el fichero añade 'No procede'); la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P18_5": {
+      "code": "P17",
+      "question": "¿Dígame si se siente muy identificado, identificado, poco o nada identificado con los siguientes lugares?",
+      "item": "La comunidad autónoma en la que reside (si es distinta de donde nació)",
+      "answers": [
+        "Muy identificado",
+        "Identificado",
+        "Poco identificado",
+        "Nada identificado",
+        "No sabe",
+        "No contesta"
+      ],
+      "note": "categorías de respuesta tomadas de las tablas de frecuencias (el cuestionario incluye además 'Ni mucho ni poco identificado (no leer)'; el fichero añade 'No procede'); la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P19": {
+      "code": "P18",
+      "question": "En general, en cuanto a su sentimiento de pertenencia al territorio ¿diría Ud. que…? (LEER)",
+      "answers": [
+        "1. Sólo se siente de (decir provincia)",
+        "2. Se siente más (decir gentilicio de la provincia) que andaluz.",
+        "3. Se siente tan (gentilicio) como andaluz.",
+        "4. Se siente más andaluz que (gentilicio)",
+        "5. Sólo se siente andaluz",
+        "6. otro ¿Cuál?",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P20": {
+      "code": "P19",
+      "question": "Si estando Vd. en el extranjero le preguntaran de dónde es, ¿qué es lo primero que diría?",
+      "note": "pregunta abierta, codificada en el fichero; la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P21": {
+      "code": "P20",
+      "question": "¿Cuándo critican el acento andaluz, le produce algún sentimiento o emoción?",
+      "answers": [
+        "1. Enfado",
+        "2. Indiferencia",
+        "3. Vergüenza",
+        "4. Orgullo",
+        "5. Reafirmación",
+        "6. Otra ¿Cuál?",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P21_COD": {
+      "code": "P20",
+      "question": "¿Cuándo critican el acento andaluz, le produce algún sentimiento o emoción?",
+      "note": "texto literal de la opción 'Otra ¿Cuál?'; la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P22": {
+      "code": "P21",
+      "question": "Y respecto de la financiación de Andalucía por parte del gobierno central, considera que Andalucía:",
+      "answers": [
+        "1. Recibe más financiación de la que le corresponde",
+        "2. Recibe una financiación justa",
+        "3. Recibe menos financiación de la que le corresponde",
+        "98. No sabe",
+        "99.No contesta"
+      ],
+      "note": "la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P23": {
+      "code": "P22",
+      "question": "¿Usted sabe a qué está destinado el dinero que proviene de Europa con los Fondos Next Generation?",
+      "answers": [
+        "1. Sí",
+        "2. No"
+      ],
+      "note": "la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P24": {
+      "code": "P23",
+      "question": "¿A qué? (Para los que dicen sí en la P23) (Pregunta Abierta)",
+      "note": "texto literal; el filtro se refiere a la P23 del fichero (P22 del cuestionario); la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P25": {
+      "code": "P24",
+      "question": "¿Cómo definiría a los andaluces en general?",
+      "answers": [
+        "1. Tradicionales",
+        "2. Poco abiertos a los cambios",
+        "3. Tradicionales, pero se adaptan a los cambios",
+        "4. Abiertos de mente, pero defensores de sus tradiciones",
+        "5. De mente abierta",
+        "6. Modernos",
+        "7. Otro (anotar)",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P25_COD": {
+      "code": "P24",
+      "question": "¿Cómo definiría a los andaluces en general?",
+      "note": "texto literal de la opción 'Otro (anotar)'; la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P26": {
+      "code": "P25",
+      "question": "Usted cree que…",
+      "answers": [
+        "1. La formación te permite encontrar trabajo más fácilmente",
+        "2. El tener formación no te garantiza encontrar trabajo/acceder al mercado laboral",
+        "3. Otra: anotar",
+        "98.No sabe",
+        "99.No contesta"
+      ],
+      "note": "la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P26_COD": {
+      "code": "P25",
+      "question": "Usted cree que…",
+      "note": "texto literal de la opción 'Otra: anotar'; la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P27": {
+      "code": "P26",
+      "question": "Si un hijo suyo le pide consejo a nivel profesional, ¿qué le diría? (Solo una opción de respuesta)",
+      "answers": [
+        "1. Que trabaje en una empresa privada",
+        "2. Que se presente a unas oposiciones",
+        "3. Que sea emprendedor",
+        "4. Que trabaje en el extranjero",
+        "5. Otra_ anotar",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P27_COD": {
+      "code": "P26",
+      "question": "Si un hijo suyo le pide consejo a nivel profesional, ¿qué le diría? (Solo una opción de respuesta)",
+      "note": "texto literal de la opción 'Otra_ anotar'; la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P28": {
+      "code": "P27",
+      "question": "¿Cree usted que nuestras características de andaluces, españoles, etc…nos vienen de nacimiento o de cómo nos han educado después?",
+      "answers": [
+        "1. De nacimiento",
+        "2. Como nos han educado",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P29": {
+      "code": "P28",
+      "question": "¿Qué da más resultado en la vida? (solo una respuesta)",
+      "answers": [
+        "1. El esfuerzo personal",
+        "2. Tener suerte",
+        "3. El respaldo de la familia",
+        "4. Las relaciones sociales",
+        "5. Otras: anotar",
+        "98. No sabe",
+        "99.No contesta"
+      ],
+      "note": "la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P29_COD": {
+      "code": "P28",
+      "question": "¿Qué da más resultado en la vida? (solo una respuesta)",
+      "note": "texto literal de la opción 'Otras: anotar'; la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P30": {
+      "code": "P29",
+      "question": "¿Para usted qué es más importante?",
+      "answers": [
+        "1. Trabajar lo justo y ganar para vivir",
+        "2. Un trabajo fijo, aunque no sea el trabajo que le guste",
+        "3. Un trabajo que le agrade, aunque requiera esfuerzo",
+        "4. No me importa trabajar mucho si es para prosperar",
+        "5. No tener que trabajar",
+        "6. Tener una renta mínima sin tener que trabajar",
+        "98. No sabe",
+        "99.No contesta"
+      ],
+      "note": "la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P31_1": {
+      "code": "P30",
+      "question": "¿Cómo considera usted que tendría que ser la sociedad andaluza en los próximos años? (máximo dos respuestas)",
+      "item": "Más solidaria",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P31_2": {
+      "code": "P30",
+      "question": "¿Cómo considera usted que tendría que ser la sociedad andaluza en los próximos años? (máximo dos respuestas)",
+      "item": "Más ecológica",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P31_3": {
+      "code": "P30",
+      "question": "¿Cómo considera usted que tendría que ser la sociedad andaluza en los próximos años? (máximo dos respuestas)",
+      "item": "Más feminista",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P31_4": {
+      "code": "P30",
+      "question": "¿Cómo considera usted que tendría que ser la sociedad andaluza en los próximos años? (máximo dos respuestas)",
+      "item": "Más plural",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P31_5": {
+      "code": "P30",
+      "question": "¿Cómo considera usted que tendría que ser la sociedad andaluza en los próximos años? (máximo dos respuestas)",
+      "item": "Más tecnológica",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P31_6": {
+      "code": "P30",
+      "question": "¿Cómo considera usted que tendría que ser la sociedad andaluza en los próximos años? (máximo dos respuestas)",
+      "item": "Más moderna",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P31_7": {
+      "code": "P30",
+      "question": "¿Cómo considera usted que tendría que ser la sociedad andaluza en los próximos años? (máximo dos respuestas)",
+      "item": "Más tradicional",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P31_8": {
+      "code": "P30",
+      "question": "¿Cómo considera usted que tendría que ser la sociedad andaluza en los próximos años? (máximo dos respuestas)",
+      "item": "Más diversa",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P31_9": {
+      "code": "P30",
+      "question": "¿Cómo considera usted que tendría que ser la sociedad andaluza en los próximos años? (máximo dos respuestas)",
+      "item": "Otras (anotar)",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P31_98": {
+      "code": "P30",
+      "question": "¿Cómo considera usted que tendría que ser la sociedad andaluza en los próximos años? (máximo dos respuestas)",
+      "item": "No sabe",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P31_99": {
+      "code": "P30",
+      "question": "¿Cómo considera usted que tendría que ser la sociedad andaluza en los próximos años? (máximo dos respuestas)",
+      "item": "No contesta",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P31_COD": {
+      "code": "P30",
+      "question": "¿Cómo considera usted que tendría que ser la sociedad andaluza en los próximos años? (máximo dos respuestas)",
+      "note": "texto literal de la opción 'Otras (anotar)'; la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P32": {
+      "code": "P31",
+      "question": "Si tuviera que calificar a la sociedad andaluza con respecto a la forma de pensar o de ser, ¿con qué palabra la identificaría?",
+      "note": "pregunta abierta; en el fichero, respuestas codificadas en categorías; la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P32_COD": {
+      "code": "P31",
+      "question": "Si tuviera que calificar a la sociedad andaluza con respecto a la forma de pensar o de ser, ¿con qué palabra la identificaría?",
+      "note": "texto literal de la respuesta abierta; la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P33_1": {
+      "code": "P32",
+      "question": "¿Cómo cree que saldremos los andaluces de esta pandemia? (elegir una opción de cada afirmación)",
+      "item": "-Más sociables o menos sociables",
+      "answers": [
+        "Más",
+        "Menos",
+        "No sabe",
+        "No contesta"
+      ],
+      "note": "categorías de respuesta tomadas de las tablas de frecuencias; la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P33_2": {
+      "code": "P32",
+      "question": "¿Cómo cree que saldremos los andaluces de esta pandemia? (elegir una opción de cada afirmación)",
+      "item": "-Más atrevidos o menos atrevidos",
+      "answers": [
+        "Más",
+        "Menos",
+        "No sabe",
+        "No contesta"
+      ],
+      "note": "categorías de respuesta tomadas de las tablas de frecuencias; la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P33_3": {
+      "code": "P32",
+      "question": "¿Cómo cree que saldremos los andaluces de esta pandemia? (elegir una opción de cada afirmación)",
+      "item": "-Más seguros o menos seguros de uno mismo",
+      "answers": [
+        "Más",
+        "Menos",
+        "No sabe",
+        "No contesta"
+      ],
+      "note": "categorías de respuesta tomadas de las tablas de frecuencias; la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P33_4": {
+      "code": "P32",
+      "question": "¿Cómo cree que saldremos los andaluces de esta pandemia? (elegir una opción de cada afirmación)",
+      "item": "-Más ahorradores o menos ahorradores",
+      "answers": [
+        "Más",
+        "Menos",
+        "No sabe",
+        "No contesta"
+      ],
+      "note": "categorías de respuesta tomadas de las tablas de frecuencias; la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P33_5": {
+      "code": "P32",
+      "question": "¿Cómo cree que saldremos los andaluces de esta pandemia? (elegir una opción de cada afirmación)",
+      "item": "-Más concienciados con la sostenibilidad o menos concienciados con la sostenibilidad",
+      "answers": [
+        "Más",
+        "Menos",
+        "No sabe",
+        "No contesta"
+      ],
+      "note": "categorías de respuesta tomadas de las tablas de frecuencias; la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P33_6": {
+      "code": "P32",
+      "question": "¿Cómo cree que saldremos los andaluces de esta pandemia? (elegir una opción de cada afirmación)",
+      "item": "-Más confiados en el futuro o menos confiados en el futuro",
+      "answers": [
+        "Más",
+        "Menos",
+        "No sabe",
+        "No contesta"
+      ],
+      "note": "categorías de respuesta tomadas de las tablas de frecuencias; la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P33_7": {
+      "code": "P32",
+      "question": "¿Cómo cree que saldremos los andaluces de esta pandemia? (elegir una opción de cada afirmación)",
+      "item": "-Más caseros o menos caseros",
+      "answers": [
+        "Más",
+        "Menos",
+        "No sabe",
+        "No contesta"
+      ],
+      "note": "categorías de respuesta tomadas de las tablas de frecuencias; la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P33_8": {
+      "code": "P32",
+      "question": "¿Cómo cree que saldremos los andaluces de esta pandemia? (elegir una opción de cada afirmación)",
+      "item": "-Más reivindicativos o menos reivindicativos",
+      "answers": [
+        "Más",
+        "Menos",
+        "No sabe",
+        "No contesta"
+      ],
+      "note": "categorías de respuesta tomadas de las tablas de frecuencias; la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P33_9": {
+      "code": "P32",
+      "question": "¿Cómo cree que saldremos los andaluces de esta pandemia? (elegir una opción de cada afirmación)",
+      "item": "-Más crédulos o menos crédulos ante las noticias",
+      "answers": [
+        "Más",
+        "Menos",
+        "No sabe",
+        "No contesta"
+      ],
+      "note": "categorías de respuesta tomadas de las tablas de frecuencias; la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P33_10": {
+      "code": "P32",
+      "question": "¿Cómo cree que saldremos los andaluces de esta pandemia? (elegir una opción de cada afirmación)",
+      "item": "-Más tradicionales o menos tradicionales",
+      "answers": [
+        "Más",
+        "Menos",
+        "No sabe",
+        "No contesta"
+      ],
+      "note": "categorías de respuesta tomadas de las tablas de frecuencias; la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P33_11": {
+      "code": "P32",
+      "question": "¿Cómo cree que saldremos los andaluces de esta pandemia? (elegir una opción de cada afirmación)",
+      "item": "-Más modernos o menos modernos",
+      "answers": [
+        "Más",
+        "Menos",
+        "No sabe",
+        "No contesta"
+      ],
+      "note": "categorías de respuesta tomadas de las tablas de frecuencias; la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P34": {
+      "code": "P33",
+      "question": "¿Podría decirme por qué partido siente Ud. más simpatía o lo considera más cercano a sus propias ideas? (RESPUESTA ESPONTÁNEA, SÓLO UNA RESPUESTA)",
+      "answers": [
+        "1. Partido Popular (PP)",
+        "2. Partidos Socialista Obrero Español (PSOE)",
+        "3. Adelante Andalucía",
+        "4. Podemos",
+        "5. Ciudadanos",
+        "6. Vox",
+        "7. Izquierda Unida",
+        "8. Otros partidos",
+        "9. Ninguno (NO LEER)",
+        "98. NS",
+        "99. NC"
+      ],
+      "note": "la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P35": {
+      "code": "P34",
+      "question": "¿Cuáles son los estudios de más alto nivel para el que Ud. ha obtenido el correspondiente título oficial?",
+      "answers": [
+        "1. Sin estudios",
+        "3. Inferior a primaria (menos de 5 años de escolarización)",
+        "4. Educación primaria",
+        "5. Educación secundaria (ESO)",
+        "6. Bachillerato",
+        "7. Formación profesional I (primer grado)",
+        "8. Formación profesional II (segundo grado)",
+        "9. Diplomatura",
+        "10.Licenciatura o grado",
+        "11. Máster",
+        "12. Doctorado",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    },
+    "P36": {
+      "code": "P35",
+      "question": "¿En cuál de las siguientes situaciones se encuentra usted actualmente?",
+      "answers": [
+        "1. Empresario o profesional con asalariados",
+        "2. Profesional o trabajador autónomo (sin asalariados)",
+        "3. Asalariado del sector privado",
+        "4. Asalariado del sector público",
+        "5. Jubilado o pensionista (anteriormente ha trabajado)",
+        "6. Pensionista (anteriormente no ha trabajado)",
+        "7. Parado/a y ha trabajado antes",
+        "8. Parado/a y busca su primer empleo",
+        "9. Estudiante",
+        "10. Trabajo doméstico no remunerado (tareas del hogar",
+        "11. Otra situación:",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero va una por delante de la del cuestionario (el cuestionario no numera la pregunta de orgullo de ser andaluz)"
+    }
+  },
+  "not_in_questionnaire": {
+    "ID": "identificador",
+    "PESO": "ponderación"
+  }
+}

@@ -1,0 +1,361 @@
+{
+  "study": "zenodo-8207857",
+  "documents": [
+    "2_questionnaire_Cuestionario_Seguimiento_Tendencias_Actitudes_Andalucia_Febrero_2022.docx.txt"
+  ],
+  "variables": {
+    "C1": {
+      "code": "C. 1",
+      "question": "Provincia",
+      "answers": [
+        "Almería",
+        "Cádiz",
+        "Córdoba",
+        "Granada",
+        "Huelva",
+        "Jaén",
+        "Málaga",
+        "Sevilla"
+      ]
+    },
+    "C3": {
+      "code": "C. 2",
+      "question": "Sexo",
+      "answers": [
+        "Hombre",
+        "Mujer",
+        "Prefiero no decirlo"
+      ],
+      "note": "la numeración del fichero (C3, etiqueta «C4. Sexo») no coincide con la del cuestionario (C. 2); el fichero solo recoge Hombre y Mujer"
+    },
+    "C4": {
+      "code": "C. 3",
+      "question": "Edad",
+      "note": "edad exacta en años (el cuestionario indica «Introduzca el número y después Codifique»); la numeración del fichero (C4, etiqueta «C5. Edad») no coincide con la del cuestionario (C. 3)"
+    },
+    "C4_1": {
+      "code": "C. 3",
+      "question": "Edad",
+      "answers": [
+        "1. 18-24",
+        "2. 25-34",
+        "3. 35-44",
+        "4. 45-54",
+        "5. 55-64",
+        "6. 65-74",
+        "7. 75 o más."
+      ],
+      "note": "edad codificada en tramos a partir de la edad anotada (C4); la numeración del fichero (C4_1, etiqueta «C5. Edad COD») no coincide con la del cuestionario (C. 3)"
+    },
+    "P1": {
+      "code": "P. 1",
+      "question": "Señale del 0 al 10, donde 0 significa nada preocupado y 10 muy preocupado, el grado de preocupación qué tiene usted por la crisis del coronavirus.",
+      "answers": [
+        "0 Nada preocupado",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10 Muy preocupado",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2": {
+      "code": "P. 2",
+      "question": "¿Y hay algún problema en concreto que le siga afectando actualmente como consecuencia de esta pandemia? (LEER) (MÁXIMO UNA RESPUESTA).",
+      "answers": [
+        "He pasado la enfermedad y me han quedado secuelas físicas",
+        "Problemas psicológicos",
+        "Problemas económicos (bajada de ingresos, ayuda a otros familiares)",
+        "Subida de los precios de luz, combustibles, coste de la vida…",
+        "Imposibilidad de hacer planes a futuro",
+        "No tengo opción de teletrabajar",
+        "No tengo tiempo para el ocio",
+        "Pérdida del trabajo",
+        "No, ningún problema",
+        "Otros (anotar y codificar)",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2_COD": {
+      "code": "P. 2",
+      "question": "¿Y hay algún problema en concreto que le siga afectando actualmente como consecuencia de esta pandemia? (LEER) (MÁXIMO UNA RESPUESTA).",
+      "item": "Otros (anotar y codificar)",
+      "note": "texto literal, sin codificar, de quienes eligen la opción «Otros (anotar y codificar)»"
+    },
+    "P3_1": {
+      "code": "P. 3",
+      "question": "Se está hablando mucho últimamente de la subida de los precios ¿A usted en concreto le está afectando alguna en particular? MULTIRESPUESTA (MAX. 2) (ranking, 1ª y 2ª)",
+      "item": "La subida de los suministros (luz, agua, gas…)",
+      "note": "respuesta múltiple ordenada (máximo dos): 1 = primera mención, 2 = segunda mención; en blanco si no se menciona"
+    },
+    "P3_2": {
+      "code": "P. 3",
+      "question": "Se está hablando mucho últimamente de la subida de los precios ¿A usted en concreto le está afectando alguna en particular? MULTIRESPUESTA (MAX. 2) (ranking, 1ª y 2ª)",
+      "item": "La subida de los alimentos y ropa",
+      "note": "respuesta múltiple ordenada (máximo dos): 1 = primera mención, 2 = segunda mención; en blanco si no se menciona"
+    },
+    "P3_3": {
+      "code": "P. 3",
+      "question": "Se está hablando mucho últimamente de la subida de los precios ¿A usted en concreto le está afectando alguna en particular? MULTIRESPUESTA (MAX. 2) (ranking, 1ª y 2ª)",
+      "item": "La subida de los combustibles (gasolina o gasoil)",
+      "note": "respuesta múltiple ordenada (máximo dos): 1 = primera mención, 2 = segunda mención; en blanco si no se menciona"
+    },
+    "P3_4": {
+      "code": "P. 3",
+      "question": "Se está hablando mucho últimamente de la subida de los precios ¿A usted en concreto le está afectando alguna en particular? MULTIRESPUESTA (MAX. 2) (ranking, 1ª y 2ª)",
+      "item": "Que tengo menos ingresos que antes",
+      "note": "respuesta múltiple ordenada (máximo dos): 1 = primera mención, 2 = segunda mención; en blanco si no se menciona"
+    },
+    "P3_5": {
+      "code": "P. 3",
+      "question": "Se está hablando mucho últimamente de la subida de los precios ¿A usted en concreto le está afectando alguna en particular? MULTIRESPUESTA (MAX. 2) (ranking, 1ª y 2ª)",
+      "item": "Otros (anotar)",
+      "note": "respuesta múltiple ordenada (máximo dos): 1 = primera mención, 2 = segunda mención; en blanco si no se menciona"
+    },
+    "P3_6": {
+      "code": "P. 3",
+      "question": "Se está hablando mucho últimamente de la subida de los precios ¿A usted en concreto le está afectando alguna en particular? MULTIRESPUESTA (MAX. 2) (ranking, 1ª y 2ª)",
+      "item": "No, ninguna.",
+      "note": "respuesta múltiple ordenada (máximo dos): 1 = primera mención, 2 = segunda mención; en blanco si no se menciona"
+    },
+    "P3_7": {
+      "code": "P. 3",
+      "question": "Se está hablando mucho últimamente de la subida de los precios ¿A usted en concreto le está afectando alguna en particular? MULTIRESPUESTA (MAX. 2) (ranking, 1ª y 2ª)",
+      "item": "98. No sabe",
+      "note": "respuesta múltiple ordenada (máximo dos): 1 = primera mención, 2 = segunda mención; en blanco si no se menciona"
+    },
+    "P3_8": {
+      "code": "P. 3",
+      "question": "Se está hablando mucho últimamente de la subida de los precios ¿A usted en concreto le está afectando alguna en particular? MULTIRESPUESTA (MAX. 2) (ranking, 1ª y 2ª)",
+      "item": "99. No contesta",
+      "note": "respuesta múltiple ordenada (máximo dos): 1 = primera mención, 2 = segunda mención; en blanco si no se menciona"
+    },
+    "P4": {
+      "code": "P. 4",
+      "question": "¿Y cuándo cree que pasará la pandemia definitivamente?",
+      "answers": [
+        "Creo que después de Semana Santa habrá terminado.",
+        "Creo que hasta que no pase un año.",
+        "Todavía nos queda mucho tiempo.",
+        "No creo que se vaya a acabar nunca.",
+        "Ya ha pasado.",
+        "98. No sabe.",
+        "99. No contesta."
+      ]
+    },
+    "P5": {
+      "code": "P. 5",
+      "question": "Y, en general, ¿cómo valora la atención primaria de la sanidad pública en Andalucía?",
+      "answers": [
+        "Muy bien",
+        "Bien",
+        "No bien, ni mal (no leer)",
+        "Mal",
+        "Muy mal",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el cuestionario imprime «No bien, ni mal (no leer)»; el fichero etiqueta la opción como «Ni bien, ni mal (no leer)»"
+    },
+    "P6": {
+      "code": "P. 6",
+      "question": "¿Y cómo valora la gestión que está haciendo el gobierno de la Junta de Andalucía en la Sanidad Pública?",
+      "answers": [
+        "Muy bien",
+        "Bien",
+        "No bien, ni mal (no leer)",
+        "Mal",
+        "Muy mal",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el cuestionario imprime «No bien, ni mal (no leer)»; el fichero etiqueta la opción como «Ni bien, ni mal (no leer)»"
+    },
+    "P7": {
+      "code": "P. 7",
+      "question": "¿Y cree usted que el rumbo de la situación política andaluza es positivo o negativo para el futuro de Andalucía?",
+      "answers": [
+        "1. Positivo",
+        "2. Ni positivo ni negativo",
+        "3. Negativo",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P8": {
+      "code": "P. 8",
+      "question": "¿Quién es el principal responsable de este rumbo? (A TODOS) MÁXIMO UNA OPCIÓN DE RESPUESTA)",
+      "answers": [
+        "1. Juanma Moreno",
+        "2. Juan Espadas",
+        "2. Pablo Casado",
+        "3. El PSOE de Andalucía",
+        "4. Pedro Sánchez",
+        "5. VOX",
+        "6. La sanidad",
+        "9. La situación económica (subida de precios, luz, etc…)",
+        "11. Otros____ ¿quién? (ANOTAR)",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración impresa de las opciones (con el 2 repetido y saltos al 9 y al 11) no coincide con la del fichero, que las codifica de 1 a 9 en el mismo orden (98 No sabe, 99 No contesta)"
+    },
+    "P8_COD": {
+      "code": "P. 8",
+      "question": "¿Quién es el principal responsable de este rumbo? (A TODOS) MÁXIMO UNA OPCIÓN DE RESPUESTA)",
+      "item": "Otros____ ¿quién? (ANOTAR)",
+      "note": "texto literal, sin codificar, de quienes eligen la opción «Otros____ ¿quién? (ANOTAR)»"
+    },
+    "P9": {
+      "code": "P. 9",
+      "question": "A la hora de decidir su voto, ¿qué tiene más peso en su decisión?",
+      "answers": [
+        "El partido",
+        "El candidato",
+        "El programa electoral",
+        "Su ideología",
+        "Otro: ¿cuál?",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P10": {
+      "code": "P. 10",
+      "question": "Cuando Ud. va a votar, ¿con cuál de las siguientes afirmaciones se siente más identificado? LEER HASTA LA 6.",
+      "answers": [
+        "Vota siempre por el mismo partido",
+        "Por lo general suele votar por el mismo partido",
+        "Según lo que decida en ese momento, voto por uno u otro",
+        "Lo decido en cada elección según mis intereses",
+        "Voto al que siento que conecta más con mis ideas",
+        "Si no le convence, no votan",
+        "Votan en blanco o nulo (NO LEER)",
+        "No suelen votar (NO LEER)",
+        "Es la primera vez que votan (NO LEER)",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P11": {
+      "code": "P. 11",
+      "question": "¿Usted es de las personas que, a la hora de decidir votar por un partido u otro, normalmente…?",
+      "answers": [
+        "Lo decide mucho antes del inicio de la campaña electoral",
+        "Lo decide al comienzo de la campaña electoral",
+        "Lo decide durante la última semana de la campaña electoral",
+        "Lo decide durante la jornada de reflexión, la víspera de las elecciones",
+        "Lo decide el mismo día de las elecciones",
+        "Aún no ha votado en ningunas elecciones (NO LEER)",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P12": {
+      "code": "P. 12",
+      "question": "En términos generales, ¿cómo calificaría Ud. la gestión que está realizando el Gobierno del PP y Ciudadanos en la Junta de Andalucía: muy buena, buena, mala o muy mala?",
+      "answers": [
+        "Muy buena",
+        "Buena",
+        "Regular (no leer)",
+        "Mala",
+        "Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P13": {
+      "code": "P. 13",
+      "question": "¿Podría decirme por qué partido siente Ud. más simpatía o lo considera más cercano a sus propias ideas? (RESPUESTA ESPONTÁNEA, SÓLO UNA RESPUESTA)",
+      "answers": [
+        "Partido Popular (PP)",
+        "Partidos Socialista Obrero Español (PSOE)",
+        "Adelante Andalucía",
+        "Podemos",
+        "Ciudadanos",
+        "Vox",
+        "Izquierda Unida",
+        "Otros partidos (ANOTAR):",
+        "Ninguno (NO LEER)",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P14": {
+      "code": "P. 14",
+      "question": "¿Y podría decirme a qué partido o coalición votó en las últimas elecciones andaluzas? ESPONTÁNEA. SÓLO UNA RESPUESTA",
+      "answers": [
+        "PP",
+        "PSOE",
+        "Ciudadanos",
+        "Adelante Andalucía",
+        "Vox",
+        "Otros partidos. ¿Cuál?",
+        "Voto nulo",
+        "En blanco",
+        "No fui a votar",
+        "No vote porque no tenía edad",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P15": {
+      "code": "P. 15",
+      "question": "¿Cuáles son los estudios de más alto nivel para el que Ud. ha obtenido el correspondiente título oficial?",
+      "answers": [
+        "Sin estudios",
+        "Inferior a primaria (menos de 5 años de escolarización)",
+        "Educación primaria",
+        "Educación secundaria (ESO)",
+        "Bachillerato",
+        "Formación profesional I (primer grado)",
+        "Formación profesional II (segundo grado)",
+        "Diplomatura",
+        "Licenciatura o Grado",
+        "Máster",
+        "Doctorado",
+        "99. No contesta"
+      ]
+    },
+    "P16": {
+      "code": "P. 16",
+      "question": "¿En cuál de las siguientes situaciones se encuentra usted actualmente?",
+      "answers": [
+        "Empresario o profesional con asalariados",
+        "Profesional o trabajador autónomo (sin asalariados)",
+        "Asalariado del sector privado",
+        "Asalariado del sector público",
+        "Jubilado o pensionista (anteriormente ha trabajado)",
+        "Pensionista (anteriormente no ha trabajado)",
+        "Parado/a y ha trabajado antes",
+        "Parado/a y busca su primer empleo",
+        "Estudiante",
+        "Trabajo doméstico no remunerado (tareas del hogar",
+        "Otra situación:",
+        "99. No contesta"
+      ]
+    },
+    "P17": {
+      "code": "P. 17",
+      "question": "¿Cuál de las siguientes situaciones describe mejor cómo se siente respecto a los ingresos de su hogar en la actualidad?",
+      "answers": [
+        "1. Vivimos confortablemente con los ingresos actuales",
+        "2. Nos llega para vivir",
+        "3. Tenemos dificultades",
+        "4. Tenemos muchas dificultades",
+        "98.No sabe",
+        "99.No contesta"
+      ]
+    }
+  },
+  "not_in_questionnaire": {
+    "ID": "identificador de la encuesta"
+  }
+}

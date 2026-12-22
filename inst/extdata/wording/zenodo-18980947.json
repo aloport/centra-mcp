@@ -1,0 +1,30 @@
+{
+  "study": "zenodo-18980947",
+  "documents": [
+    "README_Base_Datos_Adiccion_Videojuegos_Andalucia_2023.txt"
+  ],
+  "variables": {},
+  "not_in_questionnaire": {
+    "Edad": "dato del cuestionario sociodemográfico; el estudio no publica cuestionario (solo un README con la lista de variables)",
+    "Sexo": "dato del cuestionario sociodemográfico; el estudio no publica cuestionario (solo un README con la lista de variables)",
+    "Curso": "dato del cuestionario sociodemográfico (curso de ESO); el estudio no publica cuestionario (solo un README con la lista de variables)",
+    "IES": "identificador del centro educativo (código del instituto), no es una pregunta; el estudio no publica cuestionario (solo un README con la lista de variables)",
+    "Provincia": "provincia del centro educativo, dato de diseño muestral; el estudio no publica cuestionario (solo un README con la lista de variables)",
+    "Horas_semana": "pregunta del cuestionario sociodemográfico (la etiqueta SPSS recoge su texto, pero no hay documento que la reproduzca); el estudio no publica cuestionario (solo un README con la lista de variables)",
+    "Plataforma_juego": "pregunta del cuestionario sociodemográfico (la etiqueta SPSS recoge su texto, pero no hay documento que la reproduzca; los códigos del README, 0 Ninguna, 1 PC, 2 Consola, 3 Móvil/tableta, no coinciden con las etiquetas del fichero, 1 Ninguno, 2 Consola, 3 PC, 4 Otro dispositivo); el estudio no publica cuestionario (solo un README con la lista de variables)",
+    "Género_juego": "pregunta del cuestionario sociodemográfico (la etiqueta SPSS recoge su texto, pero no hay documento que la reproduzca; los códigos del README, 0 Ninguno, 1 Acción, 2 Estrategia, 3 Rol, 4 Aventura, 5 Deportes, no coinciden con las etiquetas del fichero, 1 Ninguno, 2 Estrategia, 3 Aventura, 4 Deporte, 5 Acción, 6 Rol); el estudio no publica cuestionario (solo un README con la lista de variables)",
+    "GD_Prominencia": "variable derivada: puntuación de la dimensión prominencia del Test IGD-20 (Fuster et al., 2016), no una pregunta; los ítems no están en el fichero; el estudio no publica cuestionario (solo un README con la lista de variables)",
+    "GD_Animo": "variable derivada: puntuación de la dimensión modificación del estado de ánimo del Test IGD-20, no una pregunta; los ítems no están en el fichero; el estudio no publica cuestionario (solo un README con la lista de variables)",
+    "GD_Tolerancia": "variable derivada: puntuación de la dimensión tolerancia del Test IGD-20, no una pregunta; los ítems no están en el fichero; el estudio no publica cuestionario (solo un README con la lista de variables)",
+    "GD_Abstinencia": "variable derivada: puntuación de la dimensión síntomas de abstinencia del Test IGD-20, no una pregunta; los ítems no están en el fichero; el estudio no publica cuestionario (solo un README con la lista de variables)",
+    "GD_Conflicto": "variable derivada: puntuación de la dimensión conflicto del Test IGD-20, no una pregunta; los ítems no están en el fichero; el estudio no publica cuestionario (solo un README con la lista de variables)",
+    "GD_Recaida": "variable derivada: puntuación de la dimensión recaída del Test IGD-20, no una pregunta; los ítems no están en el fichero; el estudio no publica cuestionario (solo un README con la lista de variables)",
+    "GD_20": "variable derivada: puntuación total del Test IGD-20 (suma de los 20 ítems), no una pregunta; el estudio no publica cuestionario (solo un README con la lista de variables)",
+    "Tipo_jugador": "variable derivada: clasificación del jugador según la puntuación del Test IGD-20, no una pregunta; el estudio no publica cuestionario (solo un README con la lista de variables)",
+    "SEL_Autoconciencia": "variable derivada: puntuación de la dimensión autoconciencia de la Escala SEL (Fernández et al., 2022), no una pregunta; los ítems no están en el fichero; el estudio no publica cuestionario (solo un README con la lista de variables)",
+    "SEL_Concienciasocial": "variable derivada: puntuación de la dimensión conciencia social de la Escala SEL, no una pregunta; los ítems no están en el fichero; el estudio no publica cuestionario (solo un README con la lista de variables)",
+    "SEL_Autocontrol": "variable derivada: puntuación de la dimensión autocontrol de la Escala SEL, no una pregunta; los ítems no están en el fichero; el estudio no publica cuestionario (solo un README con la lista de variables)",
+    "SEL_Habilidades": "variable derivada: puntuación de la dimensión habilidades para relacionarse de la Escala SEL, no una pregunta; los ítems no están en el fichero; el estudio no publica cuestionario (solo un README con la lista de variables)",
+    "SEL_Decisiones": "variable derivada: puntuación de la dimensión toma de decisiones responsables de la Escala SEL, no una pregunta; los ítems no están en el fichero; el estudio no publica cuestionario (solo un README con la lista de variables)"
+  }
+}

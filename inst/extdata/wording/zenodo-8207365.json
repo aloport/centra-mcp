@@ -1,0 +1,503 @@
+{
+  "study": "zenodo-8207365",
+  "documents": [
+    "1_questionnaire_Cuestionario_Seguimiento_Tendencias_Actitudes_Andalucia_Mayo_2022.docx"
+  ],
+  "variables": {
+    "C1": {
+      "code": "PC1",
+      "question": "Provincia",
+      "answers": [
+        "Almería",
+        "Cádiz",
+        "Córdoba",
+        "Granada",
+        "Huelva",
+        "Jaén",
+        "Málaga",
+        "Sevilla"
+      ]
+    },
+    "C3": {
+      "code": "PC3",
+      "question": "Sexo",
+      "answers": [
+        "1. Hombre",
+        "2. Mujer"
+      ]
+    },
+    "C4": {
+      "code": "P.C.4",
+      "question": "¿Y qué edad cumplió en su último cumpleaños?",
+      "note": "edad en años (ENCUESTADOR: ANOTAR EDAD Y LUEGO CLASIFICARLO)"
+    },
+    "C4_1": {
+      "code": "P.C.4",
+      "question": "¿Y qué edad cumplió en su último cumpleaños?",
+      "answers": [
+        "18-24",
+        "25-34",
+        "35-44",
+        "45-54",
+        "55-64",
+        "65-74",
+        "75 o más."
+      ],
+      "note": "recodificación de la edad (C4) en tramos"
+    },
+    "P1001_1": {
+      "code": "P1001",
+      "question": "Para comenzar, considerando una escala de 0 a 10, donde 0 significa ‘nada, en absoluto’ y 10 ‘totalmente’, dígame, por favor, si durante la última semana se ha sentido….",
+      "item": "Optimista respecto a su futuro",
+      "note": "escala de 0 ('Nada, en absoluto') a 10 ('Totalmente'); 99 = No contesta"
+    },
+    "P1001_2": {
+      "code": "P1001",
+      "question": "Para comenzar, considerando una escala de 0 a 10, donde 0 significa ‘nada, en absoluto’ y 10 ‘totalmente’, dígame, por favor, si durante la última semana se ha sentido….",
+      "item": "Feliz",
+      "note": "escala de 0 ('Nada, en absoluto') a 10 ('Totalmente'); 99 = No contesta"
+    },
+    "P1004_1": {
+      "code": "P.1004.1",
+      "question": "¿Cuál es, a su juicio, el principal problema que a usted personalmente le afecta más?",
+      "note": "pregunta abierta; el fichero recoge el texto literal de la respuesta"
+    },
+    "BS58000A": {
+      "code": "BS58000a",
+      "question": "¿Y cree usted que el rumbo de la situación política andaluza es positivo o negativo para el futuro de Andalucía?",
+      "answers": [
+        "1.Positivo",
+        "2.Ni positivo ni negativo",
+        "3.Negativo",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "PRE03": {
+      "code": "P PRE03",
+      "question": "¿Y después de las elecciones, cree usted que el rumbo de la situación política andaluza irá a mejor o a peor?",
+      "answers": [
+        "A mejor",
+        "Igual (no leer)",
+        "A peor",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "PRE04": {
+      "code": "P PRE04",
+      "question": "Como sabrá usted, el próximo 19 de junio se celebrarán elecciones autonómicas en Andalucía. ¿Con qué interés está usted siguiendo las noticias y temas relacionados con estas elecciones?",
+      "answers": [
+        "Mucho interés",
+        "Bastante interés",
+        "Poco interés",
+        "Ningún interés",
+        "No lo sabía",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2002_CONOC_1": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y a qué partido pertenecen. (PREGUNTAR DE FORMA ALEATORIA) Para quien los conozca: “Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora “muy mal” y el 10 que lo valora “muy bien”.",
+      "item": "Juanma Moreno",
+      "note": "columna 'Conoce' (Sí/No)"
+    },
+    "PARTIDO_JM": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y a qué partido pertenecen. (PREGUNTAR DE FORMA ALEATORIA) Para quien los conozca: “Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora “muy mal” y el 10 que lo valora “muy bien”.",
+      "item": "Juanma Moreno",
+      "note": "columna 'Partido al que pertenece': respuesta abierta, texto literal"
+    },
+    "P2002_1": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y a qué partido pertenecen. (PREGUNTAR DE FORMA ALEATORIA) Para quien los conozca: “Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora “muy mal” y el 10 que lo valora “muy bien”.",
+      "item": "Juanma Moreno",
+      "note": "columna 'Valoración 1-10' (solo a quienes conocen al líder); NS (98), NC (99)"
+    },
+    "P2002_CONOC_4": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y a qué partido pertenecen. (PREGUNTAR DE FORMA ALEATORIA) Para quien los conozca: “Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora “muy mal” y el 10 que lo valora “muy bien”.",
+      "item": "Juan Marín",
+      "note": "columna 'Conoce' (Sí/No)"
+    },
+    "PARTIDO_JM_1": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y a qué partido pertenecen. (PREGUNTAR DE FORMA ALEATORIA) Para quien los conozca: “Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora “muy mal” y el 10 que lo valora “muy bien”.",
+      "item": "Juan Marín",
+      "note": "columna 'Partido al que pertenece': respuesta abierta, texto literal; el nombre de la variable de partido no identifica al líder; por su posición en el fichero y sus respuestas (Ciudadanos) corresponde a Juan Marín"
+    },
+    "P2002_3": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y a qué partido pertenecen. (PREGUNTAR DE FORMA ALEATORIA) Para quien los conozca: “Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora “muy mal” y el 10 que lo valora “muy bien”.",
+      "item": "Juan Marín",
+      "note": "columna 'Valoración 1-10' (solo a quienes conocen al líder); NS (98), NC (99)"
+    },
+    "P2002_CONOC_5": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y a qué partido pertenecen. (PREGUNTAR DE FORMA ALEATORIA) Para quien los conozca: “Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora “muy mal” y el 10 que lo valora “muy bien”.",
+      "item": "Teresa Rodríguez",
+      "note": "columna 'Conoce' (Sí/No)"
+    },
+    "PARTIDO_TR": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y a qué partido pertenecen. (PREGUNTAR DE FORMA ALEATORIA) Para quien los conozca: “Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora “muy mal” y el 10 que lo valora “muy bien”.",
+      "item": "Teresa Rodríguez",
+      "note": "columna 'Partido al que pertenece': respuesta abierta, texto literal"
+    },
+    "BVPCE10000": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y a qué partido pertenecen. (PREGUNTAR DE FORMA ALEATORIA) Para quien los conozca: “Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora “muy mal” y el 10 que lo valora “muy bien”.",
+      "item": "Teresa Rodríguez",
+      "note": "columna 'Valoración 1-10' (solo a quienes conocen al líder); NS (98), NC (99)"
+    },
+    "BVPCE98000": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y a qué partido pertenecen. (PREGUNTAR DE FORMA ALEATORIA) Para quien los conozca: “Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora “muy mal” y el 10 que lo valora “muy bien”.",
+      "item": "Juan Espadas",
+      "note": "columna 'Conoce' (Sí/No)"
+    },
+    "PARTIDO_JE": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y a qué partido pertenecen. (PREGUNTAR DE FORMA ALEATORIA) Para quien los conozca: “Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora “muy mal” y el 10 que lo valora “muy bien”.",
+      "item": "Juan Espadas",
+      "note": "columna 'Partido al que pertenece': respuesta abierta, texto literal"
+    },
+    "BVPCE101000": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y a qué partido pertenecen. (PREGUNTAR DE FORMA ALEATORIA) Para quien los conozca: “Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora “muy mal” y el 10 que lo valora “muy bien”.",
+      "item": "Juan Espadas",
+      "note": "columna 'Valoración 1-10' (solo a quienes conocen al líder); NS (98), NC (99)"
+    },
+    "BVPCE97000_1": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y a qué partido pertenecen. (PREGUNTAR DE FORMA ALEATORIA) Para quien los conozca: “Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora “muy mal” y el 10 que lo valora “muy bien”.",
+      "item": "Macarena Olona",
+      "note": "columna 'Conoce' (Sí/No)"
+    },
+    "PARTIDO_MO": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y a qué partido pertenecen. (PREGUNTAR DE FORMA ALEATORIA) Para quien los conozca: “Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora “muy mal” y el 10 que lo valora “muy bien”.",
+      "item": "Macarena Olona",
+      "note": "columna 'Partido al que pertenece': respuesta abierta, texto literal"
+    },
+    "BVPCE101000_1": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y a qué partido pertenecen. (PREGUNTAR DE FORMA ALEATORIA) Para quien los conozca: “Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora “muy mal” y el 10 que lo valora “muy bien”.",
+      "item": "Macarena Olona",
+      "note": "columna 'Valoración 1-10' (solo a quienes conocen al líder); NS (98), NC (99)"
+    },
+    "PRECAN02": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y a qué partido pertenecen. (PREGUNTAR DE FORMA ALEATORIA) Para quien los conozca: “Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora “muy mal” y el 10 que lo valora “muy bien”.",
+      "item": "Inmaculada Nieto",
+      "note": "columna 'Conoce' (Sí/No)"
+    },
+    "PARTIDO_IN": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y a qué partido pertenecen. (PREGUNTAR DE FORMA ALEATORIA) Para quien los conozca: “Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora “muy mal” y el 10 que lo valora “muy bien”.",
+      "item": "Inmaculada Nieto",
+      "note": "columna 'Partido al que pertenece': respuesta abierta, texto literal"
+    },
+    "PRECVAL02": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y a qué partido pertenecen. (PREGUNTAR DE FORMA ALEATORIA) Para quien los conozca: “Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora “muy mal” y el 10 que lo valora “muy bien”.",
+      "item": "Inmaculada Nieto",
+      "note": "columna 'Valoración 1-10' (solo a quienes conocen al líder); NS (98), NC (99)"
+    },
+    "P2002BC01": {
+      "code": "P.2002.b",
+      "question": "Ahora voy a leerle una lista de los/as Consejeros y Consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿Los conoce? y si es así valórelos del 1 a 10, sabiendo que el 1 significa que lo/a valora “muy mal” y el 10 que lo/a valora “muy bien”. (orden aleatorio)",
+      "item": "Elías Bendodo",
+      "note": "columna 'Conoce Si/No'"
+    },
+    "P2002B_1": {
+      "code": "P.2002.b",
+      "question": "Ahora voy a leerle una lista de los/as Consejeros y Consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿Los conoce? y si es así valórelos del 1 a 10, sabiendo que el 1 significa que lo/a valora “muy mal” y el 10 que lo/a valora “muy bien”. (orden aleatorio)",
+      "item": "Elías Bendodo",
+      "note": "columna 'Valora. 1-10' (solo a quienes conocen al consejero/a); NS NC (98 99)"
+    },
+    "P2002BC02": {
+      "code": "P.2002.b",
+      "question": "Ahora voy a leerle una lista de los/as Consejeros y Consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿Los conoce? y si es así valórelos del 1 a 10, sabiendo que el 1 significa que lo/a valora “muy mal” y el 10 que lo/a valora “muy bien”. (orden aleatorio)",
+      "item": "Rocío Blanco",
+      "note": "columna 'Conoce Si/No'"
+    },
+    "P2002B_2": {
+      "code": "P.2002.b",
+      "question": "Ahora voy a leerle una lista de los/as Consejeros y Consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿Los conoce? y si es así valórelos del 1 a 10, sabiendo que el 1 significa que lo/a valora “muy mal” y el 10 que lo/a valora “muy bien”. (orden aleatorio)",
+      "item": "Rocío Blanco",
+      "note": "columna 'Valora. 1-10' (solo a quienes conocen al consejero/a); NS NC (98 99)"
+    },
+    "P2002BC03": {
+      "code": "P.2002.b",
+      "question": "Ahora voy a leerle una lista de los/as Consejeros y Consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿Los conoce? y si es así valórelos del 1 a 10, sabiendo que el 1 significa que lo/a valora “muy mal” y el 10 que lo/a valora “muy bien”. (orden aleatorio)",
+      "item": "Marifrán Carazo",
+      "note": "columna 'Conoce Si/No'"
+    },
+    "P2002B_3": {
+      "code": "P.2002.b",
+      "question": "Ahora voy a leerle una lista de los/as Consejeros y Consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿Los conoce? y si es así valórelos del 1 a 10, sabiendo que el 1 significa que lo/a valora “muy mal” y el 10 que lo/a valora “muy bien”. (orden aleatorio)",
+      "item": "Marifrán Carazo",
+      "note": "columna 'Valora. 1-10' (solo a quienes conocen al consejero/a); NS NC (98 99)"
+    },
+    "P2002BC04": {
+      "code": "P.2002.b",
+      "question": "Ahora voy a leerle una lista de los/as Consejeros y Consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿Los conoce? y si es así valórelos del 1 a 10, sabiendo que el 1 significa que lo/a valora “muy mal” y el 10 que lo/a valora “muy bien”. (orden aleatorio)",
+      "item": "Patricia del Pozo",
+      "note": "columna 'Conoce Si/No'"
+    },
+    "P2002B_4": {
+      "code": "P.2002.b",
+      "question": "Ahora voy a leerle una lista de los/as Consejeros y Consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿Los conoce? y si es así valórelos del 1 a 10, sabiendo que el 1 significa que lo/a valora “muy mal” y el 10 que lo/a valora “muy bien”. (orden aleatorio)",
+      "item": "Patricia del Pozo",
+      "note": "columna 'Valora. 1-10' (solo a quienes conocen al consejero/a); NS NC (98 99)"
+    },
+    "P2002BC05": {
+      "code": "P.2002.b",
+      "question": "Ahora voy a leerle una lista de los/as Consejeros y Consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿Los conoce? y si es así valórelos del 1 a 10, sabiendo que el 1 significa que lo/a valora “muy mal” y el 10 que lo/a valora “muy bien”. (orden aleatorio)",
+      "item": "Juan Bravo",
+      "note": "columna 'Conoce Si/No'"
+    },
+    "P2002B_5": {
+      "code": "P.2002.b",
+      "question": "Ahora voy a leerle una lista de los/as Consejeros y Consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿Los conoce? y si es así valórelos del 1 a 10, sabiendo que el 1 significa que lo/a valora “muy mal” y el 10 que lo/a valora “muy bien”. (orden aleatorio)",
+      "item": "Juan Bravo",
+      "note": "columna 'Valora. 1-10' (solo a quienes conocen al consejero/a); NS NC (98 99)"
+    },
+    "P2002BC06": {
+      "code": "P.2002.b",
+      "question": "Ahora voy a leerle una lista de los/as Consejeros y Consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿Los conoce? y si es así valórelos del 1 a 10, sabiendo que el 1 significa que lo/a valora “muy mal” y el 10 que lo/a valora “muy bien”. (orden aleatorio)",
+      "item": "Rocío Ruiz",
+      "note": "columna 'Conoce Si/No'"
+    },
+    "P2002B_6": {
+      "code": "P.2002.b",
+      "question": "Ahora voy a leerle una lista de los/as Consejeros y Consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿Los conoce? y si es así valórelos del 1 a 10, sabiendo que el 1 significa que lo/a valora “muy mal” y el 10 que lo/a valora “muy bien”. (orden aleatorio)",
+      "item": "Rocío Ruiz",
+      "note": "columna 'Valora. 1-10' (solo a quienes conocen al consejero/a); NS NC (98 99)"
+    },
+    "P2002BC07": {
+      "code": "P.2002.b",
+      "question": "Ahora voy a leerle una lista de los/as Consejeros y Consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿Los conoce? y si es así valórelos del 1 a 10, sabiendo que el 1 significa que lo/a valora “muy mal” y el 10 que lo/a valora “muy bien”. (orden aleatorio)",
+      "item": "Carmen Crespo",
+      "note": "columna 'Conoce Si/No'"
+    },
+    "P2002B_7": {
+      "code": "P.2002.b",
+      "question": "Ahora voy a leerle una lista de los/as Consejeros y Consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿Los conoce? y si es así valórelos del 1 a 10, sabiendo que el 1 significa que lo/a valora “muy mal” y el 10 que lo/a valora “muy bien”. (orden aleatorio)",
+      "item": "Carmen Crespo",
+      "note": "columna 'Valora. 1-10' (solo a quienes conocen al consejero/a); NS NC (98 99)"
+    },
+    "P2002BC08": {
+      "code": "P.2002.b",
+      "question": "Ahora voy a leerle una lista de los/as Consejeros y Consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿Los conoce? y si es así valórelos del 1 a 10, sabiendo que el 1 significa que lo/a valora “muy mal” y el 10 que lo/a valora “muy bien”. (orden aleatorio)",
+      "item": "Rogelio Velasco",
+      "note": "columna 'Conoce Si/No'"
+    },
+    "P2002B_8": {
+      "code": "P.2002.b",
+      "question": "Ahora voy a leerle una lista de los/as Consejeros y Consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿Los conoce? y si es así valórelos del 1 a 10, sabiendo que el 1 significa que lo/a valora “muy mal” y el 10 que lo/a valora “muy bien”. (orden aleatorio)",
+      "item": "Rogelio Velasco",
+      "note": "columna 'Valora. 1-10' (solo a quienes conocen al consejero/a); NS NC (98 99)"
+    },
+    "P2002BC09": {
+      "code": "P.2002.b",
+      "question": "Ahora voy a leerle una lista de los/as Consejeros y Consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿Los conoce? y si es así valórelos del 1 a 10, sabiendo que el 1 significa que lo/a valora “muy mal” y el 10 que lo/a valora “muy bien”. (orden aleatorio)",
+      "item": "Jesús Aguirre",
+      "note": "columna 'Conoce Si/No'"
+    },
+    "P2002B_9": {
+      "code": "P.2002.b",
+      "question": "Ahora voy a leerle una lista de los/as Consejeros y Consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿Los conoce? y si es así valórelos del 1 a 10, sabiendo que el 1 significa que lo/a valora “muy mal” y el 10 que lo/a valora “muy bien”. (orden aleatorio)",
+      "item": "Jesús Aguirre",
+      "note": "columna 'Valora. 1-10' (solo a quienes conocen al consejero/a); NS NC (98 99)"
+    },
+    "P2002BC11": {
+      "code": "P.2002.b",
+      "question": "Ahora voy a leerle una lista de los/as Consejeros y Consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿Los conoce? y si es así valórelos del 1 a 10, sabiendo que el 1 significa que lo/a valora “muy mal” y el 10 que lo/a valora “muy bien”. (orden aleatorio)",
+      "item": "Manuel Alejandro Cardenete",
+      "note": "columna 'Conoce Si/No'; la numeración del fichero (11) no coincide con la del cuestionario (10)"
+    },
+    "P2002B_11": {
+      "code": "P.2002.b",
+      "question": "Ahora voy a leerle una lista de los/as Consejeros y Consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿Los conoce? y si es así valórelos del 1 a 10, sabiendo que el 1 significa que lo/a valora “muy mal” y el 10 que lo/a valora “muy bien”. (orden aleatorio)",
+      "item": "Manuel Alejandro Cardenete",
+      "note": "columna 'Valora. 1-10' (solo a quienes conocen al consejero/a); NS NC (98 99); la numeración del fichero (11) no coincide con la del cuestionario (10)"
+    },
+    "P2008A": {
+      "code": "P2008a",
+      "question": "¿Y podría decirme a qué partido o coalición votó en las últimas elecciones andaluzas? ESPONTÁNEA. SÓLO UNA RESPUESTA",
+      "answers": [
+        "PP",
+        "PSOE",
+        "Ciudadanos",
+        "Adelante Andalucía",
+        "Vox",
+        "Otros partidos. ¿Cuál?",
+        "Voto nulo",
+        "En blanco",
+        "No fui a votar",
+        "No vote porque no tenía edad",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "las últimas elecciones andaluzas son las de diciembre de 2018 (encuesta de mayo de 2022, antes de las del 19 de junio); el fichero añade la categoría 'Por Andalucía', que no figura en el cuestionario (sin casos)"
+    },
+    "P2009": {
+      "code": "P2009",
+      "question": "¿Cuál de las siguientes situaciones describe mejor cómo se siente respecto a los ingresos de su hogar en la actualidad?",
+      "answers": [
+        "1. Vivimos confortablemente con los ingresos actuales",
+        "2. Nos llega para vivir",
+        "3. Tenemos dificultades",
+        "4. Tenemos muchas dificultades",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2013": {
+      "code": "P2013",
+      "question": "¿Cuáles son los estudios de más alto nivel para el que Ud. ha obtenido el correspondiente título oficial?",
+      "answers": [
+        "1. Sin estudios",
+        "3. Inferior a primaria (menos de 5 años de escolarización)",
+        "4. Educación primaria",
+        "5. Educación secundaria (ESO)",
+        "6. Bachillerato",
+        "7. Formación profesional I (primer grado)",
+        "8. Formación profesional II (segundo grado)",
+        "9. Diplomatura",
+        "10. Licenciatura o Grado",
+        "11. Master",
+        "12. Doctorado",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: el cuestionario salta el 2, y en el fichero los códigos son correlativos (1 = Sin estudios, 2 = Inferior a primaria, 3 = Educación primaria ... 10 = Master, 11 = Doctorado; 99 = No contesta)"
+    },
+    "P2014": {
+      "code": "P2014",
+      "question": "¿En cuál de las siguientes situaciones se encuentra usted actualmente?",
+      "answers": [
+        "Empresario o profesional con asalariados",
+        "Profesional o trabajador autónomo (sin asalariados)",
+        "Asalariado del sector privado",
+        "Asalariado del sector público",
+        "Jubilado o pensionista (anteriormente ha trabajado)",
+        "Pensionista (anteriormente no ha trabajado)",
+        "Parado/a y ha trabajado antes",
+        "Parado/a y busca su primer empleo",
+        "Estudiante",
+        "Trabajo doméstico no remunerado (tareas del hogar",
+        "Otra situación:",
+        "99. No contesta"
+      ],
+      "note": "en el fichero las cuatro primeras opciones (empresario, autónomo, asalariado del sector privado y del público) se agrupan en la categoría 'Trabaja'; el detalle está en P2015"
+    },
+    "P2015": {
+      "code": "P2015",
+      "question": "SÓLO PARA LOS QUE HAN CONTESTADO QUE “TRABAJA”EN LA P2014 ¿Usted es? (LEER)",
+      "answers": [
+        "1. Empresario o profesional con asalariados",
+        "2. Profesional o trabajador autónomo (sin asalariados)",
+        "3. Asalariado del sector privado",
+        "4. Asalariado del sector público",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BCHVC66000_1": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? NO LEER. DOS opciones de respuesta como máximo.",
+      "item": "Prensa escrita",
+      "note": "respuesta múltiple (hasta dos opciones): variable dicotómica que marca si se menciona esta opción"
+    },
+    "BCHVC66000_2": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? NO LEER. DOS opciones de respuesta como máximo.",
+      "item": "Prensa online",
+      "note": "respuesta múltiple (hasta dos opciones): variable dicotómica que marca si se menciona esta opción"
+    },
+    "BCHVC66000_3": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? NO LEER. DOS opciones de respuesta como máximo.",
+      "item": "Familiares/amigos",
+      "note": "respuesta múltiple (hasta dos opciones): variable dicotómica que marca si se menciona esta opción"
+    },
+    "BCHVC66000_4": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? NO LEER. DOS opciones de respuesta como máximo.",
+      "item": "Radio",
+      "note": "respuesta múltiple (hasta dos opciones): variable dicotómica que marca si se menciona esta opción"
+    },
+    "BCHVC66000_5": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? NO LEER. DOS opciones de respuesta como máximo.",
+      "item": "Televisión",
+      "note": "respuesta múltiple (hasta dos opciones): variable dicotómica que marca si se menciona esta opción"
+    },
+    "BCHVC66000_6": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? NO LEER. DOS opciones de respuesta como máximo.",
+      "item": "Facebook",
+      "note": "respuesta múltiple (hasta dos opciones): variable dicotómica que marca si se menciona esta opción"
+    },
+    "BCHVC66000_7": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? NO LEER. DOS opciones de respuesta como máximo.",
+      "item": "Twitter",
+      "note": "respuesta múltiple (hasta dos opciones): variable dicotómica que marca si se menciona esta opción"
+    },
+    "BCHVC66000_8": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? NO LEER. DOS opciones de respuesta como máximo.",
+      "item": "Instagram",
+      "note": "respuesta múltiple (hasta dos opciones): variable dicotómica que marca si se menciona esta opción"
+    },
+    "BCHVC66000_9": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? NO LEER. DOS opciones de respuesta como máximo.",
+      "item": "Google",
+      "note": "respuesta múltiple (hasta dos opciones): variable dicotómica que marca si se menciona esta opción"
+    },
+    "BCHVC66000_10": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? NO LEER. DOS opciones de respuesta como máximo.",
+      "item": "Internet",
+      "note": "respuesta múltiple (hasta dos opciones): variable dicotómica que marca si se menciona esta opción"
+    },
+    "BCHVC66000_11": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? NO LEER. DOS opciones de respuesta como máximo.",
+      "item": "Tik Tok",
+      "note": "respuesta múltiple (hasta dos opciones): variable dicotómica que marca si se menciona esta opción"
+    },
+    "BCHVC66000_12": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? NO LEER. DOS opciones de respuesta como máximo.",
+      "item": "Podcast",
+      "note": "respuesta múltiple (hasta dos opciones): variable dicotómica que marca si se menciona esta opción"
+    },
+    "BCHVC66000_13": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? NO LEER. DOS opciones de respuesta como máximo.",
+      "item": "Otro… ¿cuál?",
+      "note": "respuesta múltiple (hasta dos opciones): variable dicotómica que marca si se menciona esta opción"
+    },
+    "BCHVC66000_98": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? NO LEER. DOS opciones de respuesta como máximo.",
+      "item": "98. No sabe",
+      "note": "respuesta múltiple (hasta dos opciones): variable dicotómica que marca si se menciona esta opción"
+    },
+    "BCHVC66000_99": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias de Andalucía? NO LEER. DOS opciones de respuesta como máximo.",
+      "item": "99. No contesta",
+      "note": "respuesta múltiple (hasta dos opciones): variable dicotómica que marca si se menciona esta opción"
+    }
+  },
+  "not_in_questionnaire": {
+    "ID": "identificador de encuesta"
+  }
+}

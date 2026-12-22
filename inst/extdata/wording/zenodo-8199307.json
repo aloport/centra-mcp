@@ -1,0 +1,318 @@
+{
+  "study": "zenodo-8199307",
+  "documents": [
+    "2_questionnaire_Cuestionario_Seguimiento_Tendencias_Actitudes_Andalucia_Octubre_2022.docx"
+  ],
+  "variables": {
+    "C1": {
+      "code": "P.C.1",
+      "question": "Provincia (ANOTAR):",
+      "answers": [
+        "Almería",
+        "Cádiz",
+        "Córdoba",
+        "Granada",
+        "Huelva",
+        "Jaén",
+        "Málaga",
+        "Sevilla"
+      ]
+    },
+    "C3": {
+      "code": "P.C.3",
+      "question": "¿Podría indicarme cuál es su sexo? (anotar sin preguntar, sólo preguntar si hay dudas con respecto a la voz)",
+      "answers": [
+        "1. Hombre",
+        "2. Mujer"
+      ]
+    },
+    "C4": {
+      "code": "P.C.4",
+      "question": "¿Y qué edad cumplió en su último cumpleaños?",
+      "note": "edad exacta en años (el cuestionario indica ANOTAR EDAD Y LUEGO CLASIFICARLO)"
+    },
+    "C4_1": {
+      "code": "P.C.4",
+      "question": "¿Y qué edad cumplió en su último cumpleaños?",
+      "answers": [
+        "18-24",
+        "25-34",
+        "35-44",
+        "45-54",
+        "55-64",
+        "65-74",
+        "75 o más."
+      ],
+      "note": "edad agrupada en tramos, clasificación de P.C.4"
+    },
+    "PCGP1": {
+      "code": "PCGP1",
+      "question": "Desde hace algunos meses, se está produciendo una subida generalizada en los precios. En relación con esta subida de precios, de 0 a 10, ¿cómo es de importante este problema para usted? Siendo 0 nada importante y 10 muy importante.",
+      "answers": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "98",
+        "99"
+      ],
+      "note": "98 = No sabe y 99 = No contesta en el fichero"
+    },
+    "P1": {
+      "code": "P1",
+      "question": "Como sabrá, el Gobierno de la Junta de Andalucía está tomando medidas con respecto a la situación económica actual. Una de ellas es la eliminación del impuesto de Patrimonio. Si la conoce, ¿Cómo valora esta medida?",
+      "answers": [
+        "Muy bien",
+        "Bien",
+        "Ni bien ni mal (no leer)",
+        "Mal",
+        "Muy mal",
+        "No conoce la medida",
+        "99. No contesta"
+      ]
+    },
+    "P2": {
+      "code": "P2",
+      "question": "¿Y cómo valora la reducción del impuesto sobre renta que ha hecho el gobierno de la Junta de Andalucía?",
+      "answers": [
+        "Muy bien",
+        "Bien",
+        "Ni bien ni mal (no leer)",
+        "Mal",
+        "Muy mal",
+        "No conoce la medida",
+        "99. No contesta"
+      ]
+    },
+    "P3": {
+      "code": "P.3",
+      "question": "¿Cuándo se bajan impuestos usted cree que...? (UNA OPCIÓN DE RESPUESTA)",
+      "answers": [
+        "Se pierde calidad en la prestación de los servicios públicos (salud, educación, asistencia social...)",
+        "Se ayuda solo a los ricos (a los que más tienen).",
+        "Se recauda menos",
+        "Se gestiona mejor el dinero público",
+        "Se fomenta la inversión",
+        "Se recauda más",
+        "Otro",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P4_1": {
+      "code": "P.4",
+      "question": "Dígame si está a favor o en contra de las siguientes afirmaciones",
+      "item": "Que el Estado controle más los impuestos de las comunidades autónomas",
+      "note": "las opciones del fichero (A favor, En contra, No sabe, No contesta) no aparecen impresas en el cuestionario"
+    },
+    "P4_2": {
+      "code": "P.4",
+      "question": "Dígame si está a favor o en contra de las siguientes afirmaciones",
+      "item": "Las clases medias son los que más impuestos pagan",
+      "note": "las opciones del fichero (A favor, En contra, No sabe, No contesta) no aparecen impresas en el cuestionario"
+    },
+    "P4_3": {
+      "code": "P.4",
+      "question": "Dígame si está a favor o en contra de las siguientes afirmaciones",
+      "item": "No se pueden exigir más fondos al Estado mientras se bajan impuestos.",
+      "note": "las opciones del fichero (A favor, En contra, No sabe, No contesta) no aparecen impresas en el cuestionario"
+    },
+    "P4_4": {
+      "code": "P.4",
+      "question": "Dígame si está a favor o en contra de las siguientes afirmaciones",
+      "item": "Que se adelanten las elecciones en España para que haya un cambio de gobierno",
+      "note": "las opciones del fichero (A favor, En contra, No sabe, No contesta) no aparecen impresas en el cuestionario"
+    },
+    "P4_5": {
+      "code": "P.4",
+      "question": "Dígame si está a favor o en contra de las siguientes afirmaciones",
+      "item": "Bajar el IVA de los productos de primera necesidad",
+      "note": "las opciones del fichero (A favor, En contra, No sabe, No contesta) no aparecen impresas en el cuestionario"
+    },
+    "P4_6": {
+      "code": "P.4",
+      "question": "Dígame si está a favor o en contra de las siguientes afirmaciones",
+      "item": "Que se llame a invertir en Andalucía a empresarios de otras comunidades autónomas",
+      "note": "las opciones del fichero (A favor, En contra, No sabe, No contesta) no aparecen impresas en el cuestionario"
+    },
+    "P5": {
+      "code": "P.5",
+      "question": "Con respecto a la información que publican los medios de comunicación respecto a la situación económica actual ¿con qué interés está usted siguiendo estas informaciones?",
+      "answers": [
+        "Mucho interés",
+        "Bastante interés",
+        "Poco interés",
+        "Ningún interés",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P6": {
+      "code": "P.6",
+      "question": "Con respecto a esta información, usted cree que...",
+      "answers": [
+        "Se está exagerando todo",
+        "Se está contando la realidad tal como es",
+        "Se está ocultando la gravedad de la situación.",
+        "No me interesa la información",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P7_1": {
+      "code": "P.7",
+      "question": "De los temas que están apareciendo en los medios de comunicación en estos días, ¿cuáles son los que más le interesan? (NO LEER)",
+      "item": "Subida de precios (suministros, luz, gas, combustible, alimentos...)",
+      "note": "respuesta múltiple: variable dicotómica de esta opción; en el cuestionario la pregunta aparece como P.7 PUPM01"
+    },
+    "P7_2": {
+      "code": "P.7",
+      "question": "De los temas que están apareciendo en los medios de comunicación en estos días, ¿cuáles son los que más le interesan? (NO LEER)",
+      "item": "Guerra de Ucrania",
+      "note": "respuesta múltiple: variable dicotómica de esta opción; en el cuestionario la pregunta aparece como P.7 PUPM01"
+    },
+    "P7_3": {
+      "code": "P.7",
+      "question": "De los temas que están apareciendo en los medios de comunicación en estos días, ¿cuáles son los que más le interesan? (NO LEER)",
+      "item": "Bajada impuestos",
+      "note": "respuesta múltiple: variable dicotómica de esta opción; en el cuestionario la pregunta aparece como P.7 PUPM01"
+    },
+    "P7_4": {
+      "code": "P.7",
+      "question": "De los temas que están apareciendo en los medios de comunicación en estos días, ¿cuáles son los que más le interesan? (NO LEER)",
+      "item": "Temas de inmigración",
+      "note": "respuesta múltiple: variable dicotómica de esta opción; en el cuestionario la pregunta aparece como P.7 PUPM01"
+    },
+    "P7_5": {
+      "code": "P.7",
+      "question": "De los temas que están apareciendo en los medios de comunicación en estos días, ¿cuáles son los que más le interesan? (NO LEER)",
+      "item": "El cambio climático",
+      "note": "respuesta múltiple: variable dicotómica de esta opción; en el cuestionario la pregunta aparece como P.7 PUPM01"
+    },
+    "P7_6": {
+      "code": "P.7",
+      "question": "De los temas que están apareciendo en los medios de comunicación en estos días, ¿cuáles son los que más le interesan? (NO LEER)",
+      "item": "La crisis energética",
+      "note": "respuesta múltiple: variable dicotómica de esta opción; en el cuestionario la pregunta aparece como P.7 PUPM01"
+    },
+    "P7_7": {
+      "code": "P.7",
+      "question": "De los temas que están apareciendo en los medios de comunicación en estos días, ¿cuáles son los que más le interesan? (NO LEER)",
+      "item": "Otros temas de actualidad ¿Cuál?",
+      "note": "respuesta múltiple: variable dicotómica de esta opción; en el cuestionario la pregunta aparece como P.7 PUPM01"
+    },
+    "P7_8": {
+      "code": "P.7",
+      "question": "De los temas que están apareciendo en los medios de comunicación en estos días, ¿cuáles son los que más le interesan? (NO LEER)",
+      "item": "Conflicto del Taxi y de los VTC",
+      "note": "respuesta múltiple: variable dicotómica de esta opción; en el cuestionario la pregunta aparece como P.7 PUPM01"
+    },
+    "P7_9": {
+      "code": "P.7",
+      "question": "De los temas que están apareciendo en los medios de comunicación en estos días, ¿cuáles son los que más le interesan? (NO LEER)",
+      "item": "La renovación del Consejo General del Poder Judicial",
+      "note": "respuesta múltiple: variable dicotómica de esta opción; en el cuestionario la pregunta aparece como P.7 PUPM01"
+    },
+    "P7_98": {
+      "code": "P.7",
+      "question": "De los temas que están apareciendo en los medios de comunicación en estos días, ¿cuáles son los que más le interesan? (NO LEER)",
+      "item": "98. No sabe",
+      "note": "respuesta múltiple: variable dicotómica de esta opción; en el cuestionario la pregunta aparece como P.7 PUPM01"
+    },
+    "P7_99": {
+      "code": "P.7",
+      "question": "De los temas que están apareciendo en los medios de comunicación en estos días, ¿cuáles son los que más le interesan? (NO LEER)",
+      "item": "99. No contesta",
+      "note": "respuesta múltiple: variable dicotómica de esta opción; en el cuestionario la pregunta aparece como P.7 PUPM01"
+    },
+    "P8": {
+      "code": "P.8",
+      "question": "Desde hace algunos meses, las noticias nos trasladan información sobre la crisis económica, la guerra de Ucrania, la subida de los precios o la escasez de agua y suministros energéticos. Este tipo de información, ¿qué le produce? Una sóla respuesta",
+      "answers": [
+        "Entusiasmo",
+        "Tranquilidad",
+        "Ansiedad o preocupación",
+        "Rechazo",
+        "Indiferencia",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P9": {
+      "code": "P2005",
+      "question": "¿Podría decirme por qué partido siente Ud. más simpatía o lo considera más cercano a sus propias ideas? (RESPUESTA ESPONTÁNEA, SÓLO UNA RESPUESTA)",
+      "answers": [
+        "Partido Popular (PP)",
+        "Partidos Socialista Obrero Español (PSOE)",
+        "Adelante Andalucía",
+        "Podemos",
+        "Ciudadanos",
+        "Vox",
+        "Izquierda Unida",
+        "Otros partidos",
+        "Ninguno (NO LEER)",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "en el fichero se llama P9; en el cuestionario es P2005"
+    },
+    "P2009": {
+      "code": "P2009",
+      "question": "¿Cuál de las siguientes situaciones describe mejor cómo se siente respecto a los ingresos de su hogar en la actualidad?",
+      "answers": [
+        "1. Vivimos confortablemente con los ingresos actuales",
+        "2. Nos llega para vivir",
+        "3. Tenemos dificultades",
+        "4. Tenemos muchas dificultades",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2013": {
+      "code": "P2013",
+      "question": "¿Cuáles son los estudios de más alto nivel para el que Ud. ha obtenido el correspondiente título oficial?",
+      "answers": [
+        "Sin estudios",
+        "Inferior a primaria (menos de 5 años de escolarización)",
+        "Educación primaria",
+        "Educación secundaria (ESO)",
+        "Bachillerato",
+        "Formación profesional I (primer grado)",
+        "Formación profesional II (segundo grado)",
+        "Diplomatura",
+        "Licenciatura o Grado",
+        "Máster",
+        "Doctorado",
+        "99. No contesta"
+      ]
+    },
+    "P2014": {
+      "code": "P2014",
+      "question": "¿En cuál de las siguientes situaciones se encuentra usted actualmente?",
+      "answers": [
+        "Empresario o profesional con asalariados",
+        "Profesional o trabajador autónomo (sin asalariados)",
+        "Asalariado del sector privado",
+        "Asalariado del sector público",
+        "Jubilado o pensionista (anteriormente ha trabajado)",
+        "Pensionista (anteriormente no ha trabajado)",
+        "Parado/a y ha trabajado antes",
+        "Parado/a y busca su primer empleo",
+        "Estudiante",
+        "Trabajo doméstico no remunerado (tareas del hogar",
+        "Otra situación:",
+        "99. No contesta"
+      ]
+    }
+  },
+  "not_in_questionnaire": {
+    "ID": "identificador de la entrevista"
+  }
+}

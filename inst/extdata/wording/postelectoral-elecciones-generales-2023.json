@@ -1,0 +1,1036 @@
+{
+  "study": "postelectoral-elecciones-generales-2023",
+  "documents": [
+    "1_report_Elecciones_2023_23J_PostElectoral.pdf"
+  ],
+  "variables": {
+    "C1": {
+      "code": "P.C.1",
+      "question": "Provincia (ANOTAR)",
+      "answers": [
+        "1. Almería",
+        "2. Cádiz",
+        "3. Córdoba",
+        "4. Granada",
+        "5. Huelva",
+        "6. Jaén",
+        "7. Málaga",
+        "8. Sevilla"
+      ]
+    },
+    "C2": {
+      "code": "P.C.2",
+      "question": "Tamaño de hábitat (ANOTAR)",
+      "answers": [
+        "1. Menos de 10.000 habitantes",
+        "2. De 10.001 a 20.000 habitantes",
+        "3. De 20.001 a 50.000 habitantes",
+        "4. De 50.001 a 100.000 habitantes",
+        "5. De 100.000 habitantes o más"
+      ]
+    },
+    "C3": {
+      "code": "P.C.3",
+      "question": "Sexo",
+      "answers": [
+        "1. Hombre",
+        "2. Mujer"
+      ]
+    },
+    "C4": {
+      "code": "P.C.4",
+      "question": "¿Y qué edad cumplió en su último cumpleaños?",
+      "note": "edad en años"
+    },
+    "C4_1": {
+      "code": "P.C.4",
+      "question": "¿Y qué edad cumplió en su último cumpleaños?",
+      "answers": [
+        "1. 18-24",
+        "2. 25-34",
+        "3. 35-44",
+        "4. 45-54",
+        "5. 55-64",
+        "6. 65-74",
+        "7. 75 o más"
+      ],
+      "note": "edad en tramos (recodificación de C4)"
+    },
+    "P1": {
+      "code": "P.1",
+      "question": "El pasado 23 de julio se celebraron elecciones generales en España. ¿Con qué interés ha seguido usted las noticias y temas relacionados con estas elecciones?",
+      "answers": [
+        "1. Mucho interés",
+        "2. Bastante interés",
+        "3. Poco interés",
+        "4. Ningún interés",
+        "5. No lo sabía",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2_1_1": {
+      "code": "P.2",
+      "question": "Para darse a conocer algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Le ha invitado a algún acto de campaña",
+      "note": "variable dicotómica (respuesta múltiple), fila A de la tabla: 1 = «Sí, de Alberto Núñez Feijóo»"
+    },
+    "P2_1_2": {
+      "code": "P.2",
+      "question": "Para darse a conocer algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Le ha invitado a algún acto de campaña",
+      "note": "variable dicotómica (respuesta múltiple), fila A de la tabla: 1 = «Sí, de Pedro Sánchez»; la etiqueta de valor del fichero repite por error «Sí, de Alberto Núñez Feijóo»: vale la etiqueta de la variable"
+    },
+    "P2_1_3": {
+      "code": "P.2",
+      "question": "Para darse a conocer algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Le ha invitado a algún acto de campaña",
+      "note": "variable dicotómica (respuesta múltiple), fila A de la tabla: 1 = «Sí, de Santiago Abascal»; la etiqueta de valor del fichero repite por error «Sí, de Alberto Núñez Feijóo»: vale la etiqueta de la variable"
+    },
+    "P2_1_4": {
+      "code": "P.2",
+      "question": "Para darse a conocer algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Le ha invitado a algún acto de campaña",
+      "note": "variable dicotómica (respuesta múltiple), fila A de la tabla: 1 = «Sí, de Yolanda Díaz»; la etiqueta de valor del fichero repite por error «Sí, de Alberto Núñez Feijóo»: vale la etiqueta de la variable"
+    },
+    "P2_1_5": {
+      "code": "P.2",
+      "question": "Para darse a conocer algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Le ha invitado a algún acto de campaña",
+      "note": "variable dicotómica (respuesta múltiple), fila A de la tabla: 1 = «No»; la etiqueta de valor del fichero repite por error «Sí, de Alberto Núñez Feijóo»: vale la etiqueta de la variable"
+    },
+    "P2_1_99": {
+      "code": "P.2",
+      "question": "Para darse a conocer algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Le ha invitado a algún acto de campaña",
+      "note": "variable dicotómica (respuesta múltiple), fila A de la tabla: 1 = «No sabe/No contesta»; la etiqueta de valor del fichero repite por error «Sí, de Alberto Núñez Feijóo»: vale la etiqueta de la variable"
+    },
+    "P2_2_1": {
+      "code": "P.2",
+      "question": "Para darse a conocer algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Le ha visitado en su domicilio para promover el voto",
+      "note": "variable dicotómica (respuesta múltiple), fila B de la tabla: 1 = «Sí, de Alberto Núñez Feijóo»"
+    },
+    "P2_2_2": {
+      "code": "P.2",
+      "question": "Para darse a conocer algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Le ha visitado en su domicilio para promover el voto",
+      "note": "variable dicotómica (respuesta múltiple), fila B de la tabla: 1 = «Sí, de Pedro Sánchez»"
+    },
+    "P2_2_3": {
+      "code": "P.2",
+      "question": "Para darse a conocer algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Le ha visitado en su domicilio para promover el voto",
+      "note": "variable dicotómica (respuesta múltiple), fila B de la tabla: 1 = «Sí, de Santiago Abascal»"
+    },
+    "P2_2_4": {
+      "code": "P.2",
+      "question": "Para darse a conocer algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Le ha visitado en su domicilio para promover el voto",
+      "note": "variable dicotómica (respuesta múltiple), fila B de la tabla: 1 = «Sí, de Yolanda Díaz»"
+    },
+    "P2_2_5": {
+      "code": "P.2",
+      "question": "Para darse a conocer algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Le ha visitado en su domicilio para promover el voto",
+      "note": "variable dicotómica (respuesta múltiple), fila B de la tabla: 1 = «No»"
+    },
+    "P2_2_99": {
+      "code": "P.2",
+      "question": "Para darse a conocer algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Le ha visitado en su domicilio para promover el voto",
+      "note": "variable dicotómica (respuesta múltiple), fila B de la tabla: 1 = «No sabe/No contesta»"
+    },
+    "P2_3_1": {
+      "code": "P.2",
+      "question": "Para darse a conocer algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Ha recibido alguna llamada telefónica para promover el voto",
+      "note": "variable dicotómica (respuesta múltiple), fila C de la tabla: 1 = «Sí, de Alberto Núñez Feijóo»"
+    },
+    "P2_3_2": {
+      "code": "P.2",
+      "question": "Para darse a conocer algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Ha recibido alguna llamada telefónica para promover el voto",
+      "note": "variable dicotómica (respuesta múltiple), fila C de la tabla: 1 = «Sí, de Pedro Sánchez»"
+    },
+    "P2_3_3": {
+      "code": "P.2",
+      "question": "Para darse a conocer algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Ha recibido alguna llamada telefónica para promover el voto",
+      "note": "variable dicotómica (respuesta múltiple), fila C de la tabla: 1 = «Sí, de Santiago Abascal»"
+    },
+    "P2_3_4": {
+      "code": "P.2",
+      "question": "Para darse a conocer algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Ha recibido alguna llamada telefónica para promover el voto",
+      "note": "variable dicotómica (respuesta múltiple), fila C de la tabla: 1 = «Sí, de Yolanda Díaz»"
+    },
+    "P2_3_5": {
+      "code": "P.2",
+      "question": "Para darse a conocer algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Ha recibido alguna llamada telefónica para promover el voto",
+      "note": "variable dicotómica (respuesta múltiple), fila C de la tabla: 1 = «No»"
+    },
+    "P2_3_99": {
+      "code": "P.2",
+      "question": "Para darse a conocer algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Ha recibido alguna llamada telefónica para promover el voto",
+      "note": "variable dicotómica (respuesta múltiple), fila C de la tabla: 1 = «No sabe/No contesta»"
+    },
+    "P2_4_1": {
+      "code": "P.2",
+      "question": "Para darse a conocer algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Le ha enviado un mensaje por WhatsApp",
+      "note": "variable dicotómica (respuesta múltiple), fila D de la tabla: 1 = «Sí, de Alberto Núñez Feijóo»"
+    },
+    "P2_4_2": {
+      "code": "P.2",
+      "question": "Para darse a conocer algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Le ha enviado un mensaje por WhatsApp",
+      "note": "variable dicotómica (respuesta múltiple), fila D de la tabla: 1 = «Sí, de Pedro Sánchez»"
+    },
+    "P2_4_3": {
+      "code": "P.2",
+      "question": "Para darse a conocer algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Le ha enviado un mensaje por WhatsApp",
+      "note": "variable dicotómica (respuesta múltiple), fila D de la tabla: 1 = «Sí, de Santiago Abascal»"
+    },
+    "P2_4_4": {
+      "code": "P.2",
+      "question": "Para darse a conocer algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Le ha enviado un mensaje por WhatsApp",
+      "note": "variable dicotómica (respuesta múltiple), fila D de la tabla: 1 = «Sí, de Yolanda Díaz»"
+    },
+    "P2_4_5": {
+      "code": "P.2",
+      "question": "Para darse a conocer algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Le ha enviado un mensaje por WhatsApp",
+      "note": "variable dicotómica (respuesta múltiple), fila D de la tabla: 1 = «No»"
+    },
+    "P2_4_99": {
+      "code": "P.2",
+      "question": "Para darse a conocer algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Le ha enviado un mensaje por WhatsApp",
+      "note": "variable dicotómica (respuesta múltiple), fila D de la tabla: 1 = «No sabe/No contesta»"
+    },
+    "P2_5_1": {
+      "code": "P.2",
+      "question": "Para darse a conocer algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Le ha enviado un mensaje de texto a su móvil",
+      "note": "variable dicotómica (respuesta múltiple), fila E de la tabla: 1 = «Sí, de Alberto Núñez Feijóo»"
+    },
+    "P2_5_2": {
+      "code": "P.2",
+      "question": "Para darse a conocer algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Le ha enviado un mensaje de texto a su móvil",
+      "note": "variable dicotómica (respuesta múltiple), fila E de la tabla: 1 = «Sí, de Pedro Sánchez»; la etiqueta de valor del fichero repite por error «Sí, de Alberto Núñez Feijóo»: vale la etiqueta de la variable"
+    },
+    "P2_5_3": {
+      "code": "P.2",
+      "question": "Para darse a conocer algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Le ha enviado un mensaje de texto a su móvil",
+      "note": "variable dicotómica (respuesta múltiple), fila E de la tabla: 1 = «Sí, de Santiago Abascal»; la etiqueta de valor del fichero repite por error «Sí, de Alberto Núñez Feijóo»: vale la etiqueta de la variable"
+    },
+    "P2_5_4": {
+      "code": "P.2",
+      "question": "Para darse a conocer algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Le ha enviado un mensaje de texto a su móvil",
+      "note": "variable dicotómica (respuesta múltiple), fila E de la tabla: 1 = «Sí, de Yolanda Díaz»; la etiqueta de valor del fichero repite por error «Sí, de Alberto Núñez Feijóo»: vale la etiqueta de la variable"
+    },
+    "P2_5_5": {
+      "code": "P.2",
+      "question": "Para darse a conocer algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Le ha enviado un mensaje de texto a su móvil",
+      "note": "variable dicotómica (respuesta múltiple), fila E de la tabla: 1 = «No»; la etiqueta de valor del fichero repite por error «Sí, de Alberto Núñez Feijóo»: vale la etiqueta de la variable"
+    },
+    "P2_5_99": {
+      "code": "P.2",
+      "question": "Para darse a conocer algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Le ha enviado un mensaje de texto a su móvil",
+      "note": "variable dicotómica (respuesta múltiple), fila E de la tabla: 1 = «No sabe/No contesta»; la etiqueta de valor del fichero repite por error «Sí, de Alberto Núñez Feijóo»: vale la etiqueta de la variable"
+    },
+    "P2_6_1": {
+      "code": "P.2",
+      "question": "Para darse a conocer algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Le ha mandado invitación o publicidad a través de Facebook o alguna otra red social",
+      "note": "variable dicotómica (respuesta múltiple), fila F de la tabla: 1 = «Sí, de Alberto Núñez Feijóo»"
+    },
+    "P2_6_2": {
+      "code": "P.2",
+      "question": "Para darse a conocer algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Le ha mandado invitación o publicidad a través de Facebook o alguna otra red social",
+      "note": "variable dicotómica (respuesta múltiple), fila F de la tabla: 1 = «Sí, de Pedro Sánchez»"
+    },
+    "P2_6_3": {
+      "code": "P.2",
+      "question": "Para darse a conocer algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Le ha mandado invitación o publicidad a través de Facebook o alguna otra red social",
+      "note": "variable dicotómica (respuesta múltiple), fila F de la tabla: 1 = «Sí, de Santiago Abascal»"
+    },
+    "P2_6_4": {
+      "code": "P.2",
+      "question": "Para darse a conocer algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Le ha mandado invitación o publicidad a través de Facebook o alguna otra red social",
+      "note": "variable dicotómica (respuesta múltiple), fila F de la tabla: 1 = «Sí, de Yolanda Díaz»"
+    },
+    "P2_6_5": {
+      "code": "P.2",
+      "question": "Para darse a conocer algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Le ha mandado invitación o publicidad a través de Facebook o alguna otra red social",
+      "note": "variable dicotómica (respuesta múltiple), fila F de la tabla: 1 = «No»"
+    },
+    "P2_6_99": {
+      "code": "P.2",
+      "question": "Para darse a conocer algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Le ha mandado invitación o publicidad a través de Facebook o alguna otra red social",
+      "note": "variable dicotómica (respuesta múltiple), fila F de la tabla: 1 = «No sabe/No contesta»"
+    },
+    "P2_7_1": {
+      "code": "P.2",
+      "question": "Para darse a conocer algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Le ha enviado memes por las redes sociales o WhatsApp",
+      "note": "variable dicotómica (respuesta múltiple), fila G de la tabla: 1 = «Sí, de Alberto Núñez Feijóo»"
+    },
+    "P2_7_2": {
+      "code": "P.2",
+      "question": "Para darse a conocer algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Le ha enviado memes por las redes sociales o WhatsApp",
+      "note": "variable dicotómica (respuesta múltiple), fila G de la tabla: 1 = «Sí, de Pedro Sánchez»"
+    },
+    "P2_7_3": {
+      "code": "P.2",
+      "question": "Para darse a conocer algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Le ha enviado memes por las redes sociales o WhatsApp",
+      "note": "variable dicotómica (respuesta múltiple), fila G de la tabla: 1 = «Sí, de Santiago Abascal»"
+    },
+    "P2_7_4": {
+      "code": "P.2",
+      "question": "Para darse a conocer algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Le ha enviado memes por las redes sociales o WhatsApp",
+      "note": "variable dicotómica (respuesta múltiple), fila G de la tabla: 1 = «Sí, de Yolanda Díaz»"
+    },
+    "P2_7_5": {
+      "code": "P.2",
+      "question": "Para darse a conocer algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Le ha enviado memes por las redes sociales o WhatsApp",
+      "note": "variable dicotómica (respuesta múltiple), fila G de la tabla: 1 = «No»"
+    },
+    "P2_7_99": {
+      "code": "P.2",
+      "question": "Para darse a conocer algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Le ha enviado memes por las redes sociales o WhatsApp",
+      "note": "variable dicotómica (respuesta múltiple), fila G de la tabla: 1 = «No sabe/No contesta»"
+    },
+    "P2_8_1": {
+      "code": "P.2",
+      "question": "Para darse a conocer algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Le ha mandado algún correo electrónico",
+      "note": "variable dicotómica (respuesta múltiple), fila H de la tabla: 1 = «Sí, de Alberto Núñez Feijóo»"
+    },
+    "P2_8_2": {
+      "code": "P.2",
+      "question": "Para darse a conocer algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Le ha mandado algún correo electrónico",
+      "note": "variable dicotómica (respuesta múltiple), fila H de la tabla: 1 = «Sí, de Pedro Sánchez»"
+    },
+    "P2_8_3": {
+      "code": "P.2",
+      "question": "Para darse a conocer algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Le ha mandado algún correo electrónico",
+      "note": "variable dicotómica (respuesta múltiple), fila H de la tabla: 1 = «Sí, de Santiago Abascal»"
+    },
+    "P2_8_4": {
+      "code": "P.2",
+      "question": "Para darse a conocer algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Le ha mandado algún correo electrónico",
+      "note": "variable dicotómica (respuesta múltiple), fila H de la tabla: 1 = «Sí, de Yolanda Díaz»"
+    },
+    "P2_8_5": {
+      "code": "P.2",
+      "question": "Para darse a conocer algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Le ha mandado algún correo electrónico",
+      "note": "variable dicotómica (respuesta múltiple), fila H de la tabla: 1 = «No»"
+    },
+    "P2_8_99": {
+      "code": "P.2",
+      "question": "Para darse a conocer algunos candidatos envían publicidad, hacen llamadas o envían mensajes o vídeos para promover el voto. Nos gustaría saber si alguno de los equipos de campaña de los partidos o de los candidatos...",
+      "item": "Le ha mandado algún correo electrónico",
+      "note": "variable dicotómica (respuesta múltiple), fila H de la tabla: 1 = «No sabe/No contesta»"
+    },
+    "P3_1": {
+      "code": "P.3",
+      "question": "De los temas de los que se ha hablado durante la campaña electoral, ¿cuáles son los que más le han interesado? (NO LEER. ABIERTA. RECODIFICADA)",
+      "item": "Pactos o coaliciones de gobierno",
+      "note": "variable dicotómica (respuesta abierta recodificada): 1 = mencionado"
+    },
+    "P3_2": {
+      "code": "P.3",
+      "question": "De los temas de los que se ha hablado durante la campaña electoral, ¿cuáles son los que más le han interesado? (NO LEER. ABIERTA. RECODIFICADA)",
+      "item": "Problemas de los españoles",
+      "note": "variable dicotómica (respuesta abierta recodificada): 1 = mencionado"
+    },
+    "P3_3": {
+      "code": "P.3",
+      "question": "De los temas de los que se ha hablado durante la campaña electoral, ¿cuáles son los que más le han interesado? (NO LEER. ABIERTA. RECODIFICADA)",
+      "item": "Fondos europeos",
+      "note": "variable dicotómica (respuesta abierta recodificada): 1 = mencionado"
+    },
+    "P3_4": {
+      "code": "P.3",
+      "question": "De los temas de los que se ha hablado durante la campaña electoral, ¿cuáles son los que más le han interesado? (NO LEER. ABIERTA. RECODIFICADA)",
+      "item": "Situación económica de España",
+      "note": "variable dicotómica (respuesta abierta recodificada): 1 = mencionado"
+    },
+    "P3_5": {
+      "code": "P.3",
+      "question": "De los temas de los que se ha hablado durante la campaña electoral, ¿cuáles son los que más le han interesado? (NO LEER. ABIERTA. RECODIFICADA)",
+      "item": "Insatisfacción con los políticos o la política",
+      "note": "variable dicotómica (respuesta abierta recodificada): 1 = mencionado"
+    },
+    "P3_6": {
+      "code": "P.3",
+      "question": "De los temas de los que se ha hablado durante la campaña electoral, ¿cuáles son los que más le han interesado? (NO LEER. ABIERTA. RECODIFICADA)",
+      "item": "Inflación y subida de precios",
+      "note": "variable dicotómica (respuesta abierta recodificada): 1 = mencionado"
+    },
+    "P3_7": {
+      "code": "P.3",
+      "question": "De los temas de los que se ha hablado durante la campaña electoral, ¿cuáles son los que más le han interesado? (NO LEER. ABIERTA. RECODIFICADA)",
+      "item": "Apoyo de Bildu al gobierno de Pedro Sánchez",
+      "note": "variable dicotómica (respuesta abierta recodificada): 1 = mencionado"
+    },
+    "P3_8": {
+      "code": "P.3",
+      "question": "De los temas de los que se ha hablado durante la campaña electoral, ¿cuáles son los que más le han interesado? (NO LEER. ABIERTA. RECODIFICADA)",
+      "item": "Cataluña, independentismo",
+      "note": "variable dicotómica (respuesta abierta recodificada): 1 = mencionado"
+    },
+    "P3_9": {
+      "code": "P.3",
+      "question": "De los temas de los que se ha hablado durante la campaña electoral, ¿cuáles son los que más le han interesado? (NO LEER. ABIERTA. RECODIFICADA)",
+      "item": "Pérdida de derechos",
+      "note": "variable dicotómica (respuesta abierta recodificada): 1 = mencionado"
+    },
+    "P3_10": {
+      "code": "P.3",
+      "question": "De los temas de los que se ha hablado durante la campaña electoral, ¿cuáles son los que más le han interesado? (NO LEER. ABIERTA. RECODIFICADA)",
+      "item": "Ley del sí es sí",
+      "note": "variable dicotómica (respuesta abierta recodificada): 1 = mencionado"
+    },
+    "P3_11": {
+      "code": "P.3",
+      "question": "De los temas de los que se ha hablado durante la campaña electoral, ¿cuáles son los que más le han interesado? (NO LEER. ABIERTA. RECODIFICADA)",
+      "item": "Otros",
+      "note": "variable dicotómica (respuesta abierta recodificada): 1 = mencionado"
+    },
+    "P3_12": {
+      "code": "P.3",
+      "question": "De los temas de los que se ha hablado durante la campaña electoral, ¿cuáles son los que más le han interesado? (NO LEER. ABIERTA. RECODIFICADA)",
+      "item": "Todos",
+      "note": "variable dicotómica (respuesta abierta recodificada): 1 = mencionado; categoría añadida en la codificación, no figura en el cuestionario (sí en la tabla de frecuencias)"
+    },
+    "P3_13": {
+      "code": "P.3",
+      "question": "De los temas de los que se ha hablado durante la campaña electoral, ¿cuáles son los que más le han interesado? (NO LEER. ABIERTA. RECODIFICADA)",
+      "item": "Ninguno",
+      "note": "variable dicotómica (respuesta abierta recodificada): 1 = mencionado; categoría añadida en la codificación, no figura en el cuestionario (sí en la tabla de frecuencias)"
+    },
+    "P3_14": {
+      "code": "P.3",
+      "question": "De los temas de los que se ha hablado durante la campaña electoral, ¿cuáles son los que más le han interesado? (NO LEER. ABIERTA. RECODIFICADA)",
+      "item": "Trabajo",
+      "note": "variable dicotómica (respuesta abierta recodificada): 1 = mencionado; categoría añadida en la codificación, no figura en el cuestionario (sí en la tabla de frecuencias); la etiqueta de valor del fichero dice «Inmigración» por error: esta variable es «Trabajo» (Inmigración es P3_17)"
+    },
+    "P3_15": {
+      "code": "P.3",
+      "question": "De los temas de los que se ha hablado durante la campaña electoral, ¿cuáles son los que más le han interesado? (NO LEER. ABIERTA. RECODIFICADA)",
+      "item": "Sanidad",
+      "note": "variable dicotómica (respuesta abierta recodificada): 1 = mencionado; categoría añadida en la codificación, no figura en el cuestionario (sí en la tabla de frecuencias); solo toma el valor 1, el resto figura como perdido"
+    },
+    "P3_16": {
+      "code": "P.3",
+      "question": "De los temas de los que se ha hablado durante la campaña electoral, ¿cuáles son los que más le han interesado? (NO LEER. ABIERTA. RECODIFICADA)",
+      "item": "Educación",
+      "note": "variable dicotómica (respuesta abierta recodificada): 1 = mencionado; categoría añadida en la codificación, no figura en el cuestionario (sí en la tabla de frecuencias); solo toma el valor 1, el resto figura como perdido"
+    },
+    "P3_17": {
+      "code": "P.3",
+      "question": "De los temas de los que se ha hablado durante la campaña electoral, ¿cuáles son los que más le han interesado? (NO LEER. ABIERTA. RECODIFICADA)",
+      "item": "Inmigración",
+      "note": "variable dicotómica (respuesta abierta recodificada): 1 = mencionado; categoría añadida en la codificación, no figura en el cuestionario (sí en la tabla de frecuencias); solo toma el valor 1, el resto figura como perdido"
+    },
+    "P3_98": {
+      "code": "P.3",
+      "question": "De los temas de los que se ha hablado durante la campaña electoral, ¿cuáles son los que más le han interesado? (NO LEER. ABIERTA. RECODIFICADA)",
+      "item": "No sabe",
+      "note": "variable dicotómica (respuesta abierta recodificada): 1 = mencionado"
+    },
+    "P3_99": {
+      "code": "P.3",
+      "question": "De los temas de los que se ha hablado durante la campaña electoral, ¿cuáles son los que más le han interesado? (NO LEER. ABIERTA. RECODIFICADA)",
+      "item": "No contesta",
+      "note": "variable dicotómica (respuesta abierta recodificada): 1 = mencionado"
+    },
+    "P3_COD": {
+      "code": "P.3",
+      "question": "De los temas de los que se ha hablado durante la campaña electoral, ¿cuáles son los que más le han interesado? (NO LEER. ABIERTA. RECODIFICADA)",
+      "item": "Otros",
+      "note": "texto literal de los temas anotados en «Otros» (P3_11 = 1), sin codificar"
+    },
+    "P4_1": {
+      "code": "P.4",
+      "question": "¿De qué temas cree que no se ha hablado suficiente? (NO LEER. ABIERTA. RECODIFICADA)",
+      "item": "Conciliación",
+      "note": "variable dicotómica (respuesta abierta recodificada): 1 = mencionado"
+    },
+    "P4_2": {
+      "code": "P.4",
+      "question": "¿De qué temas cree que no se ha hablado suficiente? (NO LEER. ABIERTA. RECODIFICADA)",
+      "item": "Empleo",
+      "note": "variable dicotómica (respuesta abierta recodificada): 1 = mencionado"
+    },
+    "P4_3": {
+      "code": "P.4",
+      "question": "¿De qué temas cree que no se ha hablado suficiente? (NO LEER. ABIERTA. RECODIFICADA)",
+      "item": "Mujer",
+      "note": "variable dicotómica (respuesta abierta recodificada): 1 = mencionado"
+    },
+    "P4_4": {
+      "code": "P.4",
+      "question": "¿De qué temas cree que no se ha hablado suficiente? (NO LEER. ABIERTA. RECODIFICADA)",
+      "item": "Problemas económicos de familias",
+      "note": "variable dicotómica (respuesta abierta recodificada): 1 = mencionado"
+    },
+    "P4_5": {
+      "code": "P.4",
+      "question": "¿De qué temas cree que no se ha hablado suficiente? (NO LEER. ABIERTA. RECODIFICADA)",
+      "item": "Inflación",
+      "note": "variable dicotómica (respuesta abierta recodificada): 1 = mencionado"
+    },
+    "P4_6": {
+      "code": "P.4",
+      "question": "¿De qué temas cree que no se ha hablado suficiente? (NO LEER. ABIERTA. RECODIFICADA)",
+      "item": "Cambio climático",
+      "note": "variable dicotómica (respuesta abierta recodificada): 1 = mencionado"
+    },
+    "P4_7": {
+      "code": "P.4",
+      "question": "¿De qué temas cree que no se ha hablado suficiente? (NO LEER. ABIERTA. RECODIFICADA)",
+      "item": "Sequía",
+      "note": "variable dicotómica (respuesta abierta recodificada): 1 = mencionado"
+    },
+    "P4_8": {
+      "code": "P.4",
+      "question": "¿De qué temas cree que no se ha hablado suficiente? (NO LEER. ABIERTA. RECODIFICADA)",
+      "item": "Derechos sociales",
+      "note": "variable dicotómica (respuesta abierta recodificada): 1 = mencionado"
+    },
+    "P4_9": {
+      "code": "P.4",
+      "question": "¿De qué temas cree que no se ha hablado suficiente? (NO LEER. ABIERTA. RECODIFICADA)",
+      "item": "Economía de España",
+      "note": "variable dicotómica (respuesta abierta recodificada): 1 = mencionado"
+    },
+    "P4_10": {
+      "code": "P.4",
+      "question": "¿De qué temas cree que no se ha hablado suficiente? (NO LEER. ABIERTA. RECODIFICADA)",
+      "item": "Otros (ANOTAR)",
+      "note": "variable dicotómica (respuesta abierta recodificada): 1 = mencionado"
+    },
+    "P4_11": {
+      "code": "P.4",
+      "question": "¿De qué temas cree que no se ha hablado suficiente? (NO LEER. ABIERTA. RECODIFICADA)",
+      "item": "Todos",
+      "note": "variable dicotómica (respuesta abierta recodificada): 1 = mencionado; categoría añadida en la codificación, no figura en el cuestionario (sí en la tabla de frecuencias)"
+    },
+    "P4_12": {
+      "code": "P.4",
+      "question": "¿De qué temas cree que no se ha hablado suficiente? (NO LEER. ABIERTA. RECODIFICADA)",
+      "item": "Ninguno",
+      "note": "variable dicotómica (respuesta abierta recodificada): 1 = mencionado; categoría añadida en la codificación, no figura en el cuestionario (sí en la tabla de frecuencias)"
+    },
+    "P4_13": {
+      "code": "P.4",
+      "question": "¿De qué temas cree que no se ha hablado suficiente? (NO LEER. ABIERTA. RECODIFICADA)",
+      "item": "Vivienda",
+      "note": "variable dicotómica (respuesta abierta recodificada): 1 = mencionado; categoría añadida en la codificación, no figura en el cuestionario (sí en la tabla de frecuencias); sin etiqueta de valor en el fichero; solo toma el valor 1, el resto figura como perdido"
+    },
+    "P4_14": {
+      "code": "P.4",
+      "question": "¿De qué temas cree que no se ha hablado suficiente? (NO LEER. ABIERTA. RECODIFICADA)",
+      "item": "Sanidad",
+      "note": "variable dicotómica (respuesta abierta recodificada): 1 = mencionado; categoría añadida en la codificación, no figura en el cuestionario (sí en la tabla de frecuencias); sin etiqueta de valor en el fichero; solo toma el valor 1, el resto figura como perdido"
+    },
+    "P4_15": {
+      "code": "P.4",
+      "question": "¿De qué temas cree que no se ha hablado suficiente? (NO LEER. ABIERTA. RECODIFICADA)",
+      "item": "Educación",
+      "note": "variable dicotómica (respuesta abierta recodificada): 1 = mencionado; categoría añadida en la codificación, no figura en el cuestionario (sí en la tabla de frecuencias); sin etiqueta de valor en el fichero; solo toma el valor 1, el resto figura como perdido"
+    },
+    "P4_16": {
+      "code": "P.4",
+      "question": "¿De qué temas cree que no se ha hablado suficiente? (NO LEER. ABIERTA. RECODIFICADA)",
+      "item": "Inmigración",
+      "note": "variable dicotómica (respuesta abierta recodificada): 1 = mencionado; categoría añadida en la codificación, no figura en el cuestionario (sí en la tabla de frecuencias); sin etiqueta de valor en el fichero; solo toma el valor 1, el resto figura como perdido"
+    },
+    "P4_98": {
+      "code": "P.4",
+      "question": "¿De qué temas cree que no se ha hablado suficiente? (NO LEER. ABIERTA. RECODIFICADA)",
+      "item": "No sabe",
+      "note": "variable dicotómica (respuesta abierta recodificada): 1 = mencionado"
+    },
+    "P4_99": {
+      "code": "P.4",
+      "question": "¿De qué temas cree que no se ha hablado suficiente? (NO LEER. ABIERTA. RECODIFICADA)",
+      "item": "No contesta",
+      "note": "variable dicotómica (respuesta abierta recodificada): 1 = mencionado"
+    },
+    "P4_COD": {
+      "code": "P.4",
+      "question": "¿De qué temas cree que no se ha hablado suficiente? (NO LEER. ABIERTA. RECODIFICADA)",
+      "item": "Otros (ANOTAR)",
+      "note": "texto literal de los temas anotados en «Otros» (P4_10 = 1), sin codificar; la etiqueta del fichero repite por error el enunciado de P.3"
+    },
+    "P5": {
+      "code": "P.5",
+      "question": "Y de la campaña que han hecho los distintos partidos políticos, ¿cuál cree usted que ha conectado mejor con sus ideas?",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Vox",
+        "4. Sumar",
+        "5. Otros",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero añade la categoría 6 = Ninguno, que no figura en el cuestionario"
+    },
+    "P6_1": {
+      "code": "P.6",
+      "question": "¿A través de qué medio o medios se ha informado usted de las noticias relacionadas con la campaña electoral? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "Prensa escrita",
+      "note": "variable dicotómica (respuesta múltiple): 1 = mencionado"
+    },
+    "P6_2": {
+      "code": "P.6",
+      "question": "¿A través de qué medio o medios se ha informado usted de las noticias relacionadas con la campaña electoral? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "Prensa online",
+      "note": "variable dicotómica (respuesta múltiple): 1 = mencionado; la etiqueta de valor del fichero repite por error «Prensa escrita»: vale la etiqueta de la variable"
+    },
+    "P6_3": {
+      "code": "P.6",
+      "question": "¿A través de qué medio o medios se ha informado usted de las noticias relacionadas con la campaña electoral? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "Familiares/amigos",
+      "note": "variable dicotómica (respuesta múltiple): 1 = mencionado; la etiqueta de valor del fichero repite por error «Prensa escrita»: vale la etiqueta de la variable"
+    },
+    "P6_4": {
+      "code": "P.6",
+      "question": "¿A través de qué medio o medios se ha informado usted de las noticias relacionadas con la campaña electoral? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "Radio",
+      "note": "variable dicotómica (respuesta múltiple): 1 = mencionado; la etiqueta de valor del fichero repite por error «Prensa escrita»: vale la etiqueta de la variable"
+    },
+    "P6_5": {
+      "code": "P.6",
+      "question": "¿A través de qué medio o medios se ha informado usted de las noticias relacionadas con la campaña electoral? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "Televisión",
+      "note": "variable dicotómica (respuesta múltiple): 1 = mencionado; la etiqueta de valor del fichero repite por error «Prensa escrita»: vale la etiqueta de la variable"
+    },
+    "P6_6": {
+      "code": "P.6",
+      "question": "¿A través de qué medio o medios se ha informado usted de las noticias relacionadas con la campaña electoral? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "Facebook",
+      "note": "variable dicotómica (respuesta múltiple): 1 = mencionado; la etiqueta de valor del fichero repite por error «Prensa escrita»: vale la etiqueta de la variable"
+    },
+    "P6_7": {
+      "code": "P.6",
+      "question": "¿A través de qué medio o medios se ha informado usted de las noticias relacionadas con la campaña electoral? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "Twitter",
+      "note": "variable dicotómica (respuesta múltiple): 1 = mencionado; la etiqueta de valor del fichero repite por error «Prensa escrita»: vale la etiqueta de la variable"
+    },
+    "P6_8": {
+      "code": "P.6",
+      "question": "¿A través de qué medio o medios se ha informado usted de las noticias relacionadas con la campaña electoral? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "Instagram",
+      "note": "variable dicotómica (respuesta múltiple): 1 = mencionado; la etiqueta de valor del fichero repite por error «Prensa escrita»: vale la etiqueta de la variable"
+    },
+    "P6_9": {
+      "code": "P.6",
+      "question": "¿A través de qué medio o medios se ha informado usted de las noticias relacionadas con la campaña electoral? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "Google",
+      "note": "variable dicotómica (respuesta múltiple): 1 = mencionado; la etiqueta de valor del fichero repite por error «Prensa escrita»: vale la etiqueta de la variable"
+    },
+    "P6_10": {
+      "code": "P.6",
+      "question": "¿A través de qué medio o medios se ha informado usted de las noticias relacionadas con la campaña electoral? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "Internet",
+      "note": "variable dicotómica (respuesta múltiple): 1 = mencionado; la etiqueta de valor del fichero repite por error «Prensa escrita»: vale la etiqueta de la variable"
+    },
+    "P6_11": {
+      "code": "P.6",
+      "question": "¿A través de qué medio o medios se ha informado usted de las noticias relacionadas con la campaña electoral? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "TikTok",
+      "note": "variable dicotómica (respuesta múltiple): 1 = mencionado; la etiqueta de valor del fichero repite por error «Prensa escrita»: vale la etiqueta de la variable"
+    },
+    "P6_12": {
+      "code": "P.6",
+      "question": "¿A través de qué medio o medios se ha informado usted de las noticias relacionadas con la campaña electoral? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "Podcast",
+      "note": "variable dicotómica (respuesta múltiple): 1 = mencionado; la etiqueta de valor del fichero repite por error «Prensa escrita»: vale la etiqueta de la variable"
+    },
+    "P6_13": {
+      "code": "P.6",
+      "question": "¿A través de qué medio o medios se ha informado usted de las noticias relacionadas con la campaña electoral? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "Youtube",
+      "note": "variable dicotómica (respuesta múltiple): 1 = mencionado; la etiqueta de valor del fichero repite por error «Prensa escrita»: vale la etiqueta de la variable; categoría añadida en la codificación, no figura en el cuestionario (sí en la tabla de frecuencias); solo toma el valor 1, el resto figura como perdido"
+    },
+    "P6_14": {
+      "code": "P.6",
+      "question": "¿A través de qué medio o medios se ha informado usted de las noticias relacionadas con la campaña electoral? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "Otro… ¿cuál?",
+      "note": "variable dicotómica (respuesta múltiple): 1 = mencionado; la etiqueta de valor del fichero repite por error «Prensa escrita»: vale la etiqueta de la variable; opción 13 del cuestionario, numerada 14 en el fichero; perdido en los 11 casos recodificados como Youtube (P6_13)"
+    },
+    "P6_98": {
+      "code": "P.6",
+      "question": "¿A través de qué medio o medios se ha informado usted de las noticias relacionadas con la campaña electoral? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "No sabe",
+      "note": "variable dicotómica (respuesta múltiple): 1 = mencionado; la etiqueta de valor del fichero repite por error «Prensa escrita»: vale la etiqueta de la variable"
+    },
+    "P6_99": {
+      "code": "P.6",
+      "question": "¿A través de qué medio o medios se ha informado usted de las noticias relacionadas con la campaña electoral? (NO LEER. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "No contesta",
+      "note": "variable dicotómica (respuesta múltiple): 1 = mencionado; la etiqueta de valor del fichero repite por error «Prensa escrita»: vale la etiqueta de la variable"
+    },
+    "P7": {
+      "code": "P.7",
+      "question": "Con respecto a las noticias que los medios han publicado durante la campaña electoral, en general, ¿qué grado de confianza le da a su contenido?",
+      "answers": [
+        "1. Mucha confianza",
+        "2. Bastante confianza",
+        "3. Poca confianza",
+        "4. Ninguna confianza",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P8_1": {
+      "code": "P.8",
+      "question": "Indique cuál de las siguientes emociones le despierta cada uno de los siguientes líderes políticos",
+      "item": "Alberto Núñez Feijóo",
+      "answers": [
+        "Entusiasmo",
+        "Tranquilidad",
+        "Ansiedad o preocupación",
+        "Rechazo",
+        "NS/NC (98/99)"
+      ],
+      "note": "códigos del fichero: 1 a 4 en el orden de las columnas, 98 = NS, 99 = NC"
+    },
+    "P8_2": {
+      "code": "P.8",
+      "question": "Indique cuál de las siguientes emociones le despierta cada uno de los siguientes líderes políticos",
+      "item": "Pedro Sánchez",
+      "answers": [
+        "Entusiasmo",
+        "Tranquilidad",
+        "Ansiedad o preocupación",
+        "Rechazo",
+        "NS/NC (98/99)"
+      ],
+      "note": "códigos del fichero: 1 a 4 en el orden de las columnas, 98 = NS, 99 = NC"
+    },
+    "P8_3": {
+      "code": "P.8",
+      "question": "Indique cuál de las siguientes emociones le despierta cada uno de los siguientes líderes políticos",
+      "item": "Santiago Abascal",
+      "answers": [
+        "Entusiasmo",
+        "Tranquilidad",
+        "Ansiedad o preocupación",
+        "Rechazo",
+        "NS/NC (98/99)"
+      ],
+      "note": "códigos del fichero: 1 a 4 en el orden de las columnas, 98 = NS, 99 = NC"
+    },
+    "P8_4": {
+      "code": "P.8",
+      "question": "Indique cuál de las siguientes emociones le despierta cada uno de los siguientes líderes políticos",
+      "item": "Yolanda Díaz",
+      "answers": [
+        "Entusiasmo",
+        "Tranquilidad",
+        "Ansiedad o preocupación",
+        "Rechazo",
+        "NS/NC (98/99)"
+      ],
+      "note": "códigos del fichero: 1 a 4 en el orden de las columnas, 98 = NS, 99 = NC"
+    },
+    "P9_1": {
+      "code": "P.9",
+      "question": "Indique cuál de las siguientes emociones le despierta cada uno de los siguientes partidos políticos",
+      "item": "PP",
+      "answers": [
+        "Entusiasmo",
+        "Tranquilidad",
+        "Ansiedad o preocupación",
+        "Rechazo",
+        "NS/NC (98/99)"
+      ],
+      "note": "códigos del fichero: 1 a 4 en el orden de las columnas, 98 = NS, 99 = NC"
+    },
+    "P9_2": {
+      "code": "P.9",
+      "question": "Indique cuál de las siguientes emociones le despierta cada uno de los siguientes partidos políticos",
+      "item": "PSOE",
+      "answers": [
+        "Entusiasmo",
+        "Tranquilidad",
+        "Ansiedad o preocupación",
+        "Rechazo",
+        "NS/NC (98/99)"
+      ],
+      "note": "códigos del fichero: 1 a 4 en el orden de las columnas, 98 = NS, 99 = NC"
+    },
+    "P9_3": {
+      "code": "P.9",
+      "question": "Indique cuál de las siguientes emociones le despierta cada uno de los siguientes partidos políticos",
+      "item": "Vox",
+      "answers": [
+        "Entusiasmo",
+        "Tranquilidad",
+        "Ansiedad o preocupación",
+        "Rechazo",
+        "NS/NC (98/99)"
+      ],
+      "note": "códigos del fichero: 1 a 4 en el orden de las columnas, 98 = NS, 99 = NC"
+    },
+    "P9_4": {
+      "code": "P.9",
+      "question": "Indique cuál de las siguientes emociones le despierta cada uno de los siguientes partidos políticos",
+      "item": "Sumar",
+      "answers": [
+        "Entusiasmo",
+        "Tranquilidad",
+        "Ansiedad o preocupación",
+        "Rechazo",
+        "NS/NC (98/99)"
+      ],
+      "note": "códigos del fichero: 1 a 4 en el orden de las columnas, 98 = NS, 99 = NC"
+    },
+    "P10": {
+      "code": "P.10",
+      "question": "Y el resultado electoral obtenido el 23 de julio, ¿qué emoción le produce?",
+      "answers": [
+        "1. Entusiasmo",
+        "2. Tranquilidad",
+        "3. Ansiedad o preocupación",
+        "4. Rechazo",
+        "5. Indiferencia (NO LEER)",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P11_1": {
+      "code": "P.11",
+      "question": "Ahora me gustaría que indicara su valoración y estado de ánimo sobre las siguientes situaciones como resultado de las elecciones celebradas el pasado 23 de julio",
+      "item": "Que el PP haya ganado las elecciones",
+      "answers": [
+        "Entusiasmo",
+        "Tranquilidad",
+        "Preocupación",
+        "Rechazo",
+        "Indiferencia (NO LEER)",
+        "NS/NC"
+      ],
+      "note": "códigos del fichero: 1 a 5 en el orden de las columnas, 98 = NS, 99 = NC; la columna «Preocupación» figura en el fichero y en las tablas de frecuencia como «Ansiedad o preocupación»"
+    },
+    "P11_2": {
+      "code": "P.11",
+      "question": "Ahora me gustaría que indicara su valoración y estado de ánimo sobre las siguientes situaciones como resultado de las elecciones celebradas el pasado 23 de julio",
+      "item": "Que el PSOE tenga opciones de formar gobierno",
+      "answers": [
+        "Entusiasmo",
+        "Tranquilidad",
+        "Preocupación",
+        "Rechazo",
+        "Indiferencia (NO LEER)",
+        "NS/NC"
+      ],
+      "note": "códigos del fichero: 1 a 5 en el orden de las columnas, 98 = NS, 99 = NC; la columna «Preocupación» figura en el fichero y en las tablas de frecuencia como «Ansiedad o preocupación»"
+    },
+    "P11_3": {
+      "code": "P.11",
+      "question": "Ahora me gustaría que indicara su valoración y estado de ánimo sobre las siguientes situaciones como resultado de las elecciones celebradas el pasado 23 de julio",
+      "item": "Que Vox no forme parte de un futuro gobierno",
+      "answers": [
+        "Entusiasmo",
+        "Tranquilidad",
+        "Preocupación",
+        "Rechazo",
+        "Indiferencia (NO LEER)",
+        "NS/NC"
+      ],
+      "note": "códigos del fichero: 1 a 5 en el orden de las columnas, 98 = NS, 99 = NC; la columna «Preocupación» figura en el fichero y en las tablas de frecuencia como «Ansiedad o preocupación»"
+    },
+    "P11_4": {
+      "code": "P.11",
+      "question": "Ahora me gustaría que indicara su valoración y estado de ánimo sobre las siguientes situaciones como resultado de las elecciones celebradas el pasado 23 de julio",
+      "item": "Que se repita el gobierno de coalición PSOE-Sumar y otros socios",
+      "answers": [
+        "Entusiasmo",
+        "Tranquilidad",
+        "Preocupación",
+        "Rechazo",
+        "Indiferencia (NO LEER)",
+        "NS/NC"
+      ],
+      "note": "códigos del fichero: 1 a 5 en el orden de las columnas, 98 = NS, 99 = NC; la columna «Preocupación» figura en el fichero y en las tablas de frecuencia como «Ansiedad o preocupación»"
+    },
+    "P2003": {
+      "code": "P2003",
+      "question": "Cuando se habla de política, normalmente se utilizan las expresiones izquierda y derecha. En una escala de 1 a 10, donde 1 fuese la «Extrema izquierda» y 10 la «Extrema derecha», ¿dónde se colocaría usted?",
+      "note": "escala de 1 (extrema izquierda) a 10 (extrema derecha); 98 = no sabe, 99 = no contesta"
+    },
+    "P22PRO": {
+      "code": "P22PRO",
+      "question": "¿Usted, en estas elecciones, a la hora de decidir votar por un partido u otro, lo ha decidido…?",
+      "answers": [
+        "1. Mucho antes del inicio de la campaña electoral",
+        "2. Al comienzo de la campaña electoral",
+        "3. Durante la última semana de la campaña electoral",
+        "4. Durante la jornada de reflexión, la víspera de las elecciones",
+        "5. El mismo día de las elecciones",
+        "6. Aún no ha votado en ningunas elecciones (NO LEER)",
+        "7. No he votado en estas elecciones (NO LEER)",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2005": {
+      "code": "P2005",
+      "question": "¿Podría decirme por qué partido siente usted más simpatía o lo considera más cercano a sus propias ideas? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Adelante Andalucía",
+        "4. Podemos",
+        "5. Ciudadanos",
+        "6. Vox",
+        "7. Otros partidos",
+        "8. Ninguno",
+        "9. Izquierda Unida",
+        "10. PACMA",
+        "11. Más País Andalucía",
+        "12. Sumar",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2008A": {
+      "code": "P2008A",
+      "question": "¿Y podría decirme a qué partido o coalición votó en las últimas elecciones al Congreso de los Diputados celebradas el pasado 23 de julio? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Sumar",
+        "4. Vox",
+        "5. Ciudadanos",
+        "6. Adelante Andalucía",
+        "7. PACMA",
+        "8. Otros partidos. ¿Cuál?",
+        "9. Voto nulo",
+        "10. En blanco",
+        "11. No voté porque no tenía edad",
+        "12. No fui a votar",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero 3 = Ciudadanos, 4 = Adelante Andalucía, 5 = Sumar, 6 = Vox, 7 = Otros partidos, 8 = Voto nulo, 9 = En blanco, 10 = No voté porque no tenía edad, 11 = No fui a votar, 13 = PACMA"
+    },
+    "P12": {
+      "code": "P.12",
+      "question": "¿Y votó usted el 23 de julio al mismo partido que tenía pensado desde un principio o cambió su voto?",
+      "answers": [
+        "1. Voté al mismo partido que tenía pensado desde un principio",
+        "2. Cambié mi voto a última hora",
+        "3. No fui a votar",
+        "4. Otra",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P13": {
+      "code": "P.13",
+      "question": "¿Y qué es lo que más le motivó a la hora de tomar esta decisión?",
+      "answers": [
+        "1. Quería un cambio de gobierno en España",
+        "2. Para que no hubiera un retroceso en las libertades y derechos",
+        "3. En contra de un gobierno de derecha y extrema derecha",
+        "4. En contra de un gobierno apoyado por Bildu y los independentistas",
+        "5. Otra",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P14": {
+      "code": "P.14",
+      "question": "Y, a la hora de votar, ¿qué es lo que más le ha ayudado a decidir su voto?",
+      "answers": [
+        "1. Oponerse a las propuestas que menos le gustan",
+        "2. Apoyar las propuestas que más le gustan",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "perdido para quienes respondieron «No fui a votar» en P.12 (47 casos); el filtro no figura en el cuestionario"
+    },
+    "P2013": {
+      "code": "P2013",
+      "question": "¿Cuáles son los estudios de más alto nivel para los que usted ha obtenido el correspondiente título oficial?",
+      "answers": [
+        "1. Sin estudios",
+        "3. Inferior a primaria (menos de 5 años de escolarización)",
+        "4. Educación primaria",
+        "5. Educación secundaria (ESO)",
+        "6. Bachillerato",
+        "7. Formación profesional I (primer grado)",
+        "8. Formación profesional II (segundo grado)",
+        "9. Diplomatura",
+        "10. Licenciatura o Grado",
+        "11. Máster",
+        "12. Doctorado",
+        "99. No contesta"
+      ]
+    },
+    "P2014": {
+      "code": "P2014",
+      "question": "¿En cuál de las siguientes situaciones se encuentra usted actualmente?",
+      "answers": [
+        "1. Trabaja",
+        "2. Jubilado o pensionista (anteriormente ha trabajado)",
+        "3. Pensionista (anteriormente no ha trabajado)",
+        "4. Parado/a y ha trabajado antes",
+        "5. Parado/a y busca su primer empleo",
+        "6. Estudiante",
+        "7. Trabajo doméstico no remunerado (tareas del hogar)",
+        "8. Otra situación",
+        "99. No contesta"
+      ]
+    },
+    "P2015": {
+      "code": "P2015",
+      "question": "¿Usted es...? (LEER. SÓLO PARA LOS QUE HAN CONTESTADO QUE “TRABAJA” EN LA P2014)",
+      "answers": [
+        "1. Empresario o profesional con asalariados",
+        "2. Profesional o trabajador autónomo (sin asalariados)",
+        "3. Asalariado del sector privado",
+        "4. Asalariado del sector público",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "solo a quienes trabajan (P2014 = 1)"
+    }
+  },
+  "not_in_questionnaire": {
+    "ID": "identificador"
+  }
+}

@@ -1,0 +1,869 @@
+{
+  "study": "barometro-2020-12",
+  "documents": [
+    "1_full_report_Barometro_CENTRA_dic2020.pdf"
+  ],
+  "variables": {
+    "PC1": {
+      "code": "P.C.1",
+      "question": "Provincia: (ANOTAR)",
+      "answers": [
+        "1. Almería",
+        "2. Cádiz",
+        "3. Córdoba",
+        "4. Granada",
+        "5. Huelva",
+        "6. Jaén",
+        "7. Málaga",
+        "8. Sevilla"
+      ]
+    },
+    "PC2": {
+      "code": "P.C.2",
+      "question": "Tamaño de hábitat: (ANOTAR)",
+      "answers": [
+        "1. Menos de 10.000 habitantes",
+        "2. De 10.001 a 20.000 habitantes",
+        "3. De 20.001 a 50.000 habitantes",
+        "4. De 50.001 a 100.000 habitantes",
+        "5. De 100.000 habitantes o más"
+      ]
+    },
+    "PC3": {
+      "code": "P.C.3",
+      "question": "¿Podría indicarme cuál es su sexo? (ANOTAR SIN PREGUNTAR, SÓLO PREGUNTAR SI HAY DUDAS RESPECTO A LA VOZ)",
+      "answers": [
+        "1. Hombre",
+        "2. Mujer"
+      ]
+    },
+    "PC4": {
+      "code": "P.C.4",
+      "question": "¿Y qué edad cumplió en su último cumpleaños?",
+      "note": "edad en años tal como se anotó"
+    },
+    "PC4_B": {
+      "code": "P.C.4",
+      "question": "¿Y qué edad cumplió en su último cumpleaños?",
+      "answers": [
+        "1. 18-24",
+        "2. 25-34",
+        "3. 35-44",
+        "4. 45-54",
+        "5. 55-64",
+        "6. 65-74",
+        "7. 75 o más"
+      ],
+      "note": "edad agrupada en tramos (recodificación de P.C.4)"
+    },
+    "PC6": {
+      "code": "P.C.6",
+      "question": "¿Está usted empadronado/a en Andalucía?",
+      "answers": [
+        "1. Sí",
+        "2. No (FINALIZAR LA ENTREVISTA)"
+      ]
+    },
+    "PC7": {
+      "code": "P.C.7",
+      "question": "¿Me podría indicar si usted tiene nacionalidad española, nacionalidad española y otra, o no tiene nacionalidad española?",
+      "answers": [
+        "1. Sí, tengo la nacionalidad española",
+        "2. Sí, tengo nacionalidad y otra… (INDICAR OTRA)",
+        "3. No, no tengo nacionalidad (FINALIZAR ENTREVISTA)"
+      ]
+    },
+    "PC7_2": {
+      "code": "P.C.7.a",
+      "question": "Otra, ¿cuál?",
+      "note": "respuesta abierta codificada a posteriori en nacionalidades (solo a quienes tienen nacionalidad española y otra)"
+    },
+    "PC8": {
+      "code": "P.C.8",
+      "question": "¿Tiene teléfono fijo en su hogar? (RESPUESTA ESPONTÁNEA. SÓLO UNA RESPUESTA)",
+      "answers": [
+        "1. Sí y lo utiliza",
+        "2. Sí, pero no lo utiliza",
+        "3. No"
+      ]
+    },
+    "P1001_1": {
+      "code": "P1001",
+      "question": "Para comenzar, considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y 10 «Totalmente», dígame, por favor, si durante la última semana se ha sentido…",
+      "item": "Optimista respecto a su futuro",
+      "note": "escala de 0 a 10; 99 = No contesta"
+    },
+    "P1001_2": {
+      "code": "P1001",
+      "question": "Para comenzar, considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y 10 «Totalmente», dígame, por favor, si durante la última semana se ha sentido…",
+      "item": "Feliz",
+      "note": "escala de 0 a 10; 99 = No contesta"
+    },
+    "P122001": {
+      "code": "P122001",
+      "question": "¿Es usted optimista o pesimista con el futuro de sus hijos/as o nietos/as?",
+      "answers": [
+        "1. Muy optimista",
+        "2. Optimista",
+        "3. Ni mucho ni poco",
+        "4. Pesimista",
+        "5. Muy pesimista",
+        "99. No sabe/No contesta"
+      ]
+    },
+    "P1003_1": {
+      "code": "P1003",
+      "question": "¿Cuál es, a su juicio, el principal problema que existe actualmente en Andalucía?",
+      "note": "primera mención; respuesta abierta codificada a posteriori"
+    },
+    "P1003_2": {
+      "code": "P1003.1",
+      "question": "¿Y el segundo?",
+      "note": "segunda mención del principal problema de Andalucía (P1003); respuesta abierta codificada a posteriori"
+    },
+    "P1003_3": {
+      "code": "P1003.2",
+      "question": "¿Y el tercero?",
+      "note": "tercera mención del principal problema de Andalucía (P1003); respuesta abierta codificada a posteriori"
+    },
+    "P1004_1": {
+      "code": "P1004",
+      "question": "¿Cuál es a su juicio el principal problema que a usted personalmente le afecta más?",
+      "note": "primera mención; respuesta abierta codificada a posteriori"
+    },
+    "P1004_2": {
+      "code": "P1004.1",
+      "question": "¿Y el segundo?",
+      "note": "segunda mención del problema que más le afecta personalmente (P1004); respuesta abierta codificada a posteriori"
+    },
+    "P1004_3": {
+      "code": "P1004.2",
+      "question": "¿Y el tercero?",
+      "note": "tercera mención del problema que más le afecta personalmente (P1004); respuesta abierta codificada a posteriori"
+    },
+    "P122002": {
+      "code": "P122002",
+      "question": "¿Cuál es su principal miedo después de nueve meses de pandemia? (RESPUESTA ESPONTÁNEA. DESPUÉS CODIFICAR)",
+      "note": "respuesta abierta codificada a posteriori"
+    },
+    "P122003": {
+      "code": "P122003",
+      "question": "¿Y hay algún problema en concreto que le haya surgido como consecuencia de esta pandemia? (LEER. UNA SOLA RESPUESTA)",
+      "answers": [
+        "1. He pasado la enfermedad y me han quedado secuelas físicas",
+        "2. Problemas psicológicos",
+        "3. Problemas económicos (bajada de ingresos, ayuda a otros familiares)",
+        "4. Imposibilidad de desempeñar mi profesión",
+        "5. Imposibilidad del visitar a familiares",
+        "6. Pérdida del trabajo",
+        "7. He tenido que parar mi formación",
+        "8. No, ningún problema",
+        "9. Otros (NO LEER)",
+        "99. No sabe/No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero «Otros» lleva el código 97, y del 9 al 11 hay categorías codificadas a partir de «Otros» (9 = deficiente atención sanitaria en otros problemas de salud, 10 = confinamiento/pérdida de movilidad o libertad, 11 = pérdida o problemas de salud de familiares o conocidos)"
+    },
+    "P1005_2rec": {
+      "code": "P1005.2",
+      "question": "¿Qué partido político cree que puede dar una mejor respuesta a los problemas de Andalucía que me comentaba? (FILTRADO POR AQUELLOS QUE NO HAN RESPONDIDO «NO SABE»/«NO CONTESTA» EN LA P1003) (NO LEER)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Ciudadanos",
+        "4. Podemos",
+        "5. Vox",
+        "6. Todos",
+        "7. Ninguno",
+        "8. Adelante Andalucía",
+        "9. Izquierda Unida",
+        "10. PACMA",
+        "11. Otros",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "variable recodificada de P1005.2; el fichero añade etiquetas codificadas a partir de «Otros» (del 12 al 23, p. ej., coaliciones); solo «Otras» (21) tiene casos y el 11 queda vacío"
+    },
+    "P1005_3rec": {
+      "code": "P1005.3",
+      "question": "¿Qué partido político cree que puede dar una mejor respuesta a los problemas que a usted más le afectan? (FILTRADO POR AQUELLOS QUE NO HAN RESPONDIDO «NO SABE»/«NO CONTESTA» EN LA P1004) (NO LEER)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Ciudadanos",
+        "4. Podemos",
+        "5. Vox",
+        "6. Todos",
+        "7. Ninguno",
+        "8. Adelante Andalucía",
+        "9. Izquierda Unida",
+        "10. PACMA",
+        "11. Otros",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "variable recodificada de P1005.3; el fichero añade etiquetas codificadas a partir de «Otros» (del 12 al 23, p. ej., coaliciones); solo «Otras» (21) tiene casos y el 11 queda vacío"
+    },
+    "P11017": {
+      "code": "P11017",
+      "question": "Y en concreto, ¿cómo considera que irá la economía andaluza en los próximos meses respecto al conjunto de España: mucho mejor, mejor, peor o mucho peor? (NO LEER. SÓLO UNA RESPUESTA)",
+      "answers": [
+        "1. Mucho mejor",
+        "2. Mejor",
+        "3. Ni mejor ni peor (NO LEER)",
+        "4. Peor",
+        "5. Mucho peor",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2014": {
+      "code": "P2014",
+      "question": "¿En cuál de las siguientes situaciones se encuentra usted actualmente?",
+      "answers": [
+        "1. Trabaja",
+        "2. Jubilado o pensionista (anteriormente ha trabajado)",
+        "3. Pensionista (anteriormente no ha trabajado)",
+        "4. Parado/a y ha trabajado antes",
+        "5. Parado/a y busca su primer empleo",
+        "6. Estudiante",
+        "7. Trabajo doméstico no remunerado (tareas del hogar)",
+        "8. Otra situación:",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero 8 = De baja y 9 = Otras, y del 10 al 12 hay categorías codificadas a partir de «Otra situación» (10 = En ERTE, 11 = Excedencia, 12 = Vivo de rentas)"
+    },
+    "P2015": {
+      "code": "P2015",
+      "question": "¿Usted es…? (SÓLO PARA LOS QUE HAN RESPONDIDO QUE «TRABAJA» EN LA P2014) (LEER)",
+      "answers": [
+        "1. Empresario o profesional con asalariados",
+        "2. Profesional o trabajador autónomo (sin asalariados)",
+        "3. Asalariado del sector privado",
+        "4. Asalariado del sector público",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2010": {
+      "code": "P2010",
+      "question": "¿Y qué probabilidad hay de que en los próximos seis meses usted o alguien de su entorno familiar pueda perder el trabajo: es muy probable, bastante, poco o nada probable? (TODOS)",
+      "answers": [
+        "1. Muy probable",
+        "2. Bastante probable",
+        "3. Probable (NO LEER)",
+        "4. Poco probable",
+        "5. Nada probable",
+        "6. No procede, ya lo perdí (NO LEER)",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P122004": {
+      "code": "P122004",
+      "question": "¿Ha perdido su trabajo en los últimos meses? (SÓLO PARA LOS QUE HAN RESPONDIDO QUE «TRABAJA» O «PARADO/A Y HA TRABAJADO ANTES» EN LA P2014)",
+      "answers": [
+        "1. Sí, permanentemente",
+        "2. Sí, temporalmente",
+        "3. No",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P122005": {
+      "code": "P122005",
+      "question": "¿Con qué frecuencia trabajaba desde casa antes de las crisis del COVID-19? (SÓLO PARA LOS QUE HAN RESPONDIDO QUE «TRABAJA» O «PARADO/A Y HA TRABAJADO ANTES» EN LA P2014)",
+      "answers": [
+        "1. Diariamente",
+        "2. Varias veces a la semana",
+        "3. Varias veces al mes",
+        "4. Muy poca",
+        "5. Nunca",
+        "6. Empecé a teletrabajar debido a la pandemia",
+        "99. No sabe/No contesta"
+      ]
+    },
+    "P122006": {
+      "code": "P122006",
+      "question": "¿El tipo de trabajo que desempeña le permitió teletrabajar durante el confinamiento? (SÓLO PARA LOS QUE HAN RESPONDIDO QUE «TRABAJA» O «PARADO/A Y HA TRABAJADO ANTES» EN LA P2014)",
+      "answers": [
+        "1. Sí, pude trabajar desde casa",
+        "2. Sí, pero no teletrabajé",
+        "3. No, mi trabajo no lo permite",
+        "99. No sabe/No contesta"
+      ]
+    },
+    "P122007": {
+      "code": "P122007",
+      "question": "Después del confinamiento, ¿ha teletrabajado? (SÓLO PARA LOS QUE HAN RESPONDIDO «SÍ», OPCIONES 1 Y 2, EN LA P122006)",
+      "answers": [
+        "1. Sí, diariamente",
+        "2. Sí, varias veces a la semana",
+        "3. Sí, un día a la semana",
+        "4. Sí, varias veces al mes",
+        "5. No",
+        "99. No sabe/No contesta"
+      ]
+    },
+    "P122008R1": {
+      "code": "P122008",
+      "question": "Y en estos últimos meses, ¿ha tenido que hacer uso de algún servicio donde el personal estuviera teletrabajando? (MULTIRRESPUESTA) (TODOS)",
+      "item": "Sí, un servicio público",
+      "note": "opción 1 de la respuesta múltiple P122008: vale 1 si se mencionó y queda vacía (perdido) si no"
+    },
+    "P122008R2": {
+      "code": "P122008",
+      "question": "Y en estos últimos meses, ¿ha tenido que hacer uso de algún servicio donde el personal estuviera teletrabajando? (MULTIRRESPUESTA) (TODOS)",
+      "item": "Sí, un servicio privado",
+      "note": "opción 2 de la respuesta múltiple P122008: vale 2 si se mencionó y queda vacía (perdido) si no"
+    },
+    "P122008R3": {
+      "code": "P122008",
+      "question": "Y en estos últimos meses, ¿ha tenido que hacer uso de algún servicio donde el personal estuviera teletrabajando? (MULTIRRESPUESTA) (TODOS)",
+      "item": "No",
+      "note": "opción 3 de la respuesta múltiple P122008: vale 3 si se mencionó y queda vacía (perdido) si no"
+    },
+    "P122008R99": {
+      "code": "P122008",
+      "question": "Y en estos últimos meses, ¿ha tenido que hacer uso de algún servicio donde el personal estuviera teletrabajando? (MULTIRRESPUESTA) (TODOS)",
+      "item": "No sabe/No contesta",
+      "note": "opción 99 de la respuesta múltiple P122008: vale 99 si se mencionó y queda vacía (perdido) si no"
+    },
+    "P122009": {
+      "code": "P122009",
+      "question": "¿Y considera que este servicio (tanto público como privado) a través de teletrabajo ha sido...? (SÓLO PARA LOS QUE HAN RESPONDIDO «SÍ», OPCIONES 1 Y 2, EN LA P122008)",
+      "answers": [
+        "1. Mejor",
+        "2. Igual",
+        "3. Peor",
+        "99. No sabe/No contesta"
+      ]
+    },
+    "P1220010": {
+      "code": "P1220010",
+      "question": "Y en concreto para las administraciones públicas, ¿considera que están haciendo un buen uso o abusando del teletrabajo? (TODOS)",
+      "answers": [
+        "1. Haciendo un buen uso",
+        "2. Lo normal para las circunstancias",
+        "3. Abusando del teletrabajo",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1220011": {
+      "code": "P1220011",
+      "question": "En el caso de que usted tenga hijos/as, si tiene que dejarlos con alguien para ir trabajar, ¿con quién los deja?",
+      "answers": [
+        "1. Alguien de mi familia (abuelos, hermanos...)",
+        "2. Mi pareja",
+        "3. Un amigo o vecino",
+        "4. Servicio profesional o cuidador/a en casa",
+        "5. Nadie",
+        "6. No procede no tengo hijos",
+        "7. Otros (NO DECIR)",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero 7 = Nadie, son mayores y 97 = Otras, y del 8 al 10 hay categorías codificadas a partir de «Otros» (8 = No procede, no trabajo; 9 = Yo solo/a; 10 = En el colegio/guardería)"
+    },
+    "P1220012": {
+      "code": "P1220012",
+      "question": "¿Y cree usted que teletrabajar le ayudaría a conciliar? (FILTRAR POR LOS QUE TIENEN HIJOS/AS)",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2009": {
+      "code": "P2009",
+      "question": "¿Cuál de las siguientes situaciones describe mejor cómo se siente respecto a los ingresos de su hogar en la actualidad?",
+      "answers": [
+        "1. Vivimos confortablemente con los ingresos actuales",
+        "2. Nos llega para vivir",
+        "3. Tenemos dificultades",
+        "4. Tenemos muchas dificultades",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1220013": {
+      "code": "P1220013",
+      "question": "Pensando en la cesta de la compra, en estas últimas semanas, ¿ha tenido que bajar su presupuesto para dedicarlo a otros gastos? (TODOS)",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1220014": {
+      "code": "P1220014",
+      "question": "Desde que comenzó la pandemia, ¿ha tenido que vender o poner en venta algún bien para poder hacer frente a otros gastos? (TODOS)",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1220015": {
+      "code": "P1220015",
+      "question": "¿Le importaría decirme si ha hecho uso usted durante esta pandemia de los servicios sanitarios públicos? (TODOS)",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1220016": {
+      "code": "P1220016",
+      "question": "¿Y esa atención se llevó a cabo de forma…? (SÓLO PARA LOS QUE HAN RESPONDIDO «SÍ» EN LA P1220015) (SÓLO UNA RESPUESTA. LEER)",
+      "answers": [
+        "1. Telefónica",
+        "2. A través de Internet (Salud Responde)",
+        "3. Vinieron a visitarme a casa",
+        "4. Acudí al centro de salud",
+        "5. Acudí a urgencias del hospital",
+        "6. Se pusieron en contacto conmigo (rastreadores/as, positivo familiar, Salud Responde)",
+        "7. No procede, no me atendieron",
+        "8. Otras",
+        "99. No sabe/No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero «Otras» lleva el código 98 (sin casos)"
+    },
+    "P1220017": {
+      "code": "P1220017",
+      "question": "¿Y en concreto para su caso, ¿cómo pidió usted la cita? (SÓLO PARA LOS QUE HAN RESPONDIDO «SÍ» EN LA P1220015) (LEER)",
+      "answers": [
+        "1. Por teléfono",
+        "2. Por la aplicación móvil/ordenador (Salud Responde)",
+        "3. En el mismo centro de salud",
+        "4. Otro (especificar)",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero 4 = Teleasistencia, del 5 al 8 hay categorías codificadas a partir de «Otro (especificar)» (5 = Urgencias/hospital, 6 = Por una app, 7 = Carta, 8 = «Salud responde») y 9 = Otras"
+    },
+    "P1220019": {
+      "code": "P1220019",
+      "question": "¿Lo hizo por una causa relacionada con el coronavirus o por otra razón sanitaria? (SÓLO PARA LOS QUE HAN RESPONDIDO «SÍ» EN LA P1220015) (LEER)",
+      "answers": [
+        "1. Por coronavirus",
+        "2. Por otra razón sanitaria",
+        "99. No sabe/No contesta"
+      ]
+    },
+    "P1220018": {
+      "code": "P1220018",
+      "question": "¿Y cómo prefiere usted que se haga esta atención sanitaria? (TODOS)",
+      "answers": [
+        "1. Telefónica",
+        "2. Telefónica, para recetas y consultas; y presencial para el resto",
+        "3. Internet (videollamada)",
+        "4. Presencial",
+        "5. Otra… ¿Cuál?",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero 5 = Presencial en domicilio y 6 = Depende de la situación (categorías codificadas a partir de «Otra… ¿Cuál?»), y «Otra» no tiene código propio"
+    },
+    "P2000": {
+      "code": "P2000",
+      "question": "En general, en cuanto a su sentimiento de pertenencia al territorio, ¿diría usted que…? (TODOS) (LEER)",
+      "answers": [
+        "1. Sólo se siente andaluz",
+        "2. Se siente más andaluz que español",
+        "3. Se siente tan andaluz como español",
+        "4. Se siente más español que andaluz",
+        "5. Sólo se siente español",
+        "6. Ninguna de las anteriores",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P13_01": {
+      "code": "P.13.01",
+      "question": "Y en general, ¿considera que Andalucía es una comunidad a la que se le ha sacado todo el provecho posible? (TODOS)",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1017": {
+      "code": "P1017",
+      "question": "En términos generales, ¿cómo calificaría usted la gestión que está realizando el Gobierno del PP y Ciudadanos en la Junta de Andalucía: muy buena, buena, mala o muy mala?",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Regular (NO LEER)",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P200109": {
+      "code": "P200109",
+      "question": "En términos generales, ¿cómo calificaría usted la gestión que está realizando el Gobierno del PSOE y Podemos en el Gobierno de España: muy buena, buena, mala o muy mala?",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Regular (NO LEER)",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1018": {
+      "code": "P1018",
+      "question": "¿Y cómo calificaría usted la gestión realizada por Juanma Moreno como presidente de la Junta de Andalucía: muy buena, buena, mala o muy mala?",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "6. Regular (NO LEER)",
+        "3. Mala",
+        "4. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: el cuestionario imprime Regular = 6, Mala = 3 y Muy mala = 4, y en el fichero 3 = Regular, 4 = Mala y 5 = Muy mala"
+    },
+    "P200110": {
+      "code": "P200110",
+      "question": "¿Y cómo calificaría usted la gestión realizada por Pedro Sánchez como presidente del Gobierno de España: muy buena, buena, mala o muy mala?",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Regular (NO LEER)",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2003": {
+      "code": "P2003",
+      "question": "Cuando se habla de política, normalmente se utilizan las expresiones izquierda y derecha. En una escala de 1 a 10, donde 1 fuese la «Extrema izquierda» y 10 la «Extrema derecha», ¿dónde se colocaría usted?",
+      "note": "escala de 1 (Extrema izquierda) a 10 (Extrema derecha); 98 = No sabe, 99 = No contesta"
+    },
+    "P2002a_1": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Juanma Moreno",
+      "note": "columna «Conoce»"
+    },
+    "P2002a_2": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Susana Díaz",
+      "note": "columna «Conoce»"
+    },
+    "P2002a_3": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Juan Marín",
+      "note": "columna «Conoce»"
+    },
+    "P2002a_4": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Teresa Rodríguez",
+      "note": "columna «Conoce»"
+    },
+    "P2002a_5": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Alejandro Hernández",
+      "note": "columna «Conoce»"
+    },
+    "P2002a_6": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Martina Velarde",
+      "note": "columna «Conoce»"
+    },
+    "P2002a_1Val": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Juanma Moreno",
+      "note": "columna «Valoración 1-10»; 98 = No sabe, 99 = No contesta"
+    },
+    "P2002a_2Val": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Susana Díaz",
+      "note": "columna «Valoración 1-10»; 98 = No sabe, 99 = No contesta"
+    },
+    "P2002a_3Val": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Juan Marín",
+      "note": "columna «Valoración 1-10»; 98 = No sabe, 99 = No contesta"
+    },
+    "P2002a_4Val": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Teresa Rodríguez",
+      "note": "columna «Valoración 1-10»; 98 = No sabe, 99 = No contesta"
+    },
+    "P2002a_5Val": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Alejandro Hernández",
+      "note": "columna «Valoración 1-10»; 98 = No sabe, 99 = No contesta"
+    },
+    "P2002a_6Val": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Martina Velarde",
+      "note": "columna «Valoración 1-10»; 98 = No sabe, 99 = No contesta"
+    },
+    "P2101": {
+      "code": "P2101",
+      "question": "Y de los políticos que le acabo de mencionar, ¿quién querría usted que fuese el actual presidente de la Junta de Andalucía? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. Juanma Moreno (PP)",
+        "2. Susana Díaz (PSOE)",
+        "3. Juan Marín (Ciudadanos)",
+        "4. Teresa Rodríguez (Adelante Andalucía)",
+        "5. Alejandro Hernández (Vox)",
+        "6. Martina Velarde (Podemos)",
+        "7. Otro",
+        "8. Ninguno",
+        "9. No sabe",
+        "10. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero «Otro» lleva el código 16, «No sabe» el 98 y «No contesta» el 99; el 7 queda vacío y del 9 al 19 hay etiquetas de otros nombres codificados a partir de «Otro», sin casos salvo el 16"
+    },
+    "P2002b_1": {
+      "code": "P.2002.b",
+      "question": "Ahora voy a leerle una lista de los consejeros y consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿los conoce? Si es así, puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Elías Bendodo Benasayag",
+      "note": "columna «Conoce»"
+    },
+    "P2002b_2": {
+      "code": "P.2002.b",
+      "question": "Ahora voy a leerle una lista de los consejeros y consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿los conoce? Si es así, puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Rocío Blanco Eguren",
+      "note": "columna «Conoce»"
+    },
+    "P2002b_3": {
+      "code": "P.2002.b",
+      "question": "Ahora voy a leerle una lista de los consejeros y consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿los conoce? Si es así, puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Marifrán Carazo Villalonga",
+      "note": "columna «Conoce»"
+    },
+    "P2002b_4": {
+      "code": "P.2002.b",
+      "question": "Ahora voy a leerle una lista de los consejeros y consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿los conoce? Si es así, puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Patricia del Pozo Fernández",
+      "note": "columna «Conoce»"
+    },
+    "P2002b_5": {
+      "code": "P.2002.b",
+      "question": "Ahora voy a leerle una lista de los consejeros y consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿los conoce? Si es así, puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Juan Bravo Baena",
+      "note": "columna «Conoce»"
+    },
+    "P2002b_6": {
+      "code": "P.2002.b",
+      "question": "Ahora voy a leerle una lista de los consejeros y consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿los conoce? Si es así, puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Rocío Ruiz Domínguez",
+      "note": "columna «Conoce»"
+    },
+    "P2002b_7": {
+      "code": "P.2002.b",
+      "question": "Ahora voy a leerle una lista de los consejeros y consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿los conoce? Si es así, puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Carmen Crespo Díaz",
+      "note": "columna «Conoce»"
+    },
+    "P2002b_8": {
+      "code": "P.2002.b",
+      "question": "Ahora voy a leerle una lista de los consejeros y consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿los conoce? Si es así, puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Rogelio Velasco Pérez",
+      "note": "columna «Conoce»"
+    },
+    "P2002b_9": {
+      "code": "P.2002.b",
+      "question": "Ahora voy a leerle una lista de los consejeros y consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿los conoce? Si es así, puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Jesús Aguirre Muñoz",
+      "note": "columna «Conoce»"
+    },
+    "P2002b_10": {
+      "code": "P.2002.b",
+      "question": "Ahora voy a leerle una lista de los consejeros y consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿los conoce? Si es así, puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Javier Imbroda Ortiz",
+      "note": "columna «Conoce»"
+    },
+    "P2002b_1Val": {
+      "code": "P.2002.b",
+      "question": "Ahora voy a leerle una lista de los consejeros y consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿los conoce? Si es así, puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Elías Bendodo Benasayag",
+      "note": "columna «Valoración 1-10»; 98 = No sabe, 99 = No contesta"
+    },
+    "P2002b_2Val": {
+      "code": "P.2002.b",
+      "question": "Ahora voy a leerle una lista de los consejeros y consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿los conoce? Si es así, puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Rocío Blanco Eguren",
+      "note": "columna «Valoración 1-10»; 98 = No sabe, 99 = No contesta"
+    },
+    "P2002b_3Val": {
+      "code": "P.2002.b",
+      "question": "Ahora voy a leerle una lista de los consejeros y consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿los conoce? Si es así, puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Marifrán Carazo Villalonga",
+      "note": "columna «Valoración 1-10»; 98 = No sabe, 99 = No contesta"
+    },
+    "P2002b_4Val": {
+      "code": "P.2002.b",
+      "question": "Ahora voy a leerle una lista de los consejeros y consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿los conoce? Si es así, puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Patricia del Pozo Fernández",
+      "note": "columna «Valoración 1-10»; 98 = No sabe, 99 = No contesta"
+    },
+    "P2002b_5Val": {
+      "code": "P.2002.b",
+      "question": "Ahora voy a leerle una lista de los consejeros y consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿los conoce? Si es así, puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Juan Bravo Baena",
+      "note": "columna «Valoración 1-10»; 98 = No sabe, 99 = No contesta"
+    },
+    "P2002b_6Val": {
+      "code": "P.2002.b",
+      "question": "Ahora voy a leerle una lista de los consejeros y consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿los conoce? Si es así, puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Rocío Ruiz Domínguez",
+      "note": "columna «Valoración 1-10»; 98 = No sabe, 99 = No contesta"
+    },
+    "P2002b_7Val": {
+      "code": "P.2002.b",
+      "question": "Ahora voy a leerle una lista de los consejeros y consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿los conoce? Si es así, puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Carmen Crespo Díaz",
+      "note": "columna «Valoración 1-10»; 98 = No sabe, 99 = No contesta"
+    },
+    "P2002b_8Val": {
+      "code": "P.2002.b",
+      "question": "Ahora voy a leerle una lista de los consejeros y consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿los conoce? Si es así, puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Rogelio Velasco Pérez",
+      "note": "columna «Valoración 1-10»; 98 = No sabe, 99 = No contesta"
+    },
+    "P2002b_9Val": {
+      "code": "P.2002.b",
+      "question": "Ahora voy a leerle una lista de los consejeros y consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿los conoce? Si es así, puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Jesús Aguirre Muñoz",
+      "note": "columna «Valoración 1-10»; 98 = No sabe, 99 = No contesta"
+    },
+    "P2002b_10Val": {
+      "code": "P.2002.b",
+      "question": "Ahora voy a leerle una lista de los consejeros y consejeras que forman el Gobierno de la Junta de Andalucía. En primer lugar, ¿los conoce? Si es así, puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Javier Imbroda Ortiz",
+      "note": "columna «Valoración 1-10»; 98 = No sabe, 99 = No contesta"
+    },
+    "P2005": {
+      "code": "P2005",
+      "question": "¿Podría decirme por qué partido siente usted más simpatía o lo considera más cercano a sus propias ideas? (RESPUESTA ESPONTÁNEA. SÓLO UNA RESPUESTA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Adelante Andalucía",
+        "4. Podemos",
+        "5. Ciudadanos",
+        "6. Vox",
+        "7. Otros partidos (ANOTAR):",
+        "8. Ninguno (NO LEER)",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero añade categorías codificadas a partir de «Otros partidos»: tienen casos 11 = Izquierda Unida, 12 = PACMA y 20 = Otras, y las demás etiquetas del 13 al 21 no tienen casos; el código 7 queda vacío"
+    },
+    "P2007": {
+      "code": "P2007",
+      "question": "¿Si mañana se celebrasen elecciones al Parlamento de Andalucía, a qué partido votaría? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Ciudadanos",
+        "4. Adelante Andalucía",
+        "5. Podemos",
+        "6. Vox",
+        "7. Izquierda Unida",
+        "8. Otro partido. ¿Cuál?",
+        "9. Nulo",
+        "10. En blanco",
+        "11. No votaría",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero añade categorías codificadas a partir de «Otro partido» (del 12 al 18, sin casos) y «Otros» lleva el código 19; el código 8 queda vacío"
+    },
+    "P2008": {
+      "code": "P2008a",
+      "question": "¿Y podría decirme a qué partido o coalición votó en las últimas elecciones al Parlamento de Andalucía? (RESPUESTA ESPONTÁNEA. SÓLO UNA RESPUESTA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Ciudadanos",
+        "4. Adelante Andalucía",
+        "5. Vox",
+        "6. Otros partidos. ¿Cuál?",
+        "7. Voto nulo",
+        "8. En blanco",
+        "9. No voté porque no tenía edad",
+        "10. No fui a votar",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero 5 = Podemos, 6 = Vox, 8 = Voto nulo, 9 = En blanco, 10 = No voté porque no tenía edad, 11 = No fui a votar y 14 = Otros; el 7 queda vacío y 12 = PACMA, 13 = Izquierda Unida y 15 = Más País no tienen casos"
+    },
+    "P2012": {
+      "code": "P2012",
+      "question": "Con independencia de que profese o no alguna religión, ¿diría usted que es una persona nada religiosa, poco religiosa, algo religiosa o muy religiosa?",
+      "answers": [
+        "1. Nada religiosa",
+        "2. Poca religiosa",
+        "3. Algo religiosa",
+        "4. Religiosa",
+        "5. Muy religiosa",
+        "6. Atea (NO LEER)",
+        "99. No contesta"
+      ]
+    },
+    "P1220020": {
+      "code": "P1220020",
+      "question": "Durante esta pandemia, ¿podría decirme si ha aumentado o disminuido su grado de espiritualidad? (LEER)",
+      "answers": [
+        "1. Ha aumentado mucho por necesidad",
+        "2. Ha aumentado algo, pero no por ningún motivo en concreto",
+        "3. Se mantiene igual",
+        "4. Ha disminuido algo",
+        "5. Ha disminuido mucho",
+        "99. No sabe/No contesta"
+      ]
+    },
+    "P2013": {
+      "code": "P2013",
+      "question": "¿Cuáles son los estudios de más alto nivel para los que usted ha obtenido el correspondiente título oficial?",
+      "answers": [
+        "1. Sin estudios",
+        "3. Inferior a primaria (menos de 5 años de escolarización)",
+        "4. Educación primaria",
+        "5. Educación secundaria (ESO)",
+        "6. Bachillerato",
+        "7. Formación profesional I (primer grado)",
+        "8. Formación profesional II (segundo grado)",
+        "9. Diplomatura",
+        "10. Licenciatura o Grado",
+        "11. Máster",
+        "12. Doctorado",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: el cuestionario salta el 2 y el fichero numera seguido, de modo que en el fichero 2 = Inferior a primaria, 3 = Educación primaria, 4 = ESO, 5 = Bachillerato, 6 = FP I, 7 = FP II, 8 = Diplomatura, 9 = Licenciatura o Grado, 10 = Máster y 11 = Doctorado"
+    }
+  },
+  "not_in_questionnaire": {
+    "C_PESOS": "ponderación",
+    "CUEST_ID": "identificador",
+    "TEL": "tipo de teléfono llamado (variable de muestreo), no aparece en el cuestionario"
+  }
+}

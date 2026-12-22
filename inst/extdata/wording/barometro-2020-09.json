@@ -1,0 +1,1794 @@
+{
+  "study": "barometro-2020-09",
+  "documents": [
+    "1_full_report_Barometro_CENTRA_sep2020.pdf"
+  ],
+  "variables": {
+    "PC1": {
+      "code": "P.C.1",
+      "question": "Provincia (ANOTAR):",
+      "answers": [
+        "1. Almería",
+        "2. Cádiz",
+        "3. Córdoba",
+        "4. Granada",
+        "5. Huelva",
+        "6. Jaén",
+        "7. Málaga",
+        "8. Sevilla"
+      ],
+      "note": "en el cuestionario la anota el entrevistador; la etiqueta del fichero la formula como pregunta"
+    },
+    "PC2": {
+      "code": "P.C.2",
+      "question": "Tamaño de hábitat (ANOTAR):",
+      "answers": [
+        "1. Menos de 10.000 habitantes",
+        "2. De 10.001 a 20.000 habitantes",
+        "3. De 20.001 a 50.000 habitantes",
+        "4. De 50.001 a 100.000 habitantes",
+        "5. De 100.000 habitantes o más"
+      ]
+    },
+    "PC3": {
+      "code": "P.C.3",
+      "question": "¿Podría indicarme cuál es su sexo? (ANOTAR SIN PREGUNTAR. SÓLO PREGUNTAR SI HAY DUDAS CON RESPECTO A LA VOZ)",
+      "answers": [
+        "1. Hombre",
+        "2. Mujer"
+      ]
+    },
+    "PC4_A": {
+      "code": "P.C.4",
+      "question": "¿Y qué edad cumplió en su último cumpleaños?",
+      "note": "edad en años"
+    },
+    "PC4_B": {
+      "code": "P.C.4",
+      "question": "¿Y qué edad cumplió en su último cumpleaños?",
+      "answers": [
+        "1. 18-24",
+        "2. 25-34",
+        "3. 35-44",
+        "4. 45-54",
+        "5. 55-64",
+        "6. 65-74",
+        "7. 75 o más"
+      ],
+      "note": "recodificación de la edad en tramos"
+    },
+    "PC6": {
+      "code": "P.C.6",
+      "question": "¿Está usted empadronado/a en Andalucía?",
+      "answers": [
+        "1. Sí",
+        "2. No (FINALIZAR ENTREVISTA)"
+      ]
+    },
+    "PC7": {
+      "code": "P.C.7",
+      "question": "¿Me podría indicar si usted tiene nacionalidad española, nacionalidad española y otra, o no tiene nacionalidad española?",
+      "answers": [
+        "1. Sí, tengo la nacionalidad española",
+        "2. Sí, tengo nacionalidad española y otra… (INDICAR OTRA)",
+        "3. No, no tengo nacionalidad (FINALIZAR ENTREVISTA)"
+      ]
+    },
+    "PC7_2": {
+      "code": "P.C.7.a",
+      "question": "Otra, ¿cuál?",
+      "note": "otra nacionalidad, respuesta abierta codificada en el fichero"
+    },
+    "PC8": {
+      "code": "P.C.8",
+      "question": "¿Tiene teléfono fijo en su hogar?",
+      "answers": [
+        "1. Sí y lo utiliza",
+        "2. Sí, pero no lo utiliza",
+        "3. No"
+      ]
+    },
+    "P1001_1": {
+      "code": "P1001",
+      "question": "Para comenzar, considerando una escala de 0 a 10, donde 0 significa “Nada, en absoluto” y 10 “Totalmente”, dígame, por favor, si durante la última semana se ha sentido…",
+      "item": "Optimista respecto a su futuro",
+      "note": "ítem a.; escala de 0 a 10 en el cuestionario (la etiqueta del fichero dice de 1 a 10)"
+    },
+    "P1001_2": {
+      "code": "P1001",
+      "question": "Para comenzar, considerando una escala de 0 a 10, donde 0 significa “Nada, en absoluto” y 10 “Totalmente”, dígame, por favor, si durante la última semana se ha sentido…",
+      "item": "Feliz",
+      "note": "ítem b.; escala de 0 a 10 en el cuestionario (la etiqueta del fichero dice de 1 a 10)"
+    },
+    "P1002_1": {
+      "code": "P1002",
+      "question": "¿Cuál es, a su juicio, el principal problema que existe actualmente en España?",
+      "note": "primera mención; respuesta abierta codificada"
+    },
+    "P1002_2": {
+      "code": "P1002.1",
+      "question": "¿Y el segundo?",
+      "note": "segunda mención del principal problema de España (P1002); respuesta abierta codificada"
+    },
+    "P1002_3": {
+      "code": "P1002.2",
+      "question": "¿Y el tercero?",
+      "note": "tercera mención del principal problema de España (P1002); respuesta abierta codificada"
+    },
+    "P1003_1": {
+      "code": "P1003",
+      "question": "¿Cuál es, a su juicio, el principal problema que existe actualmente en Andalucía?",
+      "note": "primera mención; respuesta abierta codificada"
+    },
+    "P1003_2": {
+      "code": "P1003.1",
+      "question": "¿Y el segundo?",
+      "note": "segunda mención del principal problema de Andalucía (P1003); respuesta abierta codificada"
+    },
+    "P1003_3": {
+      "code": "P1003.2",
+      "question": "¿Y el tercero?",
+      "note": "tercera mención del principal problema de Andalucía (P1003); respuesta abierta codificada"
+    },
+    "P1005_1": {
+      "code": "P1005.1",
+      "question": "¿Qué partido político cree que puede dar una mejor respuesta a los problemas de España que me comentaba? FILTRADO POR AQUELLOS QUE NO HAN CONTESTADO “98, 99” EN LA P1002. (NO LEER)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. CIUDADANOS",
+        "4. PODEMOS",
+        "5. VOX",
+        "6. Todos",
+        "7. NINGUNO",
+        "8. ADELANTE ANDALUCÍA",
+        "9. IZQUIERDA UNIDA",
+        "10. PACMA",
+        "11. OTROS",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero añade coaliciones y otros partidos codificados"
+    },
+    "P1005_2": {
+      "code": "P1005.2",
+      "question": "¿Qué partido político cree que puede dar una mejor respuesta a los problemas de Andalucía que me comentaba? FILTRADO POR AQUELLOS QUE NO HAN CONTESTADO “98, 99” EN LA P1003. (NO LEER)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. CIUDADANOS",
+        "4. PODEMOS",
+        "5. VOX",
+        "6. Todos",
+        "7. NINGUNO",
+        "8. ADELANTE ANDALUCÍA",
+        "9. IZQUIERDA UNIDA",
+        "10. PACMA",
+        "11. OTROS",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero añade coaliciones y otros partidos codificados"
+    },
+    "P1009": {
+      "code": "P1009",
+      "question": "Respecto a Andalucía, ¿usted cómo valora la actual situación económica de Andalucía: muy buena, buena, mala o muy mala? (NO LEER)",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. NI BUENA NI MALA (NO LEER)",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1010": {
+      "code": "P1010",
+      "question": "¿Diría que ahora la situación económica de Andalucía es mejor, igual o peor que la de hace un año? (NO LEER)",
+      "answers": [
+        "1. Mejor",
+        "2. Igual",
+        "3. Peor",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1011": {
+      "code": "P1011",
+      "question": "Dentro de un año, ¿cree usted que la situación económica de Andalucía mejorará, se quedará igual o empeorará? (NO LEER)",
+      "answers": [
+        "1. Mejorará",
+        "2. Se quedará igual",
+        "3. Empeorará",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P11017": {
+      "code": "P11017",
+      "question": "Y en concreto, ¿cómo considera que irá la economía andaluza en los próximos meses respecto al conjunto de España? ¿Mucho mejor, mejor, peor o mucho peor? (NO LEER)",
+      "answers": [
+        "1. Mucho mejor",
+        "2. Mejor",
+        "3. Ni mejor ni peor (No leer)",
+        "4. Peor",
+        "5. Mucho peor",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P20091": {
+      "code": "P20091",
+      "question": "Imagínese que durante un mes entero sólo pudiera tener acceso a uno de estos dispositivos para informarse, ¿cuál preferiría?",
+      "answers": [
+        "1. El ordenador",
+        "2. La televisión",
+        "3. La radio",
+        "4. La prensa escrita",
+        "5. El teléfono móvil",
+        "6. Tablet o IPad",
+        "7. Ninguno",
+        "8. Otro",
+        "9. No sabe/No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: el fichero añade 'Internet en Gral.' (código 9), 'Otro' pasa al código 10 ('Otros') y 'No sabe/No contesta' al 99; el código 8 no tiene casos"
+    },
+    "P2902": {
+      "code": "P2902",
+      "question": "¿Por cuál de los siguientes medios de comunicación se informa usted sobre política en primer lugar?",
+      "answers": [
+        "1. Televisión",
+        "2. Radio",
+        "3. Prensa",
+        "4. Internet o Redes Sociales",
+        "5. Otro/s medio/s",
+        "6. No se informa, no le interesa la política",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "primer lugar (columna '1er lugar' del cuestionario); el fichero añade 'Móvil' (código 7) y 'Otros' (código 9) y no usa el código 5 'Otro/s medio/s'"
+    },
+    "P2902_1": {
+      "code": "P2902",
+      "question": "¿Por cuál de los siguientes medios de comunicación se informa usted sobre política en primer lugar? ¿Y en segundo lugar?",
+      "answers": [
+        "1. Televisión",
+        "2. Radio",
+        "3. Prensa",
+        "4. Internet o Redes Sociales",
+        "5. Otro/s medio/s",
+        "6. No se informa, no le interesa la política",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "segundo lugar (columna '2º lugar' del cuestionario); el fichero añade 'Móvil' (código 7) y 'Otros' (código 9) y no usa el código 5 'Otro/s medio/s'"
+    },
+    "P2902aC01": {
+      "code": "P2902.a",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE LA TELEVISIÓN (CONTESTAN 1 EN 1ER O 2º LUGAR EN LA P2902) ¿Y qué cadena de televisión ha seguido usted más para seguir información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA. MÁXIMO DOS)",
+      "item": "TVE 1",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P2902aC02": {
+      "code": "P2902.a",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE LA TELEVISIÓN (CONTESTAN 1 EN 1ER O 2º LUGAR EN LA P2902) ¿Y qué cadena de televisión ha seguido usted más para seguir información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA. MÁXIMO DOS)",
+      "item": "TVE 2",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P2902aC03": {
+      "code": "P2902.a",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE LA TELEVISIÓN (CONTESTAN 1 EN 1ER O 2º LUGAR EN LA P2902) ¿Y qué cadena de televisión ha seguido usted más para seguir información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA. MÁXIMO DOS)",
+      "item": "Antena 3",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P2902aC04": {
+      "code": "P2902.a",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE LA TELEVISIÓN (CONTESTAN 1 EN 1ER O 2º LUGAR EN LA P2902) ¿Y qué cadena de televisión ha seguido usted más para seguir información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA. MÁXIMO DOS)",
+      "item": "Cuatro",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P2902aC05": {
+      "code": "P2902.a",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE LA TELEVISIÓN (CONTESTAN 1 EN 1ER O 2º LUGAR EN LA P2902) ¿Y qué cadena de televisión ha seguido usted más para seguir información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA. MÁXIMO DOS)",
+      "item": "Telecinco",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P2902aC06": {
+      "code": "P2902.a",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE LA TELEVISIÓN (CONTESTAN 1 EN 1ER O 2º LUGAR EN LA P2902) ¿Y qué cadena de televisión ha seguido usted más para seguir información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA. MÁXIMO DOS)",
+      "item": "La Sexta",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P2902aC07": {
+      "code": "P2902.a",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE LA TELEVISIÓN (CONTESTAN 1 EN 1ER O 2º LUGAR EN LA P2902) ¿Y qué cadena de televisión ha seguido usted más para seguir información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA. MÁXIMO DOS)",
+      "item": "Canal 24 Horas",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P2902aC08": {
+      "code": "P2902.a",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE LA TELEVISIÓN (CONTESTAN 1 EN 1ER O 2º LUGAR EN LA P2902) ¿Y qué cadena de televisión ha seguido usted más para seguir información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA. MÁXIMO DOS)",
+      "item": "Canal Sur",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P2902aC09": {
+      "code": "P2902.a",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE LA TELEVISIÓN (CONTESTAN 1 EN 1ER O 2º LUGAR EN LA P2902) ¿Y qué cadena de televisión ha seguido usted más para seguir información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA. MÁXIMO DOS)",
+      "item": "13TV",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P2902aC10": {
+      "code": "P2902.a",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE LA TELEVISIÓN (CONTESTAN 1 EN 1ER O 2º LUGAR EN LA P2902) ¿Y qué cadena de televisión ha seguido usted más para seguir información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA. MÁXIMO DOS)",
+      "item": "Televisiones locales (ESPECIFICAR)",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P2902aC11": {
+      "code": "P2902.a",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE LA TELEVISIÓN (CONTESTAN 1 EN 1ER O 2º LUGAR EN LA P2902) ¿Y qué cadena de televisión ha seguido usted más para seguir información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA. MÁXIMO DOS)",
+      "item": "Otros",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P2902aC12": {
+      "code": "P2902.a",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE LA TELEVISIÓN (CONTESTAN 1 EN 1ER O 2º LUGAR EN LA P2902) ¿Y qué cadena de televisión ha seguido usted más para seguir información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA. MÁXIMO DOS)",
+      "item": "Ninguno. No ve la televisión",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P2902aC13": {
+      "code": "P2902.a",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE LA TELEVISIÓN (CONTESTAN 1 EN 1ER O 2º LUGAR EN LA P2902) ¿Y qué cadena de televisión ha seguido usted más para seguir información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA. MÁXIMO DOS)",
+      "item": "Cualquier canal",
+      "note": "respuesta múltiple (mencionada o no); categoría añadida en la codificación, el texto procede de la tabla de frecuencias"
+    },
+    "P2902aC14": {
+      "code": "P2902.a",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE LA TELEVISIÓN (CONTESTAN 1 EN 1ER O 2º LUGAR EN LA P2902) ¿Y qué cadena de televisión ha seguido usted más para seguir información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA. MÁXIMO DOS)",
+      "item": "Otras",
+      "note": "respuesta múltiple (mencionada o no); categoría añadida en la codificación, el texto procede de la tabla de frecuencias"
+    },
+    "P2902aC15": {
+      "code": "P2902.a",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE LA TELEVISIÓN (CONTESTAN 1 EN 1ER O 2º LUGAR EN LA P2902) ¿Y qué cadena de televisión ha seguido usted más para seguir información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA. MÁXIMO DOS)",
+      "item": "Intereconomía",
+      "note": "respuesta múltiple (mencionada o no); categoría añadida en la codificación, el texto procede de la tabla de frecuencias"
+    },
+    "P2902aC98": {
+      "code": "P2902.a",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE LA TELEVISIÓN (CONTESTAN 1 EN 1ER O 2º LUGAR EN LA P2902) ¿Y qué cadena de televisión ha seguido usted más para seguir información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA. MÁXIMO DOS)",
+      "item": "No sabe",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P2902aC99": {
+      "code": "P2902.a",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE LA TELEVISIÓN (CONTESTAN 1 EN 1ER O 2º LUGAR EN LA P2902) ¿Y qué cadena de televisión ha seguido usted más para seguir información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA. MÁXIMO DOS)",
+      "item": "No contesta",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P2902bC01": {
+      "code": "P2902.b",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE LA RADIO (CONTESTAN 2 EN 1ER O 2º LUGAR EN P2902) ¿Y qué emisora de radio ha seguido usted más para seguir información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA. MÁXIMO DOS). (NO LEER)",
+      "item": "Cadena Ser",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P2902bC02": {
+      "code": "P2902.b",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE LA RADIO (CONTESTAN 2 EN 1ER O 2º LUGAR EN P2902) ¿Y qué emisora de radio ha seguido usted más para seguir información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA. MÁXIMO DOS). (NO LEER)",
+      "item": "Cadena COPE",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P2902bC03": {
+      "code": "P2902.b",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE LA RADIO (CONTESTAN 2 EN 1ER O 2º LUGAR EN P2902) ¿Y qué emisora de radio ha seguido usted más para seguir información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA. MÁXIMO DOS). (NO LEER)",
+      "item": "Onda Cero",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P2902bC04": {
+      "code": "P2902.b",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE LA RADIO (CONTESTAN 2 EN 1ER O 2º LUGAR EN P2902) ¿Y qué emisora de radio ha seguido usted más para seguir información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA. MÁXIMO DOS). (NO LEER)",
+      "item": "RNE",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P2902bC05": {
+      "code": "P2902.b",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE LA RADIO (CONTESTAN 2 EN 1ER O 2º LUGAR EN P2902) ¿Y qué emisora de radio ha seguido usted más para seguir información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA. MÁXIMO DOS). (NO LEER)",
+      "item": "EsRadio",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P2902bC06": {
+      "code": "P2902.b",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE LA RADIO (CONTESTAN 2 EN 1ER O 2º LUGAR EN P2902) ¿Y qué emisora de radio ha seguido usted más para seguir información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA. MÁXIMO DOS). (NO LEER)",
+      "item": "Canal Sur Radio",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P2902bC07": {
+      "code": "P2902.b",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE LA RADIO (CONTESTAN 2 EN 1ER O 2º LUGAR EN P2902) ¿Y qué emisora de radio ha seguido usted más para seguir información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA. MÁXIMO DOS). (NO LEER)",
+      "item": "Europa FM",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P2902bC08": {
+      "code": "P2902.b",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE LA RADIO (CONTESTAN 2 EN 1ER O 2º LUGAR EN P2902) ¿Y qué emisora de radio ha seguido usted más para seguir información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA. MÁXIMO DOS). (NO LEER)",
+      "item": "40 Principales",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P2902bC09": {
+      "code": "P2902.b",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE LA RADIO (CONTESTAN 2 EN 1ER O 2º LUGAR EN P2902) ¿Y qué emisora de radio ha seguido usted más para seguir información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA. MÁXIMO DOS). (NO LEER)",
+      "item": "Otras radios autonómicas o locales (especificar)",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P2902bC10": {
+      "code": "P2902.b",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE LA RADIO (CONTESTAN 2 EN 1ER O 2º LUGAR EN P2902) ¿Y qué emisora de radio ha seguido usted más para seguir información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA. MÁXIMO DOS). (NO LEER)",
+      "item": "No escucha",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P2902bC11": {
+      "code": "P2902.b",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE LA RADIO (CONTESTAN 2 EN 1ER O 2º LUGAR EN P2902) ¿Y qué emisora de radio ha seguido usted más para seguir información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA. MÁXIMO DOS). (NO LEER)",
+      "item": "Radio 3",
+      "note": "respuesta múltiple (mencionada o no); categoría añadida en la codificación, el texto procede de la tabla de frecuencias"
+    },
+    "P2902bC12": {
+      "code": "P2902.b",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE LA RADIO (CONTESTAN 2 EN 1ER O 2º LUGAR EN P2902) ¿Y qué emisora de radio ha seguido usted más para seguir información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA. MÁXIMO DOS). (NO LEER)",
+      "item": "Otras",
+      "note": "respuesta múltiple (mencionada o no); categoría añadida en la codificación, el texto procede de la tabla de frecuencias"
+    },
+    "P2902bC99": {
+      "code": "P2902.b",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE LA RADIO (CONTESTAN 2 EN 1ER O 2º LUGAR EN P2902) ¿Y qué emisora de radio ha seguido usted más para seguir información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA. MÁXIMO DOS). (NO LEER)",
+      "item": "No contesta",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P2902cC01": {
+      "code": "P2902.c",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE PRENSA (CONTESTAN 3 EN 1ER O 2º LUGAR EN P2902) ¿Y qué periódico ha leído usted más para seguir la información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA MÁXIMO DOS). (NO LEER)",
+      "item": "El País escrito",
+      "note": "respuesta múltiple (mencionada o no); la numeración del fichero no coincide con la del cuestionario"
+    },
+    "P2902cC02": {
+      "code": "P2902.c",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE PRENSA (CONTESTAN 3 EN 1ER O 2º LUGAR EN P2902) ¿Y qué periódico ha leído usted más para seguir la información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA MÁXIMO DOS). (NO LEER)",
+      "item": "El País online",
+      "note": "respuesta múltiple (mencionada o no); la numeración del fichero no coincide con la del cuestionario"
+    },
+    "P2902cC03": {
+      "code": "P2902.c",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE PRENSA (CONTESTAN 3 EN 1ER O 2º LUGAR EN P2902) ¿Y qué periódico ha leído usted más para seguir la información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA MÁXIMO DOS). (NO LEER)",
+      "item": "El Mundo escrito",
+      "note": "respuesta múltiple (mencionada o no); la numeración del fichero no coincide con la del cuestionario"
+    },
+    "P2902cC04": {
+      "code": "P2902.c",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE PRENSA (CONTESTAN 3 EN 1ER O 2º LUGAR EN P2902) ¿Y qué periódico ha leído usted más para seguir la información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA MÁXIMO DOS). (NO LEER)",
+      "item": "El Mundo online",
+      "note": "respuesta múltiple (mencionada o no); la numeración del fichero no coincide con la del cuestionario"
+    },
+    "P2902cC05": {
+      "code": "P2902.c",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE PRENSA (CONTESTAN 3 EN 1ER O 2º LUGAR EN P2902) ¿Y qué periódico ha leído usted más para seguir la información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA MÁXIMO DOS). (NO LEER)",
+      "item": "ABC escrito",
+      "note": "respuesta múltiple (mencionada o no); la numeración del fichero no coincide con la del cuestionario"
+    },
+    "P2902cC06": {
+      "code": "P2902.c",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE PRENSA (CONTESTAN 3 EN 1ER O 2º LUGAR EN P2902) ¿Y qué periódico ha leído usted más para seguir la información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA MÁXIMO DOS). (NO LEER)",
+      "item": "ABC online",
+      "note": "respuesta múltiple (mencionada o no); la numeración del fichero no coincide con la del cuestionario"
+    },
+    "P2902cC07": {
+      "code": "P2902.c",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE PRENSA (CONTESTAN 3 EN 1ER O 2º LUGAR EN P2902) ¿Y qué periódico ha leído usted más para seguir la información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA MÁXIMO DOS). (NO LEER)",
+      "item": "La Razón escrito",
+      "note": "respuesta múltiple (mencionada o no); la numeración del fichero no coincide con la del cuestionario"
+    },
+    "P2902cC08": {
+      "code": "P2902.c",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE PRENSA (CONTESTAN 3 EN 1ER O 2º LUGAR EN P2902) ¿Y qué periódico ha leído usted más para seguir la información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA MÁXIMO DOS). (NO LEER)",
+      "item": "La Razón online",
+      "note": "respuesta múltiple (mencionada o no); la numeración del fichero no coincide con la del cuestionario"
+    },
+    "P2902cC09": {
+      "code": "P2902.c",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE PRENSA (CONTESTAN 3 EN 1ER O 2º LUGAR EN P2902) ¿Y qué periódico ha leído usted más para seguir la información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA MÁXIMO DOS). (NO LEER)",
+      "item": "Ideal escrito",
+      "note": "respuesta múltiple (mencionada o no); la numeración del fichero no coincide con la del cuestionario; el cuestionario recoge 'El Ideal (especificar si online o escrito)', el texto procede de la tabla de frecuencias"
+    },
+    "P2902cC10": {
+      "code": "P2902.c",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE PRENSA (CONTESTAN 3 EN 1ER O 2º LUGAR EN P2902) ¿Y qué periódico ha leído usted más para seguir la información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA MÁXIMO DOS). (NO LEER)",
+      "item": "Ideal online",
+      "note": "respuesta múltiple (mencionada o no); la numeración del fichero no coincide con la del cuestionario; el cuestionario recoge 'El Ideal (especificar si online o escrito)', el texto procede de la tabla de frecuencias"
+    },
+    "P2902cC11": {
+      "code": "P2902.c",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE PRENSA (CONTESTAN 3 EN 1ER O 2º LUGAR EN P2902) ¿Y qué periódico ha leído usted más para seguir la información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA MÁXIMO DOS). (NO LEER)",
+      "item": "El Correo escrito",
+      "note": "respuesta múltiple (mencionada o no); la numeración del fichero no coincide con la del cuestionario"
+    },
+    "P2902cC12": {
+      "code": "P2902.c",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE PRENSA (CONTESTAN 3 EN 1ER O 2º LUGAR EN P2902) ¿Y qué periódico ha leído usted más para seguir la información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA MÁXIMO DOS). (NO LEER)",
+      "item": "El Correo online",
+      "note": "respuesta múltiple (mencionada o no); la numeración del fichero no coincide con la del cuestionario"
+    },
+    "P2902cC13": {
+      "code": "P2902.c",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE PRENSA (CONTESTAN 3 EN 1ER O 2º LUGAR EN P2902) ¿Y qué periódico ha leído usted más para seguir la información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA MÁXIMO DOS). (NO LEER)",
+      "item": "Diario de Sevilla escrito",
+      "note": "respuesta múltiple (mencionada o no); la numeración del fichero no coincide con la del cuestionario"
+    },
+    "P2902cC14": {
+      "code": "P2902.c",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE PRENSA (CONTESTAN 3 EN 1ER O 2º LUGAR EN P2902) ¿Y qué periódico ha leído usted más para seguir la información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA MÁXIMO DOS). (NO LEER)",
+      "item": "Diario de Sevilla online",
+      "note": "respuesta múltiple (mencionada o no); la numeración del fichero no coincide con la del cuestionario"
+    },
+    "P2902cC15": {
+      "code": "P2902.c",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE PRENSA (CONTESTAN 3 EN 1ER O 2º LUGAR EN P2902) ¿Y qué periódico ha leído usted más para seguir la información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA MÁXIMO DOS). (NO LEER)",
+      "item": "La Voz de Almería",
+      "note": "respuesta múltiple (mencionada o no); la numeración del fichero no coincide con la del cuestionario"
+    },
+    "P2902cC16": {
+      "code": "P2902.c",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE PRENSA (CONTESTAN 3 EN 1ER O 2º LUGAR EN P2902) ¿Y qué periódico ha leído usted más para seguir la información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA MÁXIMO DOS). (NO LEER)",
+      "item": "Diario Sur de Málaga escrito",
+      "note": "respuesta múltiple (mencionada o no); la numeración del fichero no coincide con la del cuestionario"
+    },
+    "P2902cC17": {
+      "code": "P2902.c",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE PRENSA (CONTESTAN 3 EN 1ER O 2º LUGAR EN P2902) ¿Y qué periódico ha leído usted más para seguir la información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA MÁXIMO DOS). (NO LEER)",
+      "item": "Diario Sur de Málaga online",
+      "note": "respuesta múltiple (mencionada o no); la numeración del fichero no coincide con la del cuestionario"
+    },
+    "P2902cC18": {
+      "code": "P2902.c",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE PRENSA (CONTESTAN 3 EN 1ER O 2º LUGAR EN P2902) ¿Y qué periódico ha leído usted más para seguir la información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA MÁXIMO DOS). (NO LEER)",
+      "item": "Público.es",
+      "note": "respuesta múltiple (mencionada o no); la numeración del fichero no coincide con la del cuestionario"
+    },
+    "P2902cC19": {
+      "code": "P2902.c",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE PRENSA (CONTESTAN 3 EN 1ER O 2º LUGAR EN P2902) ¿Y qué periódico ha leído usted más para seguir la información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA MÁXIMO DOS). (NO LEER)",
+      "item": "Eldiario.es",
+      "note": "respuesta múltiple (mencionada o no); la numeración del fichero no coincide con la del cuestionario"
+    },
+    "P2902cC20": {
+      "code": "P2902.c",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE PRENSA (CONTESTAN 3 EN 1ER O 2º LUGAR EN P2902) ¿Y qué periódico ha leído usted más para seguir la información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA MÁXIMO DOS). (NO LEER)",
+      "item": "El Español.com",
+      "note": "respuesta múltiple (mencionada o no); la numeración del fichero no coincide con la del cuestionario"
+    },
+    "P2902cC21": {
+      "code": "P2902.c",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE PRENSA (CONTESTAN 3 EN 1ER O 2º LUGAR EN P2902) ¿Y qué periódico ha leído usted más para seguir la información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA MÁXIMO DOS). (NO LEER)",
+      "item": "El Imparcial.es",
+      "note": "respuesta múltiple (mencionada o no); la numeración del fichero no coincide con la del cuestionario"
+    },
+    "P2902cC22": {
+      "code": "P2902.c",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE PRENSA (CONTESTAN 3 EN 1ER O 2º LUGAR EN P2902) ¿Y qué periódico ha leído usted más para seguir la información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA MÁXIMO DOS). (NO LEER)",
+      "item": "El Confidencial.com",
+      "note": "respuesta múltiple (mencionada o no); la numeración del fichero no coincide con la del cuestionario"
+    },
+    "P2902cC23": {
+      "code": "P2902.c",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE PRENSA (CONTESTAN 3 EN 1ER O 2º LUGAR EN P2902) ¿Y qué periódico ha leído usted más para seguir la información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA MÁXIMO DOS). (NO LEER)",
+      "item": "20 minutos",
+      "note": "respuesta múltiple (mencionada o no); la numeración del fichero no coincide con la del cuestionario"
+    },
+    "P2902cC24": {
+      "code": "P2902.c",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE PRENSA (CONTESTAN 3 EN 1ER O 2º LUGAR EN P2902) ¿Y qué periódico ha leído usted más para seguir la información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA MÁXIMO DOS). (NO LEER)",
+      "item": "OK Diario",
+      "note": "respuesta múltiple (mencionada o no); la numeración del fichero no coincide con la del cuestionario"
+    },
+    "P2902cC25": {
+      "code": "P2902.c",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE PRENSA (CONTESTAN 3 EN 1ER O 2º LUGAR EN P2902) ¿Y qué periódico ha leído usted más para seguir la información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA MÁXIMO DOS). (NO LEER)",
+      "item": "Huffington Post",
+      "note": "respuesta múltiple (mencionada o no); la numeración del fichero no coincide con la del cuestionario"
+    },
+    "P2902cC26": {
+      "code": "P2902.c",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE PRENSA (CONTESTAN 3 EN 1ER O 2º LUGAR EN P2902) ¿Y qué periódico ha leído usted más para seguir la información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA MÁXIMO DOS). (NO LEER)",
+      "item": "Moncloa",
+      "note": "respuesta múltiple (mencionada o no); la numeración del fichero no coincide con la del cuestionario"
+    },
+    "P2902cC27": {
+      "code": "P2902.c",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE PRENSA (CONTESTAN 3 EN 1ER O 2º LUGAR EN P2902) ¿Y qué periódico ha leído usted más para seguir la información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA MÁXIMO DOS). (NO LEER)",
+      "item": "La Vanguardia",
+      "note": "respuesta múltiple (mencionada o no); la numeración del fichero no coincide con la del cuestionario"
+    },
+    "P2902cC28": {
+      "code": "P2902.c",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE PRENSA (CONTESTAN 3 EN 1ER O 2º LUGAR EN P2902) ¿Y qué periódico ha leído usted más para seguir la información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA MÁXIMO DOS). (NO LEER)",
+      "item": "Prensa económica (Expansión, Cinco Días, El Economista,",
+      "note": "respuesta múltiple (mencionada o no); la numeración del fichero no coincide con la del cuestionario; opción 27 del cuestionario, 'Prensa económica (Expansión, Cinco Días, El Economista, etc.) escrita', partida en dos columnas en el documento"
+    },
+    "P2902cC29": {
+      "code": "P2902.c",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE PRENSA (CONTESTAN 3 EN 1ER O 2º LUGAR EN P2902) ¿Y qué periódico ha leído usted más para seguir la información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA MÁXIMO DOS). (NO LEER)",
+      "item": "Prensa económica (Expansión,",
+      "note": "respuesta múltiple (mencionada o no); la numeración del fichero no coincide con la del cuestionario; opción 28 del cuestionario, 'Prensa económica (Expansión, Cinco Días, El Economista, etc.) online', partida en dos columnas en el documento"
+    },
+    "P2902cC30": {
+      "code": "P2902.c",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE PRENSA (CONTESTAN 3 EN 1ER O 2º LUGAR EN P2902) ¿Y qué periódico ha leído usted más para seguir la información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA MÁXIMO DOS). (NO LEER)",
+      "item": "Prensa extranjera",
+      "note": "respuesta múltiple (mencionada o no); la numeración del fichero no coincide con la del cuestionario"
+    },
+    "P2902cC34": {
+      "code": "P2902.c",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE PRENSA (CONTESTAN 3 EN 1ER O 2º LUGAR EN P2902) ¿Y qué periódico ha leído usted más para seguir la información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA MÁXIMO DOS). (NO LEER)",
+      "item": "No lee la prensa",
+      "note": "respuesta múltiple (mencionada o no); la numeración del fichero no coincide con la del cuestionario"
+    },
+    "P2902cC35": {
+      "code": "P2902.c",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE PRENSA (CONTESTAN 3 EN 1ER O 2º LUGAR EN P2902) ¿Y qué periódico ha leído usted más para seguir la información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA MÁXIMO DOS). (NO LEER)",
+      "item": "Diario de Córdoba",
+      "note": "respuesta múltiple (mencionada o no); la numeración del fichero no coincide con la del cuestionario; categoría añadida en la codificación, el texto procede de la tabla de frecuencias"
+    },
+    "P2902cC36": {
+      "code": "P2902.c",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE PRENSA (CONTESTAN 3 EN 1ER O 2º LUGAR EN P2902) ¿Y qué periódico ha leído usted más para seguir la información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA MÁXIMO DOS). (NO LEER)",
+      "item": "Diario de Cádiz",
+      "note": "respuesta múltiple (mencionada o no); la numeración del fichero no coincide con la del cuestionario; categoría añadida en la codificación, el texto procede de la tabla de frecuencias"
+    },
+    "P2902cC37": {
+      "code": "P2902.c",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE PRENSA (CONTESTAN 3 EN 1ER O 2º LUGAR EN P2902) ¿Y qué periódico ha leído usted más para seguir la información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA MÁXIMO DOS). (NO LEER)",
+      "item": "Infolibre",
+      "note": "respuesta múltiple (mencionada o no); la numeración del fichero no coincide con la del cuestionario; categoría añadida en la codificación, el texto procede de la tabla de frecuencias"
+    },
+    "P2902cC38": {
+      "code": "P2902.c",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE PRENSA (CONTESTAN 3 EN 1ER O 2º LUGAR EN P2902) ¿Y qué periódico ha leído usted más para seguir la información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA MÁXIMO DOS). (NO LEER)",
+      "item": "Diario de Jaén",
+      "note": "respuesta múltiple (mencionada o no); la numeración del fichero no coincide con la del cuestionario; categoría añadida en la codificación, el texto procede de la tabla de frecuencias"
+    },
+    "P2902cC39": {
+      "code": "P2902.c",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE PRENSA (CONTESTAN 3 EN 1ER O 2º LUGAR EN P2902) ¿Y qué periódico ha leído usted más para seguir la información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA MÁXIMO DOS). (NO LEER)",
+      "item": "Público",
+      "note": "respuesta múltiple (mencionada o no); la numeración del fichero no coincide con la del cuestionario; categoría añadida en la codificación, el texto procede de la tabla de frecuencias"
+    },
+    "P2902cC40": {
+      "code": "P2902.c",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE PRENSA (CONTESTAN 3 EN 1ER O 2º LUGAR EN P2902) ¿Y qué periódico ha leído usted más para seguir la información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA MÁXIMO DOS). (NO LEER)",
+      "item": "Diario de Córdoba online",
+      "note": "respuesta múltiple (mencionada o no); la numeración del fichero no coincide con la del cuestionario; categoría añadida en la codificación, el texto procede de la tabla de frecuencias"
+    },
+    "P2902cC41": {
+      "code": "P2902.c",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE PRENSA (CONTESTAN 3 EN 1ER O 2º LUGAR EN P2902) ¿Y qué periódico ha leído usted más para seguir la información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA MÁXIMO DOS). (NO LEER)",
+      "item": "Otros",
+      "note": "respuesta múltiple (mencionada o no); la numeración del fichero no coincide con la del cuestionario; categoría residual 'Otros' de la tabla de frecuencias: las opciones 30 a 32 del cuestionario (otros periódicos, otros periódicos digitales, otra prensa local, provincial o autonómica) no tienen variable propia en el fichero"
+    },
+    "P2902cC98": {
+      "code": "P2902.c",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE PRENSA (CONTESTAN 3 EN 1ER O 2º LUGAR EN P2902) ¿Y qué periódico ha leído usted más para seguir la información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA MÁXIMO DOS). (NO LEER)",
+      "item": "No sabe",
+      "note": "respuesta múltiple (mencionada o no); la numeración del fichero no coincide con la del cuestionario"
+    },
+    "P2902cC99": {
+      "code": "P2902.c",
+      "question": "SÓLO A QUIENES SUELEN INFORMARSE A TRAVÉS DE PRENSA (CONTESTAN 3 EN 1ER O 2º LUGAR EN P2902) ¿Y qué periódico ha leído usted más para seguir la información política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA MÁXIMO DOS). (NO LEER)",
+      "item": "No contesta",
+      "note": "respuesta múltiple (mencionada o no); la numeración del fichero no coincide con la del cuestionario"
+    },
+    "P2902dC01": {
+      "code": "P2902.d",
+      "question": "FILTRADO POR AQUELLOS QUE HAN RESPONDIDO INTERNET O REDES SOCIALES (CONTESTAN 4 EN 1ER O 2º LUGAR EN LA P2902) ¿Qué redes sociales está utilizando más frecuentemente para informarse sobre política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA. MÁXIMO DOS)",
+      "item": "Facebook",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P2902dC02": {
+      "code": "P2902.d",
+      "question": "FILTRADO POR AQUELLOS QUE HAN RESPONDIDO INTERNET O REDES SOCIALES (CONTESTAN 4 EN 1ER O 2º LUGAR EN LA P2902) ¿Qué redes sociales está utilizando más frecuentemente para informarse sobre política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA. MÁXIMO DOS)",
+      "item": "Twitter",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P2902dC03": {
+      "code": "P2902.d",
+      "question": "FILTRADO POR AQUELLOS QUE HAN RESPONDIDO INTERNET O REDES SOCIALES (CONTESTAN 4 EN 1ER O 2º LUGAR EN LA P2902) ¿Qué redes sociales está utilizando más frecuentemente para informarse sobre política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA. MÁXIMO DOS)",
+      "item": "Instagram",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P2902dC04": {
+      "code": "P2902.d",
+      "question": "FILTRADO POR AQUELLOS QUE HAN RESPONDIDO INTERNET O REDES SOCIALES (CONTESTAN 4 EN 1ER O 2º LUGAR EN LA P2902) ¿Qué redes sociales está utilizando más frecuentemente para informarse sobre política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA. MÁXIMO DOS)",
+      "item": "LinkedIn",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P2902dC06": {
+      "code": "P2902.d",
+      "question": "FILTRADO POR AQUELLOS QUE HAN RESPONDIDO INTERNET O REDES SOCIALES (CONTESTAN 4 EN 1ER O 2º LUGAR EN LA P2902) ¿Qué redes sociales está utilizando más frecuentemente para informarse sobre política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA. MÁXIMO DOS)",
+      "item": "You Tube",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P2902dC07": {
+      "code": "P2902.d",
+      "question": "FILTRADO POR AQUELLOS QUE HAN RESPONDIDO INTERNET O REDES SOCIALES (CONTESTAN 4 EN 1ER O 2º LUGAR EN LA P2902) ¿Qué redes sociales está utilizando más frecuentemente para informarse sobre política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA. MÁXIMO DOS)",
+      "item": "Tik Tok",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P2902dC14": {
+      "code": "P2902.d",
+      "question": "FILTRADO POR AQUELLOS QUE HAN RESPONDIDO INTERNET O REDES SOCIALES (CONTESTAN 4 EN 1ER O 2º LUGAR EN LA P2902) ¿Qué redes sociales está utilizando más frecuentemente para informarse sobre política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA. MÁXIMO DOS)",
+      "item": "Google en general",
+      "note": "respuesta múltiple (mencionada o no); categoría añadida en la codificación, el texto procede de la tabla de frecuencias"
+    },
+    "P2902dC15": {
+      "code": "P2902.d",
+      "question": "FILTRADO POR AQUELLOS QUE HAN RESPONDIDO INTERNET O REDES SOCIALES (CONTESTAN 4 EN 1ER O 2º LUGAR EN LA P2902) ¿Qué redes sociales está utilizando más frecuentemente para informarse sobre política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA. MÁXIMO DOS)",
+      "item": "Internet en general",
+      "note": "respuesta múltiple (mencionada o no); categoría añadida en la codificación, el texto procede de la tabla de frecuencias"
+    },
+    "P2902dC16": {
+      "code": "P2902.d",
+      "question": "FILTRADO POR AQUELLOS QUE HAN RESPONDIDO INTERNET O REDES SOCIALES (CONTESTAN 4 EN 1ER O 2º LUGAR EN LA P2902) ¿Qué redes sociales está utilizando más frecuentemente para informarse sobre política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA. MÁXIMO DOS)",
+      "item": "Aplicaciones móvil",
+      "note": "respuesta múltiple (mencionada o no); categoría añadida en la codificación, el texto procede de la tabla de frecuencias"
+    },
+    "P2902dC19": {
+      "code": "P2902.d",
+      "question": "FILTRADO POR AQUELLOS QUE HAN RESPONDIDO INTERNET O REDES SOCIALES (CONTESTAN 4 EN 1ER O 2º LUGAR EN LA P2902) ¿Qué redes sociales está utilizando más frecuentemente para informarse sobre política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA. MÁXIMO DOS)",
+      "item": "Foros/Chats",
+      "note": "respuesta múltiple (mencionada o no); categoría añadida en la codificación, el texto procede de la tabla de frecuencias"
+    },
+    "P2902dC20": {
+      "code": "P2902.d",
+      "question": "FILTRADO POR AQUELLOS QUE HAN RESPONDIDO INTERNET O REDES SOCIALES (CONTESTAN 4 EN 1ER O 2º LUGAR EN LA P2902) ¿Qué redes sociales está utilizando más frecuentemente para informarse sobre política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA. MÁXIMO DOS)",
+      "item": "Blogs",
+      "note": "respuesta múltiple (mencionada o no); categoría añadida en la codificación, el texto procede de la tabla de frecuencias"
+    },
+    "P2902dC22": {
+      "code": "P2902.d",
+      "question": "FILTRADO POR AQUELLOS QUE HAN RESPONDIDO INTERNET O REDES SOCIALES (CONTESTAN 4 EN 1ER O 2º LUGAR EN LA P2902) ¿Qué redes sociales está utilizando más frecuentemente para informarse sobre política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA. MÁXIMO DOS)",
+      "item": "Otros (ESPECIFICAR)",
+      "note": "respuesta múltiple (mencionada o no); opción 12 del cuestionario, código 22 ('Otras') en el fichero"
+    },
+    "P2902dC98": {
+      "code": "P2902.d",
+      "question": "FILTRADO POR AQUELLOS QUE HAN RESPONDIDO INTERNET O REDES SOCIALES (CONTESTAN 4 EN 1ER O 2º LUGAR EN LA P2902) ¿Qué redes sociales está utilizando más frecuentemente para informarse sobre política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA. MÁXIMO DOS)",
+      "item": "No sabe",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P2902dC99": {
+      "code": "P2902.d",
+      "question": "FILTRADO POR AQUELLOS QUE HAN RESPONDIDO INTERNET O REDES SOCIALES (CONTESTAN 4 EN 1ER O 2º LUGAR EN LA P2902) ¿Qué redes sociales está utilizando más frecuentemente para informarse sobre política? (RESPUESTA ESPONTÁNEA. UNA SOLA RESPUESTA. MÁXIMO DOS)",
+      "item": "No contesta",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P20092A": {
+      "code": "P20092",
+      "question": "¿Me podría decir si habitualmente sigue la información política a través de algunos de los siguientes sitios de Internet? (LEER A TODOS)",
+      "item": "Páginas de medios de comunicación",
+      "answers": [
+        "Sí",
+        "No",
+        "NS/NC"
+      ]
+    },
+    "P20092B": {
+      "code": "P20092",
+      "question": "¿Me podría decir si habitualmente sigue la información política a través de algunos de los siguientes sitios de Internet? (LEER A TODOS)",
+      "item": "Páginas de partidos o candidatos",
+      "answers": [
+        "Sí",
+        "No",
+        "NS/NC"
+      ]
+    },
+    "P20092C": {
+      "code": "P20092",
+      "question": "¿Me podría decir si habitualmente sigue la información política a través de algunos de los siguientes sitios de Internet? (LEER A TODOS)",
+      "item": "Páginas de organizaciones ciudadanas o movimientos cívicos",
+      "answers": [
+        "Sí",
+        "No",
+        "NS/NC"
+      ]
+    },
+    "P20092D": {
+      "code": "P20092",
+      "question": "¿Me podría decir si habitualmente sigue la información política a través de algunos de los siguientes sitios de Internet? (LEER A TODOS)",
+      "item": "Blogs o fórums de debate",
+      "answers": [
+        "Sí",
+        "No",
+        "NS/NC"
+      ]
+    },
+    "P20092E": {
+      "code": "P20092",
+      "question": "¿Me podría decir si habitualmente sigue la información política a través de algunos de los siguientes sitios de Internet? (LEER A TODOS)",
+      "item": "Facebook",
+      "answers": [
+        "Sí",
+        "No",
+        "NS/NC"
+      ]
+    },
+    "P20092F": {
+      "code": "P20092",
+      "question": "¿Me podría decir si habitualmente sigue la información política a través de algunos de los siguientes sitios de Internet? (LEER A TODOS)",
+      "item": "Twitter",
+      "answers": [
+        "Sí",
+        "No",
+        "NS/NC"
+      ]
+    },
+    "P20092G": {
+      "code": "P20092",
+      "question": "¿Me podría decir si habitualmente sigue la información política a través de algunos de los siguientes sitios de Internet? (LEER A TODOS)",
+      "item": "Instagram",
+      "answers": [
+        "Sí",
+        "No",
+        "NS/NC"
+      ]
+    },
+    "P20093C01": {
+      "code": "P20093",
+      "question": "¿Qué aplicación de mensajería instantánea le gusta más para comunicarse con sus amigos? (RESPUESTA ESPONTÁNEA. NO LEER. UNA RESPUESTA, MÁXIMO DOS)",
+      "item": "WhatsApp",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P20093C02": {
+      "code": "P20093",
+      "question": "¿Qué aplicación de mensajería instantánea le gusta más para comunicarse con sus amigos? (RESPUESTA ESPONTÁNEA. NO LEER. UNA RESPUESTA, MÁXIMO DOS)",
+      "item": "Telegram",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P20093C03": {
+      "code": "P20093",
+      "question": "¿Qué aplicación de mensajería instantánea le gusta más para comunicarse con sus amigos? (RESPUESTA ESPONTÁNEA. NO LEER. UNA RESPUESTA, MÁXIMO DOS)",
+      "item": "Messenger",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P20093C09": {
+      "code": "P20093",
+      "question": "¿Qué aplicación de mensajería instantánea le gusta más para comunicarse con sus amigos? (RESPUESTA ESPONTÁNEA. NO LEER. UNA RESPUESTA, MÁXIMO DOS)",
+      "item": "SMS (mensajes de texto tradicionales)",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P20093C11": {
+      "code": "P20093",
+      "question": "¿Qué aplicación de mensajería instantánea le gusta más para comunicarse con sus amigos? (RESPUESTA ESPONTÁNEA. NO LEER. UNA RESPUESTA, MÁXIMO DOS)",
+      "item": "Ninguna",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P20093C12": {
+      "code": "P20093",
+      "question": "¿Qué aplicación de mensajería instantánea le gusta más para comunicarse con sus amigos? (RESPUESTA ESPONTÁNEA. NO LEER. UNA RESPUESTA, MÁXIMO DOS)",
+      "item": "Instagram",
+      "note": "respuesta múltiple (mencionada o no); categoría añadida en la codificación, el texto procede de la tabla de frecuencias"
+    },
+    "P20093C13": {
+      "code": "P20093",
+      "question": "¿Qué aplicación de mensajería instantánea le gusta más para comunicarse con sus amigos? (RESPUESTA ESPONTÁNEA. NO LEER. UNA RESPUESTA, MÁXIMO DOS)",
+      "item": "Llamadas",
+      "note": "respuesta múltiple (mencionada o no); categoría añadida en la codificación, el texto procede de la tabla de frecuencias"
+    },
+    "P20093C14": {
+      "code": "P20093",
+      "question": "¿Qué aplicación de mensajería instantánea le gusta más para comunicarse con sus amigos? (RESPUESTA ESPONTÁNEA. NO LEER. UNA RESPUESTA, MÁXIMO DOS)",
+      "item": "Correo electrónico",
+      "note": "respuesta múltiple (mencionada o no); categoría añadida en la codificación, el texto procede de la tabla de frecuencias"
+    },
+    "P20093C15": {
+      "code": "P20093",
+      "question": "¿Qué aplicación de mensajería instantánea le gusta más para comunicarse con sus amigos? (RESPUESTA ESPONTÁNEA. NO LEER. UNA RESPUESTA, MÁXIMO DOS)",
+      "item": "Otras mensajerías",
+      "note": "respuesta múltiple (mencionada o no); opción 10 del cuestionario, código 15 ('Otras') en el fichero"
+    },
+    "P20093C98": {
+      "code": "P20093",
+      "question": "¿Qué aplicación de mensajería instantánea le gusta más para comunicarse con sus amigos? (RESPUESTA ESPONTÁNEA. NO LEER. UNA RESPUESTA, MÁXIMO DOS)",
+      "item": "No sabe",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P20093C99": {
+      "code": "P20093",
+      "question": "¿Qué aplicación de mensajería instantánea le gusta más para comunicarse con sus amigos? (RESPUESTA ESPONTÁNEA. NO LEER. UNA RESPUESTA, MÁXIMO DOS)",
+      "item": "No contesta",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P4002_1": {
+      "code": "P.4002",
+      "question": "Para cada uno de los siguientes medios de comunicación en Andalucía, indique, en una escala de 1 al 5, donde 1 significa “Nada fiable” y 5 “Muy fiable”, qué puntuación le daría:",
+      "item": "TVE 1"
+    },
+    "P4002_2": {
+      "code": "P.4002",
+      "question": "Para cada uno de los siguientes medios de comunicación en Andalucía, indique, en una escala de 1 al 5, donde 1 significa “Nada fiable” y 5 “Muy fiable”, qué puntuación le daría:",
+      "item": "Antena 3"
+    },
+    "P4002_3": {
+      "code": "P.4002",
+      "question": "Para cada uno de los siguientes medios de comunicación en Andalucía, indique, en una escala de 1 al 5, donde 1 significa “Nada fiable” y 5 “Muy fiable”, qué puntuación le daría:",
+      "item": "Cuatro"
+    },
+    "P4002_4": {
+      "code": "P.4002",
+      "question": "Para cada uno de los siguientes medios de comunicación en Andalucía, indique, en una escala de 1 al 5, donde 1 significa “Nada fiable” y 5 “Muy fiable”, qué puntuación le daría:",
+      "item": "Telecinco"
+    },
+    "P4002_5": {
+      "code": "P.4002",
+      "question": "Para cada uno de los siguientes medios de comunicación en Andalucía, indique, en una escala de 1 al 5, donde 1 significa “Nada fiable” y 5 “Muy fiable”, qué puntuación le daría:",
+      "item": "La Sexta"
+    },
+    "P4002_6": {
+      "code": "P.4002",
+      "question": "Para cada uno de los siguientes medios de comunicación en Andalucía, indique, en una escala de 1 al 5, donde 1 significa “Nada fiable” y 5 “Muy fiable”, qué puntuación le daría:",
+      "item": "Canal Sur"
+    },
+    "P4002_7": {
+      "code": "P.4002",
+      "question": "Para cada uno de los siguientes medios de comunicación en Andalucía, indique, en una escala de 1 al 5, donde 1 significa “Nada fiable” y 5 “Muy fiable”, qué puntuación le daría:",
+      "item": "13TV"
+    },
+    "P20095": {
+      "code": "P20095",
+      "question": "¿Ve usted Canal Sur Televisión? (LEER)",
+      "answers": [
+        "1. Todos los días",
+        "2. Entre 3 y 4 días /a la semana",
+        "3. 1 o 2 días a la semana",
+        "4. Sólo de vez en cuando",
+        "5. No la veo nunca",
+        "99. No sabe/No contesta"
+      ]
+    },
+    "P20097C01": {
+      "code": "P20097",
+      "question": "SÓLO A LOS QUE NO RESPONDEN 5 O 99 EN LA PREGUNA ANTERIOR ¿Qué programa/s le gusta ver más? (RESPUESTA ESPONTÁNEA. SOLO LEER EN CASO NO RECORDAR NOMBRES DE PROGRAMAS. DOS RESPUESTAS MÁXIMO)",
+      "item": "Buenos días Andalucía",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P20097C02": {
+      "code": "P20097",
+      "question": "SÓLO A LOS QUE NO RESPONDEN 5 O 99 EN LA PREGUNA ANTERIOR ¿Qué programa/s le gusta ver más? (RESPUESTA ESPONTÁNEA. SOLO LEER EN CASO NO RECORDAR NOMBRES DE PROGRAMAS. DOS RESPUESTAS MÁXIMO)",
+      "item": "Canal Sur Noticias",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P20097C03": {
+      "code": "P20097",
+      "question": "SÓLO A LOS QUE NO RESPONDEN 5 O 99 EN LA PREGUNA ANTERIOR ¿Qué programa/s le gusta ver más? (RESPUESTA ESPONTÁNEA. SOLO LEER EN CASO NO RECORDAR NOMBRES DE PROGRAMAS. DOS RESPUESTAS MÁXIMO)",
+      "item": "Andaluces por el mundo",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P20097C04": {
+      "code": "P20097",
+      "question": "SÓLO A LOS QUE NO RESPONDEN 5 O 99 EN LA PREGUNA ANTERIOR ¿Qué programa/s le gusta ver más? (RESPUESTA ESPONTÁNEA. SOLO LEER EN CASO NO RECORDAR NOMBRES DE PROGRAMAS. DOS RESPUESTAS MÁXIMO)",
+      "item": "Andalucía Deportes",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P20097C05": {
+      "code": "P20097",
+      "question": "SÓLO A LOS QUE NO RESPONDEN 5 O 99 EN LA PREGUNA ANTERIOR ¿Qué programa/s le gusta ver más? (RESPUESTA ESPONTÁNEA. SOLO LEER EN CASO NO RECORDAR NOMBRES DE PROGRAMAS. DOS RESPUESTAS MÁXIMO)",
+      "item": "Andalucía Directo",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P20097C06": {
+      "code": "P20097",
+      "question": "SÓLO A LOS QUE NO RESPONDEN 5 O 99 EN LA PREGUNA ANTERIOR ¿Qué programa/s le gusta ver más? (RESPUESTA ESPONTÁNEA. SOLO LEER EN CASO NO RECORDAR NOMBRES DE PROGRAMAS. DOS RESPUESTAS MÁXIMO)",
+      "item": "El debate",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P20097C07": {
+      "code": "P20097",
+      "question": "SÓLO A LOS QUE NO RESPONDEN 5 O 99 EN LA PREGUNA ANTERIOR ¿Qué programa/s le gusta ver más? (RESPUESTA ESPONTÁNEA. SOLO LEER EN CASO NO RECORDAR NOMBRES DE PROGRAMAS. DOS RESPUESTAS MÁXIMO)",
+      "item": "La tarde, aquí y ahora (Juan y Medio)",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P20097C08": {
+      "code": "P20097",
+      "question": "SÓLO A LOS QUE NO RESPONDEN 5 O 99 EN LA PREGUNA ANTERIOR ¿Qué programa/s le gusta ver más? (RESPUESTA ESPONTÁNEA. SOLO LEER EN CASO NO RECORDAR NOMBRES DE PROGRAMAS. DOS RESPUESTAS MÁXIMO)",
+      "item": "La copla",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P20097C09": {
+      "code": "P20097",
+      "question": "SÓLO A LOS QUE NO RESPONDEN 5 O 99 EN LA PREGUNA ANTERIOR ¿Qué programa/s le gusta ver más? (RESPUESTA ESPONTÁNEA. SOLO LEER EN CASO NO RECORDAR NOMBRES DE PROGRAMAS. DOS RESPUESTAS MÁXIMO)",
+      "item": "Salud al día",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P20097C10": {
+      "code": "P20097",
+      "question": "SÓLO A LOS QUE NO RESPONDEN 5 O 99 EN LA PREGUNA ANTERIOR ¿Qué programa/s le gusta ver más? (RESPUESTA ESPONTÁNEA. SOLO LEER EN CASO NO RECORDAR NOMBRES DE PROGRAMAS. DOS RESPUESTAS MÁXIMO)",
+      "item": "Tierra y mar",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P20097C11": {
+      "code": "P20097",
+      "question": "SÓLO A LOS QUE NO RESPONDEN 5 O 99 EN LA PREGUNA ANTERIOR ¿Qué programa/s le gusta ver más? (RESPUESTA ESPONTÁNEA. SOLO LEER EN CASO NO RECORDAR NOMBRES DE PROGRAMAS. DOS RESPUESTAS MÁXIMO)",
+      "item": "Toros para todos",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P20097C12": {
+      "code": "P20097",
+      "question": "SÓLO A LOS QUE NO RESPONDEN 5 O 99 EN LA PREGUNA ANTERIOR ¿Qué programa/s le gusta ver más? (RESPUESTA ESPONTÁNEA. SOLO LEER EN CASO NO RECORDAR NOMBRES DE PROGRAMAS. DOS RESPUESTAS MÁXIMO)",
+      "item": "Atrápame si puedes",
+      "note": "respuesta múltiple (mencionada o no); categoría añadida en la codificación, el texto procede de la tabla de frecuencias"
+    },
+    "P20097C13": {
+      "code": "P20097",
+      "question": "SÓLO A LOS QUE NO RESPONDEN 5 O 99 EN LA PREGUNA ANTERIOR ¿Qué programa/s le gusta ver más? (RESPUESTA ESPONTÁNEA. SOLO LEER EN CASO NO RECORDAR NOMBRES DE PROGRAMAS. DOS RESPUESTAS MÁXIMO)",
+      "item": "Cómetelo",
+      "note": "respuesta múltiple (mencionada o no); categoría añadida en la codificación, el texto procede de la tabla de frecuencias"
+    },
+    "P20097C14": {
+      "code": "P20097",
+      "question": "SÓLO A LOS QUE NO RESPONDEN 5 O 99 EN LA PREGUNA ANTERIOR ¿Qué programa/s le gusta ver más? (RESPUESTA ESPONTÁNEA. SOLO LEER EN CASO NO RECORDAR NOMBRES DE PROGRAMAS. DOS RESPUESTAS MÁXIMO)",
+      "item": "Bertín Osborne",
+      "note": "respuesta múltiple (mencionada o no); categoría añadida en la codificación, el texto procede de la tabla de frecuencias"
+    },
+    "P20097C15": {
+      "code": "P20097",
+      "question": "SÓLO A LOS QUE NO RESPONDEN 5 O 99 EN LA PREGUNA ANTERIOR ¿Qué programa/s le gusta ver más? (RESPUESTA ESPONTÁNEA. SOLO LEER EN CASO NO RECORDAR NOMBRES DE PROGRAMAS. DOS RESPUESTAS MÁXIMO)",
+      "item": "Documentales",
+      "note": "respuesta múltiple (mencionada o no); categoría añadida en la codificación, el texto procede de la tabla de frecuencias"
+    },
+    "P20097C16": {
+      "code": "P20097",
+      "question": "SÓLO A LOS QUE NO RESPONDEN 5 O 99 EN LA PREGUNA ANTERIOR ¿Qué programa/s le gusta ver más? (RESPUESTA ESPONTÁNEA. SOLO LEER EN CASO NO RECORDAR NOMBRES DE PROGRAMAS. DOS RESPUESTAS MÁXIMO)",
+      "item": "Películas",
+      "note": "respuesta múltiple (mencionada o no); categoría añadida en la codificación, el texto procede de la tabla de frecuencias"
+    },
+    "P20097C17": {
+      "code": "P20097",
+      "question": "SÓLO A LOS QUE NO RESPONDEN 5 O 99 EN LA PREGUNA ANTERIOR ¿Qué programa/s le gusta ver más? (RESPUESTA ESPONTÁNEA. SOLO LEER EN CASO NO RECORDAR NOMBRES DE PROGRAMAS. DOS RESPUESTAS MÁXIMO)",
+      "item": "Informativos",
+      "note": "respuesta múltiple (mencionada o no); categoría añadida en la codificación, el texto procede de la tabla de frecuencias"
+    },
+    "P20097C18": {
+      "code": "P20097",
+      "question": "SÓLO A LOS QUE NO RESPONDEN 5 O 99 EN LA PREGUNA ANTERIOR ¿Qué programa/s le gusta ver más? (RESPUESTA ESPONTÁNEA. SOLO LEER EN CASO NO RECORDAR NOMBRES DE PROGRAMAS. DOS RESPUESTAS MÁXIMO)",
+      "item": "Andalucía de fiesta",
+      "note": "respuesta múltiple (mencionada o no); categoría añadida en la codificación, el texto procede de la tabla de frecuencias"
+    },
+    "P20097C19": {
+      "code": "P20097",
+      "question": "SÓLO A LOS QUE NO RESPONDEN 5 O 99 EN LA PREGUNA ANTERIOR ¿Qué programa/s le gusta ver más? (RESPUESTA ESPONTÁNEA. SOLO LEER EN CASO NO RECORDAR NOMBRES DE PROGRAMAS. DOS RESPUESTAS MÁXIMO)",
+      "item": "Un año en tu vida",
+      "note": "respuesta múltiple (mencionada o no); categoría añadida en la codificación, el texto procede de la tabla de frecuencias"
+    },
+    "P20097C20": {
+      "code": "P20097",
+      "question": "SÓLO A LOS QUE NO RESPONDEN 5 O 99 EN LA PREGUNA ANTERIOR ¿Qué programa/s le gusta ver más? (RESPUESTA ESPONTÁNEA. SOLO LEER EN CASO NO RECORDAR NOMBRES DE PROGRAMAS. DOS RESPUESTAS MÁXIMO)",
+      "item": "Gente maravillosa",
+      "note": "respuesta múltiple (mencionada o no); categoría añadida en la codificación, el texto procede de la tabla de frecuencias"
+    },
+    "P20097C21": {
+      "code": "P20097",
+      "question": "SÓLO A LOS QUE NO RESPONDEN 5 O 99 EN LA PREGUNA ANTERIOR ¿Qué programa/s le gusta ver más? (RESPUESTA ESPONTÁNEA. SOLO LEER EN CASO NO RECORDAR NOMBRES DE PROGRAMAS. DOS RESPUESTAS MÁXIMO)",
+      "item": "Todo caballo",
+      "note": "respuesta múltiple (mencionada o no); categoría añadida en la codificación, el texto procede de la tabla de frecuencias"
+    },
+    "P20097C22": {
+      "code": "P20097",
+      "question": "SÓLO A LOS QUE NO RESPONDEN 5 O 99 EN LA PREGUNA ANTERIOR ¿Qué programa/s le gusta ver más? (RESPUESTA ESPONTÁNEA. SOLO LEER EN CASO NO RECORDAR NOMBRES DE PROGRAMAS. DOS RESPUESTAS MÁXIMO)",
+      "item": "Otros (ANOTAR Y CODIFICAR)",
+      "note": "respuesta múltiple (mencionada o no); opción 12 del cuestionario, código 22 en el fichero"
+    },
+    "P20097C98": {
+      "code": "P20097",
+      "question": "SÓLO A LOS QUE NO RESPONDEN 5 O 99 EN LA PREGUNA ANTERIOR ¿Qué programa/s le gusta ver más? (RESPUESTA ESPONTÁNEA. SOLO LEER EN CASO NO RECORDAR NOMBRES DE PROGRAMAS. DOS RESPUESTAS MÁXIMO)",
+      "item": "No sabe",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P20097C99": {
+      "code": "P20097",
+      "question": "SÓLO A LOS QUE NO RESPONDEN 5 O 99 EN LA PREGUNA ANTERIOR ¿Qué programa/s le gusta ver más? (RESPUESTA ESPONTÁNEA. SOLO LEER EN CASO NO RECORDAR NOMBRES DE PROGRAMAS. DOS RESPUESTAS MÁXIMO)",
+      "item": "No contesta",
+      "note": "respuesta múltiple (mencionada o no)"
+    },
+    "P20098": {
+      "code": "P20098",
+      "question": "PARA LOS QUE RESPONDEN 5 EN LA (P20095) ¿Cuál es el principal motivo? (PREGUNTA ABIERTA. CODIFICAR DESPUÉS).",
+      "answers": [
+        "1. No me gustan los programas",
+        "2. No me gusta la tendencia ideológica",
+        "3. Exagera los tópicos andaluces",
+        "4. La programación responde a un nivel educativo bajo",
+        "5. Las películas son muy malas",
+        "6. Los presentadores son muy malos",
+        "7. Otro (ANOTAR)",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "codificación orientativa del cuestionario; la numeración del fichero no coincide a partir del código 7: el fichero añade categorías de la codificación posterior (códigos 7 a 12) y 'Otro (ANOTAR)' pasa al código 13 ('Otras')"
+    },
+    "P20099": {
+      "code": "P20099",
+      "question": "Cree usted que la programación de Canal Sur ha mejorado o empeorado desde que está el PP y Cs al frente del Gobierno de la Junta Andalucía? (TODOS)",
+      "answers": [
+        "1. Mejorado mucho",
+        "2. Mejorado",
+        "3. Ni mejorado ni empeorado (NO LEER)",
+        "4. Empeorado",
+        "5. Empeorado mucho",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P200100C01": {
+      "code": "P200100",
+      "question": "Y según usted, ¿qué habría que hacer para mejorar Canal Sur y que usted se decidiera a verla (más)? (PREGUNTA ABIERTA. CODIFICAR DESPUÉS)",
+      "item": "Echar mejores películas/series",
+      "note": "respuesta abierta codificada, respuesta múltiple (mencionada o no)"
+    },
+    "P200100C02": {
+      "code": "P200100",
+      "question": "Y según usted, ¿qué habría que hacer para mejorar Canal Sur y que usted se decidiera a verla (más)? (PREGUNTA ABIERTA. CODIFICAR DESPUÉS)",
+      "item": "Echar mejores programas como en otras cadenas (deportes, cultura, opinión)",
+      "note": "respuesta abierta codificada, respuesta múltiple (mencionada o no)"
+    },
+    "P200100C03": {
+      "code": "P200100",
+      "question": "Y según usted, ¿qué habría que hacer para mejorar Canal Sur y que usted se decidiera a verla (más)? (PREGUNTA ABIERTA. CODIFICAR DESPUÉS)",
+      "item": "Informativos más imparciales",
+      "note": "respuesta abierta codificada, respuesta múltiple (mencionada o no)"
+    },
+    "P200100C04": {
+      "code": "P200100",
+      "question": "Y según usted, ¿qué habría que hacer para mejorar Canal Sur y que usted se decidiera a verla (más)? (PREGUNTA ABIERTA. CODIFICAR DESPUÉS)",
+      "item": "Poner mejores presentadores",
+      "note": "respuesta abierta codificada, respuesta múltiple (mencionada o no)"
+    },
+    "P200100C05": {
+      "code": "P200100",
+      "question": "Y según usted, ¿qué habría que hacer para mejorar Canal Sur y que usted se decidiera a verla (más)? (PREGUNTA ABIERTA. CODIFICAR DESPUÉS)",
+      "item": "Más dirigida a público general/joven y no tanto a mayores",
+      "note": "respuesta abierta codificada, respuesta múltiple (mencionada o no); categoría de la codificación posterior, el texto procede de la tabla de frecuencias"
+    },
+    "P200100C06": {
+      "code": "P200100",
+      "question": "Y según usted, ¿qué habría que hacer para mejorar Canal Sur y que usted se decidiera a verla (más)? (PREGUNTA ABIERTA. CODIFICAR DESPUÉS)",
+      "item": "Más variedad/ampliar programación",
+      "note": "respuesta abierta codificada, respuesta múltiple (mencionada o no); categoría de la codificación posterior, el texto procede de la tabla de frecuencias"
+    },
+    "P200100C07": {
+      "code": "P200100",
+      "question": "Y según usted, ¿qué habría que hacer para mejorar Canal Sur y que usted se decidiera a verla (más)? (PREGUNTA ABIERTA. CODIFICAR DESPUÉS)",
+      "item": "Menos folklore",
+      "note": "respuesta abierta codificada, respuesta múltiple (mencionada o no); categoría de la codificación posterior, el texto procede de la tabla de frecuencias"
+    },
+    "P200100C08": {
+      "code": "P200100",
+      "question": "Y según usted, ¿qué habría que hacer para mejorar Canal Sur y que usted se decidiera a verla (más)? (PREGUNTA ABIERTA. CODIFICAR DESPUÉS)",
+      "item": "Debates/tertulias",
+      "note": "respuesta abierta codificada, respuesta múltiple (mencionada o no); categoría de la codificación posterior, el texto procede de la tabla de frecuencias"
+    },
+    "P200100C09": {
+      "code": "P200100",
+      "question": "Y según usted, ¿qué habría que hacer para mejorar Canal Sur y que usted se decidiera a verla (más)? (PREGUNTA ABIERTA. CODIFICAR DESPUÉS)",
+      "item": "Programas culturales/documentales/didácticos",
+      "note": "respuesta abierta codificada, respuesta múltiple (mencionada o no); categoría de la codificación posterior, el texto procede de la tabla de frecuencias"
+    },
+    "P200100C10": {
+      "code": "P200100",
+      "question": "Y según usted, ¿qué habría que hacer para mejorar Canal Sur y que usted se decidiera a verla (más)? (PREGUNTA ABIERTA. CODIFICAR DESPUÉS)",
+      "item": "Despolitizarla/imparcial",
+      "note": "respuesta abierta codificada, respuesta múltiple (mencionada o no); categoría de la codificación posterior, el texto procede de la tabla de frecuencias"
+    },
+    "P200100C11": {
+      "code": "P200100",
+      "question": "Y según usted, ¿qué habría que hacer para mejorar Canal Sur y que usted se decidiera a verla (más)? (PREGUNTA ABIERTA. CODIFICAR DESPUÉS)",
+      "item": "Programas infantiles (Dibujos)/juvenil",
+      "note": "respuesta abierta codificada, respuesta múltiple (mencionada o no); categoría de la codificación posterior, el texto procede de la tabla de frecuencias"
+    },
+    "P200100C12": {
+      "code": "P200100",
+      "question": "Y según usted, ¿qué habría que hacer para mejorar Canal Sur y que usted se decidiera a verla (más)? (PREGUNTA ABIERTA. CODIFICAR DESPUÉS)",
+      "item": "No cambiaria nada/está bien así",
+      "note": "respuesta abierta codificada, respuesta múltiple (mencionada o no); categoría de la codificación posterior, el texto procede de la tabla de frecuencias"
+    },
+    "P200100C13": {
+      "code": "P200100",
+      "question": "Y según usted, ¿qué habría que hacer para mejorar Canal Sur y que usted se decidiera a verla (más)? (PREGUNTA ABIERTA. CODIFICAR DESPUÉS)",
+      "item": "Más entretenimiento (concursos, humor)",
+      "note": "respuesta abierta codificada, respuesta múltiple (mencionada o no); categoría de la codificación posterior, el texto procede de la tabla de frecuencias"
+    },
+    "P200100C14": {
+      "code": "P200100",
+      "question": "Y según usted, ¿qué habría que hacer para mejorar Canal Sur y que usted se decidiera a verla (más)? (PREGUNTA ABIERTA. CODIFICAR DESPUÉS)",
+      "item": "Programas actuales",
+      "note": "respuesta abierta codificada, respuesta múltiple (mencionada o no); categoría de la codificación posterior, el texto procede de la tabla de frecuencias"
+    },
+    "P200100C15": {
+      "code": "P200100",
+      "question": "Y según usted, ¿qué habría que hacer para mejorar Canal Sur y que usted se decidiera a verla (más)? (PREGUNTA ABIERTA. CODIFICAR DESPUÉS)",
+      "item": "Más deporte/información deportiva",
+      "note": "respuesta abierta codificada, respuesta múltiple (mencionada o no); categoría de la codificación posterior, el texto procede de la tabla de frecuencias"
+    },
+    "P200100C16": {
+      "code": "P200100",
+      "question": "Y según usted, ¿qué habría que hacer para mejorar Canal Sur y que usted se decidiera a verla (más)? (PREGUNTA ABIERTA. CODIFICAR DESPUÉS)",
+      "item": "Ampliar ámbito (no solo Sevilla)",
+      "note": "respuesta abierta codificada, respuesta múltiple (mencionada o no); categoría de la codificación posterior, el texto procede de la tabla de frecuencias"
+    },
+    "P200100C17": {
+      "code": "P200100",
+      "question": "Y según usted, ¿qué habría que hacer para mejorar Canal Sur y que usted se decidiera a verla (más)? (PREGUNTA ABIERTA. CODIFICAR DESPUÉS)",
+      "item": "Más música",
+      "note": "respuesta abierta codificada, respuesta múltiple (mencionada o no); categoría de la codificación posterior, el texto procede de la tabla de frecuencias"
+    },
+    "P200100C18": {
+      "code": "P200100",
+      "question": "Y según usted, ¿qué habría que hacer para mejorar Canal Sur y que usted se decidiera a verla (más)? (PREGUNTA ABIERTA. CODIFICAR DESPUÉS)",
+      "item": "Contenidos de salud y bienestar",
+      "note": "respuesta abierta codificada, respuesta múltiple (mencionada o no); categoría de la codificación posterior, el texto procede de la tabla de frecuencias"
+    },
+    "P200100C19": {
+      "code": "P200100",
+      "question": "Y según usted, ¿qué habría que hacer para mejorar Canal Sur y que usted se decidiera a verla (más)? (PREGUNTA ABIERTA. CODIFICAR DESPUÉS)",
+      "item": "No me gusta tv/no la veo",
+      "note": "respuesta abierta codificada, respuesta múltiple (mencionada o no); categoría de la codificación posterior, el texto procede de la tabla de frecuencias"
+    },
+    "P200100C20": {
+      "code": "P200100",
+      "question": "Y según usted, ¿qué habría que hacer para mejorar Canal Sur y que usted se decidiera a verla (más)? (PREGUNTA ABIERTA. CODIFICAR DESPUÉS)",
+      "item": "Privatizarla",
+      "note": "respuesta abierta codificada, respuesta múltiple (mencionada o no); categoría de la codificación posterior, el texto procede de la tabla de frecuencias"
+    },
+    "P200100C21": {
+      "code": "P200100",
+      "question": "Y según usted, ¿qué habría que hacer para mejorar Canal Sur y que usted se decidiera a verla (más)? (PREGUNTA ABIERTA. CODIFICAR DESPUÉS)",
+      "item": "Más información nacional e internacional",
+      "note": "respuesta abierta codificada, respuesta múltiple (mencionada o no); categoría de la codificación posterior, el texto procede de la tabla de frecuencias"
+    },
+    "P200100C22": {
+      "code": "P200100",
+      "question": "Y según usted, ¿qué habría que hacer para mejorar Canal Sur y que usted se decidiera a verla (más)? (PREGUNTA ABIERTA. CODIFICAR DESPUÉS)",
+      "item": "Programas del corazón/realities",
+      "note": "respuesta abierta codificada, respuesta múltiple (mencionada o no); categoría de la codificación posterior, el texto procede de la tabla de frecuencias"
+    },
+    "P200100C23": {
+      "code": "P200100",
+      "question": "Y según usted, ¿qué habría que hacer para mejorar Canal Sur y que usted se decidiera a verla (más)? (PREGUNTA ABIERTA. CODIFICAR DESPUÉS)",
+      "item": "Actualizar programación",
+      "note": "respuesta abierta codificada, respuesta múltiple (mencionada o no); categoría de la codificación posterior, el texto procede de la tabla de frecuencias"
+    },
+    "P200100C24": {
+      "code": "P200100",
+      "question": "Y según usted, ¿qué habría que hacer para mejorar Canal Sur y que usted se decidiera a verla (más)? (PREGUNTA ABIERTA. CODIFICAR DESPUÉS)",
+      "item": "Cambiar equipo directivo",
+      "note": "respuesta abierta codificada, respuesta múltiple (mencionada o no); categoría de la codificación posterior, el texto procede de la tabla de frecuencias"
+    },
+    "P200100C25": {
+      "code": "P200100",
+      "question": "Y según usted, ¿qué habría que hacer para mejorar Canal Sur y que usted se decidiera a verla (más)? (PREGUNTA ABIERTA. CODIFICAR DESPUÉS)",
+      "item": "Temática de Andalucía",
+      "note": "respuesta abierta codificada, respuesta múltiple (mencionada o no); categoría de la codificación posterior, el texto procede de la tabla de frecuencias"
+    },
+    "P200100C26": {
+      "code": "P200100",
+      "question": "Y según usted, ¿qué habría que hacer para mejorar Canal Sur y que usted se decidiera a verla (más)? (PREGUNTA ABIERTA. CODIFICAR DESPUÉS)",
+      "item": "Cerrar Canal Sur",
+      "note": "respuesta abierta codificada, respuesta múltiple (mencionada o no); categoría de la codificación posterior, el texto procede de la tabla de frecuencias"
+    },
+    "P200100C27": {
+      "code": "P200100",
+      "question": "Y según usted, ¿qué habría que hacer para mejorar Canal Sur y que usted se decidiera a verla (más)? (PREGUNTA ABIERTA. CODIFICAR DESPUÉS)",
+      "item": "Programas de cocina",
+      "note": "respuesta abierta codificada, respuesta múltiple (mencionada o no); categoría de la codificación posterior, el texto procede de la tabla de frecuencias"
+    },
+    "P200100C28": {
+      "code": "P200100",
+      "question": "Y según usted, ¿qué habría que hacer para mejorar Canal Sur y que usted se decidiera a verla (más)? (PREGUNTA ABIERTA. CODIFICAR DESPUÉS)",
+      "item": "Otras",
+      "note": "respuesta abierta codificada, respuesta múltiple (mencionada o no); categoría residual de la codificación posterior (en el cuestionario, '5. Otra'), el texto procede de la tabla de frecuencias"
+    },
+    "P200100C99": {
+      "code": "P200100",
+      "question": "Y según usted, ¿qué habría que hacer para mejorar Canal Sur y que usted se decidiera a verla (más)? (PREGUNTA ABIERTA. CODIFICAR DESPUÉS)",
+      "item": "No sabe/No contesta",
+      "note": "respuesta abierta codificada, respuesta múltiple (mencionada o no)"
+    },
+    "P200101": {
+      "code": "P200101",
+      "question": "¿Y escucha usted alguna vez Canal Sur Radio?",
+      "answers": [
+        "1. Sí, Canal Sur Radio",
+        "2. Sí, Canal Sur Información",
+        "3. Sí, Canal Fiesta Radio",
+        "4. No, no escucho ninguna emisora de canalsur radio",
+        "99. No sabe/No contesta"
+      ],
+      "note": "el fichero llama al código 2 'Radio Andalucía Información' y añade 'Flamenco Radio' y 'Canal Sur Radio Música'"
+    },
+    "P20095A": {
+      "code": "P20095.a",
+      "question": "¿Ve usted alguna televisión local?",
+      "answers": [
+        "1. Sí, todos los días",
+        "2. Sí, entre 3 y 4 días /a la semana",
+        "3. Sí, 1 o 2 días a la semana",
+        "4. Sí, la veo sólo de vez en cuando",
+        "5. No la veo nunca",
+        "99. No sabe/No contesta"
+      ]
+    },
+    "P20095B": {
+      "code": "P20095.b",
+      "question": "¿Cuál? (SÓLO A LOS QUE NO HAN RESPONDIDO NO O NO SABE/NO CONTESTA EN LA ANTERIOR PREGUNTA)",
+      "answers": [
+        "1. 7TV",
+        "2. 8TV",
+        "3. Otra:"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: el fichero codifica más cadenas locales (el código 3 es '10TV') y 'Otra' pasa al código 14 ('OTRAS')"
+    },
+    "P200102": {
+      "code": "P200102",
+      "question": "¿Tiene usted algún hijo/a que esté escolarizado en algún centro educativo este curso escolar? Con edad comprendida entre 0 y 18 años.",
+      "answers": [
+        "1. Sí",
+        "2. No (CONTINUAR EN PREGUNTA 35)",
+        "99. No sabe/No contesta"
+      ]
+    },
+    "P200103": {
+      "code": "P200103",
+      "question": "Para los que contestan que Sí en la (P200102) En general, ¿está satisfecho/a con las medias higiénico-sanitarias establecidas en la vuelta al colegio?",
+      "answers": [
+        "1. Muy satisfecho",
+        "2. Satisfecho",
+        "3. Ni satisfecho ni insatisfecho",
+        "4. Insatisfecho",
+        "5. Muy insatisfecho",
+        "6. No procede. No está llevando a su hijo al colegio",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la etiqueta del fichero y la tabla de frecuencias la numeran P220103"
+    },
+    "P200104": {
+      "code": "P200104",
+      "question": "¿Y con las medidas de organización de los centros educativos?",
+      "answers": [
+        "1. Muy satisfecho",
+        "2. Satisfecho",
+        "3. Ni satisfecho ni insatisfecho",
+        "4. Insatisfecho",
+        "5. Muy insatisfecho",
+        "6. No procede. No está llevando a su hijo al colegio",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P200105": {
+      "code": "P200105",
+      "question": "¿Y considera que se puede mejorar actualmente algún aspecto de la vuelta al colegio?",
+      "answers": [
+        "1. Sí, ¿cual?:",
+        "2. No, está bien así",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P200105aC01": {
+      "code": "P200105",
+      "question": "¿Y considera que se puede mejorar actualmente algún aspecto de la vuelta al colegio?",
+      "item": "Aumento profesorado",
+      "note": "respuesta abierta a '1. Sí, ¿cual?', codificada como respuesta múltiple (mencionada o no); el texto del ítem procede de la tabla de frecuencias"
+    },
+    "P200105aC02": {
+      "code": "P200105",
+      "question": "¿Y considera que se puede mejorar actualmente algún aspecto de la vuelta al colegio?",
+      "item": "Bajar ratio por clase",
+      "note": "respuesta abierta a '1. Sí, ¿cual?', codificada como respuesta múltiple (mencionada o no); el texto del ítem procede de la tabla de frecuencias"
+    },
+    "P200105aC03": {
+      "code": "P200105",
+      "question": "¿Y considera que se puede mejorar actualmente algún aspecto de la vuelta al colegio?",
+      "item": "Clases online",
+      "note": "respuesta abierta a '1. Sí, ¿cual?', codificada como respuesta múltiple (mencionada o no); el texto del ítem procede de la tabla de frecuencias"
+    },
+    "P200105aC04": {
+      "code": "P200105",
+      "question": "¿Y considera que se puede mejorar actualmente algún aspecto de la vuelta al colegio?",
+      "item": "Aumentar medidas seguridad",
+      "note": "respuesta abierta a '1. Sí, ¿cual?', codificada como respuesta múltiple (mencionada o no); el texto del ítem procede de la tabla de frecuencias"
+    },
+    "P200105aC05": {
+      "code": "P200105",
+      "question": "¿Y considera que se puede mejorar actualmente algún aspecto de la vuelta al colegio?",
+      "item": "Distancia social",
+      "note": "respuesta abierta a '1. Sí, ¿cual?', codificada como respuesta múltiple (mencionada o no); el texto del ítem procede de la tabla de frecuencias"
+    },
+    "P200105aC06": {
+      "code": "P200105",
+      "question": "¿Y considera que se puede mejorar actualmente algún aspecto de la vuelta al colegio?",
+      "item": "Cumplir medidas seguridad",
+      "note": "respuesta abierta a '1. Sí, ¿cual?', codificada como respuesta múltiple (mencionada o no); el texto del ítem procede de la tabla de frecuencias"
+    },
+    "P200105aC07": {
+      "code": "P200105",
+      "question": "¿Y considera que se puede mejorar actualmente algún aspecto de la vuelta al colegio?",
+      "item": "Mas información",
+      "note": "respuesta abierta a '1. Sí, ¿cual?', codificada como respuesta múltiple (mencionada o no); el texto del ítem procede de la tabla de frecuencias"
+    },
+    "P200105aC08": {
+      "code": "P200105",
+      "question": "¿Y considera que se puede mejorar actualmente algún aspecto de la vuelta al colegio?",
+      "item": "Mejor organización/coordinación",
+      "note": "respuesta abierta a '1. Sí, ¿cual?', codificada como respuesta múltiple (mencionada o no); el texto del ítem procede de la tabla de frecuencias"
+    },
+    "P200105aC09": {
+      "code": "P200105",
+      "question": "¿Y considera que se puede mejorar actualmente algún aspecto de la vuelta al colegio?",
+      "item": "Aumentar los recursos",
+      "note": "respuesta abierta a '1. Sí, ¿cual?', codificada como respuesta múltiple (mencionada o no); el texto del ítem procede de la tabla de frecuencias"
+    },
+    "P200105aC10": {
+      "code": "P200105",
+      "question": "¿Y considera que se puede mejorar actualmente algún aspecto de la vuelta al colegio?",
+      "item": "No ir al colegio/cerrar colegios",
+      "note": "respuesta abierta a '1. Sí, ¿cual?', codificada como respuesta múltiple (mencionada o no); el texto del ítem procede de la tabla de frecuencias"
+    },
+    "P200105aC11": {
+      "code": "P200105",
+      "question": "¿Y considera que se puede mejorar actualmente algún aspecto de la vuelta al colegio?",
+      "item": "Organizar entradas y salidas",
+      "note": "respuesta abierta a '1. Sí, ¿cual?', codificada como respuesta múltiple (mencionada o no); el texto del ítem procede de la tabla de frecuencias"
+    },
+    "P200105aC12": {
+      "code": "P200105",
+      "question": "¿Y considera que se puede mejorar actualmente algún aspecto de la vuelta al colegio?",
+      "item": "Horarios mañana/tarde (turnos)",
+      "note": "respuesta abierta a '1. Sí, ¿cual?', codificada como respuesta múltiple (mencionada o no); el texto del ítem procede de la tabla de frecuencias"
+    },
+    "P200105aC13": {
+      "code": "P200105",
+      "question": "¿Y considera que se puede mejorar actualmente algún aspecto de la vuelta al colegio?",
+      "item": "Incluir servicios sanitarios en el colegio (médicos, enfermeras)",
+      "note": "respuesta abierta a '1. Sí, ¿cual?', codificada como respuesta múltiple (mencionada o no); el texto del ítem procede de la tabla de frecuencias"
+    },
+    "P200105aC14": {
+      "code": "P200105",
+      "question": "¿Y considera que se puede mejorar actualmente algún aspecto de la vuelta al colegio?",
+      "item": "Mamparas/no usar mascarillas",
+      "note": "respuesta abierta a '1. Sí, ¿cual?', codificada como respuesta múltiple (mencionada o no); el texto del ítem procede de la tabla de frecuencias"
+    },
+    "P200105aC15": {
+      "code": "P200105",
+      "question": "¿Y considera que se puede mejorar actualmente algún aspecto de la vuelta al colegio?",
+      "item": "Habilitar espacios abiertos",
+      "note": "respuesta abierta a '1. Sí, ¿cual?', codificada como respuesta múltiple (mencionada o no); el texto del ítem procede de la tabla de frecuencias"
+    },
+    "P200105aC16": {
+      "code": "P200105",
+      "question": "¿Y considera que se puede mejorar actualmente algún aspecto de la vuelta al colegio?",
+      "item": "Aumentar test",
+      "note": "respuesta abierta a '1. Sí, ¿cual?', codificada como respuesta múltiple (mencionada o no); el texto del ítem procede de la tabla de frecuencias"
+    },
+    "P200105aC17": {
+      "code": "P200105",
+      "question": "¿Y considera que se puede mejorar actualmente algún aspecto de la vuelta al colegio?",
+      "item": "Mascarillas y geles gratuitos",
+      "note": "respuesta abierta a '1. Sí, ¿cual?', codificada como respuesta múltiple (mencionada o no); el texto del ítem procede de la tabla de frecuencias"
+    },
+    "P200105aC18": {
+      "code": "P200105",
+      "question": "¿Y considera que se puede mejorar actualmente algún aspecto de la vuelta al colegio?",
+      "item": "Aumentar personal de limpieza",
+      "note": "respuesta abierta a '1. Sí, ¿cual?', codificada como respuesta múltiple (mencionada o no); el texto del ítem procede de la tabla de frecuencias"
+    },
+    "P200105aC19": {
+      "code": "P200105",
+      "question": "¿Y considera que se puede mejorar actualmente algún aspecto de la vuelta al colegio?",
+      "item": "Todo es mejorable",
+      "note": "respuesta abierta a '1. Sí, ¿cual?', codificada como respuesta múltiple (mencionada o no); el texto del ítem procede de la tabla de frecuencias"
+    },
+    "P200105aC20": {
+      "code": "P200105",
+      "question": "¿Y considera que se puede mejorar actualmente algún aspecto de la vuelta al colegio?",
+      "item": "Otras",
+      "note": "respuesta abierta a '1. Sí, ¿cual?', codificada como respuesta múltiple (mencionada o no); el texto del ítem procede de la tabla de frecuencias"
+    },
+    "P200106": {
+      "code": "P200106",
+      "question": "Teniendo en cuenta la situación actual de contagios, y respecto a la medida excepcional comentada por el Presidente del Gobierno del Estado de Alarma para las autonomías, cree usted que: (LEER)",
+      "answers": [
+        "1. Andalucía tendría que pedir ya estar el Estado de Alarma",
+        "2. Tendría que empeorar algo la situación para que Andalucía pidiera estar en Estado de Alarma",
+        "3. Tendría que empeorar mucho la situación",
+        "4. No, en ningún caso Andalucía tendría que entrar de nuevo en Estado de Alarma",
+        "99. No sabe/No contesta"
+      ],
+      "note": "en el fichero la opción 4 está etiquetada 'NO' y el resto de su texto figura como un código 5 sin casos"
+    },
+    "P200107": {
+      "code": "P200107",
+      "question": "¿Y estaría usted dispuesto a volver a confinarse? (LEER)",
+      "answers": [
+        "1. Sí, creo que habría que hacerlo ya",
+        "2. Sí, pero si empeorase algo más la situación",
+        "3. Sí, pero si empeorase mucho la situación",
+        "4. No, no estaría de acuerdo con un nuevo confinamiento",
+        "99. No sabe/No contesta"
+      ]
+    },
+    "P200108": {
+      "code": "P200108",
+      "question": "En términos generales, ¿cómo calificaría usted la gestión que está realizando respecto a la vuelta al colegio la Consejería de Educación de la Junta de Andalucía?",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Regular (NO LEER)",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1017": {
+      "code": "P1017",
+      "question": "En términos generales, ¿cómo calificaría usted la gestión que está realizando el Gobierno de PP y Ciudadanos en la Junta de Andalucía: muy buena, buena, mala o muy mala?",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Regular (NO LEER)",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P200109": {
+      "code": "P200109",
+      "question": "En términos generales, ¿cómo calificaría usted la gestión que está realizando el Gobierno de PSOE y Podemos en el Gobierno de España: muy buena, buena, mala o muy mala?",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Regular (NO LEER)",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1018": {
+      "code": "P1018",
+      "question": "Y, ¿cómo calificaría usted la gestión realizada por Juanma Moreno como Presidente de la Junta de Andalucía: muy buena, buena, mala o muy mala?",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Regular (NO LEER)",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2003": {
+      "code": "P2003",
+      "question": "Cuando se habla de política, normalmente se utilizan las expresiones izquierda y derecha. En una escala de 1 a 10, donde 1 fuese la Extrema izquierda y 10 la Extrema derecha, ¿dónde se colocaría usted?",
+      "answers": [
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2002C01": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en el caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora muy mal y 10 que lo valora muy bien.",
+      "item": "Juanma Moreno",
+      "note": "columna 'Conoce' (conoce o no al líder)"
+    },
+    "P2002C02": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en el caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora muy mal y 10 que lo valora muy bien.",
+      "item": "Susana Díaz",
+      "note": "columna 'Conoce' (conoce o no al líder)"
+    },
+    "P2002C03": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en el caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora muy mal y 10 que lo valora muy bien.",
+      "item": "Juan Marín",
+      "note": "columna 'Conoce' (conoce o no al líder)"
+    },
+    "P2002C04": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en el caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora muy mal y 10 que lo valora muy bien.",
+      "item": "Teresa Rodríguez",
+      "note": "columna 'Conoce' (conoce o no al líder)"
+    },
+    "P2002C05": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en el caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora muy mal y 10 que lo valora muy bien.",
+      "item": "Alejandro Hernández",
+      "note": "columna 'Conoce' (conoce o no al líder)"
+    },
+    "P2002_1": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en el caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora muy mal y 10 que lo valora muy bien.",
+      "item": "Juanma Moreno",
+      "note": "columna 'Valoración 1-10' (sólo a quienes lo conocen)"
+    },
+    "P2002_2": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en el caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora muy mal y 10 que lo valora muy bien.",
+      "item": "Susana Díaz",
+      "note": "columna 'Valoración 1-10' (sólo a quienes lo conocen)"
+    },
+    "P2002_3": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en el caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora muy mal y 10 que lo valora muy bien.",
+      "item": "Juan Marín",
+      "note": "columna 'Valoración 1-10' (sólo a quienes lo conocen)"
+    },
+    "P2002_4": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en el caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora muy mal y 10 que lo valora muy bien.",
+      "item": "Teresa Rodríguez",
+      "note": "columna 'Valoración 1-10' (sólo a quienes lo conocen)"
+    },
+    "P2002_5": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en el caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora muy mal y 10 que lo valora muy bien.",
+      "item": "Alejandro Hernández",
+      "note": "columna 'Valoración 1-10' (sólo a quienes lo conocen)"
+    },
+    "P2005": {
+      "code": "P2005",
+      "question": "¿Podría decirme por qué partido siente usted más simpatía o lo considera más cercano a sus propias ideas? (RESPUESTA ESPONTÁNEA, SÓLO UNA RESPUESTA)",
+      "answers": [
+        "1. Partido Popular (PP)",
+        "2. Partidos Socialista Obrero Español (PSOE)",
+        "3. Adelante Andalucía",
+        "4. Ciudadanos",
+        "5. Vox",
+        "6. Otros partidos (ANOTAR)",
+        "7. Ninguno (NO LEER)",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario (el fichero añade Podemos y otros partidos codificados)"
+    },
+    "P2007": {
+      "code": "P2007",
+      "question": "¿Si mañana se celebrasen elecciones en el Parlamento de Andalucía, a qué partido votaría? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Ciudadanos",
+        "4. Adelante Andalucía",
+        "5. Podemos",
+        "6. Vox",
+        "7. IU",
+        "8. Otro partido. ¿Cuál?",
+        "9. Nulo",
+        "10. En blanco",
+        "11. No votaría",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero añade otros partidos codificados"
+    },
+    "P2008A": {
+      "code": "P2008a",
+      "question": "¿Y podría decirme a qué partido o coalición votó en las últimas elecciones al Parlamento de Andalucía? (RESPUESTA ESPONTÁNEA. SÓLO UNA RESPUESTA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Ciudadanos",
+        "4. Adelante Andalucía",
+        "5. Podemos",
+        "6. Vox",
+        "7. Otros partidos. ¿Cuál?",
+        "8. Voto nulo",
+        "9. En blanco",
+        "10. No voté porque no tenía edad",
+        "11. No fui a votar",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "elecciones al Parlamento de Andalucía del 2 de diciembre de 2018; el fichero añade otros partidos codificados"
+    },
+    "P2009": {
+      "code": "P2009",
+      "question": "¿Cuál de las siguientes situaciones describe mejor cómo se siente respecto a los ingresos de su hogar en la actualidad?",
+      "answers": [
+        "1. Vivimos confortablemente con los ingresos actuales",
+        "2. Nos llega para vivir",
+        "3. Tenemos dificultades",
+        "4. Tenemos muchas dificultades",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2010": {
+      "code": "P2010",
+      "question": "En su opinión, ¿qué probabilidad hay de que en los próximos seis meses usted o alguien de su entorno familiar pueda perder el trabajo? ¿Es muy probable, bastante, poco o nada probable?",
+      "answers": [
+        "1. Muy probable",
+        "2. Bastante probable",
+        "3. Probable (NO LEER)",
+        "4. Poco probable",
+        "5. Nada probable",
+        "6. No procede, ya lo perdí (NO LEER)",
+        "98. No sabe"
+      ]
+    },
+    "P2012": {
+      "code": "P2012",
+      "question": "Con independencia de que profese o no alguna religión, ¿diría usted que es una persona nada religiosa, poco religiosa, algo religiosa o muy religiosa?",
+      "answers": [
+        "1. Nada religiosa",
+        "2. Poca religiosa",
+        "3. Algo religiosa",
+        "4. Religiosa",
+        "5. Muy religiosa",
+        "6. Atea (NO LEER)",
+        "99. No contesta"
+      ]
+    },
+    "P2013": {
+      "code": "P2013",
+      "question": "¿Cuáles son los estudios de más alto nivel para los que usted ha obtenido el correspondiente título oficial?",
+      "answers": [
+        "1. Sin estudios",
+        "2. Inferior a primaria (menos de 5 años de escolarización)",
+        "3. Educación primaria",
+        "4. Educación secundaria (ESO)",
+        "5. Bachillerato",
+        "6. Formación profesional I (primer grado)",
+        "7. Formación profesional II (segundo grado)",
+        "8. Diplomatura",
+        "9. Licenciatura o Grado",
+        "10. Master",
+        "11. Doctorado",
+        "99. No contesta"
+      ]
+    },
+    "P2014": {
+      "code": "P2014",
+      "question": "¿En cuál de las siguientes situaciones se encuentra usted actualmente?",
+      "answers": [
+        "1. Trabaja",
+        "2. Jubilado o pensionista (anteriormente ha trabajado)",
+        "3. Pensionista (anteriormente no ha trabajado)",
+        "4. Parado/a y ha trabajado antes",
+        "5. Parado/a y busca su primer empleo",
+        "6. Estudiante",
+        "7. Trabajo doméstico no remunerado (tareas del hogar)",
+        "8. Otra situación:",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: el código 8 es 'De Baja', añadido en el fichero, y 'Otra situación' pasa al código 9 ('Otras')"
+    },
+    "P2015": {
+      "code": "P2015",
+      "question": "SÓLO PARA LOS QUE HAN CONTESTADO QUE “TRABAJA” EN LA P2014 ¿Usted es? (LEER)",
+      "answers": [
+        "1. Empresario o profesional con asalariados",
+        "2. Profesional o trabajador autónomo (sin asalariados)",
+        "3. Asalariado del sector privado",
+        "4. Asalariado del sector público",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    }
+  },
+  "not_in_questionnaire": {
+    "LLAMADA": "control de la llamada (resultado registrado por el entrevistador)",
+    "CONTACTO": "presentación y aceptación de la entrevista (control de campo); el texto del fichero no coincide con la presentación del cuestionario",
+    "RESULT": "control de campo (entrevista completada o abandonada)",
+    "Coefpond": "ponderación",
+    "ID_CUEST": "identificador del cuestionario"
+  }
+}

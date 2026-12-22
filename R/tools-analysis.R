@@ -176,8 +176,10 @@ analysis_tools <- function() {
     tool(
       tool_describe_variables, "centra_describe_variables", "Describe CENTRA variables",
       paste(
-        "Label, categories with their codes, missing values and range of variables in a CENTRA study. Use it before any analysis",
-        "that needs codes. It says when a variable is one of several answers to the same question, and when it has a recoded version."
+        "Label, verbatim question wording (with the item of a battery and the answers as printed), categories with their",
+        "codes, missing values and range of variables in a CENTRA study. Use it before any analysis that needs codes, and",
+        "quote the wording from it. It says when a variable is one of several answers to the same question, when it has a",
+        "recoded version, and when the file's codes differ from the printed numbering."
       ),
       list(study = shared$study, variables = strings("Names of variables, up to 30."))
     ),

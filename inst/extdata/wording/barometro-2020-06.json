@@ -1,0 +1,1177 @@
+{
+  "study": "barometro-2020-06",
+  "documents": [
+    "1_full_report_Barometro_CENTRA_junio2020.pdf"
+  ],
+  "variables": {
+    "PC1": {
+      "code": "P.C.1",
+      "question": "Provincia (ANOTAR):",
+      "answers": [
+        "1. Almería",
+        "2. Cádiz",
+        "3. Córdoba",
+        "4. Granada",
+        "5. Huelva",
+        "6. Jaén",
+        "7. Málaga",
+        "8. Sevilla"
+      ]
+    },
+    "PC2": {
+      "code": "P.C.2",
+      "question": "Tamaño de hábitat (ANOTAR):",
+      "answers": [
+        "1. Menos de 10.000 habitantes",
+        "2. De 10.001 a 20.000 habitantes",
+        "3. De 20.001 a 50.000 habitantes",
+        "4. De 50.001 a 100.000 habitantes",
+        "5. De 100.000 habitantes o más"
+      ]
+    },
+    "PC3": {
+      "code": "P.C.3",
+      "question": "¿Podría indicarme cuál es su sexo? (ANOTAR SIN PREGUNTAR, SÓLO PREGUNTAR SI HAY DUDAS CON RESPECTO A LA VOZ)",
+      "answers": [
+        "1. Hombre",
+        "2. Mujer"
+      ]
+    },
+    "PC4_A": {
+      "code": "P.C.4",
+      "question": "¿Y qué edad cumplió en su último cumpleaños?",
+      "note": "edad en años"
+    },
+    "PC4_B": {
+      "code": "P.C.4",
+      "question": "¿Y qué edad cumplió en su último cumpleaños?",
+      "answers": [
+        "1. 18-24",
+        "2. 25-34",
+        "3. 35-44",
+        "4. 45-54",
+        "5. 55-64",
+        "6. 65-74",
+        "7. 75 o más"
+      ],
+      "note": "edad agrupada en tramos (recodificación de P.C.4)"
+    },
+    "PC5": {
+      "code": "P.C.5",
+      "question": "Código Postal (ANOTAR):"
+    },
+    "PC6": {
+      "code": "P.C.6",
+      "question": "¿Está usted empadronado/a en Andalucía?",
+      "answers": [
+        "1. Sí",
+        "2. No (FINALIZAR ENTREVISTA)"
+      ]
+    },
+    "PC7": {
+      "code": "P.C.7",
+      "question": "¿Me podría indicar si usted tiene nacionalidad española, nacionalidad española y otra, o no tiene nacionalidad española?",
+      "answers": [
+        "1. Sí, tengo la nacionalidad española",
+        "2. Sí, tengo nacionalidad española y otra… (INDICAR OTRA)",
+        "3. No, no tengo nacionalidad española (FINALIZAR ENTREVISTA)"
+      ]
+    },
+    "PC7_2": {
+      "code": "P.C.7",
+      "question": "Si otra, ¿cuál?",
+      "note": "pregunta abierta, codificada después; el cuestionario repite el código P.C.7 para esta segunda pregunta"
+    },
+    "PC8": {
+      "code": "P.C.8",
+      "question": "¿Tiene teléfono fijo e internet en su hogar? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. Sí, tengo fijo e internet y uso los dos",
+        "2. Sí, tengo fijo e internet, pero no uso el fijo",
+        "3. Sí, sólo tengo internet",
+        "4. Sí, sólo tengo fijo",
+        "5. No, no tengo ni fijo ni internet en casa",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1001A": {
+      "code": "P1001",
+      "question": "Para comenzar, considerando una escala de 0 a 10, donde 0 significa “Nada en absoluto” y 10 “Totalmente”, dígame, por favor, si durante la última semana se ha sentido…",
+      "item": "Optimista respecto a su futuro",
+      "note": "escala de 0 (nada en absoluto) a 10 (totalmente); 99. No contesta; ítem a."
+    },
+    "P1001B": {
+      "code": "P1001",
+      "question": "Para comenzar, considerando una escala de 0 a 10, donde 0 significa “Nada en absoluto” y 10 “Totalmente”, dígame, por favor, si durante la última semana se ha sentido…",
+      "item": "Feliz",
+      "note": "escala de 0 (nada en absoluto) a 10 (totalmente); 99. No contesta; ítem b."
+    },
+    "P1003": {
+      "code": "P1003",
+      "question": "¿Cuál es, a su juicio, el principal problema que existe actualmente en Andalucía?",
+      "note": "respuesta espontánea codificada con el manual de codificación; primera mención"
+    },
+    "P1003_1": {
+      "code": "P1003.1",
+      "question": "¿Y el segundo?",
+      "note": "segunda mención de P1003 (principal problema de Andalucía); respuesta espontánea codificada"
+    },
+    "P1003_2": {
+      "code": "P1003.2",
+      "question": "¿Y el tercero?",
+      "note": "tercera mención de P1003 (principal problema de Andalucía); respuesta espontánea codificada"
+    },
+    "P1004": {
+      "code": "P1004",
+      "question": "¿Cuál es, a su juicio, el principal problema que a usted personalmente le afecta más?",
+      "note": "respuesta espontánea codificada con el manual de codificación; primera mención"
+    },
+    "P1004_1": {
+      "code": "P1004.1",
+      "question": "¿Y el segundo?",
+      "note": "segunda mención de P1004 (problema que más le afecta personalmente); respuesta espontánea codificada"
+    },
+    "P1004_2": {
+      "code": "P1004.2",
+      "question": "¿Y el tercero?",
+      "note": "tercera mención de P1004 (problema que más le afecta personalmente); respuesta espontánea codificada"
+    },
+    "P1005_2": {
+      "code": "P1005.2",
+      "question": "¿Qué partido político cree que puede dar una mejor respuesta a los problemas de Andalucía que me comentaba? FILTRADO POR AQUELLOS QUE NO HAN CONTESTADO “98,99” EN LA P1003.",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. CIUDADANOS",
+        "4. PODEMOS",
+        "5. VOX",
+        "6. ADELANTE ANDALUCÍA",
+        "7. Otros partidos (¿cuál?)",
+        "8. Todos",
+        "9. Ninguno",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "las categorías y la numeración del fichero no coinciden con el cuestionario: en el fichero 6 = Otros partidos, 7 = Todos, 8 = Ninguno y 9 = Adelante Andalucía (en el cuestionario 6 = Adelante Andalucía, 7 = Otros partidos, 8 = Todos y 9 = Ninguno); los códigos 10 a 16 son partidos y coaliciones postcodificados"
+    },
+    "P1005_3": {
+      "code": "P1005.3",
+      "question": "¿Qué partido político cree que puede dar una mejor respuesta a los problemas que a usted más le afectan? FILTRADO POR AQUELLOS QUE NO HAN CONTESTADO “98, 99” EN LA P1004.",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. CIUDADANOS",
+        "4. PODEMOS",
+        "5. VOX",
+        "6. ADELANTE ANDALUCÍA",
+        "7. Otros partidos (¿cuál?)",
+        "8. Todos",
+        "9. Ninguno",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "las categorías y la numeración del fichero no coinciden con el cuestionario: en el fichero 6 = Otros partidos, 7 = Todos, 8 = Ninguno y 9 = Adelante Andalucía (en el cuestionario 6 = Adelante Andalucía, 7 = Otros partidos, 8 = Todos y 9 = Ninguno); los códigos 10 a 17 son partidos y coaliciones postcodificados"
+    },
+    "P1009": {
+      "code": "P1009",
+      "question": "Respecto a Andalucía, ¿cómo valora usted la actual situación económica: muy buena, buena, mala o muy mala? (NO LEER)",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Ni buena ni mala (NO LEER)",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1010": {
+      "code": "P1010",
+      "question": "¿Diría que ahora la situación económica de Andalucía es mejor, igual o peor que la de hace un año? (NO LEER)",
+      "answers": [
+        "1. Mejor",
+        "2. Igual",
+        "3. Peor",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1011": {
+      "code": "P1011",
+      "question": "Dentro de un año, ¿cree usted que la situación económica de Andalucía mejorará, se quedará igual o empeorará? (NO LEER)",
+      "answers": [
+        "1. Mejorará",
+        "2. Se quedará igual",
+        "3. Empeorará",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1012": {
+      "code": "P1012",
+      "question": "Y, refiriéndose ahora a su economía personal, ¿cómo calificaría usted su situación económica personal: muy buena, buena, mala o muy mala? (NO LEER)",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Ni buena ni mala (NO LEER)",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1013": {
+      "code": "P1013",
+      "question": "Y en cuanto a usted, ¿su situación económica personal es ahora mejor, igual o peor que la de hace un año? (NO LEER)",
+      "answers": [
+        "1. Mejor",
+        "2. Igual",
+        "3. Peor",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1013_1": {
+      "code": "P1013.1",
+      "question": "Dentro de un año, ¿cree usted que su situación económica personal mejorará, se quedará igual o empeorará? (NO LEER)",
+      "answers": [
+        "1. Mejorará",
+        "2. Se quedará igual",
+        "3. Empeorará",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P11017": {
+      "code": "P11017",
+      "question": "Y en concreto, ¿cómo considera usted que irá la economía andaluza en los próximos meses respecto al conjunto de España: mucho mejor, mejor, peor o mucho peor? (NO LEER)",
+      "answers": [
+        "1. Mucho mejor",
+        "2. Mejor",
+        "3. Ni mejor ni peor (NO LEER)",
+        "4. Peor",
+        "5. Mucho peor",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1303": {
+      "code": "P1303",
+      "question": "¿Le importaría decirnos en qué tipo de vivienda reside habitualmente? (LEER)",
+      "answers": [
+        "1. Piso",
+        "2. Ático",
+        "3. Casa adosada",
+        "4. Casa pareada",
+        "5. Casa independiente",
+        "6. Otra (anotar)",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con el cuestionario: en el fichero 6 = Casa de campo (postcodificada) y 7 = Otra; en el cuestionario 6 = Otra"
+    },
+    "P1304": {
+      "code": "P1304",
+      "question": "¿Cómo definiría la zona donde está su residencia? (LEER)",
+      "answers": [
+        "1. Centro ciudad",
+        "2. Núcleo urbano",
+        "3. Barriada",
+        "4. Zona residencial dentro de su ciudad",
+        "5. Zona residencial del área metropolitana",
+        "6. Pueblo pequeño",
+        "7. Pueblo",
+        "8. Casa individual en el campo",
+        "9. Otro",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con el cuestionario: en el fichero 9 = Playa (postcodificada) y 10 = Otro; en el cuestionario 9 = Otro"
+    },
+    "P1305": {
+      "code": "P1305",
+      "question": "Y tras la pandemia, ¿se ha planteado cambiarse de domicilio? (LEER)",
+      "answers": [
+        "1. Sí, a un piso más grande",
+        "2. Sí, a una casa",
+        "3. Sí, a una casa en las afueras",
+        "4. Sí, a una casa en el campo",
+        "5. Sí, a una en un pueblo",
+        "6. No",
+        "7. Otro",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con el cuestionario: en el fichero 7 a 10 son categorías postcodificadas a partir de 'Otro' (piso/casa más pequeño, fuera de España, otra ciudad, con mis familiares/cerca) y 11 = Otros; en el cuestionario 7 = Otro"
+    },
+    "P1306": {
+      "code": "P1306",
+      "question": "¿Cómo se definiría en sus hábitos alimentarios? (LEER)",
+      "answers": [
+        "1. Vegano",
+        "2. Vegetariano",
+        "3. Comida ecológica",
+        "4. Comida dietética",
+        "5. Dieta paleo",
+        "6. Comida sana en general",
+        "7. No cuida su alimentación",
+        "8. Otro",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con el cuestionario: en el fichero 8 = Mediterránea y 9 = Tradicional (postcodificadas) y 10 = Otro; en el cuestionario 8 = Otro"
+    },
+    "P1306_1": {
+      "code": "P1306.1",
+      "question": "¿Y ha cambiado o mantenido sus hábitos alimentarios con el confinamiento? (LEER)",
+      "answers": [
+        "1. Sí, los he cambiado y mejorado",
+        "2. Sí, los he cambiado y empeorado",
+        "3. No, los he mantenido",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1307": {
+      "code": "P1307",
+      "question": "¿Sabría decirme cuánto dinero gasta usted de media al mes en prendas de vestir?",
+      "answers": [
+        "1. Menos de 50 euros",
+        "2. Entre 50 y 100 euros",
+        "3. Entre 100 y 200 euros",
+        "4. Entre 200 y 300 euros",
+        "5. Más de 300 euros",
+        "6. No suelo comprar ropa habitualmente",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1307_1": {
+      "code": "P1307.1",
+      "question": "Y después de esta crisis, ¿gasta más o menos?",
+      "answers": [
+        "1. Gasto más",
+        "2. Gasto igual",
+        "3. Gasto menos",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1308": {
+      "code": "P1308",
+      "question": "¿Le importaría decirme qué le gusta hacer en su tiempo libre: hobbies, actividades deportivas o de ocio, actividades al aire libre…? (NO LEER. CODIFICAR DESPUÉS)",
+      "note": "respuesta espontánea codificada después en 55 categorías (lista a dos columnas en el cuestionario); la etiqueta del fichero y la tabla de frecuencias preguntan por la afición favorita ('lo que MÁS le gusta hacer'); la numeración del fichero coincide con la del cuestionario hasta el 37, el código 38 no se usa y desde ahí el fichero va un número por delante (Pádel = 38 en el cuestionario y 39 en el fichero; Otros = 55 y 56)"
+    },
+    "P1309": {
+      "code": "P1309",
+      "question": "¿Y cuánto dinero diría que gasta al año en esta afición? (LEER)",
+      "answers": [
+        "1. Menos de 300 euros",
+        "2. Entre 300 y 600 euros",
+        "3. Entre 600 y 1.000 euros",
+        "4. Entre 1.000 y 3.000 euros",
+        "5. Más de 3.000 euros",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1310": {
+      "code": "P1310",
+      "question": "Respecto al uso de tecnología, ¿el móvil que usa actualmente diría que es de gama muy alta, alta, baja, muy baja? (LEER)",
+      "answers": [
+        "1. Muy alta",
+        "2. Alta",
+        "3. Baja",
+        "4. Muy baja (básico)",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1311": {
+      "code": "P1311",
+      "question": "¿Qué sistema operativo tiene en el móvil? (LEER)",
+      "answers": [
+        "1. Android",
+        "2. IOS",
+        "3. Otro",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "los códigos 1 a 3 coinciden con el cuestionario (3 = Otro); el fichero añade categorías postcodificadas: 4 = No tiene móvil, 5 = Móvil sin internet, 6 = Básico, 7 = Otros"
+    },
+    "P1312": {
+      "code": "P1312",
+      "question": "Y durante todo el año, ¿sabría decirme cuánto dinero gasta en tecnología? (LEER)",
+      "answers": [
+        "1. Menos de 200 euros",
+        "2. Entre 200 y 500 euros",
+        "3. Entre 500 y 1.000 euros",
+        "4. Entre 1.000 y 3.000 euros",
+        "5. Más de 3.000 euros",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el cuestionario pregunta por el gasto durante todo el año; la etiqueta del fichero y la tabla de frecuencias dicen 'de media al mes'"
+    },
+    "P1313_1": {
+      "code": "P1313.1",
+      "question": "Antes de coronavirus, ¿cuál era su principal modo de comprar ropa en general? (LEER)",
+      "answers": [
+        "1. En la tienda",
+        "2. Por internet",
+        "3. Ninguna",
+        "4. Otra",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "los códigos 1 a 4 coinciden con el cuestionario; el fichero añade categorías postcodificadas: 5 = Tienda + internet, 6 = Mercadillo"
+    },
+    "P1313_2": {
+      "code": "P1313.2",
+      "question": "Antes de coronavirus, ¿cuál era su principal modo de comprar tecnología en general? (LEER)",
+      "answers": [
+        "1. En la tienda",
+        "2. Por internet",
+        "3. Ninguna",
+        "4. Otra",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "los códigos 1 a 4 coinciden con el cuestionario; el fichero añade categorías postcodificadas: 5 = Tienda + internet, 6 = Mercadillo, 7 = Por teléfono"
+    },
+    "P1314": {
+      "code": "P1314",
+      "question": "¿Y ahora, cree que volverá a su rutina de compras anterior o cambiará su forma de comprar? (LEER)",
+      "answers": [
+        "1. Voy a comprar todo en tiendas",
+        "2. Volveré a comprar principalmente en las tiendas",
+        "3. Voy a comprar principalmente por internet",
+        "4. Voy a comprar todo por internet",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1315": {
+      "code": "P1315",
+      "question": "¿Suele salir de su residencia habitual para ir de vacaciones?",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1316": {
+      "code": "P1316",
+      "question": "SÓLO LOS QUE CONTESTAN “Sí” EN LA P1315. ¿Dónde disfruta habitualmente de sus vacaciones? (NO LEER)",
+      "answers": [
+        "1. Me voy a mi piso de la playa (su misma provincia)",
+        "2. Me voy a mi piso de la playa (otra provincia o CCAA)",
+        "3. Me voy a mi casa del pueblo (su misma provincia)",
+        "4. Me voy a mi casa del pueblo (otra provincia o CCAA)",
+        "5. Me voy a un sitio de playa en mi misma provincia",
+        "6. Me voy a un sitio de playa en otra provincia o CCAA",
+        "7. Alquilo una casa rural en el campo o la montaña (su misma provincia)",
+        "8. Alquilo casa rural en el campo o la montaña (en otra provincia o CCAA)",
+        "9. Hago turismo cultural / gastronómico de interior",
+        "10. Me voy al extranjero, para conocer otras ciudades",
+        "11. Me voy al extranjero, para disfrutar de sus espacios naturales",
+        "12. Intercambio mi vivienda",
+        "13. Me voy a un camping",
+        "14. Viajo en autocaravana",
+        "15. Voy de crucero",
+        "16. Otros",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero añade categorías postcodificadas a partir de 'Otros' (turismo nacional, ver a familiares, hoteles, Imserso, balneario...)"
+    },
+    "P1317": {
+      "code": "P1317",
+      "question": "¿Se considera consumidor habitual de cultura?",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1318C01": {
+      "code": "P1318",
+      "question": "¿Y qué consume habitualmente?",
+      "item": "Teatro",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado)"
+    },
+    "P1318C02": {
+      "code": "P1318",
+      "question": "¿Y qué consume habitualmente?",
+      "item": "Libros",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado)"
+    },
+    "P1318C03": {
+      "code": "P1318",
+      "question": "¿Y qué consume habitualmente?",
+      "item": "Cine",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado)"
+    },
+    "P1318C04": {
+      "code": "P1318",
+      "question": "¿Y qué consume habitualmente?",
+      "item": "Música",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado)"
+    },
+    "P1318C05": {
+      "code": "P1318",
+      "question": "¿Y qué consume habitualmente?",
+      "item": "Conciertos",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado)"
+    },
+    "P1318C06": {
+      "code": "P1318",
+      "question": "¿Y qué consume habitualmente?",
+      "item": "Museos/exposiciones",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado); categoría postcodificada que no figura en el cuestionario, texto de la tabla de frecuencias"
+    },
+    "P1318C07": {
+      "code": "P1318",
+      "question": "¿Y qué consume habitualmente?",
+      "item": "Espectáculo Toros",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado); categoría postcodificada que no figura en el cuestionario, texto de la tabla de frecuencias"
+    },
+    "P1318C08": {
+      "code": "P1318",
+      "question": "¿Y qué consume habitualmente?",
+      "item": "TV",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado); categoría postcodificada que no figura en el cuestionario, texto de la tabla de frecuencias"
+    },
+    "P1318C09": {
+      "code": "P1318",
+      "question": "¿Y qué consume habitualmente?",
+      "item": "Prensa/revistas",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado); categoría postcodificada que no figura en el cuestionario, texto de la tabla de frecuencias"
+    },
+    "P1318C10": {
+      "code": "P1318",
+      "question": "¿Y qué consume habitualmente?",
+      "item": "Charlas/conferencias",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado); categoría postcodificada que no figura en el cuestionario, texto de la tabla de frecuencias"
+    },
+    "P1318C11": {
+      "code": "P1318",
+      "question": "¿Y qué consume habitualmente?",
+      "item": "Series",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado); categoría postcodificada que no figura en el cuestionario, texto de la tabla de frecuencias"
+    },
+    "P1318C12": {
+      "code": "P1318",
+      "question": "¿Y qué consume habitualmente?",
+      "item": "Monumentos/arquitectura",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado); categoría postcodificada que no figura en el cuestionario, texto de la tabla de frecuencias"
+    },
+    "P1318C13": {
+      "code": "P1318",
+      "question": "¿Y qué consume habitualmente?",
+      "item": "Documentales",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado); categoría postcodificada que no figura en el cuestionario, texto de la tabla de frecuencias"
+    },
+    "P1318C14": {
+      "code": "P1318",
+      "question": "¿Y qué consume habitualmente?",
+      "item": "Deportes",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado); categoría postcodificada que no figura en el cuestionario, texto de la tabla de frecuencias"
+    },
+    "P1318C15": {
+      "code": "P1318",
+      "question": "¿Y qué consume habitualmente?",
+      "item": "Viajes",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado); categoría postcodificada que no figura en el cuestionario, texto de la tabla de frecuencias"
+    },
+    "P1318C16": {
+      "code": "P1318",
+      "question": "¿Y qué consume habitualmente?",
+      "item": "Danza",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado); categoría postcodificada que no figura en el cuestionario, texto de la tabla de frecuencias"
+    },
+    "P1318C17": {
+      "code": "P1318",
+      "question": "¿Y qué consume habitualmente?",
+      "item": "Radio",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado); categoría postcodificada que no figura en el cuestionario, texto de la tabla de frecuencias"
+    },
+    "P1318C18": {
+      "code": "P1318",
+      "question": "¿Y qué consume habitualmente?",
+      "item": "Otro",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado); opción 6 del cuestionario, código 18 en el fichero"
+    },
+    "P1318C98": {
+      "code": "P1318",
+      "question": "¿Y qué consume habitualmente?",
+      "item": "No sabe",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado)"
+    },
+    "P1318C99": {
+      "code": "P1318",
+      "question": "¿Y qué consume habitualmente?",
+      "item": "No contesta",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado)"
+    },
+    "P1319C01": {
+      "code": "P1319",
+      "question": "¿Le importaría decirme si tiene mascota/s en casa?",
+      "item": "Tengo perro/s",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado)"
+    },
+    "P1319C02": {
+      "code": "P1319",
+      "question": "¿Le importaría decirme si tiene mascota/s en casa?",
+      "item": "Tengo gato/s",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado)"
+    },
+    "P1319C03": {
+      "code": "P1319",
+      "question": "¿Le importaría decirme si tiene mascota/s en casa?",
+      "item": "Tengo pájaros/s",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado)"
+    },
+    "P1319C04": {
+      "code": "P1319",
+      "question": "¿Le importaría decirme si tiene mascota/s en casa?",
+      "item": "Tengo peces/s",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado)"
+    },
+    "P1319C05": {
+      "code": "P1319",
+      "question": "¿Le importaría decirme si tiene mascota/s en casa?",
+      "item": "Otro",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado)"
+    },
+    "P1319C06": {
+      "code": "P1319",
+      "question": "¿Le importaría decirme si tiene mascota/s en casa?",
+      "item": "No",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado)"
+    },
+    "P1319C07": {
+      "code": "P1319",
+      "question": "¿Le importaría decirme si tiene mascota/s en casa?",
+      "item": "Tortuga",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado); categoría postcodificada que no figura en el cuestionario, texto de la tabla de frecuencias"
+    },
+    "P1319C08": {
+      "code": "P1319",
+      "question": "¿Le importaría decirme si tiene mascota/s en casa?",
+      "item": "Conejo",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado); categoría postcodificada que no figura en el cuestionario, texto de la tabla de frecuencias"
+    },
+    "P1319C09": {
+      "code": "P1319",
+      "question": "¿Le importaría decirme si tiene mascota/s en casa?",
+      "item": "Hamster",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado); categoría postcodificada que no figura en el cuestionario, texto de la tabla de frecuencias"
+    },
+    "P1319C10": {
+      "code": "P1319",
+      "question": "¿Le importaría decirme si tiene mascota/s en casa?",
+      "item": "Cobaya",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado); categoría postcodificada que no figura en el cuestionario, texto de la tabla de frecuencias"
+    },
+    "P1319C11": {
+      "code": "P1319",
+      "question": "¿Le importaría decirme si tiene mascota/s en casa?",
+      "item": "Caballo",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado); categoría postcodificada que no figura en el cuestionario, texto de la tabla de frecuencias"
+    },
+    "P1319C12": {
+      "code": "P1319",
+      "question": "¿Le importaría decirme si tiene mascota/s en casa?",
+      "item": "Gallinas",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado); categoría postcodificada que no figura en el cuestionario, texto de la tabla de frecuencias"
+    },
+    "P1319C13": {
+      "code": "P1319",
+      "question": "¿Le importaría decirme si tiene mascota/s en casa?",
+      "item": "Hurón",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado); categoría postcodificada que no figura en el cuestionario, texto de la tabla de frecuencias"
+    },
+    "P1319C98": {
+      "code": "P1319",
+      "question": "¿Le importaría decirme si tiene mascota/s en casa?",
+      "item": "No sabe",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado)"
+    },
+    "P1319C99": {
+      "code": "P1319",
+      "question": "¿Le importaría decirme si tiene mascota/s en casa?",
+      "item": "No contesta",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado)"
+    },
+    "P1319_1": {
+      "code": "P1319.1",
+      "question": "SÓLO PARA LOS QUE TIENEN MASCOTA. ¿Y ha adquirido una mascota durante el confinamiento?",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1320": {
+      "code": "P1320",
+      "question": "Para finalizar con este bloque. Dígame, por favor, ¿hasta qué punto le preocupan a usted la protección de sus datos personales? (LEER CATEGORÍAS. SÓLO UNA)",
+      "answers": [
+        "1. Muy preocupado",
+        "2. Preocupado",
+        "3. Ni mucho ni poco preocupado",
+        "4. Poco preocupado",
+        "5. Nada preocupado",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1321_1": {
+      "code": "P1321",
+      "question": "Dígame, por favor, si está muy preocupado, preocupado, poco preocupado o nada preocupado por las siguientes cuestiones:",
+      "item": "La política en general",
+      "answers": [
+        "Muy preocupado",
+        "Preocupado",
+        "Ni mucho ni poco preocupado",
+        "Poco preocupado",
+        "Nada preocupado",
+        "NO SABE",
+        "NO CONTESTA"
+      ],
+      "note": "el cuestionario no imprime la escala de respuesta; las categorías son las de la tabla de frecuencias"
+    },
+    "P1321_2": {
+      "code": "P1321",
+      "question": "Dígame, por favor, si está muy preocupado, preocupado, poco preocupado o nada preocupado por las siguientes cuestiones:",
+      "item": "Los problemas sociales",
+      "answers": [
+        "Muy preocupado",
+        "Preocupado",
+        "Ni mucho ni poco preocupado",
+        "Poco preocupado",
+        "Nada preocupado",
+        "NO SABE",
+        "NO CONTESTA"
+      ],
+      "note": "el cuestionario no imprime la escala de respuesta; las categorías son las de la tabla de frecuencias"
+    },
+    "P1321_3": {
+      "code": "P1321",
+      "question": "Dígame, por favor, si está muy preocupado, preocupado, poco preocupado o nada preocupado por las siguientes cuestiones:",
+      "item": "La economía en general",
+      "answers": [
+        "Muy preocupado",
+        "Preocupado",
+        "Ni mucho ni poco preocupado",
+        "Poco preocupado",
+        "Nada preocupado",
+        "NO SABE",
+        "NO CONTESTA"
+      ],
+      "note": "el cuestionario no imprime la escala de respuesta; las categorías son las de la tabla de frecuencias"
+    },
+    "P1321_4": {
+      "code": "P1321",
+      "question": "Dígame, por favor, si está muy preocupado, preocupado, poco preocupado o nada preocupado por las siguientes cuestiones:",
+      "item": "La cultura",
+      "answers": [
+        "Muy preocupado",
+        "Preocupado",
+        "Ni mucho ni poco preocupado",
+        "Poco preocupado",
+        "Nada preocupado",
+        "NO SABE",
+        "NO CONTESTA"
+      ],
+      "note": "el cuestionario no imprime la escala de respuesta; las categorías son las de la tabla de frecuencias"
+    },
+    "P1322": {
+      "code": "P1322",
+      "question": "¿Considera usted que la política bien gestionada podría resolver los problemas de los ciudadanos?",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1017": {
+      "code": "P1017",
+      "question": "En términos generales, ¿cómo calificaría usted la gestión que ha realizado en este último año el Gobierno del PP y Ciudadanos en la Junta de Andalucía: muy buena, buena, mala o muy mala?",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Regular (NO LEER)",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1018": {
+      "code": "P1018",
+      "question": "Y, ¿cómo calificaría usted la gestión realizada por Juanma Moreno como presidente de la Junta de Andalucía: muy buena, buena, mala o muy mala?",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Regular (NO LEER)",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2102C01": {
+      "code": "P2102",
+      "question": "¿Cómo se define usted en política según la siguiente clasificación? (LEER HASTA EL PUNTO 13)",
+      "item": "Conservador/a",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado)"
+    },
+    "P2102C02": {
+      "code": "P2102",
+      "question": "¿Cómo se define usted en política según la siguiente clasificación? (LEER HASTA EL PUNTO 13)",
+      "item": "Demócrata- cristiano/na",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado)"
+    },
+    "P2102C03": {
+      "code": "P2102",
+      "question": "¿Cómo se define usted en política según la siguiente clasificación? (LEER HASTA EL PUNTO 13)",
+      "item": "Liberal",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado)"
+    },
+    "P2102C04": {
+      "code": "P2102",
+      "question": "¿Cómo se define usted en política según la siguiente clasificación? (LEER HASTA EL PUNTO 13)",
+      "item": "Socialdemócrata",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado)"
+    },
+    "P2102C05": {
+      "code": "P2102",
+      "question": "¿Cómo se define usted en política según la siguiente clasificación? (LEER HASTA EL PUNTO 13)",
+      "item": "Socialista",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado)"
+    },
+    "P2102C06": {
+      "code": "P2102",
+      "question": "¿Cómo se define usted en política según la siguiente clasificación? (LEER HASTA EL PUNTO 13)",
+      "item": "Comunista",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado)"
+    },
+    "P2102C07": {
+      "code": "P2102",
+      "question": "¿Cómo se define usted en política según la siguiente clasificación? (LEER HASTA EL PUNTO 13)",
+      "item": "Nacionalista",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado)"
+    },
+    "P2102C08": {
+      "code": "P2102",
+      "question": "¿Cómo se define usted en política según la siguiente clasificación? (LEER HASTA EL PUNTO 13)",
+      "item": "Independentista",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado)"
+    },
+    "P2102C09": {
+      "code": "P2102",
+      "question": "¿Cómo se define usted en política según la siguiente clasificación? (LEER HASTA EL PUNTO 13)",
+      "item": "Progresista",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado)"
+    },
+    "P2102C10": {
+      "code": "P2102",
+      "question": "¿Cómo se define usted en política según la siguiente clasificación? (LEER HASTA EL PUNTO 13)",
+      "item": "Feminista",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado)"
+    },
+    "P2102C11": {
+      "code": "P2102",
+      "question": "¿Cómo se define usted en política según la siguiente clasificación? (LEER HASTA EL PUNTO 13)",
+      "item": "Ecologista",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado)"
+    },
+    "P2102C12": {
+      "code": "P2102",
+      "question": "¿Cómo se define usted en política según la siguiente clasificación? (LEER HASTA EL PUNTO 13)",
+      "item": "Anarquista",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado)"
+    },
+    "P2102C13": {
+      "code": "P2102",
+      "question": "¿Cómo se define usted en política según la siguiente clasificación? (LEER HASTA EL PUNTO 13)",
+      "item": "Animalista",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado)"
+    },
+    "P2102C14": {
+      "code": "P2102",
+      "question": "¿Cómo se define usted en política según la siguiente clasificación? (LEER HASTA EL PUNTO 13)",
+      "item": "Apolítico",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado)"
+    },
+    "P2102C15": {
+      "code": "P2102",
+      "question": "¿Cómo se define usted en política según la siguiente clasificación? (LEER HASTA EL PUNTO 13)",
+      "item": "Otros (especificar)",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado)"
+    },
+    "P2102C16": {
+      "code": "P2102",
+      "question": "¿Cómo se define usted en política según la siguiente clasificación? (LEER HASTA EL PUNTO 13)",
+      "item": "Ninguno",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado)"
+    },
+    "P2102C17": {
+      "code": "P2102",
+      "question": "¿Cómo se define usted en política según la siguiente clasificación? (LEER HASTA EL PUNTO 13)",
+      "item": "Republicano",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado); categoría postcodificada que no figura en el cuestionario, texto de la tabla de frecuencias"
+    },
+    "P2102C18": {
+      "code": "P2102",
+      "question": "¿Cómo se define usted en política según la siguiente clasificación? (LEER HASTA EL PUNTO 13)",
+      "item": "Centro",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado); categoría postcodificada que no figura en el cuestionario, texto de la tabla de frecuencias"
+    },
+    "P2102C19": {
+      "code": "P2102",
+      "question": "¿Cómo se define usted en política según la siguiente clasificación? (LEER HASTA EL PUNTO 13)",
+      "item": "Español/patriota",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado); categoría postcodificada que no figura en el cuestionario, texto de la tabla de frecuencias"
+    },
+    "P2102C98": {
+      "code": "P2102",
+      "question": "¿Cómo se define usted en política según la siguiente clasificación? (LEER HASTA EL PUNTO 13)",
+      "item": "No sabe",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado)"
+    },
+    "P2102C99": {
+      "code": "P2102",
+      "question": "¿Cómo se define usted en política según la siguiente clasificación? (LEER HASTA EL PUNTO 13)",
+      "item": "No contesta",
+      "note": "variable dicotómica de multirrespuesta (mencionado / no mencionado)"
+    },
+    "P2003": {
+      "code": "P2003",
+      "question": "Cuando se habla de política, normalmente se utilizan las expresiones izquierda y derecha. En una escala de 1 a 10, donde 1 fuese la Extrema izquierda y 10 la Extrema derecha, ¿dónde se colocaría usted?",
+      "note": "escala de 1 (extrema izquierda) a 10 (extrema derecha); 98. No sabe; 99. No contesta"
+    },
+    "P2002C01": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y, en el caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora “muy mal” y 10 que lo valora “muy bien”.",
+      "item": "Juanma Moreno",
+      "note": "conoce al líder (sí / no)"
+    },
+    "P2002_1": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y, en el caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora “muy mal” y 10 que lo valora “muy bien”.",
+      "item": "Juanma Moreno",
+      "note": "valoración de 1 (muy mal) a 10 (muy bien); 98. No sabe; 99. No contesta"
+    },
+    "P2002C02": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y, en el caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora “muy mal” y 10 que lo valora “muy bien”.",
+      "item": "Susana Díaz",
+      "note": "conoce al líder (sí / no)"
+    },
+    "P2002_2": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y, en el caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora “muy mal” y 10 que lo valora “muy bien”.",
+      "item": "Susana Díaz",
+      "note": "valoración de 1 (muy mal) a 10 (muy bien); 98. No sabe; 99. No contesta"
+    },
+    "P2002C03": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y, en el caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora “muy mal” y 10 que lo valora “muy bien”.",
+      "item": "Juan Marín",
+      "note": "conoce al líder (sí / no)"
+    },
+    "P2002_3": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y, en el caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora “muy mal” y 10 que lo valora “muy bien”.",
+      "item": "Juan Marín",
+      "note": "valoración de 1 (muy mal) a 10 (muy bien); 98. No sabe; 99. No contesta"
+    },
+    "P2002C04": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y, en el caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora “muy mal” y 10 que lo valora “muy bien”.",
+      "item": "Teresa Rodríguez",
+      "note": "conoce al líder (sí / no)"
+    },
+    "P2002_4": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y, en el caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora “muy mal” y 10 que lo valora “muy bien”.",
+      "item": "Teresa Rodríguez",
+      "note": "valoración de 1 (muy mal) a 10 (muy bien); 98. No sabe; 99. No contesta"
+    },
+    "P2002C05": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y, en el caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora “muy mal” y 10 que lo valora “muy bien”.",
+      "item": "Francisco Serrano",
+      "note": "conoce al líder (sí / no); nota del cuestionario: durante el trabajo de campo (18 de junio-1 de julio de 2020) Francisco Serrano era el líder de Vox en Andalucía y dimitió el 1 de julio de 2020"
+    },
+    "P2002_5": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y, en el caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora “muy mal” y 10 que lo valora “muy bien”.",
+      "item": "Francisco Serrano",
+      "note": "valoración de 1 (muy mal) a 10 (muy bien); 98. No sabe; 99. No contesta; nota del cuestionario: durante el trabajo de campo (18 de junio-1 de julio de 2020) Francisco Serrano era el líder de Vox en Andalucía y dimitió el 1 de julio de 2020"
+    },
+    "P2005R": {
+      "code": "P2005",
+      "question": "¿Podría decirme por qué partido siente usted más simpatía o lo considera más cercano a sus propias ideas? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. Partido Popular (PP)",
+        "2. Partidos Socialista Obrero Español (PSOE)",
+        "3. Adelante Andalucía",
+        "4. Podemos",
+        "5. Ciudadanos",
+        "6. Vox",
+        "7. Otros partidos (anotar)",
+        "8. Ninguno (No leer)",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "variable recodificada: el fichero añade partidos postcodificados a partir de 'Otros' (códigos 11 a 17) y la numeración no coincide con el cuestionario: en el fichero Otros = 18 y Ninguno = 97 (7 y 8 en el cuestionario)"
+    },
+    "P2007R": {
+      "code": "P2007",
+      "question": "¿Si mañana se celebrasen elecciones en el Parlamento de Andalucía, a qué partido votaría? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Ciudadanos",
+        "4. Adelante Andalucía",
+        "5. Podemos",
+        "6. Vox",
+        "7. Otro partido (¿cúal?)",
+        "8. Nulo",
+        "9. En blanco",
+        "10. No votaría",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "variable recodificada: el fichero añade partidos postcodificados a partir de 'Otro partido' (códigos 11 a 16) y la numeración no coincide con el cuestionario: en el fichero Otros = 18, Nulo = 19, En blanco = 20 y No votaría = 21 (7, 8, 9 y 10 en el cuestionario)"
+    },
+    "P2008": {
+      "code": "P2008",
+      "question": "En concreto, ¿cuál de las siguientes frases describe mejor su situación en las pasadas elecciones al Parlamento de Andalucía del 2 de diciembre del 2018?",
+      "answers": [
+        "1. No voté porque no tenía edad",
+        "2. No fui a votar",
+        "3. Pensé en ir a votar, pero no lo hice",
+        "4. Habitualmente voto, pero esta vez no",
+        "5. Estoy seguro/a que voté (pasar P2008a)",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2008R": {
+      "code": "P2008a",
+      "question": "¿Y podría decirme a qué partido o coalición votó? FILTRADO PARA LOS QUE HAN RESPONDIDO “5” EN LA P2008: “Estoy seguro/a que voté”.",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Ciudadanos",
+        "4. Adelante Andalucía",
+        "5. Podemos",
+        "6. Vox",
+        "7. Otros partidos. ¿Cuál?",
+        "8. Voto nulo",
+        "9. En blanco",
+        "98. No sabe",
+        "99. No Contesta"
+      ],
+      "note": "recuerdo de voto recodificado: el fichero añade partidos postcodificados (códigos 10 a 14) y las categorías de no votantes de P2008 (96 = No votó porque no tenía edad, 97 = No votó); la numeración no coincide con el cuestionario: en el fichero Otros = 15, Voto nulo = 16 y En blanco = 17 (7, 8 y 9 en el cuestionario)"
+    },
+    "P2009": {
+      "code": "P2009",
+      "question": "¿Cuál de las siguientes situaciones describe mejor cómo se siente respecto a los ingresos de su hogar en la actualidad?",
+      "answers": [
+        "1. Vivimos confortablemente con los ingresos actuales",
+        "2. Nos llega para vivir",
+        "3. Tenemos dificultades",
+        "4. Tenemos muchas dificultades",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2010": {
+      "code": "P2010",
+      "question": "En su opinión, ¿qué probabilidad hay de que en los próximos seis meses usted o alguien de su entorno familiar pueda perder el trabajo? ¿Es muy probable, bastante, poco o nada probable?",
+      "answers": [
+        "1. Muy probable",
+        "2. Bastante probable",
+        "3. Probable (NO LEER)",
+        "4. Poco probable",
+        "5. Nada probable",
+        "6. No procede, ya lo perdí (NO LEER)",
+        "98. No sabe"
+      ]
+    },
+    "P2012": {
+      "code": "P2012",
+      "question": "Con independencia de que profese o no alguna religión, diría usted que es una persona nada religiosa, poco religiosa, algo religiosa o muy religiosa?",
+      "answers": [
+        "1. Nada religiosa",
+        "2. Poca religiosa",
+        "3. Algo religiosa",
+        "4. Religiosa",
+        "5. Muy religiosa",
+        "6. Atea (NO LEER)",
+        "99. No contesta"
+      ]
+    },
+    "P2013": {
+      "code": "P2013",
+      "question": "¿Cuáles son los estudios de más alto nivel para los que usted ha obtenido el correspondiente título oficial?",
+      "answers": [
+        "1. Sin estudios",
+        "2. Inferior a primaria (menos de 5 años de escolarización)",
+        "3. Educación primaria",
+        "4. Educación secundaria (ESO)",
+        "5. Bachillerato",
+        "6. Formación profesional I (primer grado)",
+        "7. Formación profesional II (segundo grado)",
+        "8. Diplomatura",
+        "9. Licenciatura o Grado",
+        "10. Master",
+        "11. Doctorado",
+        "99. No contesta"
+      ]
+    },
+    "P2014": {
+      "code": "P2014",
+      "question": "¿En cuál de las siguientes situaciones se encuentra usted actualmente?",
+      "answers": [
+        "1. Trabaja",
+        "2. Jubilado o pensionista (anteriormente ha trabajado)",
+        "3. Pensionista (anteriormente no ha trabajado)",
+        "4. Parado/a y ha trabajado antes",
+        "5. Parado/a y busca su primer empleo",
+        "6. Estudiante",
+        "7. Trabajo doméstico no remunerado (tareas del hogar)",
+        "8. Otra situación:",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con el cuestionario: 'Otra situación' (8 en el cuestionario) se postcodificó en el fichero como 8 = Erte, 9 = De baja y 10 = Otros"
+    },
+    "P2015": {
+      "code": "P2015",
+      "question": "SÓLO PARA LOS QUE HAN CONTESTADO QUE “Trabaja” EN LA P2014. ¿Usted es? (LEER)",
+      "answers": [
+        "1. Empresario o profesional con asalariados",
+        "2. Profesional o trabajador autónomo (sin asalariados)",
+        "3. Asalariado del sector privado",
+        "4. Asalariado del sector público",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    }
+  },
+  "not_in_questionnaire": {
+    "ESTUDIO": "identificador del estudio",
+    "ID_CUEST": "identificador del cuestionario",
+    "Coefpond": "ponderación"
+  }
+}

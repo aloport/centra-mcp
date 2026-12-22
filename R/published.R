@@ -14,8 +14,8 @@ CATALOGUE_EXPORT_FORMAT <- "centra-mcp-catalogue/1"
 QUESTIONS_EXPORT_FORMAT <- "centra-mcp-questions/1"
 EXPORT_SOURCE <- paste(
   "Built with the centramcp package from the Zenodo communities fcentra and fcentrabar and the website of the",
-  "Fundaci\u00f3n Centro de Estudios Andaluces (CENTRA). Question labels come from the SPSS files and are not",
-  "verbatim questionnaire wording."
+  "Fundaci\u00f3n Centro de Estudios Andaluces (CENTRA). Labels come from the SPSS files; the wording of the questions",
+  "was copied from the CENTRA's questionnaires and checked word for word."
 )
 
 .published <- new.env(parent = emptyenv())

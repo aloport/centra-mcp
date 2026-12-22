@@ -1,0 +1,634 @@
+{
+  "study": "preelectoral-elecciones-autonomicas-2022",
+  "documents": [
+    "2_questionnaire_Elecciones19J_PRE_Cuestionario.pdf",
+    "3_frequencies_Elecciones19J_PRE_Frecuencias.pdf"
+  ],
+  "variables": {
+    "C1": {
+      "code": "P.C.1",
+      "question": "Provincia:",
+      "answers": [
+        "1. Almería",
+        "2. Cádiz",
+        "3. Córdoba",
+        "4. Granada",
+        "5. Huelva",
+        "6. Jaén",
+        "7. Málaga",
+        "8. Sevilla"
+      ]
+    },
+    "C2": {
+      "code": "P.C.2",
+      "question": "Tamaño de hábitat:",
+      "answers": [
+        "1. Menos de 10.000 habitantes",
+        "2. De 10.001 a 20.000 habitantes",
+        "3. De 20.001 a 50.000 habitantes",
+        "4. De 50.001 a 100.000 habitantes",
+        "5. De 100.000 habitantes o más"
+      ]
+    },
+    "C3": {
+      "code": "P.C.3",
+      "question": "¿Podría indicarme cuál es su sexo?",
+      "answers": [
+        "1. Hombre",
+        "2. Mujer"
+      ]
+    },
+    "C4_1": {
+      "code": "P.C.4",
+      "question": "¿Y qué edad cumplió en su último cumpleaños? (ENCUESTADOR: ANOTAR EDAD Y LUEGO CLASIFICARLO ___________)",
+      "answers": [
+        "1. 18-24",
+        "2. 25-34",
+        "3. 35-44",
+        "4. 45-54",
+        "5. 55-64",
+        "6. 65-74",
+        "7. 75 o más"
+      ],
+      "note": "edad agrupada en tramos; el fichero no incluye la edad exacta"
+    },
+    "C8": {
+      "code": "P.C.8",
+      "question": "¿Tiene teléfono fijo e internet en su hogar? (ESPONTÁNEA)",
+      "answers": [
+        "1. Sí, tengo fijo e internet y uso los dos",
+        "2. Sí, tengo fijo e internet, pero no uso el fijo",
+        "3. Sí, sólo tengo internet",
+        "4. Sí, sólo tengo fijo",
+        "5. No, no tengo ni fijo ni internet en casa",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1001_1": {
+      "code": "P1001",
+      "question": "Para comenzar, considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y 10 «Totalmente», dígame, por favor, si durante la última semana se ha sentido…",
+      "item": "Optimista respecto a su futuro",
+      "note": "escala de 0 a 10; 99 No contesta"
+    },
+    "P1001_2": {
+      "code": "P1001",
+      "question": "Para comenzar, considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y 10 «Totalmente», dígame, por favor, si durante la última semana se ha sentido…",
+      "item": "Feliz",
+      "note": "escala de 0 a 10; 99 No contesta"
+    },
+    "PRE02": {
+      "code": "P PRE02",
+      "question": "En líneas generales, ¿la política le interesa...?",
+      "answers": [
+        "1. Mucho",
+        "2. Bastante",
+        "3. Poco",
+        "4. Nada",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BS58000A": {
+      "code": "BS58000a",
+      "question": "¿Y cree usted que el rumbo de la situación política andaluza es positivo o negativo para el futuro de Andalucía?",
+      "answers": [
+        "1. Positivo",
+        "2. Ni positivo ni negativo (NO LEER)",
+        "3. Negativo",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "PRE03": {
+      "code": "P PRE03",
+      "question": "Y después de las elecciones, ¿cree usted que el rumbo de la situación política andaluza irá a mejor o a peor?",
+      "answers": [
+        "1. A mejor",
+        "2. Igual (NO LEER)",
+        "3. A peor",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1017": {
+      "code": "P1017",
+      "question": "En términos generales, ¿cómo calificaría usted la gestión que ha realizado en este último año el Gobierno de PP y Ciudadanos en la Junta de Andalucía: muy buena, buena, mala o muy mala?",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Regular (NO LEER)",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1018": {
+      "code": "P1018",
+      "question": "¿Y cómo calificaría usted la gestión realizada por Juanma Moreno como presidente de la Junta de Andalucía: muy buena, buena, mala o muy mala?",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Regular (NO LEER)",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BCHVC66000_11": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias relacionadas con la campaña electoral de Andalucía? (ESPONTÁNEA. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "Prensa escrita",
+      "note": "variable dicotómica de respuesta múltiple; código 1 en el cuestionario, la numeración del fichero no coincide"
+    },
+    "BCHVC66000_12": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias relacionadas con la campaña electoral de Andalucía? (ESPONTÁNEA. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "Prensa online",
+      "note": "variable dicotómica de respuesta múltiple; código 2 en el cuestionario, la numeración del fichero no coincide"
+    },
+    "BCHVC66000_13": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias relacionadas con la campaña electoral de Andalucía? (ESPONTÁNEA. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "Redes sociales",
+      "note": "variable dicotómica de respuesta múltiple; código 3 en el cuestionario, la numeración del fichero no coincide"
+    },
+    "BCHVC66000_14": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias relacionadas con la campaña electoral de Andalucía? (ESPONTÁNEA. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "Internet (Google, blogs, páginas web, foros…)",
+      "note": "variable dicotómica de respuesta múltiple; código 4 en el cuestionario, la numeración del fichero no coincide"
+    },
+    "BCHVC66000_5": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias relacionadas con la campaña electoral de Andalucía? (ESPONTÁNEA. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "Familiares/amigos",
+      "note": "variable dicotómica de respuesta múltiple"
+    },
+    "BCHVC66000_6": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias relacionadas con la campaña electoral de Andalucía? (ESPONTÁNEA. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "WhatsApp, Telegram y aplicaciones de mensajería móvil",
+      "note": "variable dicotómica de respuesta múltiple"
+    },
+    "BCHVC66000_7": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias relacionadas con la campaña electoral de Andalucía? (ESPONTÁNEA. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "Radio",
+      "note": "variable dicotómica de respuesta múltiple"
+    },
+    "BCHVC66000_8": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias relacionadas con la campaña electoral de Andalucía? (ESPONTÁNEA. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "Televisión",
+      "note": "variable dicotómica de respuesta múltiple"
+    },
+    "BCHVC66000_9": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias relacionadas con la campaña electoral de Andalucía? (ESPONTÁNEA. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "Otro, ¿cuál?",
+      "note": "variable dicotómica de respuesta múltiple"
+    },
+    "BCHVC66000_98": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias relacionadas con la campaña electoral de Andalucía? (ESPONTÁNEA. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "No sabe",
+      "note": "variable dicotómica de respuesta múltiple"
+    },
+    "BCHVC66000_99": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias relacionadas con la campaña electoral de Andalucía? (ESPONTÁNEA. DOS OPCIONES DE RESPUESTA COMO MÁXIMO)",
+      "item": "No contesta",
+      "note": "variable dicotómica de respuesta múltiple"
+    },
+    "P2003": {
+      "code": "P2003",
+      "question": "Cuando se habla de política, normalmente se utilizan las expresiones izquierda y derecha. En una escala de 1 a 10, donde 1 fuese la «Extrema izquierda» y 10 la «Extrema derecha», ¿dónde se colocaría usted?",
+      "answers": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "1 = Extrema izquierda, 10 = Extrema derecha"
+    },
+    "P2002_CONOC_1": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce (PARA QUIEN LOS CONOZCA): Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien» (PREGUNTAR DE FORMA ALEATORIA)",
+      "item": "Juanma Moreno",
+      "note": "columna 'Conoce (Sí/No)'"
+    },
+    "P2002_1": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce (PARA QUIEN LOS CONOZCA): Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien» (PREGUNTAR DE FORMA ALEATORIA)",
+      "item": "Juanma Moreno",
+      "note": "columna 'Valoración (1-10)', solo a quienes conocen al líder; 98 No sabe, 99 No contesta"
+    },
+    "P2002_CONOC_4": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce (PARA QUIEN LOS CONOZCA): Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien» (PREGUNTAR DE FORMA ALEATORIA)",
+      "item": "Juan Marín",
+      "note": "columna 'Conoce (Sí/No)'; la numeración o el nombre de la variable en el fichero no coincide con la del cuestionario"
+    },
+    "P2002_3": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce (PARA QUIEN LOS CONOZCA): Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien» (PREGUNTAR DE FORMA ALEATORIA)",
+      "item": "Juan Marín",
+      "note": "columna 'Valoración (1-10)', solo a quienes conocen al líder; 98 No sabe, 99 No contesta; la numeración o el nombre de la variable en el fichero no coincide con la del cuestionario"
+    },
+    "P2002_CONOC_5": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce (PARA QUIEN LOS CONOZCA): Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien» (PREGUNTAR DE FORMA ALEATORIA)",
+      "item": "Teresa Rodríguez",
+      "note": "columna 'Conoce (Sí/No)'; la numeración o el nombre de la variable en el fichero no coincide con la del cuestionario"
+    },
+    "BVPCE10000": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce (PARA QUIEN LOS CONOZCA): Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien» (PREGUNTAR DE FORMA ALEATORIA)",
+      "item": "Teresa Rodríguez",
+      "note": "columna 'Valoración (1-10)', solo a quienes conocen al líder; 98 No sabe, 99 No contesta; la numeración o el nombre de la variable en el fichero no coincide con la del cuestionario"
+    },
+    "BVPCE97000_1": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce (PARA QUIEN LOS CONOZCA): Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien» (PREGUNTAR DE FORMA ALEATORIA)",
+      "item": "Macarena Olona",
+      "note": "columna 'Conoce (Sí/No)'; la numeración o el nombre de la variable en el fichero no coincide con la del cuestionario"
+    },
+    "BVPCE101000_1": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce (PARA QUIEN LOS CONOZCA): Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien» (PREGUNTAR DE FORMA ALEATORIA)",
+      "item": "Macarena Olona",
+      "note": "columna 'Valoración (1-10)', solo a quienes conocen al líder; 98 No sabe, 99 No contesta; la numeración o el nombre de la variable en el fichero no coincide con la del cuestionario"
+    },
+    "BVPCE98000": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce (PARA QUIEN LOS CONOZCA): Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien» (PREGUNTAR DE FORMA ALEATORIA)",
+      "item": "Juan Espadas",
+      "note": "columna 'Conoce (Sí/No)'; la numeración o el nombre de la variable en el fichero no coincide con la del cuestionario"
+    },
+    "BVPCE101000": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce (PARA QUIEN LOS CONOZCA): Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien» (PREGUNTAR DE FORMA ALEATORIA)",
+      "item": "Juan Espadas",
+      "note": "columna 'Valoración (1-10)', solo a quienes conocen al líder; 98 No sabe, 99 No contesta; la numeración o el nombre de la variable en el fichero no coincide con la del cuestionario"
+    },
+    "PRECAN02": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce (PARA QUIEN LOS CONOZCA): Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien» (PREGUNTAR DE FORMA ALEATORIA)",
+      "item": "Inmaculada Nieto",
+      "note": "columna 'Conoce (Sí/No)'; la numeración o el nombre de la variable en el fichero no coincide con la del cuestionario"
+    },
+    "PRECVAL02": {
+      "code": "P.2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce (PARA QUIEN LOS CONOZCA): Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien» (PREGUNTAR DE FORMA ALEATORIA)",
+      "item": "Inmaculada Nieto",
+      "note": "columna 'Valoración (1-10)', solo a quienes conocen al líder; 98 No sabe, 99 No contesta; la numeración o el nombre de la variable en el fichero no coincide con la del cuestionario"
+    },
+    "P2101REC": {
+      "code": "P2101REC",
+      "question": "¿Y quien querría usted que fuese el actual presidente de la Junta de Andalucía? (ESPONTÁNEA)",
+      "answers": [
+        "1. Juanma Moreno (PP)",
+        "2. Juan Marín (Ciudadanos)",
+        "3. Teresa Rodríguez (Adelante Andalucía)",
+        "4. Juan Espadas (PSOE)",
+        "5. Macarena Olona (Vox)",
+        "6. Inmaculada Nieto (Por Andalucía)",
+        "7. Otro",
+        "8. Ninguno",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "los códigos del fichero no coinciden con los del cuestionario: en el fichero 1 = Teresa Rodríguez, 2 = Juan Marín, 3 = Juanma Moreno, 4 = Macarena Olona, 5 = Juan Espadas y 6 = Inmaculada Nieto (en el cuestionario 1 = Juanma Moreno, 3 = Teresa Rodríguez, 4 = Juan Espadas y 5 = Macarena Olona); el fichero etiqueta a Inmaculada Nieto como (Izquierda Unida)"
+    },
+    "PRE09": {
+      "code": "P PRE09",
+      "question": "¿Y con qué probabilidad acudirá usted a votar en las próximas elecciones en Andalucía?",
+      "answers": [
+        "1. Muy probable",
+        "2. Algo probable",
+        "3. Poco probable",
+        "4. Nada probable",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "PRE010_1": {
+      "code": "P PRE010",
+      "question": "¿Y con qué probabilidad votaría usted a los siguientes partidos?",
+      "item": "PP",
+      "answers": [
+        "Muy probable",
+        "Algo probable",
+        "Poco probable",
+        "Nada probable",
+        "No sabe",
+        "No contesta"
+      ]
+    },
+    "PRE010_2": {
+      "code": "P PRE010",
+      "question": "¿Y con qué probabilidad votaría usted a los siguientes partidos?",
+      "item": "PSOE",
+      "answers": [
+        "Muy probable",
+        "Algo probable",
+        "Poco probable",
+        "Nada probable",
+        "No sabe",
+        "No contesta"
+      ]
+    },
+    "PRE010_3": {
+      "code": "P PRE010",
+      "question": "¿Y con qué probabilidad votaría usted a los siguientes partidos?",
+      "item": "Ciudadanos",
+      "answers": [
+        "Muy probable",
+        "Algo probable",
+        "Poco probable",
+        "Nada probable",
+        "No sabe",
+        "No contesta"
+      ]
+    },
+    "PRE010_4": {
+      "code": "P PRE010",
+      "question": "¿Y con qué probabilidad votaría usted a los siguientes partidos?",
+      "item": "Vox",
+      "answers": [
+        "Muy probable",
+        "Algo probable",
+        "Poco probable",
+        "Nada probable",
+        "No sabe",
+        "No contesta"
+      ]
+    },
+    "PRE010_5": {
+      "code": "P PRE010",
+      "question": "¿Y con qué probabilidad votaría usted a los siguientes partidos?",
+      "item": "Por Andalucía",
+      "answers": [
+        "Muy probable",
+        "Algo probable",
+        "Poco probable",
+        "Nada probable",
+        "No sabe",
+        "No contesta"
+      ]
+    },
+    "PRE010_6": {
+      "code": "P PRE010",
+      "question": "¿Y con qué probabilidad votaría usted a los siguientes partidos?",
+      "item": "Adelante Andalucía",
+      "answers": [
+        "Muy probable",
+        "Algo probable",
+        "Poco probable",
+        "Nada probable",
+        "No sabe",
+        "No contesta"
+      ]
+    },
+    "P2007": {
+      "code": "P2007",
+      "question": "Si mañana se celebrasen elecciones en el Parlamento de Andalucía, ¿a qué partido votaría? (ESPONTÁNEA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Ciudadanos",
+        "4. Adelante Andalucía",
+        "5. Por Andalucía",
+        "6. Vox",
+        "7. Otro partido. ¿Cuál?",
+        "8. Nulo",
+        "9. En blanco",
+        "10. No votaría",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P32IDV": {
+      "code": "P32idv",
+      "question": "Si llegara a votar por un partido diferente al que acaba de elegir para las elecciones autonómicas en Andalucía, ¿por cuál partido votaría? (ESPONTÁNEA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Ciudadanos",
+        "4. Adelante Andalucía",
+        "5. Por Andalucía",
+        "6. Vox",
+        "7. Otro partido, ¿cuál?",
+        "8. Nulo",
+        "9. En blanco",
+        "10. No votaría",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2005": {
+      "code": "P2005",
+      "question": "¿Podría decirme por qué partido siente usted más simpatía o lo considera más cercano a sus propias ideas? (ESPONTÁNEA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Adelante Andalucía",
+        "4. Podemos",
+        "5. Ciudadanos",
+        "6. Vox",
+        "7. Izquierda Unida",
+        "8. PACMA",
+        "9. Mas País Andalucía",
+        "10. Otro partido, ¿cuál?",
+        "11. Ninguno (NO LEER)",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2008a": {
+      "code": "P2008a",
+      "question": "¿Y podría decirme a qué partido o coalición votó en las últimas elecciones a la Junta de Andalucía? (ESPONTÁNEA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Ciudadanos",
+        "4. Adelante Andalucía",
+        "5. Vox",
+        "6. Otro partido, ¿cuál?",
+        "7. Voto nulo",
+        "8. En blanco",
+        "9. No voté porque no tenía edad",
+        "10. No fui a votar",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "los códigos del fichero no coinciden con los del cuestionario: el fichero añade 5 = Podemos (sin casos) y en él 6 = Vox, 7 = Otros partidos, 8 = Voto nulo, 9 = En blanco, 10 = No fui a votar y 11 = No voté porque no tenía edad (en el cuestionario 5 = Vox, 6 = Otro partido, 7 = Voto nulo, 8 = En blanco, 9 = No voté porque no tenía edad y 10 = No fui a votar)"
+    },
+    "PRE011": {
+      "code": "P PRE011",
+      "question": "Independientemente de que usted ejerza su derecho al voto o no, ¿qué partido o coalición cree que ganará las elecciones en Andalucía?",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Ciudadanos",
+        "4. Adelante Andalucía",
+        "5. Por Andalucía",
+        "6. Vox",
+        "7. Otro partido, ¿cuál?",
+        "8. Ninguno (NO LEER)",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "los códigos del fichero no coinciden con los del cuestionario: en el fichero 3 = Adelante Andalucía, 4 = Por Andalucía y 5 = Ciudadanos (en el cuestionario 3 = Ciudadanos, 4 = Adelante Andalucía y 5 = Por Andalucía); el fichero añade 9 = En blanco (sin casos)"
+    },
+    "PRE011_1": {
+      "code": "P PRE011",
+      "question": "¿Y quién le gustaría que ganara?",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Ciudadanos",
+        "4. Adelante Andalucía",
+        "5. Por Andalucía",
+        "6. Vox",
+        "7. Otro partido, ¿cuál?",
+        "8. Ninguno (NO LEER)",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el cuestionario repite el código P PRE011 para esta pregunta; los códigos del fichero no coinciden con los del cuestionario: en el fichero 3 = Adelante Andalucía, 4 = Por Andalucía, 5 = Ciudadanos, 7 = PACMA (no figura en el cuestionario), 8 = Otro y 9 = Ninguno (en el cuestionario 3 = Ciudadanos, 4 = Adelante Andalucía, 5 = Por Andalucía, 7 = Otro partido y 8 = Ninguno)"
+    },
+    "P22PRO": {
+      "code": "P22pro",
+      "question": "¿Usted es de las personas que, a la hora de decidir votar por un partido u otro, normalmente…?",
+      "answers": [
+        "1. Lo decide mucho antes del inicio de la campaña electoral",
+        "2. Lo decide al comienzo de la campaña electoral",
+        "3. Lo decide durante la última semana de la campaña electoral",
+        "4. Lo decide durante la jornada de reflexión, la víspera de las elecciones",
+        "5. Lo decide el mismo día de las elecciones",
+        "6. Aún no ha votado en ningunas elecciones (NO LEER)",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P26_DEC": {
+      "code": "P26_dec",
+      "question": "A la hora de decidir su voto, ¿qué tiene más peso en su decisión?",
+      "answers": [
+        "1. El partido",
+        "2. El candidato",
+        "3. El programa electoral",
+        "4. Su ideología",
+        "5. Otro, ¿cuál?",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P27CUA": {
+      "code": "P27cua",
+      "question": "Cuando usted va a votar, ¿con cuál de las siguientes afirmaciones se siente más identificado?",
+      "answers": [
+        "1. Voto siempre por el mismo partido",
+        "2. Por lo general suelo votar por el mismo partido",
+        "3. Según lo que decida en ese momento, voto por uno u otro",
+        "4. Lo decido en cada elección según mis intereses",
+        "5. Voto al que siento que conecta más con mis ideas",
+        "6. Si no me convence, no voto",
+        "7. Voto en blanco o nulo (NO LEER)",
+        "8. No suelo votar (NO LEER)",
+        "9. Es la primera vez que voto (NO LEER)",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "los códigos coinciden con el cuestionario; el fichero etiqueta en tercera persona las categorías 1, 2 y 6 a 9"
+    },
+    "P2009": {
+      "code": "P2009",
+      "question": "¿Cuál de las siguientes situaciones describe mejor cómo se siente respecto a los ingresos de su hogar en la actualidad?",
+      "answers": [
+        "1. Vivimos confortablemente con los ingresos actuales",
+        "2. Nos llega para vivir",
+        "3. Tenemos dificultades",
+        "4. Tenemos muchas dificultades",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2010": {
+      "code": "P2010",
+      "question": "En su opinión, ¿qué probabilidad hay de que en los próximos seis meses usted o alguien de su entorno familiar pueda perder el trabajo? Es… ¿Muy probable, bastante, poco o nada probable?",
+      "answers": [
+        "1. Muy probable",
+        "2. Bastante probable",
+        "3. Probable (NO LEER)",
+        "4. Poco probable",
+        "5. Nada probable",
+        "6. No procede, ya lo perdí (NO LEER)",
+        "98. No sabe"
+      ]
+    },
+    "P2012": {
+      "code": "P2012",
+      "question": "Con independencia de que profese o no alguna religión, ¿diría usted que es una persona nada religiosa, poco religiosa, algo religiosa o muy religiosa?",
+      "answers": [
+        "1. Nada religiosa",
+        "2. Poca religiosa",
+        "3. Algo religiosa",
+        "4. Religiosa",
+        "5. Muy religiosa",
+        "6. Atea (NO LEER)",
+        "99. No contesta"
+      ]
+    },
+    "P2013": {
+      "code": "P2013",
+      "question": "¿Cuáles son los estudios de más alto nivel para los que usted ha obtenido el correspondiente título oficial?",
+      "answers": [
+        "1. Sin estudios",
+        "3. Inferior a primaria (menos de 5 años de escolarización)",
+        "4. Educación primaria",
+        "5. Educación secundaria (ESO)",
+        "6. Bachillerato",
+        "7. Formación profesional I (primer grado)",
+        "8. Formación profesional II (segundo grado)",
+        "9. Diplomatura",
+        "10. Licenciatura o Grado",
+        "11. Máster",
+        "12. Doctorado",
+        "99. No contesta"
+      ],
+      "note": "los códigos del fichero no coinciden con los del cuestionario, que salta el 2: en el fichero 2 = Inferior a primaria, 3 = Educación primaria, 4 = Educación secundaria (ESO), 5 = Bachillerato, 6 = Formación profesional I, 7 = Formación profesional II, 8 = Diplomatura, 9 = Licenciatura o Grado, 10 = Máster y 11 = Doctorado (del 3 al 12 en el cuestionario)"
+    },
+    "P2014": {
+      "code": "P2014",
+      "question": "¿En cuál de las siguientes situaciones se encuentra usted actualmente?",
+      "answers": [
+        "1. Trabaja",
+        "2. Jubilado o pensionista (anteriormente ha trabajado)",
+        "3. Pensionista (anteriormente no ha trabajado)",
+        "4. Parado/a y ha trabajado antes",
+        "5. Parado/a y busca su primer empleo",
+        "6. Estudiante",
+        "7. Trabajo doméstico no remunerado (tareas del hogar)",
+        "8. Otra situación:",
+        "99. No contesta"
+      ]
+    }
+  },
+  "not_in_questionnaire": {
+    "ID": "identificador",
+    "PESO": "ponderación"
+  }
+}

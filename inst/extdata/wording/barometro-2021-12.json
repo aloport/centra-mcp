@@ -1,0 +1,914 @@
+{
+  "study": "barometro-2021-12",
+  "documents": [
+    "1_full_report_Barometro_CENTRA_dic2021.pdf.txt"
+  ],
+  "variables": {
+    "PC1": {
+      "code": "PC1",
+      "question": "Provincia (ANOTAR):",
+      "answers": [
+        "1. Almería",
+        "2. Cádiz",
+        "3. Córdoba",
+        "4. Granada",
+        "5. Huelva",
+        "6. Jaén",
+        "7. Málaga",
+        "8. Sevilla"
+      ],
+      "note": "en el fichero las provincias llevan su código INE: 4 = Almería, 11 = Cádiz, 14 = Córdoba, 18 = Granada, 21 = Huelva, 23 = Jaén, 29 = Málaga, 41 = Sevilla"
+    },
+    "PC2": {
+      "code": "PC2",
+      "question": "Tamaño hábitat (ANOTAR):",
+      "answers": [
+        "1. Menos de 10.000 habitantes",
+        "2. De 10.001 a 20.000 habitantes",
+        "3. De 20.001 a 50.000 habitantes",
+        "4. De 50.001 a 100.000 habitantes",
+        "5. De 100.000 habitantes o más"
+      ]
+    },
+    "PC3": {
+      "code": "PC3",
+      "question": "Sexo",
+      "answers": [
+        "1. Mujer",
+        "2. Hombre"
+      ],
+      "note": "códigos invertidos respecto al cuestionario: en el fichero 1 = Hombre y 2 = Mujer"
+    },
+    "PC4": {
+      "code": "PC4",
+      "question": "¿Y qué edad cumplió en su último cumpleaños?"
+    },
+    "PC4_B": {
+      "code": "PC4_B",
+      "question": "Rango de edad.",
+      "answers": [
+        "1. 18-24",
+        "2. 25-34",
+        "3. 35-44",
+        "4. 45-54",
+        "5. 55-64",
+        "6. 65-74",
+        "7. 75 o más"
+      ],
+      "note": "recodificación de la edad (PC4) en tramos"
+    },
+    "PC6": {
+      "code": "P.C.6",
+      "question": "¿Está usted empadronado/a en Andalucía?",
+      "answers": [
+        "1. Sí",
+        "2. No (FINALIZAR LA ENTREVISTA)"
+      ]
+    },
+    "PC7": {
+      "code": "P.C.7",
+      "question": "¿Me podría indicar si usted tiene nacionalidad española, nacionalidad española y otra, o no tiene nacionalidad española?",
+      "answers": [
+        "1. Sí, tengo la nacionalidad española",
+        "2. Sí, tengo nacionalidad española y otra… (INDICAR OTRA)",
+        "3. No, no tengo nacionalidad española (FINALIZAR ENTREVISTA)"
+      ]
+    },
+    "PC8": {
+      "code": "P.C.8",
+      "question": "¿Tiene teléfono fijo e internet en su hogar? (ESPONTÁNEA. SÓLO UNA RESPUESTA)",
+      "answers": [
+        "1. Sí, tengo fijo e internet y uso los dos",
+        "2. Sí, tengo fijo e internet, pero no uso el fijo",
+        "3. Sí, sólo tengo internet",
+        "4. Sí, sólo tengo fijo",
+        "5. No, no tengo ni fijo ni internet en casa",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1001A": {
+      "code": "P1001A",
+      "question": "Para comenzar, considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y 10 «Totalmente», dígame, por favor, si durante la última semana se ha sentido optimista respecto a su futuro.",
+      "note": "escala de 0 («Nada, en absoluto») a 10 («Totalmente»); No contesta es 99 en el cuestionario y 11 en el fichero"
+    },
+    "P1001B": {
+      "code": "P1001B",
+      "question": "Para comenzar, considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y 10 «Totalmente», dígame, por favor, si durante la última semana se ha sentido feliz.",
+      "note": "escala de 0 («Nada, en absoluto») a 10 («Totalmente»); No contesta es 99 en el cuestionario y 11 en el fichero"
+    },
+    "P1003": {
+      "code": "P1003",
+      "question": "¿Cuál es, a su juicio, el principal problema que existe actualmente en Andalucía?",
+      "note": "respuesta espontánea, post-codificada; primera mención"
+    },
+    "P1003_1": {
+      "code": "P1003.1",
+      "question": "¿Y el segundo?",
+      "note": "respuesta espontánea, post-codificada; segunda mención de P1003: ¿Cuál es, a su juicio, el principal problema que existe actualmente en Andalucía?"
+    },
+    "P1003_2": {
+      "code": "P1003.2",
+      "question": "¿Y el tercero?",
+      "note": "respuesta espontánea, post-codificada; tercera mención de P1003: ¿Cuál es, a su juicio, el principal problema que existe actualmente en Andalucía?"
+    },
+    "P1004": {
+      "code": "P1004",
+      "question": "¿Cuál es, a su juicio, el principal problema que a usted personalmente le afecta más?",
+      "note": "respuesta espontánea, post-codificada; primera mención"
+    },
+    "P1004_1rec": {
+      "code": "P1004.1",
+      "question": "¿Y el segundo?",
+      "note": "respuesta espontánea, post-codificada (recodificada en el fichero); segunda mención de P1004: ¿Cuál es, a su juicio, el principal problema que a usted personalmente le afecta más?"
+    },
+    "P1004_2rec": {
+      "code": "P1004.2",
+      "question": "¿Y el tercero?",
+      "note": "respuesta espontánea, post-codificada (recodificada en el fichero); tercera mención de P1004: ¿Cuál es, a su juicio, el principal problema que a usted personalmente le afecta más?"
+    },
+    "P1005_2": {
+      "code": "P1005_2",
+      "question": "¿Qué partido político cree que puede dar una mejor respuesta a los problemas de Andalucía que me comentaba? (SÓLO A LOS QUE HAN MENCIONADO ALGÚN PROBLEMA DE ANDALUCÍA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Ciudadanos",
+        "4. Podemos",
+        "5. Vox",
+        "6. Adelante Andalucía",
+        "7. Izquierda Unida",
+        "8. PACMA",
+        "9. Todos",
+        "10. Ninguno",
+        "11. Otros",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero 6 = Todos, 7 = Ninguno, 8 = Adelante Andalucía, 9 = Izquierda Unida, 10 = PACMA, 11 = Otros partidos"
+    },
+    "P1005_3": {
+      "code": "P1005_3",
+      "question": "¿Qué partido político cree que puede dar una mejor respuesta a los problemas que a usted más le afectan? (FILTRADO POR AQUELLOS QUE NO HAN CONTESTADO 98, 99 EN LA P1004)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Ciudadanos",
+        "4. Podemos",
+        "5. Vox",
+        "6. Adelante Andalucía",
+        "7. Izquierda Unida",
+        "8. PACMA",
+        "9. Todos",
+        "10. Ninguno",
+        "11. Otros",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero 6 = Todos, 7 = Ninguno, 8 = Adelante Andalucía, 9 = Izquierda Unida, 10 = PACMA, 11 = Otros partidos"
+    },
+    "P1009": {
+      "code": "P1009",
+      "question": "Respecto a Andalucía, ¿cómo valora la actual situación económica: muy buena, buena, mala o muy mala?",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Ni buena ni mala (NO LEER)",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1010": {
+      "code": "P1010",
+      "question": "¿Diría que ahora la situación económica de Andalucía es mejor, igual o peor que la de hace un año?",
+      "answers": [
+        "1. Mejor",
+        "2. Igual",
+        "3. Peor",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1011": {
+      "code": "P1011",
+      "question": "Dentro de un año, ¿cree usted que la situación económica de Andalucía mejorará, se quedará igual o empeorará?",
+      "answers": [
+        "1. Mejorará",
+        "2. Se quedará igual",
+        "3. Empeorará",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1012": {
+      "code": "P1012",
+      "question": "Y, refiriéndose ahora a su economía personal, ¿cómo calificaría usted su situación económica personal: muy buena, buena, mala o muy mala? (NO LEER. SÓLO UNA RESPUESTA)",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Ni buena ni mala (NO LEER)",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1013": {
+      "code": "P1013",
+      "question": "Y en cuanto a usted, ¿su situación económica personal es ahora mejor, igual o peor que la de hace un año? (NO LEER. SÓLO UNA RESPUESTA)",
+      "answers": [
+        "1. Mejor",
+        "2. Igual",
+        "3. Peor",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1013_1": {
+      "code": "P1013.1",
+      "question": "Dentro de un año, ¿cree usted que su situación económica personal mejorará, se quedará igual o empeorará? (NO LEER. SÓLO UNA RESPUESTA)",
+      "answers": [
+        "1. Mejorará",
+        "2. Se quedará igual",
+        "3. Empeorará",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1014": {
+      "code": "P1014",
+      "question": "Volvamos ahora a hablar de política, ¿cómo calificaría usted la situación política actual de Andalucía: muy buena, buena, mala o muy mala?",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Ni buena ni mala (NO LEER)",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1015": {
+      "code": "P1015",
+      "question": "¿Diría usted que la situación política actual de Andalucía es mejor, igual o peor que la de hace un año?",
+      "answers": [
+        "1. Mejor",
+        "2. Igual",
+        "3. Peor",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1016": {
+      "code": "P1016",
+      "question": "Dentro de un año, ¿cree usted que la situación política de Andalucía mejorará, se quedará igual o empeorará?",
+      "answers": [
+        "1. Mejorará",
+        "2. Se quedará igual",
+        "3. Empeorará",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P11017": {
+      "code": "P11017",
+      "question": "Y en concreto, ¿cómo considera que irá la economía andaluza en los próximos meses respecto al conjunto de España: mucho mejor, mejor, peor o mucho peor? (NO LEER. SÓLO UNA RESPUESTA)",
+      "answers": [
+        "1. Mucho mejor",
+        "2. Mejor",
+        "3. Ni mejor ni peor (NO LEER)",
+        "4. Peor",
+        "5. Mucho peor",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "PBD2160": {
+      "code": "PBD2160",
+      "question": "¿Cómo cree que va a evolucionar la pandemia en las próximas semanas?",
+      "answers": [
+        "1. Va a haber una sexta ola",
+        "2. Ya estamos en una sexta ola",
+        "3. Van a descender los contagios",
+        "4. Se van a mantener los contagios",
+        "5. Otra, ¿cuál? (NO LEER)",
+        "98. No sabe (NO LEER)",
+        "99. No contesta"
+      ],
+      "note": "el fichero añade la categoría post-codificada 6 = Van a aumentar los contagios"
+    },
+    "PBD2161": {
+      "code": "PBD2161",
+      "question": "¿Y cuándo cree que pasará la pandemia definitivamente?",
+      "answers": [
+        "1. Creo que después de las Navidades habrá terminado",
+        "2. Creo que hasta que no pase un año",
+        "3. Todavía nos queda mucho tiempo",
+        "4. No creo que se vaya a acabar nunca",
+        "5. Ya ha pasado",
+        "98. No sabe (NO LEER)",
+        "99. No contesta (NO LEER)"
+      ]
+    },
+    "PBD2162": {
+      "code": "PBD2162",
+      "question": "¿Y piensa usted ponerse o no la tercera dosis?",
+      "answers": [
+        "1. Ya estoy vacunado con la tercera dosis",
+        "2. Sí, me la pondré en cuanto esté disponible",
+        "3. No, no me la pondré en ningún caso",
+        "4. No, no estoy vacunado",
+        "5. Otro (ANOTAR)",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "PBD2163": {
+      "code": "PBD2163",
+      "question": "Respecto a la enfermedad del coronavirus, podría indicarnos si: (TODOS)",
+      "answers": [
+        "1. Tengo mucho miedo al contagio debido a mi estado de salud o dolencias previas",
+        "2. Tengo miedo a contagiarme, pero creo que me recuperaría pronto",
+        "3. No tengo miedo a contagiarme",
+        "4. Ya he pasado/Tengo el coronavirus (ha sido diagnosticado)",
+        "5. Otro (ANOTAR)",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: el fichero añade la categoría post-codificada 5 = Tengo miedo pero por contagiar a mi entorno y codifica Otro como 6"
+    },
+    "PBD2164_1": {
+      "code": "PBD2164",
+      "question": "¿Y debido a la situación de la pandemia, está usted dispuesto a renunciar a alguna de las siguientes actividades estas Navidades? (MULTIRRESPUESTA LIMITADA A TRES OPCIONES MÁXIMO, SE LEERÁN TODAS LAS OPCIONES DE RESPUESTA)",
+      "item": "Reuniones o comidas con la familia",
+      "note": "variable dicotómica de respuesta múltiple (opción mencionada o no)"
+    },
+    "PBD2164_2": {
+      "code": "PBD2164",
+      "question": "¿Y debido a la situación de la pandemia, está usted dispuesto a renunciar a alguna de las siguientes actividades estas Navidades? (MULTIRRESPUESTA LIMITADA A TRES OPCIONES MÁXIMO, SE LEERÁN TODAS LAS OPCIONES DE RESPUESTA)",
+      "item": "Reuniones o comidas con los amigos",
+      "note": "variable dicotómica de respuesta múltiple (opción mencionada o no)"
+    },
+    "PBD2164_3": {
+      "code": "PBD2164",
+      "question": "¿Y debido a la situación de la pandemia, está usted dispuesto a renunciar a alguna de las siguientes actividades estas Navidades? (MULTIRRESPUESTA LIMITADA A TRES OPCIONES MÁXIMO, SE LEERÁN TODAS LAS OPCIONES DE RESPUESTA)",
+      "item": "Cenas de empresa",
+      "note": "variable dicotómica de respuesta múltiple (opción mencionada o no)"
+    },
+    "PBD2164_4": {
+      "code": "PBD2164",
+      "question": "¿Y debido a la situación de la pandemia, está usted dispuesto a renunciar a alguna de las siguientes actividades estas Navidades? (MULTIRRESPUESTA LIMITADA A TRES OPCIONES MÁXIMO, SE LEERÁN TODAS LAS OPCIONES DE RESPUESTA)",
+      "item": "Comer fuera de casa",
+      "note": "variable dicotómica de respuesta múltiple (opción mencionada o no)"
+    },
+    "PBD2164_5": {
+      "code": "PBD2164",
+      "question": "¿Y debido a la situación de la pandemia, está usted dispuesto a renunciar a alguna de las siguientes actividades estas Navidades? (MULTIRRESPUESTA LIMITADA A TRES OPCIONES MÁXIMO, SE LEERÁN TODAS LAS OPCIONES DE RESPUESTA)",
+      "item": "Visitar a la familia",
+      "note": "variable dicotómica de respuesta múltiple (opción mencionada o no)"
+    },
+    "PBD2164_6": {
+      "code": "PBD2164",
+      "question": "¿Y debido a la situación de la pandemia, está usted dispuesto a renunciar a alguna de las siguientes actividades estas Navidades? (MULTIRRESPUESTA LIMITADA A TRES OPCIONES MÁXIMO, SE LEERÁN TODAS LAS OPCIONES DE RESPUESTA)",
+      "item": "Actividades de ocio donde se produzcan aglomeraciones",
+      "note": "variable dicotómica de respuesta múltiple (opción mencionada o no)"
+    },
+    "PBD2164_7": {
+      "code": "PBD2164",
+      "question": "¿Y debido a la situación de la pandemia, está usted dispuesto a renunciar a alguna de las siguientes actividades estas Navidades? (MULTIRRESPUESTA LIMITADA A TRES OPCIONES MÁXIMO, SE LEERÁN TODAS LAS OPCIONES DE RESPUESTA)",
+      "item": "Viajar",
+      "note": "variable dicotómica de respuesta múltiple (opción mencionada o no)"
+    },
+    "PBD2164_8": {
+      "code": "PBD2164",
+      "question": "¿Y debido a la situación de la pandemia, está usted dispuesto a renunciar a alguna de las siguientes actividades estas Navidades? (MULTIRRESPUESTA LIMITADA A TRES OPCIONES MÁXIMO, SE LEERÁN TODAS LAS OPCIONES DE RESPUESTA)",
+      "item": "A nada",
+      "note": "variable dicotómica de respuesta múltiple (opción mencionada o no)"
+    },
+    "PBD2164_9": {
+      "code": "PBD2164",
+      "question": "¿Y debido a la situación de la pandemia, está usted dispuesto a renunciar a alguna de las siguientes actividades estas Navidades? (MULTIRRESPUESTA LIMITADA A TRES OPCIONES MÁXIMO, SE LEERÁN TODAS LAS OPCIONES DE RESPUESTA)",
+      "item": "Otra (ANOTAR)",
+      "note": "variable dicotómica de respuesta múltiple (opción mencionada o no)"
+    },
+    "PBD2164_98": {
+      "code": "PBD2164",
+      "question": "¿Y debido a la situación de la pandemia, está usted dispuesto a renunciar a alguna de las siguientes actividades estas Navidades? (MULTIRRESPUESTA LIMITADA A TRES OPCIONES MÁXIMO, SE LEERÁN TODAS LAS OPCIONES DE RESPUESTA)",
+      "item": "No sabe",
+      "note": "variable dicotómica de respuesta múltiple (opción mencionada o no)"
+    },
+    "PBD2164_99": {
+      "code": "PBD2164",
+      "question": "¿Y debido a la situación de la pandemia, está usted dispuesto a renunciar a alguna de las siguientes actividades estas Navidades? (MULTIRRESPUESTA LIMITADA A TRES OPCIONES MÁXIMO, SE LEERÁN TODAS LAS OPCIONES DE RESPUESTA)",
+      "item": "No contesta",
+      "note": "variable dicotómica de respuesta múltiple (opción mencionada o no)"
+    },
+    "PBD2165": {
+      "code": "PBD2165",
+      "question": "¿Cómo espera que sean sus Navidades con respecto al año pasado?",
+      "answers": [
+        "1. Mejores",
+        "2. Iguales",
+        "3. Peores",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "PBD2166": {
+      "code": "PBD2166",
+      "question": "¿Cómo va a celebrar la Nochebuena o Nochevieja este año? (LEER)",
+      "answers": [
+        "1. Igual que otros años antes de la pandemia",
+        "2. Nos reuniremos más familiares y amigos que antes de la pandemia",
+        "3. Con menos familiares y amigos que antes de la pandemia",
+        "4. Solo con mi familia directa con la que convivo",
+        "5. Solo",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "PBD2167": {
+      "code": "PBD2167",
+      "question": "Ante los riesgos del coronavirus, ¿cree usted que habría que obligar a todas las personas a vacunarse aunque no quisieran hacerlo?",
+      "answers": [
+        "1. Sí, habría que obligar a todos a vacunarse",
+        "2. No, no habría que obligar a nadie a vacunarse",
+        "3. Depende de los casos",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "PBD2168": {
+      "code": "PBD2168",
+      "question": "Y, en concreto, ¿cree usted que habría que obligar a vacunarse al personal sanitario y el que trabaja en las residencias de personas mayores?",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "PBD2169_1": {
+      "code": "PBD2169",
+      "question": "¿Considera que el certificado de vacunación COVID o Test PCR debería solicitarse o no para acceder a determinados lugares públicos?",
+      "item": "Locales de ocio",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "PBD2169_2": {
+      "code": "PBD2169",
+      "question": "¿Considera que el certificado de vacunación COVID o Test PCR debería solicitarse o no para acceder a determinados lugares públicos?",
+      "item": "Hospitales",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "PBD2169_3": {
+      "code": "PBD2169",
+      "question": "¿Considera que el certificado de vacunación COVID o Test PCR debería solicitarse o no para acceder a determinados lugares públicos?",
+      "item": "Bares o restaurantes",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "PBD2171": {
+      "code": "PBD2171",
+      "question": "¿Cómo cree usted que estará su economía doméstica o familiar en enero?",
+      "answers": [
+        "1. Muy bien",
+        "2. Bien",
+        "3. Igual (NO LEER)",
+        "4. Mal",
+        "5. Muy mal",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "PBD2172_1": {
+      "code": "PBD2172",
+      "question": "Se está hablando mucho últimamente de la subida de los precios. ¿A usted, en concreto, le está afectando alguna en particular? (MULTIRRESPUESTA. MAX. 2. RÁNKING 1.ª Y 2.ª)",
+      "item": "La subida de los suministros (luz, agua, gas…)",
+      "note": "codificada como primera o segunda mención"
+    },
+    "PBD2172_2": {
+      "code": "PBD2172",
+      "question": "Se está hablando mucho últimamente de la subida de los precios. ¿A usted, en concreto, le está afectando alguna en particular? (MULTIRRESPUESTA. MAX. 2. RÁNKING 1.ª Y 2.ª)",
+      "item": "La subida de los alimentos y ropa",
+      "note": "codificada como primera o segunda mención"
+    },
+    "PBD2172_3": {
+      "code": "PBD2172",
+      "question": "Se está hablando mucho últimamente de la subida de los precios. ¿A usted, en concreto, le está afectando alguna en particular? (MULTIRRESPUESTA. MAX. 2. RÁNKING 1.ª Y 2.ª)",
+      "item": "La subida de los combustibles (gasolina o gasoil)",
+      "note": "codificada como primera o segunda mención"
+    },
+    "PBD2172_4": {
+      "code": "PBD2172",
+      "question": "Se está hablando mucho últimamente de la subida de los precios. ¿A usted, en concreto, le está afectando alguna en particular? (MULTIRRESPUESTA. MAX. 2. RÁNKING 1.ª Y 2.ª)",
+      "item": "Los gastos extra de Navidad",
+      "note": "codificada como primera o segunda mención"
+    },
+    "PBD2172_5": {
+      "code": "PBD2172",
+      "question": "Se está hablando mucho últimamente de la subida de los precios. ¿A usted, en concreto, le está afectando alguna en particular? (MULTIRRESPUESTA. MAX. 2. RÁNKING 1.ª Y 2.ª)",
+      "item": "Que tengo menos ingresos que antes",
+      "note": "codificada como primera o segunda mención"
+    },
+    "PBD2172_6": {
+      "code": "PBD2172",
+      "question": "Se está hablando mucho últimamente de la subida de los precios. ¿A usted, en concreto, le está afectando alguna en particular? (MULTIRRESPUESTA. MAX. 2. RÁNKING 1.ª Y 2.ª)",
+      "item": "Otros (ANOTAR)",
+      "note": "codificada como primera o segunda mención"
+    },
+    "PBD2172_7": {
+      "code": "PBD2172",
+      "question": "Se está hablando mucho últimamente de la subida de los precios. ¿A usted, en concreto, le está afectando alguna en particular? (MULTIRRESPUESTA. MAX. 2. RÁNKING 1.ª Y 2.ª)",
+      "item": "No sabe",
+      "note": "codificada como primera o segunda mención; la numeración del fichero no coincide con la del cuestionario (98 en el cuestionario); la opción «7. No, ninguna.» del cuestionario no tiene variable"
+    },
+    "PBD2172_8": {
+      "code": "PBD2172",
+      "question": "Se está hablando mucho últimamente de la subida de los precios. ¿A usted, en concreto, le está afectando alguna en particular? (MULTIRRESPUESTA. MAX. 2. RÁNKING 1.ª Y 2.ª)",
+      "item": "No contesta",
+      "note": "codificada como primera o segunda mención; la numeración del fichero no coincide con la del cuestionario (99 en el cuestionario)"
+    },
+    "PBD2173": {
+      "code": "PBD2173",
+      "question": "¿Le genera algún sentimiento en especial esta subida de los precios? (UNA RESPUESTA)",
+      "answers": [
+        "1. Alegre",
+        "2. Esperanzado",
+        "3. Tranquilo",
+        "4. Triste",
+        "5. Preocupado",
+        "6. Enfadado",
+        "7. Otro (ANOTAR)",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero añade las categorías post-codificadas 8 = Frustado y 9 = Impotente"
+    },
+    "HPBD2174": {
+      "code": "PBD2174",
+      "question": "Como sabrá, Vox no ha apoyado los presupuestos del Gobierno de la Junta de Andalucía. ¿Cómo lo valora?",
+      "answers": [
+        "1. Muy bien",
+        "2. Bien",
+        "3. Ni bien ni mal (NO LEER)",
+        "4. Mal",
+        "5. Muy Mal",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "HPBD2175": {
+      "code": "PBD2175",
+      "question": "Tampoco los ha apoyado el PSOE. ¿Cómo lo valora?",
+      "answers": [
+        "1. Muy bien",
+        "2. Bien",
+        "3. Ni bien ni mal (NO LEER)",
+        "4. Mal",
+        "5. Muy Mal",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1017": {
+      "code": "P1017",
+      "question": "En términos generales, ¿cómo calificaría usted la gestión que ha realizado en estos últimos seis meses el Gobierno del PP y Ciudadanos en la Junta de Andalucía: muy buena, buena, regular, mala o muy mala?",
+      "answers": [
+        "1. Muy Buena",
+        "2. Buena",
+        "3. Ni buena ni mala (NO LEER)",
+        "4. Mala",
+        "5. Muy Mala",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la categoría 3 se etiqueta «Regular (No leer)» en el fichero"
+    },
+    "BP60001": {
+      "code": "BP60001",
+      "question": "Y en su opinión, ¿considera que se deberían adelantar las elecciones en Andalucía para cambiar el Gobierno de la Junta?",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2003": {
+      "code": "P2003",
+      "question": "Cuando se habla de política, normalmente se utilizan las expresiones izquierda y derecha. En una escala de 1 a 10, donde 1 fuese la «Extrema izquierda» y 10 la «Extrema derecha», ¿dónde se colocaría usted?",
+      "answers": [
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "escala de 1 («Extrema izquierda») a 10 («Extrema derecha»)"
+    },
+    "P2002_CONOC_1": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Juanma Moreno",
+      "note": "conocimiento del líder (columna «Conoce (Sí/No)»)"
+    },
+    "P2002_1": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Juanma Moreno",
+      "note": "valoración de 1 («Muy mal») a 10 («Muy bien»), sólo a quienes lo conocen (columna «Valora (1-10)»); 98 No sabe, 99 No contesta"
+    },
+    "P2002_CONOC_4": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Juan Marín",
+      "note": "conocimiento del líder (columna «Conoce (Sí/No)»); la numeración del fichero no coincide con la del cuestionario"
+    },
+    "P2002_3": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Juan Marín",
+      "note": "valoración de 1 («Muy mal») a 10 («Muy bien»), sólo a quienes lo conocen (columna «Valora (1-10)»); 98 No sabe, 99 No contesta; la numeración del fichero no coincide con la del cuestionario"
+    },
+    "P2002_CONOC_5": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Teresa Rodríguez",
+      "note": "conocimiento del líder (columna «Conoce (Sí/No)»); la numeración del fichero no coincide con la del cuestionario"
+    },
+    "BVPCE10000": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Teresa Rodríguez",
+      "note": "valoración de 1 («Muy mal») a 10 («Muy bien»), sólo a quienes lo conocen (columna «Valora (1-10)»); 98 No sabe, 99 No contesta"
+    },
+    "BVPCE97000": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Manuel Gavira",
+      "note": "conocimiento del líder (columna «Conoce (Sí/No)»)"
+    },
+    "BVPCE99000": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Manuel Gavira",
+      "note": "valoración de 1 («Muy mal») a 10 («Muy bien»), sólo a quienes lo conocen (columna «Valora (1-10)»); 98 No sabe, 99 No contesta"
+    },
+    "P2002A_6": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Martina Velarde",
+      "note": "conocimiento del líder (columna «Conoce (Sí/No)»); la numeración del fichero no coincide con la del cuestionario"
+    },
+    "P2002A_6VAL": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Martina Velarde",
+      "note": "valoración de 1 («Muy mal») a 10 («Muy bien»), sólo a quienes lo conocen (columna «Valora (1-10)»); 98 No sabe, 99 No contesta; la numeración del fichero no coincide con la del cuestionario"
+    },
+    "BVPCE98000": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Juan Espadas",
+      "note": "conocimiento del líder (columna «Conoce (Sí/No)»)"
+    },
+    "BVPCE101000": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Juan Espadas",
+      "note": "valoración de 1 («Muy mal») a 10 («Muy bien»), sólo a quienes lo conocen (columna «Valora (1-10)»); 98 No sabe, 99 No contesta"
+    },
+    "BVPCE100001": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Esperanza Gómez",
+      "note": "conocimiento del líder (columna «Conoce (Sí/No)»)"
+    },
+    "BVPCE101001": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Esperanza Gómez",
+      "note": "valoración de 1 («Muy mal») a 10 («Muy bien»), sólo a quienes lo conocen (columna «Valora (1-10)»); 98 No sabe, 99 No contesta"
+    },
+    "BVPCE97000_1": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Macarena Olona",
+      "note": "conocimiento del líder (columna «Conoce (Sí/No)»)"
+    },
+    "BVPCE101000_1": {
+      "code": "P2002",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "item": "Macarena Olona",
+      "note": "valoración de 1 («Muy mal») a 10 («Muy bien»), sólo a quienes lo conocen (columna «Valora (1-10)»); 98 No sabe, 99 No contesta"
+    },
+    "P1018": {
+      "code": "P1018",
+      "question": "Y, ¿cómo calificaría usted la gestión realizada por Juanma Moreno como presidente de la Junta de Andalucía: muy buena, buena, mala o muy mala?",
+      "answers": [
+        "1. Muy Buena",
+        "2. Buena",
+        "3. Ni buena ni mala",
+        "4. Mala",
+        "5. Muy Mala",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1019A": {
+      "code": "P1019a",
+      "question": "¿Considera usted que si Juan Espadas fuera presidente de la Junta de Andalucía lo haría mejor?",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "97. No lo conozco (NO LEER)",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero No lo conozco tiene el código 3 (97 en el cuestionario)"
+    },
+    "P2005": {
+      "code": "P2005",
+      "question": "¿Podría decirme por qué partido siente usted más simpatía o considera más cercano a sus propias ideas? (RESPUESTA ESPONTÁNEA, SÓLO UNA RESPUESTA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Adelante Andalucía/Andalucía no se Rinde (AnsR)",
+        "4. Podemos",
+        "5. Ciudadanos",
+        "6. Vox",
+        "7. Izquierda Unida",
+        "8. PACMA",
+        "9. Andaluces Levantaos",
+        "10. Otros partidos (ANOTAR):",
+        "11. Ninguno (NO LEER)",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2101REC": {
+      "code": "P2101",
+      "question": "¿Y de los políticos que le acabo de mencionar, quien le gustaría a usted que fuese ahora el presidente de la Junta de Andalucía? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. Manuel Gavira (Vox)",
+        "2. Teresa Rodríguez (Adelante Andalucía)",
+        "3. Martina Velarde (Podemos)",
+        "4. Juan Marín (Ciudadanos)",
+        "5. Juanma Moreno (PP)",
+        "6. Macarena Olona (Vox)",
+        "7. Juan Espadas (PSOE)",
+        "8. Esperanza Gómez (Andaluces Levantaos)",
+        "9. Otro",
+        "10. Ninguno",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "recodificación de P2101; en el fichero Esperanza Gómez figura como «Más País Andalucia»"
+    },
+    "P2007": {
+      "code": "P2007",
+      "question": "¿Si mañana se celebrasen elecciones en el Parlamento de Andalucía, a qué partido votaría? (ESPONTÁNEA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Ciudadanos",
+        "4. Adelante Andalucía/Andalucía no se Rinde (AnsR)",
+        "5. Podemos",
+        "6. Vox",
+        "7. Izquierda Unida",
+        "8. PACMA",
+        "9. Andaluces Levantaos",
+        "10. Otro partido. ¿Cuál?",
+        "11. Nulo",
+        "12. En blanco",
+        "13. No votaría",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: el fichero no tiene la categoría PACMA y codifica 8 = Andaluces Levantaos, 9 = Otro partido, 10 = Nulo, 11 = En blanco, 12 = No votaría"
+    },
+    "P2008A": {
+      "code": "P2008A",
+      "question": "¿Y podría decirme a qué partido o coalición votó en las últimas elecciones al Parlamento de Andalucía? (ESPONTÁNEA. SÓLO UNA RESPUESTA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Ciudadanos",
+        "4. Adelante Andalucía",
+        "5. Vox",
+        "6. Otros partidos. ¿Cuál?",
+        "7. Voto nulo",
+        "8. En blanco",
+        "9. No voté porque no tenía edad",
+        "10. No fui a votar",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2009": {
+      "code": "P2009",
+      "question": "¿Cuál de las siguientes situaciones describe mejor cómo se siente respecto a los ingresos de su hogar en la actualidad?",
+      "answers": [
+        "1. Vivimos confortablemente con los ingresos actuales",
+        "2. Nos llega para vivir",
+        "3. Tenemos dificultades",
+        "4. Tenemos muchas dificultades",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2010": {
+      "code": "P2010",
+      "question": "En su opinión, ¿qué probabilidad hay de que en los próximos seis meses usted o alguien de su entorno familiar pueda perder el trabajo? ¿Es muy probable, bastante, poco o nada probable?",
+      "answers": [
+        "1. Muy probable",
+        "2. Bastante probable",
+        "3. Probable (NO LEER)",
+        "4. Poco probable",
+        "5. Nada probable",
+        "6. No procede, ya lo perdí (NO LEER)",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2012": {
+      "code": "P2012",
+      "question": "Con independencia de que profese o no alguna religión, ¿diría usted que es una persona nada religiosa, poco religiosa, algo religiosa o muy religiosa?",
+      "answers": [
+        "1. Nada religiosa",
+        "2. Poco religiosa",
+        "3. Algo religiosa",
+        "4. Religiosa",
+        "5. Muy religiosa",
+        "6. Atea (NO LEER)",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2013": {
+      "code": "P2013",
+      "question": "¿Cuáles son los estudios de más alto nivel para los que usted ha obtenido el correspondiente título oficial?",
+      "answers": [
+        "1. Sin estudios",
+        "3. Inferior a primaria (menos de 5 años de escolarización)",
+        "4. Educación primaria",
+        "5. Educación secundaria (ESO)",
+        "6. Bachillerato",
+        "7. Formación profesional I (primer grado)",
+        "8. Formación profesional II (segundo grado)",
+        "9. Diplomatura",
+        "10. Licenciatura o Grado",
+        "11. Máster",
+        "12. Doctorado",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: el cuestionario salta el 2 y el fichero numera seguido (1 = Sin estudios, 2 = Inferior a primaria, 3 = Educación primaria, 4 = Educación secundaria (ESO), 5 = Bachillerato, 6 = Formación profesional I, 7 = Formación profesional II, 8 = Diplomatura, 9 = Licenciatura o Grado, 10 = Máster, 11 = Doctorado, 99 = No contesta)"
+    },
+    "P2014": {
+      "code": "P2014",
+      "question": "¿En cuál de las siguientes situaciones se encuentra usted actualmente?",
+      "answers": [
+        "1. Trabaja",
+        "2. Jubilado o pensionista (anteriormente ha trabajado)",
+        "3. Pensionista (anteriormente no ha trabajado)",
+        "4. Parado/a y ha trabajado antes",
+        "5. Parado/a y busca su primer empleo",
+        "6. Estudiante",
+        "7. Trabajo doméstico no remunerado (tareas del hogar)",
+        "8. Otra situación:",
+        "99. No contesta"
+      ],
+      "note": "las categorías del fichero no coinciden con las del cuestionario: 1 = Trabaja, 2 = Jubilado o pensionista (anteriormente ha trabajado), 3 = Parado/a (agrupa a los dos tipos de parados), 4 = Estudiante, 5 = Trabajo doméstico no remunerado, 6 = De Baja, 9 = Otras, 99 = No contesta; no existe la categoría Pensionista (anteriormente no ha trabajado)"
+    },
+    "P2015": {
+      "code": "P2015",
+      "question": "(SÓLO PARA LOS QUE HAN CONTESTADO QUE «TRABAJA» EN LA P2014) ¿Usted es? (LEER)",
+      "answers": [
+        "1. Empresario o profesional con asalariados",
+        "2. Profesional o trabajador autónomo (sin asalariados)",
+        "3. Asalariado del sector privado",
+        "4. Asalariado del sector público",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    }
+  },
+  "not_in_questionnaire": {
+    "ID": "identificador",
+    "PESO": "ponderación",
+    "PBD2169_4": "fila «Anotar si responden otras opciones» de la rejilla PBD2169; el cuestionario solo imprime tres filas (Locales de ocio, Hospitales, Bares o restaurantes)"
+  }
+}

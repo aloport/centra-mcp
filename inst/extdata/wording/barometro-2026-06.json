@@ -1,0 +1,962 @@
+{
+  "study": "barometro-2026-06",
+  "documents": [
+    "1_full_report_BaroM_2026_06.pdf"
+  ],
+  "variables": {
+    "C1": {
+      "code": "P.C.1",
+      "question": "Provincia",
+      "answers": [
+        "1. Almería",
+        "2. Cádiz",
+        "3. Córdoba",
+        "4. Granada",
+        "5. Huelva",
+        "6. Jaén",
+        "7. Málaga",
+        "8. Sevilla"
+      ]
+    },
+    "C2": {
+      "code": "P.C.2",
+      "question": "Tamaño de hábitat (ANOTAR)",
+      "answers": [
+        "1. Menos de 10.000 habitantes",
+        "2. De 10.001 a 20.000 habitantes",
+        "3. De 20.001 a 50.000 habitantes",
+        "4. De 50.001 a 100.000 habitantes",
+        "5. De 100.001 habitantes o más"
+      ]
+    },
+    "C3": {
+      "code": "P.C.3",
+      "question": "Sexo",
+      "answers": [
+        "1. Hombre",
+        "2. Mujer"
+      ]
+    },
+    "C4": {
+      "code": "P.C.4",
+      "question": "¿Y qué edad cumplió en su último cumpleaños?",
+      "note": "edad en años cumplidos"
+    },
+    "C4_1": {
+      "code": "P.C.4",
+      "question": "¿Y qué edad cumplió en su último cumpleaños?",
+      "answers": [
+        "1. 18-24",
+        "2. 25-34",
+        "3. 35-44",
+        "4. 45-54",
+        "5. 55-64",
+        "6. 65-74",
+        "7. 75 o más"
+      ],
+      "note": "recodificación de P.C.4 en tramos de edad"
+    },
+    "C6": {
+      "code": "P.C.6",
+      "question": "¿Me podría indicar si usted tiene nacionalidad española, nacionalidad española y otra, o no tiene nacionalidad española?",
+      "answers": [
+        "1. Sí, tengo nacionalidad española",
+        "2. Sí, tengo nacionalidad española y otra… (INDICAR OTRA)",
+        "3. No, no tengo nacionalidad española (FINALIZAR ENTREVISTA)"
+      ]
+    },
+    "P1001_1": {
+      "code": "P1001",
+      "question": "Para comenzar, considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y 10 «Totalmente», dígame, por favor, si durante la última semana se ha sentido…",
+      "item": "Optimista respecto a su futuro",
+      "note": "escala de 0 («Nada, en absoluto») a 10 («Totalmente»); 99 No contesta; ítem a."
+    },
+    "P1001_2": {
+      "code": "P1001",
+      "question": "Para comenzar, considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y 10 «Totalmente», dígame, por favor, si durante la última semana se ha sentido…",
+      "item": "Feliz",
+      "note": "escala de 0 («Nada, en absoluto») a 10 («Totalmente»); 99 No contesta; ítem b."
+    },
+    "PCAV1220231_1": {
+      "code": "PCAV1220231",
+      "question": "Y, con su modo de vida actual, puntúe de 0 a 10 la percepción personal que tiene usted sobre su calidad de vida, siendo 0 «Muy mala» y 10 «Muy buena»",
+      "item": "Calidad de vida",
+      "note": "escala de 0 («Muy mala») a 10 («Muy buena»); 99 No contesta"
+    },
+    "P1002": {
+      "code": null,
+      "question": "¿Cuál es, a su juicio, el principal problema que existe actualmente en España? (RESPUESTA ESPONTÁNEA)",
+      "note": "no figura en el cuestionario impreso (pasa de PCAV1220231 a P1003); el texto se toma del título de la tabla de frecuencias; pregunta abierta, codificada a posteriori en categorías"
+    },
+    "P1005_1": {
+      "code": null,
+      "question": "¿Qué partido político cree que puede dar una mejor respuesta a los problemas de España que me comentaba? (RESPUESTA ESPONTÁNEA)",
+      "note": "no figura en el cuestionario impreso (sería P1005.1, sigue a P1002); el texto se toma del título de la tabla de frecuencias; respuesta espontánea codificada a posteriori (PP, PSOE, Vox, Sumar, Podemos, Adelante Andalucía, Otro partido, Todos, Ninguno)"
+    },
+    "P1003": {
+      "code": "P1003",
+      "question": "¿Cuál es, a su juicio, el principal problema que existe actualmente en Andalucía? (RESPUESTA ESPONTÁNEA)",
+      "note": "pregunta abierta, codificada a posteriori en categorías"
+    },
+    "P1005_2": {
+      "code": "P1005.2",
+      "question": "¿Qué partido político cree que puede dar una mejor respuesta a los problemas de Andalucía que me comentaba? (RESPUESTA ESPONTÁNEA)",
+      "note": "sigue a P1003; respuesta espontánea codificada a posteriori (PP, PSOE, Vox, Por Andalucía, Adelante Andalucía, Otro partido, Todos, Ninguno)"
+    },
+    "P1012": {
+      "code": "P1012",
+      "question": "Y, refiriéndose ahora a su economía personal, ¿cómo calificaría usted su situación económica personal: muy buena, buena, mala o muy mala?",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Ni buena ni mala (NO LEER)",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P1013": {
+      "code": "P1013",
+      "question": "¿Su situación económica personal es ahora mejor, igual o peor que la de hace un año?",
+      "answers": [
+        "1. Mejor",
+        "2. Igual",
+        "3. Peor",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P10131": {
+      "code": "P1013.1",
+      "question": "Dentro de un año, ¿cree usted que su situación económica personal mejorará, se quedará igual o empeorará?",
+      "answers": [
+        "1. Mejorará",
+        "2. Se quedará igual",
+        "3. Empeorará",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P11017": {
+      "code": "P11017",
+      "question": "Y, en concreto, ¿cómo considera que irá la economía andaluza en los próximos meses respecto al conjunto de España: mucho mejor, mejor, peor o mucho peor?",
+      "answers": [
+        "1. Mucho mejor",
+        "2. Mejor",
+        "3. Ni mejor ni peor (NO LEER)",
+        "4. Peor",
+        "5. Mucho peor",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BARVAC_1": {
+      "code": "BARVAC_1",
+      "question": "Se acerca el periodo de vacaciones, ¿tiene usted pensado irse de vacaciones este año?",
+      "answers": [
+        "1. Sí, ya están decididas y organizadas",
+        "2. Aún no, pero piensa hacerlo pronto",
+        "3. No, y probablemente no haga planes este verano",
+        "4. No tiene previsto tomar vacaciones este verano",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BARVAC_2": {
+      "code": "BARVAC_2",
+      "question": "¿Diría usted que, debido a la situación económica actual, este año afronta las vacaciones con...?",
+      "answers": [
+        "1. Mayor presupuesto que el año pasado",
+        "2. Con el mismo presupuesto",
+        "3. Con menos",
+        "4. No me voy de vacaciones",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BARVAC_3": {
+      "code": "BARVAC_3",
+      "question": "Con respecto a las vacaciones, ¿este verano…?",
+      "answers": [
+        "1. Retomará su destino habitual de vacaciones",
+        "2. Cambiará su destino habitual por la situación económica",
+        "3. No suele irse de vacaciones",
+        "4. No se irán de vacaciones debido a la situación económica",
+        "5. Otros",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero añade dos categorías codificadas a posteriori: «Cambiará su destino habitual por otros motivos» y «No se irán de vacaciones por otros motivos»"
+    },
+    "BARVAC4_1": {
+      "code": "BARVAC_4",
+      "question": "¿Qué tipo de vacaciones suele disfrutar habitualmente? (MÁXIMO DOS RESPUESTAS)",
+      "item": "Me voy a un piso a la playa de mi propiedad",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARVAC4_2": {
+      "code": "BARVAC_4",
+      "question": "¿Qué tipo de vacaciones suele disfrutar habitualmente? (MÁXIMO DOS RESPUESTAS)",
+      "item": "Me alquilo un piso en la playa",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARVAC4_3": {
+      "code": "BARVAC_4",
+      "question": "¿Qué tipo de vacaciones suele disfrutar habitualmente? (MÁXIMO DOS RESPUESTAS)",
+      "item": "Me voy a mi casa del pueblo",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARVAC4_4": {
+      "code": "BARVAC_4",
+      "question": "¿Qué tipo de vacaciones suele disfrutar habitualmente? (MÁXIMO DOS RESPUESTAS)",
+      "item": "Alquilo una casa rural en el campo o montaña",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARVAC4_5": {
+      "code": "BARVAC_4",
+      "question": "¿Qué tipo de vacaciones suele disfrutar habitualmente? (MÁXIMO DOS RESPUESTAS)",
+      "item": "Hago turismo cultural/gastronómico de interior",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARVAC4_6": {
+      "code": "BARVAC_4",
+      "question": "¿Qué tipo de vacaciones suele disfrutar habitualmente? (MÁXIMO DOS RESPUESTAS)",
+      "item": "Me voy a conocer otras ciudades",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARVAC4_7": {
+      "code": "BARVAC_4",
+      "question": "¿Qué tipo de vacaciones suele disfrutar habitualmente? (MÁXIMO DOS RESPUESTAS)",
+      "item": "Me voy a disfrutar de sus espacios naturales",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARVAC4_8": {
+      "code": "BARVAC_4",
+      "question": "¿Qué tipo de vacaciones suele disfrutar habitualmente? (MÁXIMO DOS RESPUESTAS)",
+      "item": "Intercambio mi vivienda",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARVAC4_9": {
+      "code": "BARVAC_4",
+      "question": "¿Qué tipo de vacaciones suele disfrutar habitualmente? (MÁXIMO DOS RESPUESTAS)",
+      "item": "Me voy a un camping",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARVAC4_10": {
+      "code": "BARVAC_4",
+      "question": "¿Qué tipo de vacaciones suele disfrutar habitualmente? (MÁXIMO DOS RESPUESTAS)",
+      "item": "Viajo en autocaravana",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARVAC4_11": {
+      "code": "BARVAC_4",
+      "question": "¿Qué tipo de vacaciones suele disfrutar habitualmente? (MÁXIMO DOS RESPUESTAS)",
+      "item": "Voy de crucero",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARVAC4_12": {
+      "code": "BARVAC_4",
+      "question": "¿Qué tipo de vacaciones suele disfrutar habitualmente? (MÁXIMO DOS RESPUESTAS)",
+      "item": "Otros, ¿cuál?",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARVAC4_13": {
+      "code": "BARVAC_4",
+      "question": "¿Qué tipo de vacaciones suele disfrutar habitualmente? (MÁXIMO DOS RESPUESTAS)",
+      "item": "Me voy a un hotel",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); la categoría no figura en el cuestionario (codificada a posteriori), se toma de las tablas de frecuencia"
+    },
+    "BARVAC4_14": {
+      "code": "BARVAC_4",
+      "question": "¿Qué tipo de vacaciones suele disfrutar habitualmente? (MÁXIMO DOS RESPUESTAS)",
+      "item": "Me voy a casa de familiares",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); la categoría no figura en el cuestionario (codificada a posteriori), se toma de las tablas de frecuencia"
+    },
+    "BARVAC4_15": {
+      "code": "BARVAC_4",
+      "question": "¿Qué tipo de vacaciones suele disfrutar habitualmente? (MÁXIMO DOS RESPUESTAS)",
+      "item": "Me voy al extranjero",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); la categoría no figura en el cuestionario (codificada a posteriori), se toma de las tablas de frecuencia"
+    },
+    "BARVAC4_98": {
+      "code": "BARVAC_4",
+      "question": "¿Qué tipo de vacaciones suele disfrutar habitualmente? (MÁXIMO DOS RESPUESTAS)",
+      "item": "No sabe",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARVAC4_99": {
+      "code": "BARVAC_4",
+      "question": "¿Qué tipo de vacaciones suele disfrutar habitualmente? (MÁXIMO DOS RESPUESTAS)",
+      "item": "No contesta",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BARVAC_5": {
+      "code": "BARVAC_5",
+      "question": "¿Dónde suele disfrutar habitualmente de sus vacaciones?",
+      "answers": [
+        "1. En mi provincia de residencia",
+        "2. En otra provincia de Andalucía",
+        "3. En otra comunidad autónoma de España",
+        "4. En el extranjero",
+        "5. Otro lugar",
+        "6. No me voy de vacaciones",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BARIA01": {
+      "code": "BARIA01",
+      "question": "¿Ha utilizado alguna vez alguna herramienta de inteligencia artificial?",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "filtro: si BARIA01=2 pasa a BARIA06"
+    },
+    "BARIA02": {
+      "code": "BARIA02",
+      "question": "¿Con qué frecuencia utiliza herramientas de inteligencia artificial?",
+      "answers": [
+        "1. Varias veces al día",
+        "2. Todos o casi todos los días",
+        "3. Varias veces por semana",
+        "4. Aproximadamente una vez por semana",
+        "5. Varias veces al mes",
+        "6. Aproximadamente una vez al mes",
+        "7. Menos de una vez al mes",
+        "8. Con menos frecuencia",
+        "9. No usa inteligencia artificial (NO LEER)",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "filtro: solo a quienes han utilizado alguna herramienta de inteligencia artificial (BARIA01=1)"
+    },
+    "BARIA03_1": {
+      "code": "BARIA03",
+      "question": "¿Cuál o cuáles de las siguientes herramientas ha utilizado alguna vez? (MÁXIMO TRES RESPUESTAS)",
+      "item": "ChatGPT",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); filtro: solo a quienes han utilizado alguna herramienta de inteligencia artificial (BARIA01=1)"
+    },
+    "BARIA03_2": {
+      "code": "BARIA03",
+      "question": "¿Cuál o cuáles de las siguientes herramientas ha utilizado alguna vez? (MÁXIMO TRES RESPUESTAS)",
+      "item": "Google Gemini",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); filtro: solo a quienes han utilizado alguna herramienta de inteligencia artificial (BARIA01=1)"
+    },
+    "BARIA03_3": {
+      "code": "BARIA03",
+      "question": "¿Cuál o cuáles de las siguientes herramientas ha utilizado alguna vez? (MÁXIMO TRES RESPUESTAS)",
+      "item": "Microsoft Copilot",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); filtro: solo a quienes han utilizado alguna herramienta de inteligencia artificial (BARIA01=1)"
+    },
+    "BARIA03_4": {
+      "code": "BARIA03",
+      "question": "¿Cuál o cuáles de las siguientes herramientas ha utilizado alguna vez? (MÁXIMO TRES RESPUESTAS)",
+      "item": "NotebookLM",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); filtro: solo a quienes han utilizado alguna herramienta de inteligencia artificial (BARIA01=1)"
+    },
+    "BARIA03_5": {
+      "code": "BARIA03",
+      "question": "¿Cuál o cuáles de las siguientes herramientas ha utilizado alguna vez? (MÁXIMO TRES RESPUESTAS)",
+      "item": "Claude",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); filtro: solo a quienes han utilizado alguna herramienta de inteligencia artificial (BARIA01=1)"
+    },
+    "BARIA03_6": {
+      "code": "BARIA03",
+      "question": "¿Cuál o cuáles de las siguientes herramientas ha utilizado alguna vez? (MÁXIMO TRES RESPUESTAS)",
+      "item": "Perplexity",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); filtro: solo a quienes han utilizado alguna herramienta de inteligencia artificial (BARIA01=1)"
+    },
+    "BARIA03_7": {
+      "code": "BARIA03",
+      "question": "¿Cuál o cuáles de las siguientes herramientas ha utilizado alguna vez? (MÁXIMO TRES RESPUESTAS)",
+      "item": "DeepSeek",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); filtro: solo a quienes han utilizado alguna herramienta de inteligencia artificial (BARIA01=1)"
+    },
+    "BARIA03_8": {
+      "code": "BARIA03",
+      "question": "¿Cuál o cuáles de las siguientes herramientas ha utilizado alguna vez? (MÁXIMO TRES RESPUESTAS)",
+      "item": "Otra, ¿cuál?",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); filtro: solo a quienes han utilizado alguna herramienta de inteligencia artificial (BARIA01=1)"
+    },
+    "BARIA03_9": {
+      "code": "BARIA03",
+      "question": "¿Cuál o cuáles de las siguientes herramientas ha utilizado alguna vez? (MÁXIMO TRES RESPUESTAS)",
+      "item": "Todas",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); filtro: solo a quienes han utilizado alguna herramienta de inteligencia artificial (BARIA01=1)"
+    },
+    "BARIA03_10": {
+      "code": "BARIA03",
+      "question": "¿Cuál o cuáles de las siguientes herramientas ha utilizado alguna vez? (MÁXIMO TRES RESPUESTAS)",
+      "item": "Ninguna (NO LEER)",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); filtro: solo a quienes han utilizado alguna herramienta de inteligencia artificial (BARIA01=1)"
+    },
+    "BARIA03_98": {
+      "code": "BARIA03",
+      "question": "¿Cuál o cuáles de las siguientes herramientas ha utilizado alguna vez? (MÁXIMO TRES RESPUESTAS)",
+      "item": "No sabe",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); filtro: solo a quienes han utilizado alguna herramienta de inteligencia artificial (BARIA01=1)"
+    },
+    "BARIA03_99": {
+      "code": "BARIA03",
+      "question": "¿Cuál o cuáles de las siguientes herramientas ha utilizado alguna vez? (MÁXIMO TRES RESPUESTAS)",
+      "item": "No contesta",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); filtro: solo a quienes han utilizado alguna herramienta de inteligencia artificial (BARIA01=1)"
+    },
+    "BARIA04_1": {
+      "code": "BARIA04",
+      "question": "¿Para qué temas o cuestiones utiliza principalmente la inteligencia artificial? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Cocina, recetas o alimentación",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); filtro: solo a quienes han utilizado alguna herramienta de inteligencia artificial (BARIA01=1)"
+    },
+    "BARIA04_2": {
+      "code": "BARIA04",
+      "question": "¿Para qué temas o cuestiones utiliza principalmente la inteligencia artificial? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Bricolaje, reparaciones o tareas del hogar",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); filtro: solo a quienes han utilizado alguna herramienta de inteligencia artificial (BARIA01=1)"
+    },
+    "BARIA04_3": {
+      "code": "BARIA04",
+      "question": "¿Para qué temas o cuestiones utiliza principalmente la inteligencia artificial? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Trabajo o actividad profesional",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); filtro: solo a quienes han utilizado alguna herramienta de inteligencia artificial (BARIA01=1)"
+    },
+    "BARIA04_4": {
+      "code": "BARIA04",
+      "question": "¿Para qué temas o cuestiones utiliza principalmente la inteligencia artificial? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Estudios, formación o aprendizaje",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); filtro: solo a quienes han utilizado alguna herramienta de inteligencia artificial (BARIA01=1)"
+    },
+    "BARIA04_5": {
+      "code": "BARIA04",
+      "question": "¿Para qué temas o cuestiones utiliza principalmente la inteligencia artificial? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Temas de actualidad o noticias",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); filtro: solo a quienes han utilizado alguna herramienta de inteligencia artificial (BARIA01=1)"
+    },
+    "BARIA04_6": {
+      "code": "BARIA04",
+      "question": "¿Para qué temas o cuestiones utiliza principalmente la inteligencia artificial? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Política o asuntos públicos",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); filtro: solo a quienes han utilizado alguna herramienta de inteligencia artificial (BARIA01=1)"
+    },
+    "BARIA04_7": {
+      "code": "BARIA04",
+      "question": "¿Para qué temas o cuestiones utiliza principalmente la inteligencia artificial? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Trámites, gestiones o consultas administrativas",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); filtro: solo a quienes han utilizado alguna herramienta de inteligencia artificial (BARIA01=1)"
+    },
+    "BARIA04_8": {
+      "code": "BARIA04",
+      "question": "¿Para qué temas o cuestiones utiliza principalmente la inteligencia artificial? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Salud, bienestar o ejercicio físico",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); filtro: solo a quienes han utilizado alguna herramienta de inteligencia artificial (BARIA01=1)"
+    },
+    "BARIA04_9": {
+      "code": "BARIA04",
+      "question": "¿Para qué temas o cuestiones utiliza principalmente la inteligencia artificial? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Viajes y ocio",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); filtro: solo a quienes han utilizado alguna herramienta de inteligencia artificial (BARIA01=1)"
+    },
+    "BARIA04_10": {
+      "code": "BARIA04",
+      "question": "¿Para qué temas o cuestiones utiliza principalmente la inteligencia artificial? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Consultas personales o consejos para la vida cotidiana",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); filtro: solo a quienes han utilizado alguna herramienta de inteligencia artificial (BARIA01=1)"
+    },
+    "BARIA04_11": {
+      "code": "BARIA04",
+      "question": "¿Para qué temas o cuestiones utiliza principalmente la inteligencia artificial? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Creación de contenidos (textos, imágenes, vídeos, etc.)",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); filtro: solo a quienes han utilizado alguna herramienta de inteligencia artificial (BARIA01=1)"
+    },
+    "BARIA04_12": {
+      "code": "BARIA04",
+      "question": "¿Para qué temas o cuestiones utiliza principalmente la inteligencia artificial? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Programación o cuestiones tecnológicas",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); filtro: solo a quienes han utilizado alguna herramienta de inteligencia artificial (BARIA01=1)"
+    },
+    "BARIA04_13": {
+      "code": "BARIA04",
+      "question": "¿Para qué temas o cuestiones utiliza principalmente la inteligencia artificial? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Otro tema, ¿cuál?",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); filtro: solo a quienes han utilizado alguna herramienta de inteligencia artificial (BARIA01=1)"
+    },
+    "BARIA04_14": {
+      "code": "BARIA04",
+      "question": "¿Para qué temas o cuestiones utiliza principalmente la inteligencia artificial? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Para todo (cualquier cosa)",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); filtro: solo a quienes han utilizado alguna herramienta de inteligencia artificial (BARIA01=1)"
+    },
+    "BARIA04_15": {
+      "code": "BARIA04",
+      "question": "¿Para qué temas o cuestiones utiliza principalmente la inteligencia artificial? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Para nada (NO LEER)",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); filtro: solo a quienes han utilizado alguna herramienta de inteligencia artificial (BARIA01=1)"
+    },
+    "BARIA04_98": {
+      "code": "BARIA04",
+      "question": "¿Para qué temas o cuestiones utiliza principalmente la inteligencia artificial? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "No sabe",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); filtro: solo a quienes han utilizado alguna herramienta de inteligencia artificial (BARIA01=1)"
+    },
+    "BARIA04_99": {
+      "code": "BARIA04",
+      "question": "¿Para qué temas o cuestiones utiliza principalmente la inteligencia artificial? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "No contesta",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); filtro: solo a quienes han utilizado alguna herramienta de inteligencia artificial (BARIA01=1)"
+    },
+    "BARIA05": {
+      "code": "BARIA05",
+      "question": "¿Y diría que usar la inteligencia artificial le resulta muy útil, bastante útil, poco útil o nada útil?",
+      "answers": [
+        "1. Muy útil",
+        "2. Bastante útil",
+        "3. Poco útil",
+        "4. Nada útil",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "filtro: solo a quienes han utilizado alguna herramienta de inteligencia artificial (BARIA01=1)"
+    },
+    "BARIA06": {
+      "code": "BARIA06",
+      "question": "¿Cuál diría que es el principal motivo por el que no utiliza herramientas de inteligencia artificial? (RESPUESTA ESPONTÁNEA. SOLO A QUIENES RESPONDEN «NO» EN BARIA01)",
+      "answers": [
+        "1. No las conozco lo suficiente",
+        "2. No sé cómo utilizarlas",
+        "3. No las necesito en mi vida diaria o en mi trabajo",
+        "4. Prefiero buscar la información por otros medios",
+        "5. No me parecen fiables",
+        "6. Me preocupa la privacidad o el uso de mis datos personales",
+        "7. Me preocupa que puedan sustituir puestos de trabajo",
+        "8. No me interesa este tipo de tecnología",
+        "9. No tengo tiempo para aprender a utilizarlas",
+        "10. Otro motivo, ¿cuál?",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BARIA07": {
+      "code": "BARIA07",
+      "question": "¿Cree que utilizará herramientas de inteligencia artificial en los próximos 12 meses? (SOLO A QUIENES RESPONDEN «NO» EN BARIA01)",
+      "answers": [
+        "1. Sí, con toda seguridad",
+        "2. Probablemente sí",
+        "3. Probablemente no",
+        "4. Con toda seguridad, no",
+        "5. No sabe",
+        "6. No contesta"
+      ],
+      "note": "en el cuestionario No sabe y No contesta llevan los códigos 5 y 6; en el fichero, 98 y 99"
+    },
+    "BARIA08": {
+      "code": "BARIA08",
+      "question": "En una escala de 0 a 10, donde 0 significa «Nada fiable» y 10 «Completamente fiable», ¿hasta qué punto considera fiables las respuestas que ofrecen las herramientas de inteligencia artificial?",
+      "note": "escala de 0 («Nada fiable») a 10 («Completamente fiable»); 98 No sabe, 99 No contesta"
+    },
+    "BARIA09": {
+      "code": "BARIA09",
+      "question": "Pensando en los próximos años, ¿cree que la inteligencia artificial tendrá un efecto positivo o negativo en la vida de las personas?",
+      "answers": [
+        "1. Muy positivo",
+        "2. Bastante positivo",
+        "3. Ni positivo ni negativo",
+        "4. Bastante negativo",
+        "5. Muy negativo",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BARIA10": {
+      "code": "BARIA10",
+      "question": "¿Y cree que la inteligencia artificial, en general, generará más empleo, destruirá empleo o cambiará los tipos de empleo?",
+      "answers": [
+        "1. Generará más empleo",
+        "2. Eliminará empleo",
+        "3. Cambiará los tipos de empleo",
+        "4. No influirá tanto en el empleo (NO LEER)",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BARIA11": {
+      "code": "BARIA11",
+      "question": "Como usted sabrá, hay una gran preocupación por la proliferación de noticias falsas y de desinformación. Por lo que usted sabe, ¿cree que la inteligencia artificial puede ayudar a combatir o favorecer las noticias falsas y la desinformación?",
+      "answers": [
+        "1. Ayudar mucho a combatir las noticias falsas",
+        "2. Ayudar algo a combatir las noticias falsas",
+        "3. Favorecer algo las noticias falsas",
+        "4. Favorecer mucho las noticias falsas",
+        "5. No afectará nada",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BARIA12": {
+      "code": "BARIA12",
+      "question": "Cuando utiliza inteligencia artificial para obtener información o apoyo en temas importantes (salud, política u otros), ¿cuál de las siguientes afirmaciones describe mejor su opinión?",
+      "answers": [
+        "1. Confío en sus respuestas y rara vez las verifico",
+        "2. Confío en sus respuestas, pero suelo verificarlas en otras fuentes",
+        "3. La utilizo como apoyo, pero no para tomar decisiones importantes sin supervisión profesional",
+        "4. Me preocupa que pueda difundir información errónea o engañosa",
+        "5. No confío en este tipo de herramientas para temas importantes",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BARIA13": {
+      "code": "BARIA13",
+      "question": "En relación al uso de la inteligencia artificial, ¿cuál de los siguientes aspectos le daría plena confianza?",
+      "answers": [
+        "1. Que no dependan exclusivamente de empresas privadas",
+        "2. Que estén desarrolladas por instituciones o empresas del propio país",
+        "3. Que cuenten con el respaldo y la regulación de la Unión Europea",
+        "4. Ninguno de los anteriores",
+        "5. Otros, ¿cuál?",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BARIA14": {
+      "code": "BARIA14",
+      "question": "¿Ha utilizado alguna vez una herramienta de inteligencia artificial para informarse sobre cuestiones políticas, partidos o candidatos?",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "filtro: si BARIA14=2 pasa a P2003"
+    },
+    "BARIA15": {
+      "code": "BARIA15",
+      "question": "En una escala de 0 a 10, donde 0 significa «Nada» y 10 «Mucho», ¿considera que la información obtenida mediante inteligencia artificial ha influido en sus opiniones políticas?",
+      "note": "escala de 0 a 10 (en la cabecera de la escala, 0 «Nada en absoluto» y 10 «Totalmente»); 98 No sabe, 99 No contesta; filtro: solo a quienes han utilizado la inteligencia artificial para informarse sobre cuestiones políticas (BARIA14=1)"
+    },
+    "P2003": {
+      "code": "P2003",
+      "question": "Cuando se habla de política, normalmente se utilizan las expresiones izquierda y derecha. En una escala de 1 a 10, donde 1 fuese la «Extrema izquierda» y 10 la «Extrema derecha», ¿dónde se colocaría usted?",
+      "note": "escala de 1 («Extrema izquierda») a 10 («Extrema derecha»); 98 No sabe, 99 No contesta"
+    },
+    "BVPCE100000": {
+      "code": "BVPCE100000",
+      "question": "En relación con estas cuestiones, ¿usted personalmente con cuál de los siguientes términos se identifica más?",
+      "answers": [
+        "1. Muy radical de izquierdas",
+        "2. Algo radical de izquierdas",
+        "3. Centro izquierda",
+        "4. Moderado de izquierda",
+        "5. Solo moderado",
+        "6. Solo de centro",
+        "7. Moderado de derecha",
+        "8. Centro derecha",
+        "9. Algo radical de derechas",
+        "10. Muy radical de derechas",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2005": {
+      "code": "P2005",
+      "question": "¿Podría decirme por qué partido siente usted más simpatía o considera más cercano a sus propias ideas? (RESPUESTA ESPONTÁNEA)",
+      "note": "respuesta espontánea codificada a posteriori (PP, PSOE, Vox, Por Andalucía, Adelante Andalucía, Ciudadanos, Se acabó la fiesta, Otro partido, Ninguno)"
+    },
+    "P2008A": {
+      "code": "P2008A",
+      "question": "¿Y podría decirme a qué partido o coalición votó en las últimas elecciones al Parlamento de Andalucía? (RESPUESTA ESPONTÁNEA)",
+      "note": "respuesta espontánea codificada a posteriori (PP, PSOE, Vox, Por Andalucía, Adelante Andalucía, Se acabó la fiesta, Otro partido, Voto nulo, En blanco, No voté porque no tenía edad, No fui a votar, Votaba en otra comunidad)"
+    },
+    "BCHVC66000_1": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Prensa escrita",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_2": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Prensa online",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_3": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Familiares/amigos",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_4": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Radio",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_5": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Televisión",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_6": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Facebook",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_7": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "X (antes Twitter)",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_8": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Instagram",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_9": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Google",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_10": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Internet",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_11": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "TikTok",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_12": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Podcasts",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_13": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Otro, ¿cuál?",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_14": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Ninguna",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_16": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "YouTube",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada); la categoría no figura en el cuestionario (codificada a posteriori), se toma de las tablas de frecuencia"
+    },
+    "BCHVC66000_98": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "No sabe",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC66000_99": {
+      "code": "BCHVC66000",
+      "question": "¿A través de qué medio se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "No contesta",
+      "note": "variable dicotómica de respuesta múltiple (mencionada / no mencionada)"
+    },
+    "BCHVC67000": {
+      "code": "BCHVC67000",
+      "question": "¿Y cuál es la red social es la que más usa a diario?",
+      "answers": [
+        "1. Facebook",
+        "2. X (antes Twitter)",
+        "3. Instagram",
+        "4. TikTok",
+        "5. Ninguna",
+        "6. Otra, ¿cuál?",
+        "7. WhatsApp",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero añade categorías codificadas a posteriori (YouTube, Telegram, LinkedIn, Todas, Bluesky)"
+    },
+    "BCHVC68000": {
+      "code": "BCHVC68000",
+      "question": "¿Con qué frecuencia usa las redes sociales (por ejemplo, WhatsApp, Facebook, X, Instagram, etc.)?",
+      "answers": [
+        "1. Todos los días, durante tres horas o más",
+        "2. Todos los días, durante más de una hora, pero menos de tres horas",
+        "3. Todos los días, durante menos de una hora",
+        "4. Cada dos días, con menos frecuencia",
+        "5. Nunca",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BARRED1": {
+      "code": "BARRED_1",
+      "question": "Y en su opinión, en general, ¿las redes sociales son positivas o negativas para la sociedad?",
+      "answers": [
+        "1. Muy positivas",
+        "2. Bastante positivas",
+        "3. Ni positivas ni negativas",
+        "4. Algo negativas",
+        "5. Muy negativas",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero no tiene la categoría «Muy positivas» y numera las demás un código por debajo del cuestionario: 1 Bastante positivas, 2 Ni positivas ni negativas, 3 Algo negativas, 4 Muy negativas (98 No sabe, 99 No contesta)"
+    },
+    "BARRED2": {
+      "code": "BARRED_2",
+      "question": "Algunos países están prohibiendo el acceso a las redes sociales de menores de 16 años. ¿Estaría usted de acuerdo o en desacuerdo con que se aplicara en Andalucía esta medida?",
+      "answers": [
+        "1. Muy de acuerdo",
+        "2. De acuerdo",
+        "3. Ni de acuerdo ni en desacuerdo",
+        "4. En desacuerdo",
+        "5. Muy en desacuerdo"
+      ],
+      "note": "el fichero añade No sabe y No contesta, que el cuestionario no imprime"
+    },
+    "BARRED3": {
+      "code": "BARRED_3",
+      "question": "¿Y cree que las redes sociales crean o no crean dependencia?",
+      "answers": [
+        "1. Mucha dependencia",
+        "2. Alguna dependencia",
+        "3. Poca dependencia",
+        "4. Ninguna dependencia",
+        "98. No lo sabe",
+        "99. No contesta"
+      ]
+    },
+    "BARRED4": {
+      "code": "BARRED_4",
+      "question": "Y, en su caso, ¿cree usted que tiene algún tipo de dependencia de las redes sociales o no?",
+      "answers": [
+        "1. Mucha dependencia",
+        "2. Bastante dependencia",
+        "3. Ni mucha ni poca dependencia",
+        "4. Poca dependencia",
+        "5. Ninguna dependencia",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "en el fichero las categorías 3 y 5 se llaman «Ni dependiente ni independencia» y «Nada de dependencia»"
+    },
+    "P221009": {
+      "code": "P221009",
+      "question": "¿En qué tipo de hogar reside?",
+      "answers": [
+        "1. Hogar unipersonal",
+        "2. Padre o madre solo/a que conviva con algún hijo/a",
+        "3. Pareja con hijos/as que convivan en el hogar",
+        "4. Pareja sin hijos que convivan en el hogar",
+        "5. Otro tipo de hogar"
+      ],
+      "note": "el fichero añade No contesta, que el cuestionario no imprime"
+    },
+    "P2009": {
+      "code": "P2009",
+      "question": "¿Cuál de las siguientes situaciones describe mejor cómo se siente respecto a los ingresos de su hogar en la actualidad?",
+      "answers": [
+        "1. Vivimos confortablemente con los ingresos actuales",
+        "2. Nos llega para vivir",
+        "3. Tenemos dificultades",
+        "4. Tenemos muchas dificultades",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2010": {
+      "code": "P2010",
+      "question": "En su opinión, ¿qué probabilidad hay de que en los próximos seis meses usted o alguien de su entorno familiar pueda perder el trabajo? ¿Es muy probable, bastante, poco o nada probable?",
+      "answers": [
+        "1. Muy probable",
+        "2. Bastante probable",
+        "3. Probable (NO LEER)",
+        "4. Poco probable",
+        "5. Nada probable",
+        "6. No procede, ya lo perdí (NO LEER)",
+        "98. No sabe"
+      ]
+    },
+    "P2013": {
+      "code": "P2013",
+      "question": "¿Cuáles son los estudios de más alto nivel para los que usted ha obtenido el correspondiente título oficial?",
+      "answers": [
+        "1. Sin estudios",
+        "3. Inferior a Primaria (menos de 5 años de escolarización)",
+        "4. Educación Primaria",
+        "5. Educación Secundaria (ESO)",
+        "6. Bachillerato",
+        "7. Formación Profesional I (Primer grado)",
+        "8. Formación Profesional II (Segundo grado)",
+        "9. Diplomatura",
+        "10. Licenciatura o Grado",
+        "11. Máster",
+        "12. Doctorado",
+        "99. No contesta"
+      ],
+      "note": "el cuestionario no tiene el código 2"
+    },
+    "P2014": {
+      "code": "P2014",
+      "question": "¿En cuál de las siguientes situaciones se encuentra usted actualmente?",
+      "answers": [
+        "1. Trabaja",
+        "2. Jubilado o pensionista (anteriormente ha trabajado)",
+        "3. Pensionista (anteriormente no ha trabajado)",
+        "4. Parado/a y ha trabajado antes",
+        "5. Parado/a y busca su primer empleo",
+        "6. Estudiante",
+        "7. Trabajo doméstico no remunerado (tareas del hogar)",
+        "8. Otra situación:",
+        "99. No contesta"
+      ]
+    },
+    "P2015": {
+      "code": "P2015",
+      "question": "¿Usted es? (SOLO PARA LOS QUE HAN CONTESTADO QUE «TRABAJA» EN LA P2014)",
+      "answers": [
+        "1. Empresario o profesional con asalariados",
+        "2. Profesional o trabajador autónomo (sin asalariados)",
+        "3. Asalariado del sector privado",
+        "4. Asalariado del sector público",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "BARSEC2514": {
+      "code": "BARSEC2514",
+      "question": "¿En qué sector trabaja usted más concretamente? (SOLO PARA LOS QUE HAN CONTESTADO QUE «TRABAJA» EN LA P2014)",
+      "answers": [
+        "1. Sector servicios profesionales (consultoría, asesoría, etc.)",
+        "2. Sector HORECA (hostelería, restauración y alimentación)",
+        "3. Comercio al por mayor y al por menor",
+        "4. Sector agrícola",
+        "5. Sector ganadero",
+        "6. Sector industrial (minería y otras actividades industriales)",
+        "7. Sector tecnológico",
+        "8. Sector de ocio y tiempo libre",
+        "9. Sector sanitario",
+        "10. Sector educativo",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    }
+  },
+  "not_in_questionnaire": {
+    "ID": "identificador",
+    "Peso": "ponderación"
+  }
+}

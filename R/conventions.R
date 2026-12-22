@@ -84,9 +84,10 @@ scale_answers <- function(labels) {
 # The CENTRA calls its weight Peso, PESO or C_PESOS, with the label
 # "Coeficiente de Ponderación" or "Coef_Pesos". Some studies have none
 # (the Barómetro of June 2019, Jóvenes andaluces 2021, the capitals of 2023).
-WEIGHT_NAME_PATTERN <- "^(peso|pesos|c_pesos|coef_pesos|pondera|ponderacion|pond|ponderador)(_?v?[0-9]+)?$"
+WEIGHT_NAME_PATTERN <- "^(peso|pesos|c_pesos|coef_pesos|coefpond|coef_pond|pondera|ponderacion|pond|ponderador)(_?v?[0-9]+)?$"
+# The label of June 2020's weight, Coefpond, is "Coeficiente Ponderación", without "de".
 WEIGHT_LABEL_PATTERN <- paste0(
-  "^\\W*(pondera\\w*|coef(iciente)?s?(_|\\s+de\\s+)(pondera\\w*|pesos?)|peso de pondera\\w*|",
+  "^\\W*(pondera\\w*|coef(iciente)?s?(_|\\s+(de\\s+)?)(pondera\\w*|pesos?)|peso de pondera\\w*|",
   "factor de (pondera|eleva)\\w*)\\b"
 )
 

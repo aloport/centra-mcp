@@ -1,0 +1,825 @@
+{
+  "study": "postelectoral-elecciones-autonomicas-2026",
+  "documents": [
+    "3_questionnaire_2026_PostElectoral_cuestionario.pdf",
+    "2_frequencies_2026_PostElectoral_TablaFrec.pdf"
+  ],
+  "variables": {
+    "PC1": {
+      "code": "P.C.1",
+      "question": "Provincia",
+      "answers": [
+        "1. Almería",
+        "2. Cádiz",
+        "3. Córdoba",
+        "4. Granada",
+        "5. Huelva",
+        "6. Jaén",
+        "7. Málaga",
+        "8. Sevilla"
+      ]
+    },
+    "PC2": {
+      "code": "P.C.2",
+      "question": "Tamaño de hábitat",
+      "answers": [
+        "1. Menos de 10.000 habitantes",
+        "2. De 10.001 a 20.000 habitantes",
+        "3. De 20.001 a 50.000 habitantes",
+        "4. De 50.001 a 100.000 habitantes",
+        "5. De 100.001 habitantes o más"
+      ]
+    },
+    "PC3": {
+      "code": "P.C.3",
+      "question": "Sexo",
+      "answers": [
+        "1. Hombre",
+        "2. Mujer"
+      ]
+    },
+    "PC4": {
+      "code": "P.C.4",
+      "question": "¿Y qué edad cumplió en su último cumpleaños? (ANOTAR EDAD Y LUEGO CLASIFICARLO)",
+      "note": "edad en años (respuesta numérica)"
+    },
+    "PC4_1": {
+      "code": "P.C.4",
+      "question": "¿Y qué edad cumplió en su último cumpleaños? (ANOTAR EDAD Y LUEGO CLASIFICARLO)",
+      "answers": [
+        "1. 18-24",
+        "2. 25-34",
+        "3. 35-44",
+        "4. 45-54",
+        "5. 55-64",
+        "6. 65-74",
+        "7. 75 o más"
+      ],
+      "note": "recodificación de PC4 en tramos de edad"
+    },
+    "PC6": {
+      "code": "P.C.6",
+      "question": "¿Me podría indicar si usted tiene nacionalidad española, nacionalidad española y otra, o no tiene nacionalidad española?",
+      "answers": [
+        "1. Sí, tengo la nacionalidad española",
+        "2. Sí, tengo nacionalidad española y otra (INDICAR OTRA)",
+        "3. No, no tengo nacionalidad española (FINALIZAR ENTREVISTA)"
+      ]
+    },
+    "P1001_1": {
+      "code": "P1001",
+      "question": "Para comenzar, considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y 10 «Totalmente», dígame, por favor, si durante la última semana se ha sentido…",
+      "item": "Optimista respecto a su futuro",
+      "note": "escala de 0 («Nada, en absoluto») a 10 («Totalmente»); 99 No contesta; ítem 1"
+    },
+    "P1001_2": {
+      "code": "P1001",
+      "question": "Para comenzar, considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y 10 «Totalmente», dígame, por favor, si durante la última semana se ha sentido…",
+      "item": "Feliz",
+      "note": "escala de 0 («Nada, en absoluto») a 10 («Totalmente»); 99 No contesta; ítem 2"
+    },
+    "PCAV12202311_1": {
+      "code": "PCAV1220231",
+      "question": "Y, con su modo de vida actual, puntúe de 0 a 10 la percepción personal que tiene usted sobre su calidad de vida, siendo 0 «Muy mala» y 10 «Muy buena»",
+      "item": "Calidad de vida",
+      "note": "escala de 0 («Muy mala») a 10 («Muy buena»); 99 No contesta"
+    },
+    "P1": {
+      "code": "P1",
+      "question": "A la hora de votar en estas elecciones autonómicas, ¿qué ha sido para usted más importante?",
+      "answers": [
+        "1. Los temas de mi provincia",
+        "2. Los temas de Andalucía",
+        "3. Los temas de España",
+        "4. Todos por igual (NO LEER)",
+        "5. Ninguno en particular (NO LEER)",
+        "6. Otro, ¿cuál? (ANOTAR)",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2": {
+      "code": "P2",
+      "question": "¿Hasta qué punto diría usted que se siente orgulloso de ser andaluz/a: muy orgulloso/a, bastante orgulloso/a, poco orgulloso/a o nada orgulloso/a?",
+      "answers": [
+        "1. Muy orgulloso/a",
+        "2. Bastante orgulloso/a",
+        "3. Ni mucho ni poco",
+        "4. Poco orgulloso /a",
+        "5. Nada orgulloso /a",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P3": {
+      "code": "P3",
+      "question": "¿Hasta qué punto diría usted que se siente orgulloso/a de ser español/a: muy orgulloso/a, bastante orgulloso/a, poco orgulloso/a o nada orgulloso/a?",
+      "answers": [
+        "1. Muy orgulloso/a",
+        "2. Bastante orgulloso/a",
+        "3. Ni mucho ni poco",
+        "4. Poco orgulloso /a",
+        "5. Nada orgulloso /a",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P4": {
+      "code": "P4",
+      "question": "En general, en cuanto a su sentimiento de pertenencia al territorio, ¿diría usted que…?",
+      "answers": [
+        "1 Solo se siente andaluz/a",
+        "2. Se siente más andaluz que español/a",
+        "3. Se siente tan andaluz como español/a",
+        "4. Se siente más español que andaluz/a",
+        "5. Solo se siente español/a",
+        "6. Ninguna de las anteriores",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P5": {
+      "code": "P5",
+      "question": "¿Y tras los resultados electorales, cree usted que la situación política andaluza es positiva o negativa para el futuro de Andalucía?",
+      "answers": [
+        "1. Positiva",
+        "2. Ni positiva ni negativa (NO LEER)",
+        "3. Negativa",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P6": {
+      "code": "P6",
+      "question": "El pasado 17 de mayo se celebraron elecciones autonómicas en Andalucía. ¿Con qué interés ha seguido usted las noticias y temas relacionados con estas elecciones?",
+      "answers": [
+        "1. Mucho interés",
+        "2. Bastante interés",
+        "3. Poco interés",
+        "4. Ningún interés",
+        "5. No lo sabía",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P7BCHVC66000_1": {
+      "code": "P7",
+      "question": "¿A través de qué medio o medios se ha informado usted de las noticias relacionadas con la campaña electoral de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Prensa escrita",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no seleccionado)"
+    },
+    "P7BCHVC66000_2": {
+      "code": "P7",
+      "question": "¿A través de qué medio o medios se ha informado usted de las noticias relacionadas con la campaña electoral de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Prensa online",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no seleccionado)"
+    },
+    "P7BCHVC66000_3": {
+      "code": "P7",
+      "question": "¿A través de qué medio o medios se ha informado usted de las noticias relacionadas con la campaña electoral de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Redes sociales",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no seleccionado)"
+    },
+    "P7BCHVC66000_4": {
+      "code": "P7",
+      "question": "¿A través de qué medio o medios se ha informado usted de las noticias relacionadas con la campaña electoral de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Internet (Google, blogs, páginas web, foros…)",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no seleccionado)"
+    },
+    "P7BCHVC66000_5": {
+      "code": "P7",
+      "question": "¿A través de qué medio o medios se ha informado usted de las noticias relacionadas con la campaña electoral de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Familiares/amigos",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no seleccionado)"
+    },
+    "P7BCHVC66000_6": {
+      "code": "P7",
+      "question": "¿A través de qué medio o medios se ha informado usted de las noticias relacionadas con la campaña electoral de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "WhatsApp, Telegram y aplicaciones de mensajería móvil",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no seleccionado)"
+    },
+    "P7BCHVC66000_7": {
+      "code": "P7",
+      "question": "¿A través de qué medio o medios se ha informado usted de las noticias relacionadas con la campaña electoral de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Radio",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no seleccionado)"
+    },
+    "P7BCHVC66000_8": {
+      "code": "P7",
+      "question": "¿A través de qué medio o medios se ha informado usted de las noticias relacionadas con la campaña electoral de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Televisión",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no seleccionado)"
+    },
+    "P7BCHVC66000_9": {
+      "code": "P7",
+      "question": "¿A través de qué medio o medios se ha informado usted de las noticias relacionadas con la campaña electoral de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Otro, ¿cuál?",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no seleccionado)"
+    },
+    "P7BCHVC66000_97": {
+      "code": "P7",
+      "question": "¿A través de qué medio o medios se ha informado usted de las noticias relacionadas con la campaña electoral de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Ninguno",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no seleccionado); la opción «Ninguno» (código 97) no figura en el cuestionario, sí en las tablas de frecuencia"
+    },
+    "P7BCHVC66000_98": {
+      "code": "P7",
+      "question": "¿A través de qué medio o medios se ha informado usted de las noticias relacionadas con la campaña electoral de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "No sabe",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no seleccionado)"
+    },
+    "P7BCHVC66000_99": {
+      "code": "P7",
+      "question": "¿A través de qué medio o medios se ha informado usted de las noticias relacionadas con la campaña electoral de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "No contesta",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no seleccionado)"
+    },
+    "P8_1": {
+      "code": "P8",
+      "question": "Durante la campaña electoral, ¿recibió usted algunos mensajes, llamadas telefónicas o invitaciones por parte de partidos o candidatos?",
+      "item": "Mensajes por WhatsApp o redes sociales",
+      "answers": [
+        "Sí",
+        "No",
+        "NS/NC"
+      ],
+      "note": "1 Sí, 2 No, 98 No sabe, 99 No contesta"
+    },
+    "P8_2": {
+      "code": "P8",
+      "question": "Durante la campaña electoral, ¿recibió usted algunos mensajes, llamadas telefónicas o invitaciones por parte de partidos o candidatos?",
+      "item": "Llamadas telefónicas",
+      "answers": [
+        "Sí",
+        "No",
+        "NS/NC"
+      ],
+      "note": "1 Sí, 2 No, 98 No sabe, 99 No contesta"
+    },
+    "P8_3": {
+      "code": "P8",
+      "question": "Durante la campaña electoral, ¿recibió usted algunos mensajes, llamadas telefónicas o invitaciones por parte de partidos o candidatos?",
+      "item": "Mensajes o vídeos en redes sociales",
+      "answers": [
+        "Sí",
+        "No",
+        "NS/NC"
+      ],
+      "note": "1 Sí, 2 No, 98 No sabe, 99 No contesta"
+    },
+    "P8_4": {
+      "code": "P8",
+      "question": "Durante la campaña electoral, ¿recibió usted algunos mensajes, llamadas telefónicas o invitaciones por parte de partidos o candidatos?",
+      "item": "Invitación a actos o mítines",
+      "answers": [
+        "Sí",
+        "No",
+        "NS/NC"
+      ],
+      "note": "1 Sí, 2 No, 98 No sabe, 99 No contesta"
+    },
+    "P9A_1": {
+      "code": "P9",
+      "question": "¿Y esas llamadas o mensajes fueron favor o en contra de algún partido? (SOLO A QUIENES RECIBIERON LLAMADAS O MENSAJES. RESPUESTA MÚLTIPLE)",
+      "item": "PP",
+      "note": "apartado A) A favor: partidos a favor de los cuales fueron los mensajes; variable dicotómica (mencionado / no seleccionado)"
+    },
+    "P9A_2": {
+      "code": "P9",
+      "question": "¿Y esas llamadas o mensajes fueron favor o en contra de algún partido? (SOLO A QUIENES RECIBIERON LLAMADAS O MENSAJES. RESPUESTA MÚLTIPLE)",
+      "item": "PSOE",
+      "note": "apartado A) A favor: partidos a favor de los cuales fueron los mensajes; variable dicotómica (mencionado / no seleccionado)"
+    },
+    "P9A_3": {
+      "code": "P9",
+      "question": "¿Y esas llamadas o mensajes fueron favor o en contra de algún partido? (SOLO A QUIENES RECIBIERON LLAMADAS O MENSAJES. RESPUESTA MÚLTIPLE)",
+      "item": "Vox",
+      "note": "apartado A) A favor: partidos a favor de los cuales fueron los mensajes; variable dicotómica (mencionado / no seleccionado)"
+    },
+    "P9A_4": {
+      "code": "P9",
+      "question": "¿Y esas llamadas o mensajes fueron favor o en contra de algún partido? (SOLO A QUIENES RECIBIERON LLAMADAS O MENSAJES. RESPUESTA MÚLTIPLE)",
+      "item": "Adelante Andalucía",
+      "note": "apartado A) A favor: partidos a favor de los cuales fueron los mensajes; variable dicotómica (mencionado / no seleccionado)"
+    },
+    "P9A_5": {
+      "code": "P9",
+      "question": "¿Y esas llamadas o mensajes fueron favor o en contra de algún partido? (SOLO A QUIENES RECIBIERON LLAMADAS O MENSAJES. RESPUESTA MÚLTIPLE)",
+      "item": "Por Andalucía",
+      "note": "apartado A) A favor: partidos a favor de los cuales fueron los mensajes; variable dicotómica (mencionado / no seleccionado)"
+    },
+    "P9A_6": {
+      "code": "P9",
+      "question": "¿Y esas llamadas o mensajes fueron favor o en contra de algún partido? (SOLO A QUIENES RECIBIERON LLAMADAS O MENSAJES. RESPUESTA MÚLTIPLE)",
+      "item": "De ninguno (NO LEER)",
+      "note": "apartado A) A favor: partidos a favor de los cuales fueron los mensajes; variable dicotómica (mencionado / no seleccionado)"
+    },
+    "P9A_7": {
+      "code": "P9",
+      "question": "¿Y esas llamadas o mensajes fueron favor o en contra de algún partido? (SOLO A QUIENES RECIBIERON LLAMADAS O MENSAJES. RESPUESTA MÚLTIPLE)",
+      "item": "De todos (NO LEER)",
+      "note": "apartado A) A favor: partidos a favor de los cuales fueron los mensajes; variable dicotómica (mencionado / no seleccionado)"
+    },
+    "P9A_8": {
+      "code": "P9",
+      "question": "¿Y esas llamadas o mensajes fueron favor o en contra de algún partido? (SOLO A QUIENES RECIBIERON LLAMADAS O MENSAJES. RESPUESTA MÚLTIPLE)",
+      "item": "De otros (NO LEER)",
+      "note": "apartado A) A favor: partidos a favor de los cuales fueron los mensajes; variable dicotómica (mencionado / no seleccionado)"
+    },
+    "P9A_98": {
+      "code": "P9",
+      "question": "¿Y esas llamadas o mensajes fueron favor o en contra de algún partido? (SOLO A QUIENES RECIBIERON LLAMADAS O MENSAJES. RESPUESTA MÚLTIPLE)",
+      "item": "No sabe",
+      "note": "apartado A) A favor: partidos a favor de los cuales fueron los mensajes; variable dicotómica (mencionado / no seleccionado)"
+    },
+    "P9A_99": {
+      "code": "P9",
+      "question": "¿Y esas llamadas o mensajes fueron favor o en contra de algún partido? (SOLO A QUIENES RECIBIERON LLAMADAS O MENSAJES. RESPUESTA MÚLTIPLE)",
+      "item": "No contesta",
+      "note": "apartado A) A favor: partidos a favor de los cuales fueron los mensajes; variable dicotómica (mencionado / no seleccionado)"
+    },
+    "P9B_1": {
+      "code": "P9",
+      "question": "¿Y esas llamadas o mensajes fueron favor o en contra de algún partido? (SOLO A QUIENES RECIBIERON LLAMADAS O MENSAJES. RESPUESTA MÚLTIPLE)",
+      "item": "PP",
+      "note": "apartado B) En contra: partidos en contra de los cuales fueron los mensajes; variable dicotómica (mencionado / no seleccionado)"
+    },
+    "P9B_2": {
+      "code": "P9",
+      "question": "¿Y esas llamadas o mensajes fueron favor o en contra de algún partido? (SOLO A QUIENES RECIBIERON LLAMADAS O MENSAJES. RESPUESTA MÚLTIPLE)",
+      "item": "PSOE",
+      "note": "apartado B) En contra: partidos en contra de los cuales fueron los mensajes; variable dicotómica (mencionado / no seleccionado)"
+    },
+    "P9B_3": {
+      "code": "P9",
+      "question": "¿Y esas llamadas o mensajes fueron favor o en contra de algún partido? (SOLO A QUIENES RECIBIERON LLAMADAS O MENSAJES. RESPUESTA MÚLTIPLE)",
+      "item": "VOX",
+      "note": "apartado B) En contra: partidos en contra de los cuales fueron los mensajes; variable dicotómica (mencionado / no seleccionado)"
+    },
+    "P9B_4": {
+      "code": "P9",
+      "question": "¿Y esas llamadas o mensajes fueron favor o en contra de algún partido? (SOLO A QUIENES RECIBIERON LLAMADAS O MENSAJES. RESPUESTA MÚLTIPLE)",
+      "item": "Adelante Andalucía",
+      "note": "apartado B) En contra: partidos en contra de los cuales fueron los mensajes; variable dicotómica (mencionado / no seleccionado)"
+    },
+    "P9B_5": {
+      "code": "P9",
+      "question": "¿Y esas llamadas o mensajes fueron favor o en contra de algún partido? (SOLO A QUIENES RECIBIERON LLAMADAS O MENSAJES. RESPUESTA MÚLTIPLE)",
+      "item": "Por Andalucía",
+      "note": "apartado B) En contra: partidos en contra de los cuales fueron los mensajes; variable dicotómica (mencionado / no seleccionado)"
+    },
+    "P9B_6": {
+      "code": "P9",
+      "question": "¿Y esas llamadas o mensajes fueron favor o en contra de algún partido? (SOLO A QUIENES RECIBIERON LLAMADAS O MENSAJES. RESPUESTA MÚLTIPLE)",
+      "item": "De ninguno ( NO LEER)",
+      "note": "apartado B) En contra: partidos en contra de los cuales fueron los mensajes; variable dicotómica (mencionado / no seleccionado)"
+    },
+    "P9B_7": {
+      "code": "P9",
+      "question": "¿Y esas llamadas o mensajes fueron favor o en contra de algún partido? (SOLO A QUIENES RECIBIERON LLAMADAS O MENSAJES. RESPUESTA MÚLTIPLE)",
+      "item": "De todos (NO LEER)",
+      "note": "apartado B) En contra: partidos en contra de los cuales fueron los mensajes; variable dicotómica (mencionado / no seleccionado)"
+    },
+    "P9B_8": {
+      "code": "P9",
+      "question": "¿Y esas llamadas o mensajes fueron favor o en contra de algún partido? (SOLO A QUIENES RECIBIERON LLAMADAS O MENSAJES. RESPUESTA MÚLTIPLE)",
+      "item": "De otros (NO LEER)",
+      "note": "apartado B) En contra: partidos en contra de los cuales fueron los mensajes; variable dicotómica (mencionado / no seleccionado)"
+    },
+    "P9B_98": {
+      "code": "P9",
+      "question": "¿Y esas llamadas o mensajes fueron favor o en contra de algún partido? (SOLO A QUIENES RECIBIERON LLAMADAS O MENSAJES. RESPUESTA MÚLTIPLE)",
+      "item": "No sabe",
+      "note": "apartado B) En contra: partidos en contra de los cuales fueron los mensajes; variable dicotómica (mencionado / no seleccionado)"
+    },
+    "P9B_99": {
+      "code": "P9",
+      "question": "¿Y esas llamadas o mensajes fueron favor o en contra de algún partido? (SOLO A QUIENES RECIBIERON LLAMADAS O MENSAJES. RESPUESTA MÚLTIPLE)",
+      "item": "No contesta",
+      "note": "apartado B) En contra: partidos en contra de los cuales fueron los mensajes; variable dicotómica (mencionado / no seleccionado)"
+    },
+    "P10": {
+      "code": "P10",
+      "question": "¿Diría usted que alguna acción de campaña le animó especialmente a ir a votar?",
+      "answers": [
+        "1. Sí",
+        "2. No",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P11": {
+      "code": "P11",
+      "question": "Los resultados que pronosticaban las encuestas, ¿le han animado o desanimado a ir a votar?",
+      "answers": [
+        "1. Me han animado mucho",
+        "2. Me han animado algo",
+        "3. Me han desanimado mucho",
+        "4. Me han desanimado algo",
+        "98. No sabe",
+        "99. Prefiere no contestar"
+      ],
+      "note": "las tablas de frecuencia añaden al enunciado «(SOLO A QUIENES HAN RESPONDIDO «SÍ» EN LA ANTERIOR PREGUNTA)», pero el cuestionario no imprime ese filtro y en el fichero responden los 4.000 entrevistados, también quienes dijeron «No» en P10; el código 99 es «No contesta» en el fichero"
+    },
+    "P12": {
+      "code": "P12",
+      "question": "¿Y diría usted que las encuestas que se publicaban le han animado a decidir su voto mucho, algo, poco o nada?",
+      "answers": [
+        "1. Mucho",
+        "2. Algo",
+        "3. Poco",
+        "4. Nada",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P13": {
+      "code": "P13",
+      "question": "Con respecto a las encuestas que los medios han publicado durante la campaña electoral en Andalucía, en general, ¿qué grado de confianza le da a su contenido?",
+      "answers": [
+        "1. Mucha confianza",
+        "2. Bastante confianza",
+        "3. Poca confianza",
+        "4. Ninguna confianza",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P14": {
+      "code": "P14",
+      "question": "Y con respecto a los debates electorales, ¿vio usted alguno de los dos debates televisados entre los candidatos?",
+      "answers": [
+        "1. Sí, el primero",
+        "2. Sí, el segundo",
+        "3. Los dos",
+        "4. No, ninguno",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P15": {
+      "code": "P15",
+      "question": "¿Y ver alguno de estos debates? (SOLO A QUIENES VIERON AL MENOS UN DEBATE)",
+      "answers": [
+        "1. Le ayudó a decidir el voto porque tenía dudas entre varios partidos",
+        "2. Le animó a ir a votar",
+        "3. Le hizo cambiar el voto de un partido a otro",
+        "4. Reafirmó la opción de voto que había decidido",
+        "5. Le desanimó a ir a votar",
+        "6. Otro, ¿cuál?",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P16_1": {
+      "code": "P16",
+      "question": "Como sabrá, en la campaña andaluza han participado varios líderes nacionales. Valore de 0 a 10 su participación en la campaña, donde 0 significa «Muy mal» y 10 significa «Muy bien»",
+      "item": "Pedro Sánchez",
+      "note": "escala de 0 («Muy mal») a 10 («Muy bien»), más No sabe/No contesta"
+    },
+    "P16_2": {
+      "code": "P16",
+      "question": "Como sabrá, en la campaña andaluza han participado varios líderes nacionales. Valore de 0 a 10 su participación en la campaña, donde 0 significa «Muy mal» y 10 significa «Muy bien»",
+      "item": "Santiago Abascal",
+      "note": "escala de 0 («Muy mal») a 10 («Muy bien»), más No sabe/No contesta; la numeración del fichero no coincide con la del cuestionario (ítem 3 en el cuestionario)"
+    },
+    "P16_3": {
+      "code": "P16",
+      "question": "Como sabrá, en la campaña andaluza han participado varios líderes nacionales. Valore de 0 a 10 su participación en la campaña, donde 0 significa «Muy mal» y 10 significa «Muy bien»",
+      "item": "Alberto Núñez Feijóo",
+      "note": "escala de 0 («Muy mal») a 10 («Muy bien»), más No sabe/No contesta; la numeración del fichero no coincide con la del cuestionario (ítem 2 en el cuestionario)"
+    },
+    "P16_4": {
+      "code": "P16",
+      "question": "Como sabrá, en la campaña andaluza han participado varios líderes nacionales. Valore de 0 a 10 su participación en la campaña, donde 0 significa «Muy mal» y 10 significa «Muy bien»",
+      "item": "José Luis Rodríguez Zapatero",
+      "note": "escala de 0 («Muy mal») a 10 («Muy bien»), más No sabe/No contesta"
+    },
+    "P17": {
+      "code": "P17",
+      "question": "¿Cómo valora usted los resultados de las elecciones autonómicas celebradas en Andalucía?",
+      "answers": [
+        "1. Muy positivamente",
+        "2. Bastante positivamente",
+        "3. Ni positiva ni negativamente",
+        "4. Bastante negativamente",
+        "5. Muy negativamente",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P181_1": {
+      "code": "P18",
+      "question": "Indíqueme por favor qué emoción o sentimiento le producen cada una de estas frases:",
+      "item": "Que el PP haya ganado las elecciones",
+      "note": "columna «Entusiasmo/Esperanza»: variable dicotómica (1 Sí, 2 No), la frase le produce esa emoción; frase 1"
+    },
+    "P181_2": {
+      "code": "P18",
+      "question": "Indíqueme por favor qué emoción o sentimiento le producen cada una de estas frases:",
+      "item": "Que el PP haya ganado las elecciones",
+      "note": "columna «Tranquilidad/Confianza»: variable dicotómica (1 Sí, 2 No), la frase le produce esa emoción; frase 1"
+    },
+    "P181_3": {
+      "code": "P18",
+      "question": "Indíqueme por favor qué emoción o sentimiento le producen cada una de estas frases:",
+      "item": "Que el PP haya ganado las elecciones",
+      "note": "columna «Ansiedad/Preocupación»: variable dicotómica (1 Sí, 2 No), la frase le produce esa emoción; frase 1"
+    },
+    "P181_4": {
+      "code": "P18",
+      "question": "Indíqueme por favor qué emoción o sentimiento le producen cada una de estas frases:",
+      "item": "Que el PP haya ganado las elecciones",
+      "note": "columna «Rechazo»: variable dicotómica (1 Sí, 2 No), la frase le produce esa emoción; frase 1"
+    },
+    "P181_5": {
+      "code": "P18",
+      "question": "Indíqueme por favor qué emoción o sentimiento le producen cada una de estas frases:",
+      "item": "Que el PP haya ganado las elecciones",
+      "note": "columna «Indiferencia (NO LEER)»: variable dicotómica (1 Sí, 2 No), la frase le produce esa emoción; frase 1"
+    },
+    "P181_98": {
+      "code": "P18",
+      "question": "Indíqueme por favor qué emoción o sentimiento le producen cada una de estas frases:",
+      "item": "Que el PP haya ganado las elecciones",
+      "note": "columna «NS/NC (98/99)» de la rejilla, código 98 (No sabe): variable dicotómica (1 Sí, 2 No), 1 = no sabe qué emoción le produce la frase; frase 1"
+    },
+    "P181_99": {
+      "code": "P18",
+      "question": "Indíqueme por favor qué emoción o sentimiento le producen cada una de estas frases:",
+      "item": "Que el PP haya ganado las elecciones",
+      "note": "columna «NS/NC (98/99)» de la rejilla, código 99 (No contesta): variable dicotómica (1 Sí, 2 No), 1 = no contesta para esta frase; frase 1"
+    },
+    "P182_1": {
+      "code": "P18",
+      "question": "Indíqueme por favor qué emoción o sentimiento le producen cada una de estas frases:",
+      "item": "Que el PP no tenga mayoría absoluta",
+      "note": "columna «Entusiasmo/Esperanza»: variable dicotómica (1 Sí, 2 No), la frase le produce esa emoción; frase 2"
+    },
+    "P182_2": {
+      "code": "P18",
+      "question": "Indíqueme por favor qué emoción o sentimiento le producen cada una de estas frases:",
+      "item": "Que el PP no tenga mayoría absoluta",
+      "note": "columna «Tranquilidad/Confianza»: variable dicotómica (1 Sí, 2 No), la frase le produce esa emoción; frase 2"
+    },
+    "P182_3": {
+      "code": "P18",
+      "question": "Indíqueme por favor qué emoción o sentimiento le producen cada una de estas frases:",
+      "item": "Que el PP no tenga mayoría absoluta",
+      "note": "columna «Ansiedad/Preocupación»: variable dicotómica (1 Sí, 2 No), la frase le produce esa emoción; frase 2"
+    },
+    "P182_4": {
+      "code": "P18",
+      "question": "Indíqueme por favor qué emoción o sentimiento le producen cada una de estas frases:",
+      "item": "Que el PP no tenga mayoría absoluta",
+      "note": "columna «Rechazo»: variable dicotómica (1 Sí, 2 No), la frase le produce esa emoción; frase 2"
+    },
+    "P182_5": {
+      "code": "P18",
+      "question": "Indíqueme por favor qué emoción o sentimiento le producen cada una de estas frases:",
+      "item": "Que el PP no tenga mayoría absoluta",
+      "note": "columna «Indiferencia (NO LEER)»: variable dicotómica (1 Sí, 2 No), la frase le produce esa emoción; frase 2"
+    },
+    "P182_98": {
+      "code": "P18",
+      "question": "Indíqueme por favor qué emoción o sentimiento le producen cada una de estas frases:",
+      "item": "Que el PP no tenga mayoría absoluta",
+      "note": "columna «NS/NC (98/99)» de la rejilla, código 98 (No sabe): variable dicotómica (1 Sí, 2 No), 1 = no sabe qué emoción le produce la frase; frase 2"
+    },
+    "P182_99": {
+      "code": "P18",
+      "question": "Indíqueme por favor qué emoción o sentimiento le producen cada una de estas frases:",
+      "item": "Que el PP no tenga mayoría absoluta",
+      "note": "columna «NS/NC (98/99)» de la rejilla, código 99 (No contesta): variable dicotómica (1 Sí, 2 No), 1 = no contesta para esta frase; frase 2"
+    },
+    "P183_1": {
+      "code": "P18",
+      "question": "Indíqueme por favor qué emoción o sentimiento le producen cada una de estas frases:",
+      "item": "Que Vox pueda condicionar las políticas de la Junta de Andalucía",
+      "note": "columna «Entusiasmo/Esperanza»: variable dicotómica (1 Sí, 2 No), la frase le produce esa emoción; frase 3"
+    },
+    "P183_2": {
+      "code": "P18",
+      "question": "Indíqueme por favor qué emoción o sentimiento le producen cada una de estas frases:",
+      "item": "Que Vox pueda condicionar las políticas de la Junta de Andalucía",
+      "note": "columna «Tranquilidad/Confianza»: variable dicotómica (1 Sí, 2 No), la frase le produce esa emoción; frase 3"
+    },
+    "P183_3": {
+      "code": "P18",
+      "question": "Indíqueme por favor qué emoción o sentimiento le producen cada una de estas frases:",
+      "item": "Que Vox pueda condicionar las políticas de la Junta de Andalucía",
+      "note": "columna «Ansiedad/Preocupación»: variable dicotómica (1 Sí, 2 No), la frase le produce esa emoción; frase 3"
+    },
+    "P183_4": {
+      "code": "P18",
+      "question": "Indíqueme por favor qué emoción o sentimiento le producen cada una de estas frases:",
+      "item": "Que Vox pueda condicionar las políticas de la Junta de Andalucía",
+      "note": "columna «Rechazo»: variable dicotómica (1 Sí, 2 No), la frase le produce esa emoción; frase 3"
+    },
+    "P183_5": {
+      "code": "P18",
+      "question": "Indíqueme por favor qué emoción o sentimiento le producen cada una de estas frases:",
+      "item": "Que Vox pueda condicionar las políticas de la Junta de Andalucía",
+      "note": "columna «Indiferencia (NO LEER)»: variable dicotómica (1 Sí, 2 No), la frase le produce esa emoción; frase 3"
+    },
+    "P183_98": {
+      "code": "P18",
+      "question": "Indíqueme por favor qué emoción o sentimiento le producen cada una de estas frases:",
+      "item": "Que Vox pueda condicionar las políticas de la Junta de Andalucía",
+      "note": "columna «NS/NC (98/99)» de la rejilla, código 98 (No sabe): variable dicotómica (1 Sí, 2 No), 1 = no sabe qué emoción le produce la frase; frase 3"
+    },
+    "P183_99": {
+      "code": "P18",
+      "question": "Indíqueme por favor qué emoción o sentimiento le producen cada una de estas frases:",
+      "item": "Que Vox pueda condicionar las políticas de la Junta de Andalucía",
+      "note": "columna «NS/NC (98/99)» de la rejilla, código 99 (No contesta): variable dicotómica (1 Sí, 2 No), 1 = no contesta para esta frase; frase 3"
+    },
+    "P184_1": {
+      "code": "P18",
+      "question": "Indíqueme por favor qué emoción o sentimiento le producen cada una de estas frases:",
+      "item": "Que haya crecido Adelante Andalucía",
+      "note": "columna «Entusiasmo/Esperanza»: variable dicotómica (1 Sí, 2 No), la frase le produce esa emoción; frase 4"
+    },
+    "P184_2": {
+      "code": "P18",
+      "question": "Indíqueme por favor qué emoción o sentimiento le producen cada una de estas frases:",
+      "item": "Que haya crecido Adelante Andalucía",
+      "note": "columna «Tranquilidad/Confianza»: variable dicotómica (1 Sí, 2 No), la frase le produce esa emoción; frase 4"
+    },
+    "P184_3": {
+      "code": "P18",
+      "question": "Indíqueme por favor qué emoción o sentimiento le producen cada una de estas frases:",
+      "item": "Que haya crecido Adelante Andalucía",
+      "note": "columna «Ansiedad/Preocupación»: variable dicotómica (1 Sí, 2 No), la frase le produce esa emoción; frase 4"
+    },
+    "P184_4": {
+      "code": "P18",
+      "question": "Indíqueme por favor qué emoción o sentimiento le producen cada una de estas frases:",
+      "item": "Que haya crecido Adelante Andalucía",
+      "note": "columna «Rechazo»: variable dicotómica (1 Sí, 2 No), la frase le produce esa emoción; frase 4"
+    },
+    "P184_5": {
+      "code": "P18",
+      "question": "Indíqueme por favor qué emoción o sentimiento le producen cada una de estas frases:",
+      "item": "Que haya crecido Adelante Andalucía",
+      "note": "columna «Indiferencia (NO LEER)»: variable dicotómica (1 Sí, 2 No), la frase le produce esa emoción; frase 4"
+    },
+    "P184_98": {
+      "code": "P18",
+      "question": "Indíqueme por favor qué emoción o sentimiento le producen cada una de estas frases:",
+      "item": "Que haya crecido Adelante Andalucía",
+      "note": "columna «NS/NC (98/99)» de la rejilla, código 98 (No sabe): variable dicotómica (1 Sí, 2 No), 1 = no sabe qué emoción le produce la frase; frase 4"
+    },
+    "P184_99": {
+      "code": "P18",
+      "question": "Indíqueme por favor qué emoción o sentimiento le producen cada una de estas frases:",
+      "item": "Que haya crecido Adelante Andalucía",
+      "note": "columna «NS/NC (98/99)» de la rejilla, código 99 (No contesta): variable dicotómica (1 Sí, 2 No), 1 = no contesta para esta frase; frase 4"
+    },
+    "P19": {
+      "code": "P19",
+      "question": "En estas elecciones, cuando pensó en ir a votar, fue para…",
+      "answers": [
+        "1. Apoyar con mi voto al partido que prefiero",
+        "2. Evitar que gobierne otro partido",
+        "3. Ambas cosas por igual (NO LEER)",
+        "4. Ninguna de las dos (NO LEER)",
+        "5. Otra, ¿cuál? (NO LEER)",
+        "6. No fui a votar (NO LEER)",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P20": {
+      "code": "P20",
+      "question": "¿Y cuándo o en qué momento decidió usted ir a votar?",
+      "answers": [
+        "1. Lo decidió mucho antes del inicio de la campaña electoral",
+        "2. Lo decidió al comienzo de la campaña electoral",
+        "3. Lo decidió durante la última semana de la campaña electoral",
+        "4. Lo decidió durante la jornada de reflexión, la víspera de las elecciones",
+        "5. Lo decidió el mismo día de las elecciones",
+        "6. No fui a votar"
+      ]
+    },
+    "P21": {
+      "code": "P21",
+      "question": "Cuando se habla de política, normalmente se utilizan las expresiones izquierda y derecha. En una escala de 1 a 10, donde 1 fuese la «Extrema izquierda» y 10 la «Extrema derecha», ¿dónde se colocaría usted?",
+      "note": "escala de 1 («Extrema izquierda») a 10 («Extrema derecha»); 98 No sabe, 99 No contesta"
+    },
+    "BVPCE100000": {
+      "code": "P22",
+      "question": "En relación con estas cuestiones, ¿usted personalmente con cuál de los siguientes términos se identifica más?",
+      "answers": [
+        "1. Muy radical de izquierdas",
+        "2. Algo radical de izquierdas",
+        "3. Centro izquierda",
+        "4. Moderado de izquierda",
+        "5. Solo moderado",
+        "6. Solo de centro",
+        "7. Moderado de derecha",
+        "8. Centro derecha",
+        "9. Algo radical de derechas",
+        "10. Muy radical de derechas",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "en el cuestionario es la P22"
+    },
+    "P2005": {
+      "code": "P23",
+      "question": "¿Podría decirme por qué partido siente usted más simpatía o lo considera más cercano a sus propias ideas? (RESPUESTA ESPONTÁNEA)",
+      "note": "en el cuestionario es la P23; pregunta abierta (Partido:____) codificada en partidos"
+    },
+    "P2008A": {
+      "code": "P24",
+      "question": "¿Y podría decirme a qué partido o coalición votó en las últimas elecciones al Parlamento de Andalucía? (RESPUESTA ESPONTÁNEA)",
+      "note": "en el cuestionario es la P24; recuerdo de voto, pregunta abierta (Partido:____) codificada en partidos y abstención"
+    },
+    "P25": {
+      "code": "P25",
+      "question": "A la hora de decidir a quién votar (su voto), ¿qué ha tenido más peso en su decisión? (ALTERNAR RESPUESTAS)",
+      "answers": [
+        "1. El partido",
+        "2. El candidato",
+        "3. El programa electoral",
+        "4. Su ideología",
+        "5. Su manera de pensar",
+        "6. Las cosas que le interesan",
+        "7. Su gestión",
+        "8. Otro, ¿cuál?",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2013": {
+      "code": "P26",
+      "question": "¿Cuáles son los estudios de más alto nivel para los que usted ha obtenido el correspondiente título oficial?",
+      "answers": [
+        "1. Sin estudios",
+        "3. Inferior a Primaria (menos de 5 años de escolarización)",
+        "4. Educación Primaria",
+        "5. Educación Secundaria (ESO)",
+        "6. Bachillerato",
+        "7. Formación Profesional I (primer grado)",
+        "8. Formación Profesional II (segundo grado)",
+        "9. Diplomatura",
+        "10. Licenciatura o Grado",
+        "11. Máster",
+        "12. Doctorado",
+        "99. No contesta"
+      ],
+      "note": "en el cuestionario es la P26"
+    },
+    "P2014": {
+      "code": "P27",
+      "question": "¿En cuál de las siguientes situaciones se encuentra usted actualmente?",
+      "answers": [
+        "1. Trabaja",
+        "2. Jubilado o pensionista (anteriormente ha trabajado)",
+        "3. Pensionista (anteriormente no ha trabajado)",
+        "4. Parado/a y ha trabajado antes",
+        "5. Parado/a y busca su primer empleo",
+        "6. Estudiante",
+        "7. Trabajo doméstico no remunerado (tareas del hogar)",
+        "8. Otra situación:",
+        "99. No contesta"
+      ],
+      "note": "en el cuestionario es la P27"
+    },
+    "P2015": {
+      "code": "P28",
+      "question": "¿Usted es…? (SOLO PARA LOS QUE HAN CONTESTADO QUE «TRABAJAN»)",
+      "answers": [
+        "1. Empresario o profesional con asalariados",
+        "2. Profesional o trabajador autónomo (sin asalariados)",
+        "3. Asalariado del sector privado",
+        "4. Asalariado del sector público",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "en el cuestionario es la P28"
+    },
+    "P29": {
+      "code": "P29",
+      "question": "¿En qué sector trabaja usted más concretamente? (SOLO A QUIENES HAN CONTESTADO QUE «TRABAJAN»)",
+      "answers": [
+        "1. Sector servicios profesionales (consultoría, asesoría, etc.)",
+        "2. Sector HORECA (hostelería, restauración y alimentación)",
+        "3. Comercio al por mayor y al por menor",
+        "4. Sector agrícola",
+        "5. Sector ganadero",
+        "6. Sector industrial (minería y otras actividades industriales)",
+        "7. Sector tecnológico",
+        "8. Sector de ocio y tiempo libre",
+        "9. Sector sanitario",
+        "10. Sector educativo",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    }
+  },
+  "not_in_questionnaire": {
+    "ID": "identificador de la encuesta"
+  }
+}

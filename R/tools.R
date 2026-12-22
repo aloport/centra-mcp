@@ -128,9 +128,9 @@ catalogue_tools <- function() {
       tool_search_questions,
       name = "centra_search_questions",
       description = paste(
-        "Search the questions of the CENTRA's studies, by the labels of the variables in their SPSS files: which studies asked",
-        "something, when, and under which variable name. With studies and no query, lists their questions. Labels can be",
-        "shorter than the questionnaire: read it before quoting. Names and codes change between studies, also within the",
+        "Search the questions of the CENTRA's studies, by the labels of the variables in their SPSS files and the verbatim",
+        "wording of their questionnaires: which studies asked something, when, with which words, and under which variable",
+        "name. With studies and no query, lists their questions. Names and codes change between studies, also within the",
         "Bar\u00f3metro (P2008b, P2008A): check each study before a trend."
       ),
       arguments = c(

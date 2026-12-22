@@ -1,0 +1,1100 @@
+{
+  "study": "estudio-preelectoral-elecciones-autonomicas-2026",
+  "documents": [
+    "2_questionnaire_ElecANDA_2026_PRElect_Cuest.pdf",
+    "3_frequencies_ElecANDA_2026_PRElect_Frec.pdf"
+  ],
+  "variables": {
+    "PC1": {
+      "code": "P.C.1",
+      "question": "Provincia",
+      "answers": [
+        "1. Almería",
+        "2. Cádiz",
+        "3. Córdoba",
+        "4. Granada",
+        "5. Huelva",
+        "6. Jaén",
+        "7. Málaga",
+        "8. Sevilla"
+      ]
+    },
+    "C2": {
+      "code": "P.C.2",
+      "question": "Tamaño de hábitat",
+      "answers": [
+        "1. Menos de 10.000 habitantes",
+        "2. De 10.001 a 20.000 habitantes",
+        "3. De 20.001 a 50.000 habitantes",
+        "4. De 50.001 a 100.000 habitantes",
+        "5. De 100.000 habitantes o más"
+      ]
+    },
+    "C3": {
+      "code": "P.C.3",
+      "question": "Sexo",
+      "answers": [
+        "1. Hombre",
+        "2. Mujer"
+      ]
+    },
+    "C4": {
+      "code": "P.C.4",
+      "question": "¿Y qué edad cumplió en su último cumpleaños?",
+      "note": "edad en años, anotada por el encuestador (ENCUESTADORES: ANOTAR EDAD Y LUEGO CLASIFICARLO)"
+    },
+    "C4_1": {
+      "code": "P.C.4",
+      "question": "¿Y qué edad cumplió en su último cumpleaños?",
+      "answers": [
+        "1. 18-24",
+        "2. 25-34",
+        "3. 35-44",
+        "4. 45-54",
+        "5. 55-64",
+        "6. 65-74",
+        "7. 75 o más"
+      ],
+      "note": "recodificación de P.C.4 en tramos de edad"
+    },
+    "C6": {
+      "code": "P.C.6",
+      "question": "¿Me podría indicar si usted tiene nacionalidad española, nacionalidad española y otra, o no tiene nacionalidad española?",
+      "answers": [
+        "1. Sí, tengo la nacionalidad española",
+        "2. Sí, tengo nacionalidad española y otra (INDICAR OTRA)",
+        "3. No, no tengo nacionalidad española (FINALIZAR ENTREVISTA)"
+      ],
+      "note": "el fichero solo contiene las categorías 1 y 2: la 3 finaliza la entrevista"
+    },
+    "P1001_1": {
+      "code": "P1001",
+      "question": "Para comenzar, considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y 10 «Totalmente», dígame, por favor, si durante la última semana se ha sentido…",
+      "item": "Optimista respecto a su futuro",
+      "note": "escala de 0 («Nada, en absoluto») a 10 («Totalmente»), más No contesta (99)"
+    },
+    "P1001_2": {
+      "code": "P1001",
+      "question": "Para comenzar, considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y 10 «Totalmente», dígame, por favor, si durante la última semana se ha sentido…",
+      "item": "Feliz",
+      "note": "escala de 0 («Nada, en absoluto») a 10 («Totalmente»), más No contesta (99)"
+    },
+    "PCAV1220231_1": {
+      "code": "PCAV1220231",
+      "question": "Y, con su modo de vida actual, puntúe de 0 a 10 la percepción personal que tiene usted sobre su calidad de vida, siendo 0 «Muy mala» y 10 «Muy buena»",
+      "item": "Calidad de vida",
+      "note": "escala de 0 («Muy mala») a 10 («Muy buena»), más No contesta (99)"
+    },
+    "P1": {
+      "code": "P1",
+      "question": "En líneas generales, ¿la política le interesa...?",
+      "answers": [
+        "1. Mucho",
+        "2. Bastante",
+        "3. Poco",
+        "4. Nada",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P2": {
+      "code": "P2",
+      "question": "Como usted sabrá, el próximo 17 de mayo se celebrarán elecciones autonómicas en Andalucía. ¿Con qué interés está usted siguiendo las noticias y temas relacionados con estas elecciones?",
+      "answers": [
+        "1. Mucho interés",
+        "2. Bastante interés",
+        "3. Poco interés",
+        "4. Ningún interés",
+        "5. No lo sabía",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P3": {
+      "code": "P3",
+      "question": "¿Con qué frecuencia sigue usted de la actualidad política?",
+      "answers": [
+        "1. Todos los días",
+        "2. Algunos días a la semana",
+        "3. Semanalmente",
+        "4. De vez en cuando",
+        "5. Nunca",
+        "98. No lo sabe",
+        "99. No contesta"
+      ]
+    },
+    "P4_1": {
+      "code": "P4",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias relacionadas con la campaña electoral de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Prensa escrita",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "P4_2": {
+      "code": "P4",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias relacionadas con la campaña electoral de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Prensa online",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "P4_3": {
+      "code": "P4",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias relacionadas con la campaña electoral de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Redes sociales",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "P4_4": {
+      "code": "P4",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias relacionadas con la campaña electoral de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Internet (Google, blogs, páginas web, foros…)",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "P4_5": {
+      "code": "P4",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias relacionadas con la campaña electoral de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Familiares/amigos",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "P4_6": {
+      "code": "P4",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias relacionadas con la campaña electoral de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Aplicaciones de mensajería móvil (WhatsApp, Telegram, etc.)",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado); el fichero etiqueta esta opción «WhatsApp, Telegram, y aplicaciones de mensajería móvil»"
+    },
+    "P4_7": {
+      "code": "P4",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias relacionadas con la campaña electoral de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Radio",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "P4_8": {
+      "code": "P4",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias relacionadas con la campaña electoral de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Televisión",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "P4_9": {
+      "code": "P4",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias relacionadas con la campaña electoral de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Otro. ¿Cuál?",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "P4_10": {
+      "code": "P4",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias relacionadas con la campaña electoral de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "Ninguno",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado); el cuestionario no ofrece esta opción; aparece en el fichero y en la tabla de frecuencias"
+    },
+    "P4_98": {
+      "code": "P4",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias relacionadas con la campaña electoral de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "No sabe",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "P4_99": {
+      "code": "P4",
+      "question": "¿A través de qué medio o medios se informa usted de las noticias relacionadas con la campaña electoral de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "item": "No contesta",
+      "note": "respuesta múltiple: variable dicotómica (mencionado / no mencionado)"
+    },
+    "P5": {
+      "code": "P5",
+      "question": "¿Cómo valora usted, en general, la situación actual de Andalucía?",
+      "answers": [
+        "1. Muy buena",
+        "2. Buena",
+        "3. Ni buena ni mala",
+        "4. Mala",
+        "5. Muy mala",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P6": {
+      "code": "P6",
+      "question": "A la hora de votar en las próximas elecciones autonómicas, ¿qué será para usted más importante?",
+      "answers": [
+        "1. Los temas de mi provincia",
+        "2. Los temas de Andalucía",
+        "3. Los temas de España",
+        "4. Todos por igual (NO LEER)",
+        "5. Ninguno en particular (NO LEER)",
+        "6. Otro. ¿Cuál?",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P7_CONOC_1": {
+      "code": "P7",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, si los conoce y a qué partido pertenecen. En caso de que los conozca, ¿qué valoración le merece su actuación política? Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien» (PREGUNTAR DE FORMA ALEATORIA)",
+      "item": "Juanma Moreno",
+      "answers": [
+        "1.Sí",
+        "2. No"
+      ],
+      "note": "columna «Conoce» de la rejilla"
+    },
+    "P7_P2002PARTIDO1": {
+      "code": "P7",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, si los conoce y a qué partido pertenecen. En caso de que los conozca, ¿qué valoración le merece su actuación política? Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien» (PREGUNTAR DE FORMA ALEATORIA)",
+      "item": "Juanma Moreno",
+      "note": "columna «¿A qué partido pertenece?» (RESPUESTA ESPONTÁNEA) de la rejilla; las categorías del fichero son una codificación posterior"
+    },
+    "P7_VAL_1": {
+      "code": "P7",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, si los conoce y a qué partido pertenecen. En caso de que los conozca, ¿qué valoración le merece su actuación política? Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien» (PREGUNTAR DE FORMA ALEATORIA)",
+      "item": "Juanma Moreno",
+      "note": "columna «Valoración (1-10)» de la rejilla: escala de 1 («Muy mal») a 10 («Muy bien»); el fichero añade No sabe y No contesta"
+    },
+    "P7_CONOC_2": {
+      "code": "P7",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, si los conoce y a qué partido pertenecen. En caso de que los conozca, ¿qué valoración le merece su actuación política? Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien» (PREGUNTAR DE FORMA ALEATORIA)",
+      "item": "María Jesús Montero",
+      "answers": [
+        "1.Sí",
+        "2. No"
+      ],
+      "note": "columna «Conoce» de la rejilla"
+    },
+    "P7_P2002PARTIDO2": {
+      "code": "P7",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, si los conoce y a qué partido pertenecen. En caso de que los conozca, ¿qué valoración le merece su actuación política? Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien» (PREGUNTAR DE FORMA ALEATORIA)",
+      "item": "María Jesús Montero",
+      "note": "columna «¿A qué partido pertenece?» (RESPUESTA ESPONTÁNEA) de la rejilla; las categorías del fichero son una codificación posterior"
+    },
+    "P7_VAL_2": {
+      "code": "P7",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, si los conoce y a qué partido pertenecen. En caso de que los conozca, ¿qué valoración le merece su actuación política? Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien» (PREGUNTAR DE FORMA ALEATORIA)",
+      "item": "María Jesús Montero",
+      "note": "columna «Valoración (1-10)» de la rejilla: escala de 1 («Muy mal») a 10 («Muy bien»); el fichero añade No sabe y No contesta"
+    },
+    "P7_CONOC_3": {
+      "code": "P7",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, si los conoce y a qué partido pertenecen. En caso de que los conozca, ¿qué valoración le merece su actuación política? Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien» (PREGUNTAR DE FORMA ALEATORIA)",
+      "item": "Manuel Gavira",
+      "answers": [
+        "1.Sí",
+        "2. No"
+      ],
+      "note": "columna «Conoce» de la rejilla"
+    },
+    "P7_P2002PARTIDO3": {
+      "code": "P7",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, si los conoce y a qué partido pertenecen. En caso de que los conozca, ¿qué valoración le merece su actuación política? Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien» (PREGUNTAR DE FORMA ALEATORIA)",
+      "item": "Manuel Gavira",
+      "note": "columna «¿A qué partido pertenece?» (RESPUESTA ESPONTÁNEA) de la rejilla; las categorías del fichero son una codificación posterior"
+    },
+    "P7_VAL_3": {
+      "code": "P7",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, si los conoce y a qué partido pertenecen. En caso de que los conozca, ¿qué valoración le merece su actuación política? Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien» (PREGUNTAR DE FORMA ALEATORIA)",
+      "item": "Manuel Gavira",
+      "note": "columna «Valoración (1-10)» de la rejilla: escala de 1 («Muy mal») a 10 («Muy bien»); el fichero añade No sabe y No contesta"
+    },
+    "P7_CONOC_4": {
+      "code": "P7",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, si los conoce y a qué partido pertenecen. En caso de que los conozca, ¿qué valoración le merece su actuación política? Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien» (PREGUNTAR DE FORMA ALEATORIA)",
+      "item": "Antonio Maíllo",
+      "answers": [
+        "1.Sí",
+        "2. No"
+      ],
+      "note": "columna «Conoce» de la rejilla"
+    },
+    "P7_P2002PARTIDO4": {
+      "code": "P7",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, si los conoce y a qué partido pertenecen. En caso de que los conozca, ¿qué valoración le merece su actuación política? Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien» (PREGUNTAR DE FORMA ALEATORIA)",
+      "item": "Antonio Maíllo",
+      "note": "columna «¿A qué partido pertenece?» (RESPUESTA ESPONTÁNEA) de la rejilla; las categorías del fichero son una codificación posterior; el fichero añade la categoría 7 = «Izquierda Unida»"
+    },
+    "P7_VAL_4": {
+      "code": "P7",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, si los conoce y a qué partido pertenecen. En caso de que los conozca, ¿qué valoración le merece su actuación política? Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien» (PREGUNTAR DE FORMA ALEATORIA)",
+      "item": "Antonio Maíllo",
+      "note": "columna «Valoración (1-10)» de la rejilla: escala de 1 («Muy mal») a 10 («Muy bien»); el fichero añade No sabe y No contesta"
+    },
+    "P7_CONOC_5": {
+      "code": "P7",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, si los conoce y a qué partido pertenecen. En caso de que los conozca, ¿qué valoración le merece su actuación política? Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien» (PREGUNTAR DE FORMA ALEATORIA)",
+      "item": "José Ignacio García",
+      "answers": [
+        "1.Sí",
+        "2. No"
+      ],
+      "note": "columna «Conoce» de la rejilla"
+    },
+    "P7_P2002PARTIDO5": {
+      "code": "P7",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, si los conoce y a qué partido pertenecen. En caso de que los conozca, ¿qué valoración le merece su actuación política? Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien» (PREGUNTAR DE FORMA ALEATORIA)",
+      "item": "José Ignacio García",
+      "note": "columna «¿A qué partido pertenece?» (RESPUESTA ESPONTÁNEA) de la rejilla; las categorías del fichero son una codificación posterior"
+    },
+    "P7_VAL_5": {
+      "code": "P7",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, si los conoce y a qué partido pertenecen. En caso de que los conozca, ¿qué valoración le merece su actuación política? Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien» (PREGUNTAR DE FORMA ALEATORIA)",
+      "item": "José Ignacio García",
+      "note": "columna «Valoración (1-10)» de la rejilla: escala de 1 («Muy mal») a 10 («Muy bien»); el fichero añade No sabe y No contesta"
+    },
+    "P8_P81EMOCION1": {
+      "code": "P8",
+      "question": "A continuación, le menciono distintos líderes políticos. Para cada uno de ellos, indique qué emociones le genera (SOLO A QUIENES CONOCEN A CADA LÍDER. PARA CADA LÍDER SE PREGUNTA POR CADA UNO DE LOS SENTIMIENTOS)",
+      "item": "Juanma Moreno",
+      "answers": [
+        "1. Sí",
+        "2. No"
+      ],
+      "note": "columna «Entusiasmo/Esperanza» de la rejilla"
+    },
+    "P8_P81EMOCION2": {
+      "code": "P8",
+      "question": "A continuación, le menciono distintos líderes políticos. Para cada uno de ellos, indique qué emociones le genera (SOLO A QUIENES CONOCEN A CADA LÍDER. PARA CADA LÍDER SE PREGUNTA POR CADA UNO DE LOS SENTIMIENTOS)",
+      "item": "Juanma Moreno",
+      "answers": [
+        "1. Sí",
+        "2. No"
+      ],
+      "note": "columna «Tranquilidad/Confianza» de la rejilla"
+    },
+    "P8_P81EMOCION3": {
+      "code": "P8",
+      "question": "A continuación, le menciono distintos líderes políticos. Para cada uno de ellos, indique qué emociones le genera (SOLO A QUIENES CONOCEN A CADA LÍDER. PARA CADA LÍDER SE PREGUNTA POR CADA UNO DE LOS SENTIMIENTOS)",
+      "item": "Juanma Moreno",
+      "answers": [
+        "1. Sí",
+        "2. No"
+      ],
+      "note": "columna «Ansiedad/Preocupación» de la rejilla"
+    },
+    "P8_P81EMOCION4": {
+      "code": "P8",
+      "question": "A continuación, le menciono distintos líderes políticos. Para cada uno de ellos, indique qué emociones le genera (SOLO A QUIENES CONOCEN A CADA LÍDER. PARA CADA LÍDER SE PREGUNTA POR CADA UNO DE LOS SENTIMIENTOS)",
+      "item": "Juanma Moreno",
+      "answers": [
+        "1. Sí",
+        "2. No"
+      ],
+      "note": "columna «Rechazo» de la rejilla"
+    },
+    "P8_P82EMOCION1": {
+      "code": "P8",
+      "question": "A continuación, le menciono distintos líderes políticos. Para cada uno de ellos, indique qué emociones le genera (SOLO A QUIENES CONOCEN A CADA LÍDER. PARA CADA LÍDER SE PREGUNTA POR CADA UNO DE LOS SENTIMIENTOS)",
+      "item": "María Jesús Montero",
+      "answers": [
+        "1. Sí",
+        "2. No"
+      ],
+      "note": "columna «Entusiasmo/Esperanza» de la rejilla"
+    },
+    "P8_P82EMOCION2": {
+      "code": "P8",
+      "question": "A continuación, le menciono distintos líderes políticos. Para cada uno de ellos, indique qué emociones le genera (SOLO A QUIENES CONOCEN A CADA LÍDER. PARA CADA LÍDER SE PREGUNTA POR CADA UNO DE LOS SENTIMIENTOS)",
+      "item": "María Jesús Montero",
+      "answers": [
+        "1. Sí",
+        "2. No"
+      ],
+      "note": "columna «Tranquilidad/Confianza» de la rejilla"
+    },
+    "P8_P82EMOCION3": {
+      "code": "P8",
+      "question": "A continuación, le menciono distintos líderes políticos. Para cada uno de ellos, indique qué emociones le genera (SOLO A QUIENES CONOCEN A CADA LÍDER. PARA CADA LÍDER SE PREGUNTA POR CADA UNO DE LOS SENTIMIENTOS)",
+      "item": "María Jesús Montero",
+      "answers": [
+        "1. Sí",
+        "2. No"
+      ],
+      "note": "columna «Ansiedad/Preocupación» de la rejilla"
+    },
+    "P8_P82EMOCION4": {
+      "code": "P8",
+      "question": "A continuación, le menciono distintos líderes políticos. Para cada uno de ellos, indique qué emociones le genera (SOLO A QUIENES CONOCEN A CADA LÍDER. PARA CADA LÍDER SE PREGUNTA POR CADA UNO DE LOS SENTIMIENTOS)",
+      "item": "María Jesús Montero",
+      "answers": [
+        "1. Sí",
+        "2. No"
+      ],
+      "note": "columna «Rechazo» de la rejilla"
+    },
+    "P8_P83EMOCION1": {
+      "code": "P8",
+      "question": "A continuación, le menciono distintos líderes políticos. Para cada uno de ellos, indique qué emociones le genera (SOLO A QUIENES CONOCEN A CADA LÍDER. PARA CADA LÍDER SE PREGUNTA POR CADA UNO DE LOS SENTIMIENTOS)",
+      "item": "Manuel Gavira",
+      "answers": [
+        "1. Sí",
+        "2. No"
+      ],
+      "note": "columna «Entusiasmo/Esperanza» de la rejilla"
+    },
+    "P8_P83EMOCION2": {
+      "code": "P8",
+      "question": "A continuación, le menciono distintos líderes políticos. Para cada uno de ellos, indique qué emociones le genera (SOLO A QUIENES CONOCEN A CADA LÍDER. PARA CADA LÍDER SE PREGUNTA POR CADA UNO DE LOS SENTIMIENTOS)",
+      "item": "Manuel Gavira",
+      "answers": [
+        "1. Sí",
+        "2. No"
+      ],
+      "note": "columna «Tranquilidad/Confianza» de la rejilla"
+    },
+    "P8_P83EMOCION3": {
+      "code": "P8",
+      "question": "A continuación, le menciono distintos líderes políticos. Para cada uno de ellos, indique qué emociones le genera (SOLO A QUIENES CONOCEN A CADA LÍDER. PARA CADA LÍDER SE PREGUNTA POR CADA UNO DE LOS SENTIMIENTOS)",
+      "item": "Manuel Gavira",
+      "answers": [
+        "1. Sí",
+        "2. No"
+      ],
+      "note": "columna «Ansiedad/Preocupación» de la rejilla"
+    },
+    "P8_P83EMOCION4": {
+      "code": "P8",
+      "question": "A continuación, le menciono distintos líderes políticos. Para cada uno de ellos, indique qué emociones le genera (SOLO A QUIENES CONOCEN A CADA LÍDER. PARA CADA LÍDER SE PREGUNTA POR CADA UNO DE LOS SENTIMIENTOS)",
+      "item": "Manuel Gavira",
+      "answers": [
+        "1. Sí",
+        "2. No"
+      ],
+      "note": "columna «Rechazo» de la rejilla"
+    },
+    "P8_P84EMOCION1": {
+      "code": "P8",
+      "question": "A continuación, le menciono distintos líderes políticos. Para cada uno de ellos, indique qué emociones le genera (SOLO A QUIENES CONOCEN A CADA LÍDER. PARA CADA LÍDER SE PREGUNTA POR CADA UNO DE LOS SENTIMIENTOS)",
+      "item": "Antonio Maíllo",
+      "answers": [
+        "1. Sí",
+        "2. No"
+      ],
+      "note": "columna «Entusiasmo/Esperanza» de la rejilla"
+    },
+    "P8_P84EMOCION2": {
+      "code": "P8",
+      "question": "A continuación, le menciono distintos líderes políticos. Para cada uno de ellos, indique qué emociones le genera (SOLO A QUIENES CONOCEN A CADA LÍDER. PARA CADA LÍDER SE PREGUNTA POR CADA UNO DE LOS SENTIMIENTOS)",
+      "item": "Antonio Maíllo",
+      "answers": [
+        "1. Sí",
+        "2. No"
+      ],
+      "note": "columna «Tranquilidad/Confianza» de la rejilla"
+    },
+    "P8_P84EMOCION3": {
+      "code": "P8",
+      "question": "A continuación, le menciono distintos líderes políticos. Para cada uno de ellos, indique qué emociones le genera (SOLO A QUIENES CONOCEN A CADA LÍDER. PARA CADA LÍDER SE PREGUNTA POR CADA UNO DE LOS SENTIMIENTOS)",
+      "item": "Antonio Maíllo",
+      "answers": [
+        "1. Sí",
+        "2. No"
+      ],
+      "note": "columna «Ansiedad/Preocupación» de la rejilla"
+    },
+    "P8_P84EMOCION4": {
+      "code": "P8",
+      "question": "A continuación, le menciono distintos líderes políticos. Para cada uno de ellos, indique qué emociones le genera (SOLO A QUIENES CONOCEN A CADA LÍDER. PARA CADA LÍDER SE PREGUNTA POR CADA UNO DE LOS SENTIMIENTOS)",
+      "item": "Antonio Maíllo",
+      "answers": [
+        "1. Sí",
+        "2. No"
+      ],
+      "note": "columna «Rechazo» de la rejilla"
+    },
+    "P8_P85EMOCION1": {
+      "code": "P8",
+      "question": "A continuación, le menciono distintos líderes políticos. Para cada uno de ellos, indique qué emociones le genera (SOLO A QUIENES CONOCEN A CADA LÍDER. PARA CADA LÍDER SE PREGUNTA POR CADA UNO DE LOS SENTIMIENTOS)",
+      "item": "José Ignacio García",
+      "answers": [
+        "1. Sí",
+        "2. No"
+      ],
+      "note": "columna «Entusiasmo/Esperanza» de la rejilla"
+    },
+    "P8_P85EMOCION2": {
+      "code": "P8",
+      "question": "A continuación, le menciono distintos líderes políticos. Para cada uno de ellos, indique qué emociones le genera (SOLO A QUIENES CONOCEN A CADA LÍDER. PARA CADA LÍDER SE PREGUNTA POR CADA UNO DE LOS SENTIMIENTOS)",
+      "item": "José Ignacio García",
+      "answers": [
+        "1. Sí",
+        "2. No"
+      ],
+      "note": "columna «Tranquilidad/Confianza» de la rejilla"
+    },
+    "P8_P85EMOCION3": {
+      "code": "P8",
+      "question": "A continuación, le menciono distintos líderes políticos. Para cada uno de ellos, indique qué emociones le genera (SOLO A QUIENES CONOCEN A CADA LÍDER. PARA CADA LÍDER SE PREGUNTA POR CADA UNO DE LOS SENTIMIENTOS)",
+      "item": "José Ignacio García",
+      "answers": [
+        "1. Sí",
+        "2. No"
+      ],
+      "note": "columna «Ansiedad/Preocupación» de la rejilla"
+    },
+    "P8_P85EMOCION4": {
+      "code": "P8",
+      "question": "A continuación, le menciono distintos líderes políticos. Para cada uno de ellos, indique qué emociones le genera (SOLO A QUIENES CONOCEN A CADA LÍDER. PARA CADA LÍDER SE PREGUNTA POR CADA UNO DE LOS SENTIMIENTOS)",
+      "item": "José Ignacio García",
+      "answers": [
+        "1. Sí",
+        "2. No"
+      ],
+      "note": "columna «Rechazo» de la rejilla"
+    },
+    "P9": {
+      "code": "P9",
+      "question": "Y de los políticos que le acabo de mencionar, ¿quién querría usted que fuera el nuevo presidente/a de la Junta de Andalucía? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. Juanma Moreno",
+        "2. María Jesús Montero",
+        "3. Manuel Gavira",
+        "4. Antonio Maíllo",
+        "5. José Ignacio García",
+        "6. Otro/a. ¿Cuál?",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "la numeración del fichero no coincide con la del cuestionario: en el fichero 4 = José Ignacio García, 6 = Antonio Maíllo y 9 = Otros (no hay código 5), mientras que en el cuestionario 4 = Antonio Maíllo, 5 = José Ignacio García y 6 = Otro/a; identificar por la etiqueta, no por el número"
+    },
+    "P10": {
+      "code": "P10",
+      "question": "A la hora de decidir a quién votar (su voto), ¿qué tiene más peso en su decisión? (PREGUNTAR DE FORMA ALEATORIA)",
+      "answers": [
+        "1. El partido",
+        "2. El candidato",
+        "3. El programa electoral",
+        "4. Su ideología",
+        "5. Su manera de pensar",
+        "6. Las cosas que más le interesan",
+        "7. La gestión",
+        "8. Otro. ¿Cuál?",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero añade la categoría 9 = «Todo lo anterior», que no está en el cuestionario"
+    },
+    "P11": {
+      "code": "P11",
+      "question": "Cuando se habla de política, normalmente se utilizan las expresiones izquierda y derecha. En una escala de 1 a 10, donde 1 fuese la «Extrema izquierda» y 10 la «Extrema derecha», ¿dónde se colocaría usted?",
+      "note": "escala de 1 («Extrema izquierda») a 10 («Extrema derecha»), más No sabe (98) y No contesta (99)"
+    },
+    "P12": {
+      "code": "P12",
+      "question": "En relación con estas cuestiones, ¿usted personalmente con cuál de los siguientes términos se identifica más?",
+      "answers": [
+        "1. Muy radical de izquierdas",
+        "2. Algo radical de izquierdas",
+        "3. Centro izquierda",
+        "4. Moderado de izquierda",
+        "5. Sólo moderado",
+        "6. Sólo de centro",
+        "7. Moderado de derecha",
+        "8. Centro derecha",
+        "9. Algo radical de derechas",
+        "10. Muy radical de derechas",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P131EMOCION1": {
+      "code": "P13",
+      "question": "A continuación, le menciono distintos partidos políticos. Para cada uno de ellos, indíquenos qué emociones le genera principalmente (PARA CADA PARTIDO SE PREGUNTA POR CADA UNO DE LOS SENTIMIENTOS)",
+      "item": "PP",
+      "answers": [
+        "1. Sí",
+        "2. No"
+      ],
+      "note": "columna «Entusiasmo/Esperanza» de la rejilla"
+    },
+    "P131EMOCION2": {
+      "code": "P13",
+      "question": "A continuación, le menciono distintos partidos políticos. Para cada uno de ellos, indíquenos qué emociones le genera principalmente (PARA CADA PARTIDO SE PREGUNTA POR CADA UNO DE LOS SENTIMIENTOS)",
+      "item": "PP",
+      "answers": [
+        "1. Sí",
+        "2. No"
+      ],
+      "note": "columna «Tranquilidad/Confianza» de la rejilla"
+    },
+    "P131EMOCION3": {
+      "code": "P13",
+      "question": "A continuación, le menciono distintos partidos políticos. Para cada uno de ellos, indíquenos qué emociones le genera principalmente (PARA CADA PARTIDO SE PREGUNTA POR CADA UNO DE LOS SENTIMIENTOS)",
+      "item": "PP",
+      "answers": [
+        "1. Sí",
+        "2. No"
+      ],
+      "note": "columna «Ansiedad/Preocupación» de la rejilla"
+    },
+    "P131EMOCION4": {
+      "code": "P13",
+      "question": "A continuación, le menciono distintos partidos políticos. Para cada uno de ellos, indíquenos qué emociones le genera principalmente (PARA CADA PARTIDO SE PREGUNTA POR CADA UNO DE LOS SENTIMIENTOS)",
+      "item": "PP",
+      "answers": [
+        "1. Sí",
+        "2. No"
+      ],
+      "note": "columna «Rechazo» de la rejilla"
+    },
+    "P132EMOCION1": {
+      "code": "P13",
+      "question": "A continuación, le menciono distintos partidos políticos. Para cada uno de ellos, indíquenos qué emociones le genera principalmente (PARA CADA PARTIDO SE PREGUNTA POR CADA UNO DE LOS SENTIMIENTOS)",
+      "item": "PSOE",
+      "answers": [
+        "1. Sí",
+        "2. No"
+      ],
+      "note": "columna «Entusiasmo/Esperanza» de la rejilla"
+    },
+    "P132EMOCION2": {
+      "code": "P13",
+      "question": "A continuación, le menciono distintos partidos políticos. Para cada uno de ellos, indíquenos qué emociones le genera principalmente (PARA CADA PARTIDO SE PREGUNTA POR CADA UNO DE LOS SENTIMIENTOS)",
+      "item": "PSOE",
+      "answers": [
+        "1. Sí",
+        "2. No"
+      ],
+      "note": "columna «Tranquilidad/Confianza» de la rejilla"
+    },
+    "P132EMOCION3": {
+      "code": "P13",
+      "question": "A continuación, le menciono distintos partidos políticos. Para cada uno de ellos, indíquenos qué emociones le genera principalmente (PARA CADA PARTIDO SE PREGUNTA POR CADA UNO DE LOS SENTIMIENTOS)",
+      "item": "PSOE",
+      "answers": [
+        "1. Sí",
+        "2. No"
+      ],
+      "note": "columna «Ansiedad/Preocupación» de la rejilla"
+    },
+    "P132EMOCION4": {
+      "code": "P13",
+      "question": "A continuación, le menciono distintos partidos políticos. Para cada uno de ellos, indíquenos qué emociones le genera principalmente (PARA CADA PARTIDO SE PREGUNTA POR CADA UNO DE LOS SENTIMIENTOS)",
+      "item": "PSOE",
+      "answers": [
+        "1. Sí",
+        "2. No"
+      ],
+      "note": "columna «Rechazo» de la rejilla"
+    },
+    "P133EMOCION1": {
+      "code": "P13",
+      "question": "A continuación, le menciono distintos partidos políticos. Para cada uno de ellos, indíquenos qué emociones le genera principalmente (PARA CADA PARTIDO SE PREGUNTA POR CADA UNO DE LOS SENTIMIENTOS)",
+      "item": "Vox",
+      "answers": [
+        "1. Sí",
+        "2. No"
+      ],
+      "note": "columna «Entusiasmo/Esperanza» de la rejilla"
+    },
+    "P133EMOCION2": {
+      "code": "P13",
+      "question": "A continuación, le menciono distintos partidos políticos. Para cada uno de ellos, indíquenos qué emociones le genera principalmente (PARA CADA PARTIDO SE PREGUNTA POR CADA UNO DE LOS SENTIMIENTOS)",
+      "item": "Vox",
+      "answers": [
+        "1. Sí",
+        "2. No"
+      ],
+      "note": "columna «Tranquilidad/Confianza» de la rejilla"
+    },
+    "P133EMOCION3": {
+      "code": "P13",
+      "question": "A continuación, le menciono distintos partidos políticos. Para cada uno de ellos, indíquenos qué emociones le genera principalmente (PARA CADA PARTIDO SE PREGUNTA POR CADA UNO DE LOS SENTIMIENTOS)",
+      "item": "Vox",
+      "answers": [
+        "1. Sí",
+        "2. No"
+      ],
+      "note": "columna «Ansiedad/Preocupación» de la rejilla"
+    },
+    "P133EMOCION4": {
+      "code": "P13",
+      "question": "A continuación, le menciono distintos partidos políticos. Para cada uno de ellos, indíquenos qué emociones le genera principalmente (PARA CADA PARTIDO SE PREGUNTA POR CADA UNO DE LOS SENTIMIENTOS)",
+      "item": "Vox",
+      "answers": [
+        "1. Sí",
+        "2. No"
+      ],
+      "note": "columna «Rechazo» de la rejilla"
+    },
+    "P134EMOCION1": {
+      "code": "P13",
+      "question": "A continuación, le menciono distintos partidos políticos. Para cada uno de ellos, indíquenos qué emociones le genera principalmente (PARA CADA PARTIDO SE PREGUNTA POR CADA UNO DE LOS SENTIMIENTOS)",
+      "item": "Por Andalucía",
+      "answers": [
+        "1. Sí",
+        "2. No"
+      ],
+      "note": "columna «Entusiasmo/Esperanza» de la rejilla"
+    },
+    "P134EMOCION2": {
+      "code": "P13",
+      "question": "A continuación, le menciono distintos partidos políticos. Para cada uno de ellos, indíquenos qué emociones le genera principalmente (PARA CADA PARTIDO SE PREGUNTA POR CADA UNO DE LOS SENTIMIENTOS)",
+      "item": "Por Andalucía",
+      "answers": [
+        "1. Sí",
+        "2. No"
+      ],
+      "note": "columna «Tranquilidad/Confianza» de la rejilla"
+    },
+    "P134EMOCION3": {
+      "code": "P13",
+      "question": "A continuación, le menciono distintos partidos políticos. Para cada uno de ellos, indíquenos qué emociones le genera principalmente (PARA CADA PARTIDO SE PREGUNTA POR CADA UNO DE LOS SENTIMIENTOS)",
+      "item": "Por Andalucía",
+      "answers": [
+        "1. Sí",
+        "2. No"
+      ],
+      "note": "columna «Ansiedad/Preocupación» de la rejilla"
+    },
+    "P134EMOCION4": {
+      "code": "P13",
+      "question": "A continuación, le menciono distintos partidos políticos. Para cada uno de ellos, indíquenos qué emociones le genera principalmente (PARA CADA PARTIDO SE PREGUNTA POR CADA UNO DE LOS SENTIMIENTOS)",
+      "item": "Por Andalucía",
+      "answers": [
+        "1. Sí",
+        "2. No"
+      ],
+      "note": "columna «Rechazo» de la rejilla"
+    },
+    "P135EMOCION1": {
+      "code": "P13",
+      "question": "A continuación, le menciono distintos partidos políticos. Para cada uno de ellos, indíquenos qué emociones le genera principalmente (PARA CADA PARTIDO SE PREGUNTA POR CADA UNO DE LOS SENTIMIENTOS)",
+      "item": "Adelante Andalucía",
+      "answers": [
+        "1. Sí",
+        "2. No"
+      ],
+      "note": "columna «Entusiasmo/Esperanza» de la rejilla"
+    },
+    "P135EMOCION2": {
+      "code": "P13",
+      "question": "A continuación, le menciono distintos partidos políticos. Para cada uno de ellos, indíquenos qué emociones le genera principalmente (PARA CADA PARTIDO SE PREGUNTA POR CADA UNO DE LOS SENTIMIENTOS)",
+      "item": "Adelante Andalucía",
+      "answers": [
+        "1. Sí",
+        "2. No"
+      ],
+      "note": "columna «Tranquilidad/Confianza» de la rejilla"
+    },
+    "P135EMOCION3": {
+      "code": "P13",
+      "question": "A continuación, le menciono distintos partidos políticos. Para cada uno de ellos, indíquenos qué emociones le genera principalmente (PARA CADA PARTIDO SE PREGUNTA POR CADA UNO DE LOS SENTIMIENTOS)",
+      "item": "Adelante Andalucía",
+      "answers": [
+        "1. Sí",
+        "2. No"
+      ],
+      "note": "columna «Ansiedad/Preocupación» de la rejilla"
+    },
+    "P135EMOCION4": {
+      "code": "P13",
+      "question": "A continuación, le menciono distintos partidos políticos. Para cada uno de ellos, indíquenos qué emociones le genera principalmente (PARA CADA PARTIDO SE PREGUNTA POR CADA UNO DE LOS SENTIMIENTOS)",
+      "item": "Adelante Andalucía",
+      "answers": [
+        "1. Sí",
+        "2. No"
+      ],
+      "note": "columna «Rechazo» de la rejilla"
+    },
+    "P14": {
+      "code": "P14",
+      "question": "Me gustaría que me dijera cuál es la probabilidad de que usted vaya a votar en las elecciones autonómicas que se celebrarán el próximo 17 de mayo. Para contestar, utilice una escala de 0 a 10, en la que 0 significa «Con toda seguridad, no iría a votar» y 10 «Con toda seguridad, iría a votar»",
+      "note": "escala de 0 («Con toda seguridad, no iría a votar») a 10 («Con toda seguridad, iría a votar»), más No sabe (98) y No contesta (99)"
+    },
+    "P15_1": {
+      "code": "P15",
+      "question": "¿Y con qué probabilidad votaría usted a los siguientes partidos? Utilice una escala de 0 a 10, en la que 0 es «Nada probable» y 10 es «Con total probabilidad»",
+      "item": "PP",
+      "note": "escala de 0 («Nada probable») a 10 («Con total probabilidad»), más No sabe (98) y No contesta (99)"
+    },
+    "P15_2": {
+      "code": "P15",
+      "question": "¿Y con qué probabilidad votaría usted a los siguientes partidos? Utilice una escala de 0 a 10, en la que 0 es «Nada probable» y 10 es «Con total probabilidad»",
+      "item": "PSOE",
+      "note": "escala de 0 («Nada probable») a 10 («Con total probabilidad»), más No sabe (98) y No contesta (99)"
+    },
+    "P15_3": {
+      "code": "P15",
+      "question": "¿Y con qué probabilidad votaría usted a los siguientes partidos? Utilice una escala de 0 a 10, en la que 0 es «Nada probable» y 10 es «Con total probabilidad»",
+      "item": "Vox",
+      "note": "escala de 0 («Nada probable») a 10 («Con total probabilidad»), más No sabe (98) y No contesta (99)"
+    },
+    "P15_4": {
+      "code": "P15",
+      "question": "¿Y con qué probabilidad votaría usted a los siguientes partidos? Utilice una escala de 0 a 10, en la que 0 es «Nada probable» y 10 es «Con total probabilidad»",
+      "item": "Adelante Andalucía",
+      "note": "escala de 0 («Nada probable») a 10 («Con total probabilidad»), más No sabe (98) y No contesta (99); en el cuestionario Por Andalucía es la cuarta fila y Adelante Andalucía la quinta, pero en el fichero P15_4 = Adelante Andalucía y P15_5 = Por Andalucía"
+    },
+    "P15_5": {
+      "code": "P15",
+      "question": "¿Y con qué probabilidad votaría usted a los siguientes partidos? Utilice una escala de 0 a 10, en la que 0 es «Nada probable» y 10 es «Con total probabilidad»",
+      "item": "Por Andalucía",
+      "note": "escala de 0 («Nada probable») a 10 («Con total probabilidad»), más No sabe (98) y No contesta (99); en el cuestionario Por Andalucía es la cuarta fila y Adelante Andalucía la quinta, pero en el fichero P15_4 = Adelante Andalucía y P15_5 = Por Andalucía"
+    },
+    "P16": {
+      "code": "P16",
+      "question": "Y, en estas elecciones, cuando piense en votar, votaría para…",
+      "answers": [
+        "1. Apoyar con mi voto al partido que prefiero",
+        "2. Evitar que gobierne otro partido",
+        "3. Ambas cosas por igual (NO LEER)",
+        "4. Ninguna de las dos (NO LEER)",
+        "5. Otra. ¿Cuál?",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P17": {
+      "code": "P17",
+      "question": "Cuando usted va a votar, ¿con cuál de las siguientes afirmaciones se siente más identificado?",
+      "answers": [
+        "1. Vota siempre por el mismo partido",
+        "2. Por lo general, suele votar por el mismo partido",
+        "3. Según lo que decida en ese momento, voto por uno u otro",
+        "4. Lo decido en cada elección, según mis intereses",
+        "5. Voto al que siento que conecta más con mis ideas",
+        "6. Si no le convence, no vota",
+        "7. Vota en blanco o nulo (NO LEER)",
+        "8. No suele votar (NO LEER)",
+        "9. Es la primera vez que vota (NO LEER)",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P18": {
+      "code": "P18",
+      "question": "¿Usted es de las personas que, a la hora de decidir votar por un partido u otro, normalmente…?",
+      "answers": [
+        "1. Lo decide mucho antes del inicio de la campaña electoral",
+        "2. Lo decide al comienzo de la campaña electoral",
+        "3. Lo decide durante la última semana de la campaña electoral",
+        "4. Lo decide durante la jornada de reflexión, la víspera de las elecciones",
+        "5. Lo decide el mismo día de las elecciones",
+        "6. Aún no ha votado en ningunas elecciones (NO LEER)",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P19": {
+      "code": "P19",
+      "question": "¿Podría decirme por qué partido siente usted más simpatía o lo considera más cercano a sus propias ideas? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Vox",
+        "4. Por Andalucía",
+        "5. Adelante Andalucía",
+        "6. Ciudadanos",
+        "7. PACMA",
+        "8. Se acabó la fiesta",
+        "9. Otro partido",
+        "10. Ninguno",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P20": {
+      "code": "P20",
+      "question": "¿Y el próximo 17 de mayo en las elecciones andaluzas, a qué partido votará usted? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Vox",
+        "4. Por Andalucía",
+        "5. Adelante Andalucía",
+        "6. Ciudadanos",
+        "7. Se acabó la fiesta",
+        "8. Otro partido",
+        "9. Voto nulo",
+        "10. En blanco",
+        "11. No votaría",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero no tiene Ciudadanos y añade PACMA: del 1 al 5 y del 8 en adelante la numeración coincide, pero en el fichero 6 = Se acabó la fiesta y 7 = PACMA (en el cuestionario 6 = Ciudadanos y 7 = Se acabó la fiesta)"
+    },
+    "P21": {
+      "code": "P21",
+      "question": "¿Y en caso de que por cualquier motivo no votase al partido que me ha comentado, a qué otro partido votaría? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Vox",
+        "4. Por Andalucía",
+        "5. Adelante Andalucía",
+        "6. Ciudadanos",
+        "7. Se acabó la fiesta",
+        "8. Otro partido",
+        "9. Voto nulo",
+        "10. En blanco",
+        "11. No votaría",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero añade PACMA y «No votaría a ningún otro partido (cita al mismo partido)»: del 1 al 7 la numeración coincide, pero desde el 8 se desplaza: en el fichero 8 = PACMA, 9 = Otro partido, 10 = Voto nulo, 11 = En blanco, 12 = No votaría y 13 = No votaría a ningún otro partido (cita al mismo partido)"
+    },
+    "P22": {
+      "code": "P22",
+      "question": "¿Y podría decirme a qué partido o coalición votó en las últimas elecciones al Parlamento de Andalucía? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Vox",
+        "4. Por Andalucía",
+        "5. Adelante Andalucía",
+        "6. Ciudadanos",
+        "7. Otro partido",
+        "8. Voto nulo",
+        "9. En blanco",
+        "10. No voté",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero añade PACMA y desdobla «No voté» en «No voté porque no tenía edad», «No fui a votar» y «Votaba en otra comunidad»: del 1 al 6 la numeración coincide, pero desde el 7 se desplaza: en el fichero 7 = PACMA, 8 = Otros partidos, 9 = Voto nulo, 10 = En blanco, 11 = No voté porque no tenía edad, 12 = No fui a votar y 13 = Votaba en otra comunidad"
+    },
+    "P23": {
+      "code": "P23",
+      "question": "¿Y quién le gustaría que ganara? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Vox",
+        "4. Por Andalucía",
+        "5. Adelante Andalucía",
+        "6. Ciudadanos",
+        "7. Otro partido",
+        "8. Ninguno",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero no tiene Ciudadanos y añade Se acabó la fiesta, PACMA y «Distintas coaliciones de partidos»: del 1 al 5 la numeración coincide, pero en el fichero 6 = Se acabó la fiesta, 7 = PACMA, 8 = Otros partidos, 9 = Distintas coaliciones de partidos y 10 = Ninguno"
+    },
+    "P24": {
+      "code": "P24",
+      "question": "Y en las últimas elecciones al Congreso Diputados, ¿podría decirme a qué partido o coalición votó? (RESPUESTA ESPONTÁNEA)",
+      "answers": [
+        "1. PP",
+        "2. PSOE",
+        "3. Vox",
+        "4. Sumar",
+        "5. Ciudadanos",
+        "6. Otros partidos",
+        "7. Voto nulo",
+        "8. En blanco",
+        "9. No voté porque no tenía edad",
+        "10. No fui a votar",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero añade PACMA: del 1 al 5 la numeración coincide, pero desde el 6 se desplaza: en el fichero 6 = PACMA, 7 = Otros partidos, 8 = Voto nulo, 9 = En blanco, 10 = No voté porque no tenía edad y 11 = No fui a votar"
+    },
+    "P25": {
+      "code": "P25",
+      "question": "¿Cuál es la red social que más usa a diario?",
+      "answers": [
+        "1. Facebook",
+        "2. X",
+        "3. Instagram",
+        "4. TikTok",
+        "5. Ninguna",
+        "6. Otra. ¿Cuál?",
+        "7. WhatsApp",
+        "98. No sabe",
+        "99. No contesta"
+      ],
+      "note": "el fichero etiqueta X como «X (antes Twitter)» y añade las categorías 8 = YouTube, 9 = Telegram, 10 = LinkdIn, 11 = Todas y 12 = Bluesky, que no están en el cuestionario; del 1 al 7 la numeración coincide"
+    },
+    "P26": {
+      "code": "P26",
+      "question": "¿Con qué frecuencia usas las redes sociales (por ejemplo, WhatsApp, Facebook, X, Instagram, etc.)?",
+      "answers": [
+        "1. Todos los días, durante tres horas o más",
+        "2. Todos los días, durante más de una hora, pero menos de tres horas",
+        "3. Todos los días, durante menos de una hora",
+        "4. Cada dos días, con menos frecuencia",
+        "5. Nunca",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P27": {
+      "code": "P27",
+      "question": "¿Cuál de las siguientes situaciones describe mejor cómo se siente respecto a los ingresos de su hogar en la actualidad?",
+      "answers": [
+        "1. Vivimos confortablemente con los ingresos actuales",
+        "2. Nos llega para vivir",
+        "3. Tenemos dificultades",
+        "4. Tenemos muchas dificultades",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    },
+    "P28": {
+      "code": "P28",
+      "question": "En su opinión, ¿qué probabilidad hay de que en los próximos seis meses usted o alguien de su entorno familiar pueda perder el trabajo? ¿Es muy probable, bastante, poco o nada probable?",
+      "answers": [
+        "1. Muy probable",
+        "2. Bastante probable",
+        "3. Probable (NO LEER)",
+        "4. Poco probable",
+        "5. Nada probable",
+        "6. No procede, ya lo perdí (NO LEER)",
+        "98. No sabe"
+      ]
+    },
+    "P29": {
+      "code": "P29",
+      "question": "Con independencia de que profese o no alguna religión, ¿diría usted que es una persona nada religiosa, poco religiosa, algo religiosa o muy religiosa?",
+      "answers": [
+        "1. Nada religiosa",
+        "2. Poca religiosa",
+        "3. Algo religiosa",
+        "4. Religiosa",
+        "5. Muy religiosa",
+        "6. Atea (NO LEER)",
+        "99. No contesta"
+      ]
+    },
+    "P30": {
+      "code": "P30",
+      "question": "¿Cuáles son los estudios de más alto nivel para los que usted ha obtenido el correspondiente título oficial?",
+      "answers": [
+        "1. Sin estudios",
+        "3. Inferior a Primaria (menos de 5 años de escolarización)",
+        "4. Educación Primaria",
+        "5. Educación Secundaria (ESO)",
+        "6. Bachillerato",
+        "7. Formación Profesional I (Primer grado)",
+        "8. Formación Profesional II (Segundo grado)",
+        "9. Diplomatura",
+        "10. Licenciatura o Grado",
+        "11. Máster",
+        "12. Doctorado",
+        "99. No contesta"
+      ],
+      "note": "la numeración del cuestionario salta el 2"
+    },
+    "P31": {
+      "code": "P31",
+      "question": "¿En cuál de las siguientes situaciones se encuentra usted actualmente?",
+      "answers": [
+        "1. Trabaja",
+        "2. Jubilado o pensionista (anteriormente ha trabajado)",
+        "3. Pensionista (anteriormente no ha trabajado)",
+        "4. Parado/a y ha trabajado antes",
+        "5. Parado/a y busca su primer empleo",
+        "6. Estudiante",
+        "7. Trabajo doméstico no remunerado (tareas del hogar)",
+        "8. Otra situación. ¿Cuál?",
+        "99. No contesta"
+      ]
+    },
+    "P32": {
+      "code": "P32",
+      "question": "¿Usted es? (SOLO PARA LOS QUE HAN CONTESTADO QUE «TRABAJA»)",
+      "answers": [
+        "1. Empresario o profesional con asalariados",
+        "2. Profesional o trabajador autónomo (sin asalariados)",
+        "3. Asalariado del sector privado",
+        "4. Asalariado del sector público",
+        "98. No sabe",
+        "99. No contesta"
+      ]
+    }
+  },
+  "not_in_questionnaire": {
+    "ID": "identificador",
+    "Peso": "ponderación"
+  }
+}
