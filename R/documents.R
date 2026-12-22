@@ -284,6 +284,8 @@ read_document <- function(study, document = "questionnaire", search = NULL, star
   record <- resolve_study(study)
   doc <- pick_document(record$documents %||% list(), document)
   path <- tryCatch(fetch_document(record$id, doc), error = function(e) {
+    # Network errors are passed on as they are; the hint is for broken links.
+    if (!inherits(e, "centra_blocked") || !grepl("does not return the file", conditionMessage(e), fixed = TRUE)) stop(e)
     others <- Filter(function(d) d$name != doc$name && d$format %in% READABLE_FORMATS, record$documents %||% list())
     hint <- if (length(others)) {
       paste0(
