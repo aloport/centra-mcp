@@ -95,17 +95,21 @@ fetch_document <- function(id, doc) {
   dir.create(dirname(path), recursive = TRUE, showWarnings = FALSE)
   tmp <- tempfile(pattern = ".part-", tmpdir = dirname(path))
   on.exit(unlink(tmp), add = TRUE)
-  status <- http_download(doc$url, tmp)$status
-  size <- if (file.exists(tmp)) file.size(tmp) else 0
-  head <- if (size > 0) readBin(tmp, "raw", 8) else raw()
-  starts <- function(magic) length(head) >= length(magic) && identical(head[seq_along(magic)], magic)
-  ok <- switch(doc$format,
-    pdf = starts(charToRaw("%PDF")),
-    docx = ,
-    xlsx = starts(charToRaw("PK")),
-    xls = starts(as.raw(c(0xD0, 0xCF, 0x11, 0xE0))),
-    !grepl("^\\s*<(!doctype html|html)", bytes_to_text(readBin(tmp, "raw", min(size, 2000))), ignore.case = TRUE, perl = TRUE) || doc$format == "html"
-  )
+  # The direct address first, then the website's own download link.
+  for (url in c(doc$url, doc$alt_url)) {
+    status <- http_download(url, tmp)$status
+    size <- if (file.exists(tmp)) file.size(tmp) else 0
+    head <- if (size > 0) readBin(tmp, "raw", 8) else raw()
+    starts <- function(magic) length(head) >= length(magic) && identical(head[seq_along(magic)], magic)
+    ok <- switch(doc$format,
+      pdf = starts(charToRaw("%PDF")),
+      docx = ,
+      xlsx = starts(charToRaw("PK")),
+      xls = starts(as.raw(c(0xD0, 0xCF, 0x11, 0xE0))),
+      !grepl("^\\s*<(!doctype html|html)", bytes_to_text(readBin(tmp, "raw", min(size, 2000))), ignore.case = TRUE, perl = TRUE) || doc$format == "html"
+    )
+    if (status == 200 && size > 0 && ok) break
+  }
   if (status != 200 || size == 0 || !ok) {
     blocked("Could not download '%s' (HTTP %s): the CENTRA links to it, but its server does not return the file.", doc$name, status)
   }

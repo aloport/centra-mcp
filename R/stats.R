@@ -83,11 +83,17 @@ effective_n <- function(n, deff) if (is.na(deff) || deff <= 0) NA_real_ else rou
 # entry has the logical `hit` and the fields recorded in the method block.
 value_exclusions <- function(ds, var, v, drop_dk_na = FALSE, keep_declared_missing = FALSE, extra = NULL) {
   out <- list(list(hit = is.na(v), reason = "system missing"))
-  if (!keep_declared_missing) {
-    out[[length(out) + 1]] <- list(hit = is_declared_missing(ds, var, v), reason = "declared missing in SPSS file")
-  }
   labels <- value_labels(ds, var)
   types <- missing_code_type(labels)
+  if (!keep_declared_missing) {
+    # Some CENTRA files declare "No sabe" and "No contesta" missing and others
+    # do not; they follow drop_dk_na in every file, as in the CENTRA's tables,
+    # so that a trend treats every wave alike.
+    labelled_non_answers <- as.numeric(names(labels)[is_dk_na_label(labels) | types %in% "not_applicable"])
+    out[[length(out) + 1]] <- list(
+      hit = is_declared_missing(ds, var, v) & !v %in% labelled_non_answers, reason = "declared missing in SPSS file"
+    )
+  }
   structural <- labels[types %in% "structural"]
   if (length(structural)) {
     out[[length(out) + 1]] <- list(
@@ -97,10 +103,10 @@ value_exclusions <- function(ds, var, v, drop_dk_na = FALSE, keep_declared_missi
     )
   }
   if (drop_dk_na) {
-    dk <- labels[is_dk_na_label(labels)]
+    dk <- labels[is_dk_na_label(labels) | types %in% "not_applicable"]
     if (length(dk)) {
       out[[length(out) + 1]] <- list(
-        hit = v %in% as.numeric(names(dk)), reason = "don't know / no answer",
+        hit = v %in% as.numeric(names(dk)), reason = "don't know / no answer / not applicable",
         codes = as.numeric(names(dk)), labels = unname(dk)
       )
     }

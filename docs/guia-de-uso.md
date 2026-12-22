@@ -141,7 +141,7 @@ Cada resultado incluye los datos necesarios para valorarlo. Si el asistente no l
 
 **Base.** Es el número de entrevistas con el que se ha calculado la cifra. Por debajo de 50 casos, el resultado lleva un aviso (`low_base`). Por debajo de 10, no se muestra.
 
-**Quienes no contestan.** En los porcentajes, «No sabe» y «No contesta» cuentan como categorías, igual que en las tablas del CENTRA. En las medias se excluyen. Un «No procede» sin más se excluye siempre. Si quieres porcentajes solo sobre quienes responden, pídelo, y dilo cuando los uses.
+**Quienes no contestan.** En los porcentajes, «No sabe» y «No contesta» cuentan como categorías, igual que en las tablas del CENTRA. Lo mismo «No procede» (la pregunta no se hizo a esa persona), porque así lo publica el CENTRA. En las medias se excluyen los tres. Si quieres porcentajes solo sobre quienes responden, pídelo, y dilo cuando los uses.
 
 **Intervalos de confianza.** Son aproximados: las muestras del CENTRA usan cuotas de sexo y edad, no una selección aleatoria pura.
 
@@ -211,7 +211,7 @@ Puedes pedir al asistente que te escriba el código equivalente a lo que ha hech
 
 ### Hasta qué punto son fiables las cifras
 
-Los cálculos se han comparado con las tablas de frecuencias que publica el CENTRA en 14 estudios de 2023 a 2026: en 472 de 482 preguntas la diferencia es de una décima como máximo. Las otras diez son preguntas filtradas en las que el CENTRA calcula sobre otra base, tablas con categorías agrupadas o tablas que la lectura automática del PDF interpreta mal. `dev/published-tables/compare.R` repite la comprobación.
+Los cálculos se han comparado con las tablas de frecuencias que publica el CENTRA en 14 estudios de 2023 a 2026: las 485 preguntas que la lectura automática del PDF pudo emparejar con una variable coinciden con una décima de diferencia como máximo. Otras 94 tablas no se pudieron emparejar, sobre todo cruces y tablas maquetadas de otra forma. `dev/published-tables/compare.R` repite la comprobación.
 
 ## 7. Qué no puede hacer
 

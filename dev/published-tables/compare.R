@@ -4,8 +4,10 @@
 # frequency tables are read out of its PDF (the full report of a Barómetro, or
 # the "Tablas de frecuencia" of other studies): a question, the word
 # "Porcentaje", one line for each answer ending in a percentage, and "Total".
-# Each table is matched to the variable whose label is most like its question;
-# tables that match no variable, or two equally well, are left out. Then the
+# Each table is matched to the variable whose label is most like its question,
+# and whose categories are the table's; tables that match none are left out.
+# Among questions worded almost alike, with the same answers, the variable
+# whose estimates are closest is taken, and the row says so in `note`. Then the
 # percentages of svy_frequencies() with the automatic weight, keeping don't
 # know and no answer, are compared answer by answer, by label. A question
 # agrees when every answer is within 0.1 points: the CENTRA rounds to one
@@ -32,6 +34,9 @@ norm <- function(x) {
   x <- gsub("[^a-z0-9]+", " ", x)
   trimws(gsub("\\s+", " ", x))
 }
+
+# Answers compared with don't-know labels written one way ("NS" is "No sabe").
+key <- function(x) norm(ns$canonical_answer_label(x))
 
 words <- function(x) setdiff(unique(strsplit(norm(x), " ")[[1]]), c(ns$STOPWORDS, ""))
 
@@ -84,28 +89,58 @@ compare_study <- function(id) {
   candidates <- Filter(function(v) length(ns$value_labels(ds, v)) >= 2 && !ns$is_design_only(v), ds$variables)
   labels <- vapply(candidates, function(v) { l <- ns$variable_label(ds, v); if (is.na(l)) "" else l }, "")
   out <- list()
+  # The published percentages against the estimates of one variable. Answers
+  # are matched by label; when a label repeats (the CENTRA once named two
+  # categories "Parado/a y ha trabajado antes"), by order among those.
+  differences <- function(t, var) {
+    # Non-answers the table does not show (ratings are published without
+    # "No sabe") are left out, as the CENTRA does.
+    labels <- ns$value_labels(ds, var)
+    non_answer <- labels[ns$is_dk_na_label(labels) | !is.na(ns$missing_code_type(labels))]
+    shown <- vapply(t$rows, function(r) key(r$label), "")
+    absent <- names(non_answer)[!key(non_answer) %in% shown]
+    exclude <- if (length(absent)) paste0(var, "=", paste(absent, collapse = ","))
+    est <- tryCatch(svy_frequencies(ds, var, exclude_codes = exclude), error = function(e) NULL)
+    if (is.null(est)) {
+      return(NULL)
+    }
+    est_label <- key(vapply(est$rows, function(r) if (is.null(r$label)) "" else r$label, ""))
+    est_pct <- vapply(est$rows, function(r) if (is.null(r$percent)) NA_real_ else r$percent, numeric(1))
+    used <- integer()
+    vapply(t$rows, function(r) {
+      at <- setdiff(which(est_label == key(r$label)), used)
+      if (!length(at)) {
+        return(NA_real_)
+      }
+      used <<- c(used, at[1])
+      abs(est_pct[at[1]] - r$percent)
+    }, numeric(1))
+  }
+  answer_fit <- function(t, v) mean(vapply(t$rows, function(r) any(key(ns$value_labels(ds, v)) == key(r$label)), logical(1)))
   for (t in tables) {
     scores <- vapply(labels, similarity, numeric(1), b = t$question)
-    best <- order(-scores)[1:2]
-    # Answers must also match the variable's categories.
-    answer_fit <- function(v) mean(vapply(t$rows, function(r) any(norm(ns$value_labels(ds, v)) == norm(r$label)), logical(1)))
-    if (scores[best[1]] < 0.5 || answer_fit(candidates[best[1]]) < 0.6 ||
-      (scores[best[2]] == scores[best[1]] && answer_fit(candidates[best[2]]) >= 0.6)) {
-      out[[length(out) + 1]] <- data.frame(study = id, question = substr(t$question, 1, 90), variable = NA, answers = length(t$rows), matched = 0, max_diff = NA, agrees = NA)
+    best <- order(-scores)[1]
+    if (scores[best] < 0.5 || answer_fit(t, candidates[best]) < 0.6) {
+      out[[length(out) + 1]] <- data.frame(study = id, question = substr(t$question, 1, 90), variable = NA, answers = length(t$rows), matched = 0, max_diff = NA, agrees = NA, note = "no variable matches")
       next
     }
-    var <- candidates[best[1]]
-    est <- tryCatch(svy_frequencies(ds, var), error = function(e) NULL)
-    if (is.null(est)) next
-    est_pct <- stats::setNames(vapply(est$rows, function(r) if (is.null(r$percent)) NA_real_ else r$percent, numeric(1)), norm(vapply(est$rows, function(r) if (is.null(r$label)) "" else r$label, "")))
-    diffs <- vapply(t$rows, function(r) {
-      e <- est_pct[norm(r$label)]
-      if (length(e) && !is.na(e)) abs(e - r$percent) else NA_real_
-    }, numeric(1))
+    # Questions worded almost alike, with the same answers (the party best
+    # placed for the problems of Spain, of Andalusia, or one's own), cannot be
+    # told apart by their labels: among them, the one whose estimates are
+    # closest is taken, and the row says so.
+    near <- which(scores >= scores[best] - 0.1)
+    near <- near[vapply(near, function(i) answer_fit(t, candidates[i]) >= 0.6, logical(1))]
+    diffs <- lapply(near, function(i) differences(t, candidates[i]))
+    worst <- vapply(diffs, function(d) if (is.null(d) || all(is.na(d))) Inf else max(d, na.rm = TRUE), numeric(1))
+    pick <- which.min(worst)
+    var <- candidates[near[pick]]
+    d <- diffs[[pick]]
+    if (is.null(d)) next
     out[[length(out) + 1]] <- data.frame(
       study = id, question = substr(t$question, 1, 90), variable = var, answers = length(t$rows),
-      matched = sum(!is.na(diffs)), max_diff = if (any(!is.na(diffs))) round(max(diffs, na.rm = TRUE), 3) else NA,
-      agrees = if (any(!is.na(diffs))) all(diffs[!is.na(diffs)] <= TOLERANCE + 1e-9) else NA
+      matched = sum(!is.na(d)), max_diff = if (any(!is.na(d))) round(max(d, na.rm = TRUE), 3) else NA,
+      agrees = if (any(!is.na(d))) all(d[!is.na(d)] <= TOLERANCE + 1e-9) else NA,
+      note = if (length(near) > 1) paste("chosen by values among", paste(candidates[near], collapse = ", ")) else ""
     )
   }
   do.call(rbind, out)

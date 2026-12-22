@@ -22,7 +22,8 @@
 # built with the package (inst/extdata/catalogue.json) is used until then, so
 # the first search does not wait for some fifty pages.
 
-CATALOGUE_VERSION <- 1L
+# 2: a second download address for the files on the website.
+CATALOGUE_VERSION <- 2L
 
 MONTHS <- c(
   enero = 1, febrero = 2, marzo = 3, abril = 4, mayo = 5, junio = 6, julio = 7, agosto = 8,
@@ -129,7 +130,10 @@ parse_documents <- function(html) {
     title <- strip_tags(m[7])
     list(
       name = file, title = if (nzchar(title)) title else file, centra_study = m[4], section = m[3],
-      url = static_document_url(m[3], file), source = "CENTRA"
+      url = static_document_url(m[3], file), source = "CENTRA",
+      # The website's own download link: it serves files kept outside the
+      # documentos folder (the identity questionnaires of 2021 and 2022).
+      alt_url = paste0(CENTRA_URL, "/", m[3], "/descargando/", m[5], "/documento")
     )
   })
   docs <- docs[!duplicated(vapply(docs, `[[`, "", "url"))]
@@ -418,7 +422,7 @@ build_record <- function(web = NULL, zenodo = NULL) {
   zenodo_files <- zenodo$files %||% list()
   microdata <- c(
     lapply(microdata_files(zenodo_files), function(f) c(f, list(format = file_format(f$name)))),
-    lapply(web_microdata, function(d) list(name = d$name, url = d$url, source = "CENTRA", format = d$format))
+    lapply(web_microdata, function(d) list(name = d$name, url = d$url, alt_url = d$alt_url, source = "CENTRA", format = d$format))
   )
   # The same file on Zenodo and on the website: Zenodo's copy is kept, and the
   # website's stays as the second choice of choose_microdata().

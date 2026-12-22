@@ -1,580 +1,580 @@
-"study","question","variable","answers","matched","max_diff","agrees"
-"barometro-2026-09","Provincia                                             Sexo",NA,4,0,NA,NA
-"barometro-2026-09","Provincia                                             Sexo Porcentaje",NA,4,0,NA,NA
-"barometro-2026-09","¿Me podría indicar si usted tiene nacionalidad española, nacionalidad española y otra, o n","PC6",2,2,0,TRUE
-"barometro-2026-09","Y con su modo de vida actual, puntúe de 0 a 10 la percepción personal que tiene usted sobr","PCAV1220231",13,12,0.05,TRUE
-"barometro-2026-09","¿Qué partido político cree que puede dar una mejor respuesta a los problemas de España que","P1005_1",11,11,0.05,TRUE
-"barometro-2026-09","¿Qué partido político cree que puede dar una mejor respuesta a los problemas de Andalucía ","P1005_2",10,10,0.03,TRUE
-"barometro-2026-09","¿Qué partido político cree que puede dar una mejor respuesta a los problemas que a usted m","P1005_3",10,10,0.05,TRUE
-"barometro-2026-09","Refiriéndose ahora a su economía personal, ¿cómo calificaría usted su situación económica ","P1012",7,7,0.05,TRUE
-"barometro-2026-09","¿Su situación económica personal es ahora mejor, igual o peor que la de hace un año?","P1013",5,4,0.02,TRUE
-"barometro-2026-09","Dentro de un año, ¿cree usted que su situación económica personal mejorará, se quedará igu","P10131",5,5,0.05,TRUE
-"barometro-2026-09","Y en concreto, ¿cómo considera que irá la economía andaluza en los próximos meses respecto","P11017",7,7,0.05,TRUE
-"barometro-2026-09","¿Cree usted que la situación política andaluza es positiva o negativa para el futuro de An","BS58000",5,5,0.04,TRUE
-"barometro-2026-09","¿Y cree usted que la situación política española es positiva o negativa para el futuro de ","BS58000B",5,4,0.05,TRUE
-"barometro-2026-09","¿Y para el futuro de Andalucía?","BS58000C",5,5,0.05,TRUE
-"barometro-2026-09","¿Cómo diría usted que se han gestionado desde la Junta de Andalucía los incendios este ver","BAREMER_1",7,6,0.04,TRUE
-"barometro-2026-09","¿Diría usted que los incendios en Andalucía han sido mejor o peor gestionados que en el re","BAREMER_2",7,7,0.04,TRUE
-"barometro-2026-09","¿Cómo diría usted que se han atendido por parte de la Junta de Andalucía las emergencias p","BAREMER_3",7,7,0.04,TRUE
-"barometro-2026-09","¿Se ha visto usted, o alguien de su entorno, afectado por incendios o terremotos este vera","BAREMER_4",6,5,0.04,TRUE
-"barometro-2026-09","La Unión Europea",NA,13,0,NA,NA
-"barometro-2026-09","Financiación autonómica Por lo que usted sabe, ¿considera que el nuevo modelo de financiac","BARFIN1",6,6,0.05,TRUE
-"barometro-2026-09","Con independencia de su valoración anterior, ¿cree que Andalucía debería aceptar o rechaza","BARFIN2",4,4,0.03,TRUE
-"barometro-2026-09","En comparación con otras comunidades autónomas, ¿cree que, con el nuevo modelo de financia","BARFIN3",5,5,0.03,TRUE
-"barometro-2026-09","¿Hasta qué punto diría usted que está informado/a sobre la situación actual de Ceuta?","BARCEU1",6,6,0.05,TRUE
-"barometro-2026-09","En una escala de 0 a 10, donde 0 significa «Ninguna preocupación» y 10 «Máxima preocupació","BARCEU2",13,13,0.05,TRUE
-"barometro-2026-09","En su opinión, ¿qué medidas deberían adoptarse ante la situación de Ceuta? (RESPUESTA MÚLT",NA,9,0,NA,NA
-"barometro-2026-09","¿En qué medida le preocupa que la situación de Ceuta pueda repercutir en Andalucía?","BARCEU4",6,5,0.03,TRUE
-"barometro-2026-09","En su opinión, lo ocurrido en Ceuta ha sido:","BARCEU5",8,7,0.03,TRUE
-"barometro-2026-09","Cuando se habla de política, normalmente se utilizan las expresiones izquierda y derecha. ","P2003",12,12,0.05,TRUE
-"barometro-2026-09","En relación con estas cuestiones, ¿usted personalmente con cuál de los siguientes términos","BVPCE100000",12,12,0.04,TRUE
-"barometro-2026-09","Conoce a Antonio Maíllo","P2002_CONOC_12",4,4,0.04,TRUE
-"barometro-2026-09","Valoración de Antonio Maíllo","P2002_VAL_12",10,10,0.05,TRUE
-"barometro-2026-09","En términos generales, ¿cómo calificaría usted la gestión que está realizando el Gobierno ","P1017",7,7,0.05,TRUE
-"barometro-2026-09","¿Cómo calificaría usted la gestión realizada por Juanma Moreno como presidente de la Junta","P1018",7,7,0.05,TRUE
-"barometro-2026-09","¿Y cómo calificaría la gestión de Pedro Sánchez al frente del Gobierno de España?","P200110",7,7,0.05,TRUE
-"barometro-2026-09","¿Podría decirme por qué partido siente usted más simpatía o lo considera más cercano a sus","P2005",12,12,0.05,TRUE
-"barometro-2026-09","Si mañana se celebrasen elecciones al Parlamento de Andalucía, ¿a qué partido votaría? (RE","P2007",12,12,0.05,TRUE
-"barometro-2026-09","¿Y podría decirme a qué partido o coalición votó en las últimas elecciones al Parlamento d","P2008A",15,15,0.05,TRUE
-"barometro-2026-09","Y en las últimas elecciones al Congreso de los Diputados, ¿podría decirme a qué partido o ","P2105A",13,13,0.05,TRUE
-"barometro-2026-09","¿Y quién le gustaría que fuera ahora el presidente o presidenta del Gobierno de España?","BAREPRE251",7,7,0.05,TRUE
-"barometro-2026-09","¿A través de qué medio se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNE",NA,17,0,NA,NA
-"barometro-2026-09","¿Y cuál es la red social que más usa a diario?","BCHVC67000",14,13,0.04,TRUE
-"barometro-2026-09","¿En qué tipo de hogar reside?","P221009",5,5,0.04,TRUE
-"barometro-2026-09","¿Cuál de las siguientes situaciones describe mejor cómo se siente respecto a los ingresos ","P2009",6,6,0.05,TRUE
-"barometro-2026-09","En su opinión, ¿qué probabilidad hay de que en los próximos seis meses usted o alguien de ","P2010",7,7,0.04,TRUE
-"barometro-2026-09","¿Cuáles son los estudios de más alto nivel para los que usted ha obtenido el correspondien","P2013",12,12,0.05,TRUE
-"barometro-2026-09","¿En cuál de las siguientes situaciones se encuentra usted actualmente?","P2014",9,9,0.05,TRUE
-"barometro-2026-09","¿Usted es...? (SOLO A QUIENES TRABAJAN)","P2015",6,6,0.05,TRUE
-"barometro-2026-09","¿En qué sector trabaja usted más concretamente? (SOLO A QUIENES TRABAJAN)","BARSEP2514",12,12,0.04,TRUE
-"barometro-2026-06","¿Me podría indicar si usted tiene nacionalidad española, nacionalidad española y otra, o n","C6",2,2,0.01,TRUE
-"barometro-2026-06","Y con su modo de vida actual, puntúe de 0 a 10 la percepción personal que tiene usted sobr","PCAV1220231_1",13,13,0.04,TRUE
-"barometro-2026-06","¿Qué partido político cree que puede dar una mejor respuesta a los problemas de España que","P1005_1",11,11,0.05,TRUE
-"barometro-2026-06","¿Qué partido político cree que puede dar una mejor respuesta a los problemas de Andalucía ","P1005_2",10,10,0.05,TRUE
-"barometro-2026-06","Refiriéndose ahora a su economía personal, ¿cómo calificaría usted su situación económica ","P1012",7,5,0.05,TRUE
-"barometro-2026-06","¿Su situación económica personal es ahora mejor, igual o peor que la de hace un año?","P1013",5,3,0.04,TRUE
-"barometro-2026-06","Dentro de un año, ¿cree usted que su situación económica personal mejorará, se quedará igu","P10131",5,5,0.05,TRUE
-"barometro-2026-06","Y en concreto, ¿cómo considera que irá la economía andaluza en los próximos meses respecto","P11017",7,7,0.04,TRUE
-"barometro-2026-06","Se acerca el periodo de vacaciones, ¿tiene usted pensado irse de vacaciones este año?","BARVAC_1",6,5,0.05,TRUE
-"barometro-2026-06","¿Diría usted que, debido a la situación económica actual, este año afronta las vacaciones ","BARVAC_2",6,6,0.04,TRUE
-"barometro-2026-06","Con respecto a las vacaciones, ¿este verano...?","BARVAC_3",9,7,0.05,TRUE
-"barometro-2026-06","¿Qué tipo de vacaciones suele disfrutar habitualmente? (MÁXIMO DOS RESPUESTAS)",NA,17,0,NA,NA
-"barometro-2026-06","¿Dónde suele disfrutar habitualmente de sus vacaciones?","BARVAC_5",8,8,0.05,TRUE
-"barometro-2026-06","¿Ha utilizado alguna vez alguna herramienta de inteligencia artificial?","BARIA01",4,3,0.05,TRUE
-"barometro-2026-06","¿Con qué frecuencia utiliza herramientas de inteligencia artificial? (SOLO A QUIENES HAN U",NA,11,0,NA,NA
-"barometro-2026-06","¿Cuál o cuáles de las siguientes herramientas ha utilizado alguna vez? (SOLO A QUIENES HAN",NA,12,0,NA,NA
-"barometro-2026-06","¿Para qué temas o cuestiones utiliza principalmente la inteligencia artificial? (SOLO A QU",NA,17,0,NA,NA
-"barometro-2026-06","¿Y diría que usar la inteligencia artificial le resulta muy útil, bastante útil, poco útil","BARIA05",6,6,0.05,TRUE
-"barometro-2026-06","¿Cuál diría que es el principal motivo por el que no utiliza herramientas de inteligencia ","BARIA06",12,12,0.05,TRUE
-"barometro-2026-06","¿Cree que utilizará herramientas de inteligencia artificial en los próximos doce meses? (S","BARIA07",6,6,0.05,TRUE
-"barometro-2026-06","En una escala de 0 a 10, donde 0 significa «Nada fiable» y 10 «Completamente fiable», ¿has","BARIA08",13,13,0.05,TRUE
-"barometro-2026-06","Pensando en los próximos años, ¿cree que la inteligencia artificial tendrá un efecto posit","BARIA09",7,7,0.04,TRUE
-"barometro-2026-06","¿Y cree que la inteligencia artificial, en general, generará más empleo, destruirá empleo ","BARIA10",6,6,0.04,TRUE
-"barometro-2026-06","Como usted sabrá, hay una gran preocupación por la proliferación de noticias falsas y desi","BARIA11",7,7,0.05,TRUE
-"barometro-2026-06","Cuando utiliza inteligencia artificial para obtener información o apoyo en temas important","BARIA12",7,6,0.04,TRUE
-"barometro-2026-06","Con relación al uso de la inteligencia artificial, ¿cuál de los siguientes aspectos le dar","BARIA13",7,6,0.04,TRUE
-"barometro-2026-06","¿Ha utilizado alguna vez una herramienta de inteligencia artificial para informarse sobre ","BARIA14",4,4,0.04,TRUE
-"barometro-2026-06","En una escala de 0 a 10, donde 0 significa «Nada» y 10 «Mucho», ¿considera que la informac","BARIA15",13,12,0.05,TRUE
-"barometro-2026-06","Cuando se habla de política, normalmente se utilizan las expresiones izquierda y derecha. ","P2003",12,12,0.04,TRUE
-"barometro-2026-06","En relación con estas cuestiones, ¿usted, personalmente, con cuál de los siguientes términ","BVPCE100000",12,12,0.05,TRUE
-"barometro-2026-06","¿Podría decirme por qué partido siente usted más simpatía o lo considera más cercano a sus","P2005",11,11,0.04,TRUE
-"barometro-2026-06","¿Y podría decirme a qué partido o coalición votó en las últimas elecciones al Parlamento d","P2008A",14,14,0.05,TRUE
-"barometro-2026-06","¿A través de qué medio/s se informa usted de las noticias de Andalucía? (MÁXIMO DOS RESPUE",NA,17,0,NA,NA
-"barometro-2026-06","¿Y cuál es la red social que más usa a diario?","BCHVC67000",13,12,0.04,TRUE
-"barometro-2026-06","¿Con qué frecuencia usa las redes sociales (por ejemplo, Facebook, X, Instagram, etc.)?","BCHVC68000",7,6,0.04,TRUE
-"barometro-2026-06","Y en su opinión, en general ¿las redes sociales son positivas o negativas para la sociedad","BARRED1",6,6,0.04,TRUE
-"barometro-2026-06","Algunos países están prohibiendo el acceso a las redes sociales de menores de 16 años. ¿Es","BARRED2",7,7,0.04,TRUE
-"barometro-2026-06","¿Y cree que las redes sociales crean o no crean dependencia?","BARRED3",6,6,0.03,TRUE
-"barometro-2026-06","Y en su caso, ¿cree usted que tiene algún tipo de dependencia de las redes sociales o no?","BARRED4",7,7,0.05,TRUE
-"barometro-2026-06","¿En qué tipo de hogar reside?","P221009",6,6,0.05,TRUE
-"barometro-2026-06","¿Cuál de las siguientes situaciones describe mejor cómo se siente respecto a los ingresos ","P2009",6,5,0.05,TRUE
-"barometro-2026-06","En su opinión, ¿qué probabilidad hay de que en los próximos seis meses usted o alguien de ","P2010",7,7,0.05,TRUE
-"barometro-2026-06","¿Cuáles son los estudios de más alto nivel para los que usted ha obtenido el correspondien","P2013",12,12,0.05,TRUE
-"barometro-2026-06","¿En cuál de las siguientes situaciones se encuentra usted actualmente?","P2014",9,8,0.03,TRUE
-"barometro-2026-06","¿Usted es...? (SOLO A QUIENES TRABAJAN)","P2015",6,5,0.04,TRUE
-"barometro-2026-06","¿En qué sector trabaja usted más concretamente?","BARSEC2514",12,12,0.04,TRUE
-"barometro-2026-03","¿Me podría indicar si usted tiene nacionalidad española, nacionalidad española y otra, o n","C6",2,2,0,TRUE
-"barometro-2026-03","Y, con su modo de vida actual, puntúe de 0 a 10 la percepción personal que tiene usted sob","PCAV1220231_1",13,13,0.04,TRUE
-"barometro-2026-03","¿Qué partido político cree que puede dar una mejor respuesta a los problemas que a usted m","P1005_3",10,10,0.05,TRUE
-"barometro-2026-03","Bloque III. Economía familiar En general, en Andalucía, ¿cree que el coste de la vida en e","BARECFA1",7,6,0.05,TRUE
-"barometro-2026-03","¿En los últimos doce meses su hogar ha podido ahorrar?","BARECFA2",7,7,0.05,TRUE
-"barometro-2026-03","Si mañana surgiera un gasto imprevisto de 3.000 €, su hogar podría afrontarlo…","BARECFA3",6,5,0.03,TRUE
-"barometro-2026-03","En los últimos doce meses, de las siguientes cuestiones, dígame dónde cree que han subido ",NA,12,0,NA,NA
-"barometro-2026-03","¿Y dónde cree que han subido menos? (MÁXIMO DOS RESPUESTAS)",NA,14,0,NA,NA
-"barometro-2026-03","Si usted tuviera más ingresos, ¿en qué los emplearía principalmente?","BARECFA6",13,11,0.04,TRUE
-"barometro-2026-03","¿Y si tuviera que reducir gastos, qué es lo primero que reduciría?","BARECFA7",14,13,0.05,TRUE
-"barometro-2026-03","En los últimos doce meses, ¿ha tenido que reducir o renunciar por motivos económicos a…? (",NA,10,0,NA,NA
-"barometro-2026-03","Y llegados a este punto, teniendo en cuenta su situación económica familiar, considera que","BARECFA9",7,6,0.03,TRUE
-"barometro-2026-03","¿Y considera que los impuestos que usted paga influyen directamente en aumentar o disminui","BARECFA10",5,5,0.04,TRUE
-"barometro-2026-03","Cuando se habla de política, normalmente se utilizan las expresiones izquierda y derecha. ","P2003",12,12,0.04,TRUE
-"barometro-2026-03","En relación con estas cuestiones, ¿usted personalmente con cuál de los siguientes términos","BVPCE100000",12,12,0.05,TRUE
-"barometro-2026-03","¿Y cómo calificaría usted la gestión realizada por Juanma Moreno como presidente de la Jun","P1018",7,7,0.04,TRUE
-"barometro-2026-03","¿Y quién le gustaría que fuera ahora presidente/a de la Junta de Andalucía? (RESPUESTA ESP","BARAPRE251",10,10,0.05,TRUE
-"barometro-2026-03","En términos generales, ¿cómo calificaría usted la gestión que está realizando el Gobierno ","P200110",7,7,0.05,TRUE
-"barometro-2026-03","¿Podría decirme por qué partido siente usted más simpatía o lo considera más cercano a sus","P2005",12,12,0.05,TRUE
-"barometro-2026-03","¿Si mañana se celebrasen elecciones al Parlamento de Andalucía, a qué partido votaría? (RE","P2007",14,14,0.05,TRUE
-"barometro-2026-03","¿Y podría decirme a qué partido o coalición votó en las últimas elecciones al Parlamento d","P2008A",15,15,0.05,TRUE
-"barometro-2026-03","Y en las últimas elecciones al Congreso de los Diputados, ¿podría decirme a qué partido o ","P2105A",13,13,0.05,TRUE
-"barometro-2026-03","¿A través de qué medio se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNE",NA,18,0,NA,NA
-"barometro-2026-03","¿En qué tipo de hogar reside?","P221009",6,5,0.05,TRUE
-"barometro-2026-03","¿Cuál de las siguientes frases describe mejor cómo se siente respecto a los ingresos de su","P2009",6,5,0.04,TRUE
-"barometro-2026-03","En su opinión, ¿qué probabilidad hay de que en los próximos seis meses usted o alguien de ","P2010",7,7,0.04,TRUE
-"barometro-2026-03","¿Cuáles son los estudios de más alto nivel para los que usted ha obtenido el correspondien","P2013",12,12,0.05,TRUE
-"barometro-2026-03","¿En cuál de las siguientes situaciones se encuentra usted actualmente?","P2014",9,8,0.05,TRUE
-"barometro-2026-03","¿Usted es...? (SOLO A QUIENES TRABAJAN)","P2015",6,5,0.04,TRUE
-"barometro-2025-12","¿Me podría indicar si usted tiene nacionalidad española, nacionalidad española y otra, o n","C6",3,2,0.03,TRUE
-"barometro-2025-12","Y, con su modo de vida actual, puntúe de 0 a 10 la percepción personal que tiene usted sob","PCAV1220231",12,12,0.05,TRUE
-"barometro-2025-12","¿Qué partido político cree que puede dar una mejor respuesta a los problemas de Andalucía ","P1005_2",12,11,0.05,TRUE
-"barometro-2025-12","¿Qué partido político cree que puede dar una mejor respuesta a los problemas que a usted m","P1005_3",12,11,0.05,TRUE
-"barometro-2025-12","Refiriéndose ahora a su economía personal, ¿cómo calificaría usted su situación económica ","P1012",7,5,0.05,TRUE
-"barometro-2025-12","Y en cuanto a usted, ¿su situación económica personal es ahora mejor, igual o peor que la ","P1013",5,4,0.05,TRUE
-"barometro-2025-12","Dentro de un año, ¿cree usted que su situación económica personal mejorará, se quedará igu","P1013_1",5,5,0.05,TRUE
-"barometro-2025-12","Volvamos ahora a hablar de política. ¿Cómo calificaría usted la situación política actual ","P1014",7,6,0.04,TRUE
-"barometro-2025-12","¿Diría usted que la situación política actual de Andalucía es mejor, igual o peor que la d","P1015",5,5,0.05,TRUE
-"barometro-2025-12","Dentro de un año, ¿cree usted que la situación política de Andalucía mejorará, se quedará ","P1016",5,5,0.04,TRUE
-"barometro-2025-12","¿Y cree usted que la situación política andaluza es positiva o negativa para el futuro de ","BS58000",5,5,0.05,TRUE
-"barometro-2025-12","¿Y cree usted que la situación política española es positiva o negativa para el futuro de ","BS58000B",5,5,0.05,TRUE
-"barometro-2025-12","¿Y para el futuro de Andalucía?","BS58000C",5,5,0.04,TRUE
-"barometro-2025-12","En concreto, ¿cómo considera que irá la economía andaluza en los próximos meses respecto a","P11017",7,7,0.05,TRUE
-"barometro-2025-12","¿Sabe usted si el Gobierno de la Junta de Andalucía ha presentado ya nuevos presupuestos p","PBARPRES_1",4,3,0.04,TRUE
-"barometro-2025-12","Como usted sabrá, los recursos presupuestarios son limitados; en caso de que la Junta de A","PBARPRES_3",7,7,0.05,TRUE
-"barometro-2025-12","Cuando se habla de política, normalmente se utilizan las expresiones izquierda y derecha. ","P2003",12,12,0.05,TRUE
-"barometro-2025-12","En relación con estas cuestiones, ¿usted personalmente con cuál de los siguientes términos","BVPCE100000",12,12,0.04,TRUE
-"barometro-2025-12","En términos generales, ¿cómo calificaría usted la gestión que ha realizado en estos tres ú","P1017",7,7,0.04,TRUE
-"barometro-2025-12","¿Y cómo calificaría usted la gestión realizada por Juanma Moreno como presidente de la Jun","P1018",7,7,0.05,TRUE
-"barometro-2025-12","¿Y quién le gustaría que fuera ahora presidente/a de la Junta de Andalucía?","BARJUN25_14",9,9,0.04,TRUE
-"barometro-2025-12","En términos generales, ¿cómo calificaría usted la gestión que está realizando el Gobierno ","P200110",7,7,0.05,TRUE
-"barometro-2025-12","¿Podría decirme por qué partido siente usted más simpatía o lo considera más cercano a sus","P2005",12,12,0.05,TRUE
-"barometro-2025-12","Si mañana se celebrasen las elecciones autonómicas, ¿cuál es la probabilidad de que usted ","BARPRO2513",13,13,0.05,TRUE
-"barometro-2025-12","Si mañana se celebrasen elecciones al Parlamento de Andalucía, ¿a qué partido votaría? (RE","P2007",13,13,0.05,TRUE
-"barometro-2025-12","¿Y podría decirme a qué partido o coalición votó en las últimas elecciones al Parlamento d","P2008A",14,14,0.05,TRUE
-"barometro-2025-12","Y en las últimas elecciones al Congreso de los Diputados, ¿podría decirme a qué partido o ","P2105A",12,12,0.04,TRUE
-"barometro-2025-12","¿A través de qué medio o medios se informa usted de las noticias de Andalucía?",NA,16,0,NA,NA
-"barometro-2025-12","¿Y cuál es la red social que más usa a diario?","BCHVC67000",13,13,0.05,TRUE
-"barometro-2025-12","¿Con qué frecuencia usa las redes sociales (por ejemplo, Facebook, X, Instagram, etc.)?","BCHVC68000",7,7,0.04,TRUE
-"barometro-2025-12","¿En qué tipo de hogar reside?","P221009",6,5,0.02,TRUE
-"barometro-2025-12","¿Cuál de las siguientes frases describe mejor cómo se siente respecto a los ingresos de su","P2009",6,5,0.04,TRUE
-"barometro-2025-12","En su opinión, ¿qué probabilidad hay de que en los próximos seis meses usted o alguien de ","P2010",8,8,0.05,TRUE
-"barometro-2025-12","¿Cuáles son los estudios de más alto nivel para los que usted ha obtenido el correspondien","P2013",12,12,0.05,TRUE
-"barometro-2025-12","¿En cuál de las siguientes situaciones se encuentra usted actualmente?","P2014",9,8,0.04,TRUE
-"barometro-2025-12","¿Usted es…? (SOLO A QUIENES TRABAJAN)","P2015",6,5,0.05,TRUE
-"barometro-2025-09","¿Me podría indicar si usted tiene nacionalidad española, nacionalidad española y otra, o n","C6",2,2,0,TRUE
-"barometro-2025-09","Y, con su modo de vida actual, puntúe de 0 a 10 la percepción personal que tiene usted sob","PCAV1220231",12,11,0.08,TRUE
-"barometro-2025-09","¿Qué partido político cree que puede dar una mejor respuesta a los problemas de Andalucía ","P1005_3",12,12,2.66,FALSE
-"barometro-2025-09","¿Qué partido político cree que puede dar una mejor respuesta a los problemas que a usted m","P1005_3",12,12,0.05,TRUE
-"barometro-2025-09","Refiriéndose ahora a su economía personal, ¿cómo calificaría usted su situación económica ","P1012",7,7,0.05,TRUE
-"barometro-2025-09","Y en cuanto a usted, ¿su situación económica personal es ahora mejor, igual o peor que la ","P1013",5,5,0.04,TRUE
-"barometro-2025-09","Dentro de un año, ¿cree usted que su situación económica personal mejorará, se quedará igu","P1013_1",5,4,0.05,TRUE
-"barometro-2025-09","Volvamos ahora a hablar de política. ¿Cómo calificaría usted la situación política actual ","P1014",7,7,0.04,TRUE
-"barometro-2025-09","¿Diría usted que la situación política actual de Andalucía es mejor, igual o peor que la d","P1015",5,5,0.05,TRUE
-"barometro-2025-09","Dentro de un año, ¿cree usted que la situación política de Andalucía mejorará, se quedará ","P1016",5,5,0.05,TRUE
-"barometro-2025-09","¿Y cree usted que la situación política andaluza es positiva o negativa para el futuro de ","BS58000",5,5,0.04,TRUE
-"barometro-2025-09","¿Y cree usted que la situación política española es positiva o negativa para el futuro de ","BS58000B",5,5,0.04,TRUE
-"barometro-2025-09","¿Y para el futuro de Andalucía?","BS58000C",5,5,0.03,TRUE
-"barometro-2025-09","En concreto, ¿cómo considera que irá la economía andaluza en los próximos meses respecto a","P11017",7,7,0.05,TRUE
-"barometro-2025-09","Ahora, hablemos sobre la financiación autonómica y la condonación de la deuda. ¿Cuál de es","PBARSEP251",5,3,0.04,TRUE
-"barometro-2025-09","En cualquier caso, ¿cree que la propuesta que hace el Gobierno central de condonación de l","PBARSEP252",5,5,0.05,TRUE
-"barometro-2025-09","En su opinión, para los ciudadanos como usted, y por lo que usted sabe, que el Gobierno le",NA,7,0,NA,NA
-"barometro-2025-09","¿Con esta redistribución de la deuda a las comunidades autónomas, cree que Andalucía tendr","PBARSEP254",5,5,0.04,TRUE
-"barometro-2025-09","Durante este curso se ha implantado la gratuidad de las guarderías para niños/as de 0 a 2 ","PBARSEP255",7,7,0.05,TRUE
-"barometro-2025-09","Cuando se habla de política, normalmente se utilizan las expresiones izquierda y derecha. ","P2003",12,12,0.05,TRUE
-"barometro-2025-09","En relación con estas cuestiones, ¿usted personalmente con cuál de los siguientes términos","BVPCE100000",12,12,0.05,TRUE
-"barometro-2025-09","Conoce a Jose Ignacio García",NA,2,0,NA,NA
-"barometro-2025-09","Valoración de José Ignacio García",NA,10,0,NA,NA
-"barometro-2025-09","¿Cómo calificaría usted la gestión realizada por Juanma Moreno como presidente de la Junta","P1018",7,7,0.04,TRUE
-"barometro-2025-09","¿Y quién le gustaría que fuera ahora presidente o presidenta de la Junta de Andalucía?","PBARSEP256",9,9,0.05,TRUE
-"barometro-2025-09","¿Podría decirme por qué partido siente usted más simpatía o lo considera más cercano a sus","P2005",12,12,0.05,TRUE
-"barometro-2025-09","Si mañana se celebrasen elecciones al Parlamento de Andalucía, ¿a qué partido votaría? (RE","P2007",13,13,0.05,TRUE
-"barometro-2025-09","¿Y podría decirme a qué partido o coalición votó en las últimas elecciones al Parlamento d","P2008A",14,13,0.05,TRUE
-"barometro-2025-09","¿Y quién le gustaría que fuera ahora el presidente o presidenta del gobierno de España?","PBARSEP257",8,8,0.04,TRUE
-"barometro-2025-09","¿Y cuál es la red social que más usa a diario?","BCHVC67000",13,12,0.05,TRUE
-"barometro-2025-09","¿Con qué frecuencia usa las redes sociales (por ejemplo, Facebook, X, Instagram, etc.)?",NA,5,0,NA,NA
-"barometro-2025-09","¿En qué tipo de hogar reside?","P221009",6,6,0.05,TRUE
-"barometro-2025-09","¿Cuál de las siguientes frases describe mejor cómo se siente respecto a los ingresos de su","P2009",6,6,0.04,TRUE
-"barometro-2025-09","En su opinión, ¿qué probabilidad hay de que en los próximos seis meses usted o alguien de ","P2010",7,7,0.05,TRUE
-"barometro-2025-09","¿Cuáles son los estudios de más alto nivel para los que usted ha obtenido el correspondien","P2013",12,12,0.05,TRUE
-"barometro-2025-09","¿En cuál de las siguientes situaciones se encuentra usted actualmente?","P2014",9,8,8.15,FALSE
-"barometro-2025-09","¿Usted es...? (SOLO A QUIENES TRABAJAN)","P2015",4,4,0.05,TRUE
-"barometro-2025-06","¿Me podría indicar si usted tiene nacionalidad española, nacionalidad española y otra, o n",NA,3,0,NA,NA
-"barometro-2025-06","Para comenzar, considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y ","P1001_1",12,12,0.05,TRUE
-"barometro-2025-06","Para comenzar, considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y ","P1001_2",12,12,0.04,TRUE
-"barometro-2025-06","¿Qué partido político cree que puede dar una mejor respuesta a los problemas de España que","P1005_1",13,13,0.05,TRUE
-"barometro-2025-06","¿Qué partido político cree que puede dar una mejor respuesta a los problemas de Andalucía ","P1005_2",12,12,0.04,TRUE
-"barometro-2025-06","¿Qué partido político cree que puede dar una mejor respuesta a los problemas que a usted m","P1005_3",12,12,0.05,TRUE
-"barometro-2025-06","Y, refiriéndose ahora a su economía personal, ¿cómo calificaría usted su situación económi","P1012",7,6,0.03,TRUE
-"barometro-2025-06","Y en cuanto a usted, ¿su situación económica personal es ahora mejor, igual o peor que la ","P1013",5,4,0.04,TRUE
-"barometro-2025-06","Dentro de un año, ¿cree usted que su situación económica personal mejorará, se quedará igu","P1013_1",5,4,0.01,TRUE
-"barometro-2025-06","Volvamos ahora a hablar de política. ¿Cómo calificaría usted la situación política actual ","P1014",7,7,0.03,TRUE
-"barometro-2025-06","¿Diría usted que la situación política actual de Andalucía es mejor, igual o peor que la d","P1015",5,5,0.04,TRUE
-"barometro-2025-06","Dentro de un año, ¿cree usted que la situación política de Andalucía mejorará, se quedará ","P1016",5,5,0.03,TRUE
-"barometro-2025-06","¿Y cree usted que la situación política andaluza es positiva o negativa para el futuro de ","BS58000",5,5,0.03,TRUE
-"barometro-2025-06","¿Y cree usted que la situación política española es positiva o negativa para el futuro de ","BS58000B",5,4,0.04,TRUE
-"barometro-2025-06","¿Y para el futuro de Andalucía?","BS58000C",5,5,0.04,TRUE
-"barometro-2025-06","En concreto, ¿cómo considera que irá la economía andaluza en los próximos meses respecto a","P11017",7,7,0.05,TRUE
-"barometro-2025-06","Soledad no deseada ¿Diría usted que tiene a alguien con quien hablar cuando necesita compa","PBARJUN25_1",4,3,0.04,TRUE
-"barometro-2025-06","¿Cree usted que hay personas que se preocupan sinceramente por usted?","PBARJUN25_2",6,5,0.05,TRUE
-"barometro-2025-06","Cuando necesita ayuda para hacer alguna gestión o resolver algún problema práctico, ¿tiene","PBARJUN_3",5,5,0.04,TRUE
-"barometro-2025-06","¿Con qué frecuencia se siente usted solo/a aunque preferiría estar acompañado/a?","PBARJUN25_4",7,7,0.04,TRUE
-"barometro-2025-06","Vacaciones Se acerca el periodo de vacaciones, ¿tiene usted pensado irse de vacaciones est","PBARJUN25_6",5,4,0.05,TRUE
-"barometro-2025-06","¿Diría usted que, debido a la situación económica actual, este año afronta las vacaciones ","PBARJUN25_7",6,6,0.04,TRUE
-"barometro-2025-06","¿Dónde disfruta habitualmente de sus vacaciones? (SOLO A QUIENES TIENEN PENSADO IRSE DE VA","P1316",14,13,0.05,TRUE
-"barometro-2025-06","Cambio climático ¿Usted cree que existe el cambio climático o no?","PBARJUN25_8",4,4,0.04,TRUE
-"barometro-2025-06","En relación con el cambio climático, de 0 a 10, ¿cómo es de importante el cambio climático","PCIBD225",13,13,0.05,TRUE
-"barometro-2025-06","¿Cree usted que, ante las políticas sobre medioambiente...?","PBARJUN25_9",6,4,0.04,TRUE
-"barometro-2025-06","Cuando ve un huerto solar o una planta eólica ve:","PBARJUN25_10",7,6,0.04,TRUE
-"barometro-2025-06","Después del apagón eléctrico que se produjo en España el pasado 28 de abril, ¿considera qu","PBARJUN25_11",5,5,0.03,TRUE
-"barometro-2025-06","Medioambiente y economía sostenible En su opinión, ¿cómo de importante cree que es el medi","BCHVC73000",6,6,0.05,TRUE
-"barometro-2025-06","Tras las últimas lluvias que se han producido en Andalucía...",NA,6,0,NA,NA
-"barometro-2025-06","Cuando se habla de política, normalmente se utilizan las expresiones izquierda y derecha. ","P2003",12,12,0.05,TRUE
-"barometro-2025-06","En relación con estas cuestiones, ¿usted personalmente con cuál de los siguientes términos","BVPCE100000",12,12,0.04,TRUE
-"barometro-2025-06","Y hablando ahora de instituciones, ¿podría decirme cuáles son las dos que le inspiran más ",NA,18,0,NA,NA
-"barometro-2025-06","¿Y quién le gustaría que fuera ahora presidente/a de la Junta de Andalucía? (RESPUESTA ESP","PBARJUN25_14",10,10,0.04,TRUE
-"barometro-2025-06","¿Podría decirme por qué partido siente usted más simpatía o lo considera más cercano a sus","P2005",12,12,0.04,TRUE
-"barometro-2025-06","Si mañana se celebrasen elecciones al Parlamento de Andalucía, ¿a qué partido votaría? (RE","P2007",13,13,0.04,TRUE
-"barometro-2025-06","¿Y podría decirme a qué partido o coalición votó en las últimas elecciones al Parlamento d","P2008A",13,13,0.05,TRUE
-"barometro-2025-06","¿Y quién le gustaría que fuera ahora el presidente o presidenta del Gobierno de España? (R","PBARJUN25_15",8,8,0.04,TRUE
-"barometro-2025-06","En general, considera que los medios de comunicación normalmente:","PBARJUN25_16",6,4,0.05,TRUE
-"barometro-2025-06","Con respecto a la información de actualidad y política, ¿cuáles de los siguientes tipos de","PBARJUN25_17",9,9,0.05,TRUE
-"barometro-2025-06","¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ",NA,18,0,NA,NA
-"barometro-2025-06","¿Y cuál es la red social que más usa a diario?","BCHVC67000",13,13,0.05,TRUE
-"barometro-2025-06","¿Con qué frecuencia usa las redes sociales (por ejemplo, Facebook, X (antes Twitter), Inst",NA,7,0,NA,NA
-"barometro-2025-06","¿En qué tipo de hogar reside?","P221009",7,6,0.05,TRUE
-"barometro-2025-06","¿Cuál de las siguientes situaciones describe mejor cómo se siente respecto a los ingresos ","P2009",6,6,0.03,TRUE
-"barometro-2025-06","En su opinión, ¿qué probabilidad hay de que en los próximos seis meses usted o alguien de ","P2010",8,8,0.05,TRUE
-"barometro-2025-06","¿Cuáles son los estudios de más alto nivel para los que usted ha obtenido el correspondien","P2013",12,12,0.05,TRUE
-"barometro-2025-06","¿En cuál de las siguientes situaciones se encuentra usted actualmente?","P2014",9,9,0.05,TRUE
-"barometro-2025-06","¿Usted es…? (SOLO A QUIENES TRABAJAN)",NA,6,0,NA,NA
-"barometro-2025-03","¿Me podría indicar si usted tiene nacionalidad española, nacionalidad española y otra, o n","C6",3,2,0,TRUE
-"barometro-2025-03","Y, con su modo de vida actual, puntúe de 0 a 10 la percepción personal que tiene usted sob","PCAV1220231",12,12,0.05,TRUE
-"barometro-2025-03","¿Qué partido político cree que puede dar una mejor respuesta a los problemas de España que","P1005_1",12,12,0.04,TRUE
-"barometro-2025-03","¿Qué partido político cree que puede dar una mejor respuesta a los problemas de Andalucía ","P1005_2",11,11,0.05,TRUE
-"barometro-2025-03","Volvamos ahora a hablar de política. ¿Cómo calificaría usted la situación política actual ","P1014",7,7,0.03,TRUE
-"barometro-2025-03","¿Diría usted que la situación política actual de Andalucía es mejor, igual o peor que la d","P1015",5,5,0.04,TRUE
-"barometro-2025-03","Dentro de un año, ¿cree usted que la situación política de Andalucía mejorará, se quedará ","P1016",5,5,0.05,TRUE
-"barometro-2025-03","¿Y cree usted que la situación política andaluza es positiva o negativa para el futuro de ","BS58000",5,5,0.03,TRUE
-"barometro-2025-03","¿Y cree usted que la situación política española es positiva o negativa para el futuro de ","BS58000B",5,5,0.03,TRUE
-"barometro-2025-03","Y, en concreto, ¿cómo considera que irá la economía andaluza en los próximos meses respect","P11017",7,7,0.05,TRUE
-"barometro-2025-03","Señale de 0 a 10, donde 0 significa «Nada preocupado» y 10 «Muy preocupado», el grado de p","BMGU1",11,11,0.05,TRUE
-"barometro-2025-03","Señale de 0 a 10, donde 0 significa «Nada preocupado» y 10 «Muy preocupado», el grado de p","BMGU2",11,11,0.05,TRUE
-"barometro-2025-03","Con respecto a la guerra de Ucrania, ¿cómo cree que terminará el conflicto?","BMGUP3",10,9,0.05,TRUE
-"barometro-2025-03","Como sabrá, Donald Trump ha llegado a la presidencia de los Estados Unidos y ha tomado alg","BMAR01_1",4,4,0.05,TRUE
-"barometro-2025-03","Forzar a Ucrania a intentar llegar a un final rápido de la guerra con Rusia",NA,4,0,NA,NA
-"barometro-2025-03","En su opinión, los aranceles impuestos recientemente por el presidente de Estados Unidos, ","BMAR02",7,7,0.05,TRUE
-"barometro-2025-03","En su opinión, respecto al Ejército en España, con cuál de las siguientes frases está más ","BMAR03",7,5,0.05,TRUE
-"barometro-2025-03","Últimamente se está hablando de crear un Ejército europeo. ¿Está usted de acuerdo o en des","BMAR04",7,7,0.05,TRUE
-"barometro-2025-03","En su opinión, los partidos políticos en España:","BMAR05",5,5,0.02,TRUE
-"barometro-2025-03","Se está hablando mucho de la financiación de las comunidades autónomas y por otro lado de ","BMAR06",5,5,0.04,TRUE
-"barometro-2025-03","En relación con la financiación autonómica, ¿quién considera usted que está haciendo más y",NA,7,0,NA,NA
-"barometro-2025-03","Haciendo menos (LEER OPCIONES)",NA,7,0,NA,NA
-"barometro-2025-03","¿Cómo valora que el presidente de la Junta de Andalucía se haya manifestado en contra de l","BMAR8",7,7,0.05,TRUE
-"barometro-2025-03","En su opinión, para los ciudadanos como usted, y por lo que usted sabe, que el Gobierno le",NA,7,0,NA,NA
-"barometro-2025-03","Conoce a José Ignacio García","P2002_CONOC_8",4,4,0.05,TRUE
-"barometro-2025-03","Valoración de José Ignacio García","P2002_VAL_8",12,12,0.04,TRUE
-"barometro-2025-03","Cuando se habla de política, normalmente se utilizan las expresiones izquierda y derecha. ","P2003",12,12,0.05,TRUE
-"barometro-2025-03","En relación con estas cuestiones, ¿usted personalmente con cuál de los siguientes términos","BVPCE100000",12,12,0.05,TRUE
-"barometro-2025-03","¿Podría decirme por qué partido siente usted más simpatía o considera más cercano a sus pr","P2005",12,12,0.05,TRUE
-"barometro-2025-03","Si mañana se celebrasen elecciones al Parlamento de Andalucía, ¿a qué partido votaría? (RE","P2007",13,13,0.05,TRUE
-"barometro-2025-03","¿Y podría decirme a qué partido o coalición votó en las últimas elecciones al Parlamento d","P2008A",13,13,0.04,TRUE
-"barometro-2025-03","¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ",NA,18,0,NA,NA
-"barometro-2025-03","¿Y cuál es la red social que más usa a diario?","BCHVC67000",13,13,0.05,TRUE
-"barometro-2025-03","¿Con qué frecuencia usas las redes sociales (por ejemplo, Facebook, X (antes Twitter), Ins",NA,7,0,NA,NA
-"barometro-2025-03","¿En qué tipo de hogar reside?","P221009",6,5,0.04,TRUE
-"barometro-2025-03","¿Cuál de las siguientes situaciones describe mejor cómo se siente respecto a los ingresos ","P2009",6,6,0.03,TRUE
-"barometro-2025-03","En su opinión, ¿qué probabilidad hay de que en los próximos seis meses usted o alguien de ","P2010",7,7,0.05,TRUE
-"barometro-2025-03","Con independencia de que profese o no alguna religión, ¿diría usted que es una persona nad","P2012",8,7,0.04,TRUE
-"barometro-2025-03","¿Cuáles son los estudios de más alto nivel para los que usted ha obtenido el correspondien","P2013",12,11,0.04,TRUE
-"barometro-2024-12","¿Me podría indicar si usted tiene nacionalidad española, nacionalidad española y otra, o n","C6",2,2,0.04,TRUE
-"barometro-2024-12","Y, con su modo de vida actual, puntúe de 0 a 10 la percepción personal que tiene usted sob","PCAV1220231",12,11,0.05,TRUE
-"barometro-2024-12","40                                                                      Barómetro Andaluz ",NA,10,0,NA,NA
-"barometro-2024-12","¿Qué partido político cree que puede dar una mejor respuesta a los problemas de España que","P1005_3",13,10,4.55,FALSE
-"barometro-2024-12","¿Qué partido político cree que puede dar una mejor respuesta a los problemas de Andalucía ","P1005_3",12,12,4.48,FALSE
-"barometro-2024-12","¿Qué partido político cree que puede dar una mejor respuesta a los problemas que a usted m","P1005_3",12,12,0.05,TRUE
-"barometro-2024-12","Y refiriéndose ahora a su economía personal, ¿cómo calificaría usted su situación económic","P1012",7,7,0.04,TRUE
-"barometro-2024-12","Y en cuanto a usted, ¿su situación económica personal es ahora mejor, igual o peor que la ","P1013",5,4,0.05,TRUE
-"barometro-2024-12","Dentro de un año, ¿cree usted que su situación económica personal mejorará, se quedará igu","P1013_1",5,5,0.04,TRUE
-"barometro-2024-12","Volvamos ahora a hablar de política. ¿Cómo calificaría usted la situación política actual ","P1014",7,7,0.03,TRUE
-"barometro-2024-12","¿Diría usted que la situación política actual de Andalucía es mejor, igual o peor que la d","P1015",5,5,0.04,TRUE
-"barometro-2024-12","Dentro de un año, ¿cree usted que la situación política de Andalucía mejorará, se quedará ","P1016",5,5,0.04,TRUE
-"barometro-2024-12","¿Y cree usted que la situación política andaluza es positiva o negativa para el futuro de ","BS58000",5,5,0.04,TRUE
-"barometro-2024-12","¿Y cree usted que la situación política española es positiva o negativa para el futuro de ","BS58000B",5,5,0.04,TRUE
-"barometro-2024-12","¿Y para el futuro de Andalucía?",NA,5,0,NA,NA
-"barometro-2024-12","Y, en concreto, ¿cómo considera que irá la economía andaluza en los próximos meses respect","P11017",7,7,0.05,TRUE
-"barometro-2024-12","¿Cree que la sociedad organizada puede dar mejor respuesta a sus problemas que las institu","PBARDIC24_2",4,4,0.04,TRUE
-"barometro-2024-12","¿Sabe usted si el gobierno de la Junta de Andalucía ha presentado ya nuevos presupuestos p","PBARDIC24_3",4,4,0.05,TRUE
-"barometro-2024-12","Oportunidades para la juventud",NA,5,0,NA,NA
-"barometro-2024-12","Como usted sabrá, los recursos presupuestarios son limitados; en el caso de la Junta de An","PBARDIC24_5",9,9,0.04,TRUE
-"barometro-2024-12","Señale de 0 a 10, donde 0 significa «Nada preocupado» y 10 «Muy preocupado», el grado de p","PBARDIC24_6",13,13,0.05,TRUE
-"barometro-2024-12","Si ocurriese una catástrofe natural en su zona (lluvia, granizo, terremotos o incendios), ","PBARDIC24_7",7,7,0.05,TRUE
-"barometro-2024-12","En relación con estas catástrofes naturales, ¿qué medidas cree que podrían ayudar más a re",NA,7,0,NA,NA
-"barometro-2024-12","Y ante estas catástrofes, en su opinión, usted cree que:","PBARDIC24_9",5,3,0.04,TRUE
-"barometro-2024-12","¿Y cómo valora la gestión realizada hasta ahora de la Junta de Andalucía en las últimas em","PBARDIC24_10",7,5,0.04,TRUE
-"barometro-2024-12","Cuando se habla de política, normalmente se utilizan las expresiones izquierda y derecha. ","P2003",12,12,0.05,TRUE
-"barometro-2024-12","términos se identifica más?",NA,12,0,NA,NA
-"barometro-2024-12","Conoce a a José Ignacio García","P2002_CONOC_8",2,2,0.02,TRUE
-"barometro-2024-12","Valora a a José Ignacio García","P2002_VAL_8",12,10,0.04,TRUE
-"barometro-2024-12","¿Y cómo calificaría usted la gestión realizada por Juanma Moreno como presidente de la Jun","P1018",7,7,0.04,TRUE
-"barometro-2024-12","En términos generales, ¿cómo calificaría usted la gestión que está realizando el gobierno ","P200110",7,7,0.04,TRUE
-"barometro-2024-12","¿Podría decirme por qué partido siente usted más simpatía o lo considera más cercano a sus","P2005",12,12,0.05,TRUE
-"barometro-2024-12","Si mañana se celebrasen elecciones al Parlamento de Andalucía, ¿a qué partido votaría? (RE","P2007",13,13,0.05,TRUE
-"barometro-2024-12","¿Y podría decirme a qué partido o coalición votó en las últimas elecciones al Parlamento d","P2008A",13,13,0.05,TRUE
-"barometro-2024-12","Y en las últimas elecciones al Congreso de los Diputados, ¿podría decirme a qué partido o ","P2105A",12,12,0.04,TRUE
-"barometro-2024-12","¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ",NA,17,0,NA,NA
-"barometro-2024-12","¿Y cuál es la red social que más usa a diario?","BCHVC67000",13,13,0.05,TRUE
-"barometro-2024-12","¿Con qué frecuencia usas las redes sociales (por ejemplo, Facebook, X (antes Twitter), Ins",NA,7,0,NA,NA
-"barometro-2024-12","¿En qué tipo de hogar reside?","P221009",7,6,0.05,TRUE
-"barometro-2024-12","¿Cuál de las siguientes situaciones describe mejor cómo se siente respecto a los ingresos ","P2009",6,6,0.05,TRUE
-"barometro-2024-12","En su opinión, ¿qué probabilidad hay de que en los próximos seis meses usted o alguien de ","P2010",8,8,0.04,TRUE
-"barometro-2024-12","Con independencia de que profese o no alguna religión, ¿diría usted que es una persona nad","P2012",8,7,0.05,TRUE
-"barometro-2024-12","¿Cuáles son los estudios de más alto nivel para los que usted ha obtenido el correspondien","P2013",12,11,0.05,TRUE
-"barometro-2024-12","¿En cuál de las siguientes situaciones se encuentra usted actualmente?","P2014",9,8,0.04,TRUE
-"barometro-2024-06","¿Me podría indicar si usted tiene nacionalidad española, nacionalidad española y otra, o n",NA,2,0,NA,NA
-"barometro-2024-06","Para comenzar, considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y ",NA,12,0,NA,NA
-"barometro-2024-06","Para comenzar, considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y ",NA,12,0,NA,NA
-"barometro-2024-06","¿Qué partido político cree que puede dar una mejor respuesta a los problemas de Andalucía ","P1005_2",12,11,0.05,TRUE
-"barometro-2024-06","¿Qué partido político cree que puede dar una mejor respuesta a los problemas que a usted m","P1005_3",12,12,0.05,TRUE
-"barometro-2024-06","Y refiriéndose ahora a su economía personal, ¿cómo calificaría usted su situación económic","P1012",7,6,0.04,TRUE
-"barometro-2024-06","Y en cuanto a usted, ¿su situación económica personal es ahora mejor, igual o peor que la ","P1013",5,4,0.05,TRUE
-"barometro-2024-06","Dentro de un año, ¿cree usted que su situación económica personal mejorará, se quedará igu","P1013_1",5,4,0.04,TRUE
-"barometro-2024-06","Volvamos ahora a hablar de política. ¿Cómo calificaría usted la situación política actual ","P1014",7,7,0.05,TRUE
-"barometro-2024-06","¿Diría usted que la situación política actual de Andalucía es mejor, igual o peor que la d","P1015",5,5,0.04,TRUE
-"barometro-2024-06","Dentro de un año, ¿cree usted que la situación política de Andalucía mejorará, se quedará ","P1016",5,5,0.05,TRUE
-"barometro-2024-06","Y en concreto, ¿cómo considera que irá la economía andaluza en los próximos meses respecto","P11017",7,7,0.05,TRUE
-"barometro-2024-06","¿Cómo se definiría en sus hábitos alimentarios? (LEER. SÓLO UNA RESPUESTA)","P1306",11,10,0.04,TRUE
-"barometro-2024-06","¿Considera que llevar este tipo de dieta le supone gastar más o menos que otras personas?","PBEV2201",7,7,0.04,TRUE
-"barometro-2024-06","¿Sabría decirme cuántas horas suele dormir al día?","PBEV2205_COD",4,4,0.05,TRUE
-"barometro-2024-06","¿Habitualmente toma usted algún tipo de complemento en su dieta como complejos vitamínicos","PBEV2206",4,3,0.04,TRUE
-"barometro-2024-06","¿Y con qué finalidad? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS SOLO A LOS QUE RESPONDE",NA,9,0,NA,NA
-"barometro-2024-06","¿usted o algún miembro de su familia tiene alguna alergia o intolerancia alimentaria? (MÁX",NA,11,0,NA,NA
-"barometro-2024-06","¿Y esta alimentación le supone un coste adicional en su cesta de la compra? (SÓLO A QUIENE",NA,7,0,NA,NA
-"barometro-2024-06","Independientemente de que usted practique o no deporte, ¿suele andar o pasear?","BCHVC56000",6,4,0.04,TRUE
-"barometro-2024-06","Sin incluir pasear, ¿practica usted actualmente algún deporte? Por favor, díganos si pract","BCHVC58000",5,4,0.05,TRUE
-"barometro-2024-06","Por lo general, ¿con qué frecuencia suele practicar deporte? (SÓLO A QUIENES PRACTICAN DEP","BCHVC59000",5,3,0.04,TRUE
-"barometro-2024-06","¿Lo hace por una cuestión de salud o porque le gusta? (SÓLO A QUIENES CONTESTAN QUE PRACTI",NA,7,0,NA,NA
-"barometro-2024-06","Y más en concreto, ¿qué deporte o deportes practica? (SÓLO LOS QUE PRACTICAN DEPORTE. RESP",NA,26,0,NA,NA
-"barometro-2024-06","Hablando ahora sobre su tiempo libre y tiempo de ocio. Además del tiempo que le dedica al ","PBEV2202",9,6,0.03,TRUE
-"barometro-2024-06","¿Cómo valora tener este tiempo libre? (SÓLO A QUIENES CONTESTAN QUE TIENEN TIEMPO LIBRE EN",NA,7,0,NA,NA
-"barometro-2024-06","Después de su jornada laboral, ¿qué otras actividades realiza habitualmente? (MÁXIMO TRES ",NA,11,0,NA,NA
-"barometro-2024-06","Con respecto a la percepción que tiene sobre su tiempo libre, ¿cree que ahora tiene menos ","PBEV2208",5,5,0.04,TRUE
-"barometro-2024-06","¿Cuál cree que es la razón por la que ha variado el tiempo libre del que dispone? (SÓLO A ",NA,9,0,NA,NA
-"barometro-2024-06","¿Considera que la digitalización y el uso que usted hace de las tecnologías digitales ha m","PBEV2210",5,5,0.05,TRUE
-"barometro-2024-06","¿Se considera consumidor habitual de cultura?","P1317",4,3,0.03,TRUE
-"barometro-2024-06","¿Y qué consume habitualmente? (RESPUESTA MÚLTIPLE. SÓLO A QUIENES CONTESTAN 1 EN LA PREGUN",NA,10,0,NA,NA
-"barometro-2024-06","¿Le importaría decirme si tiene mascota/s en casa? (RESPUESTA MÚLTIPLE)",NA,8,0,NA,NA
-"barometro-2024-06","¿Y ha adquirido una mascota en el último año? (SÓLO A QUIENES HAN CONTESTADO QUE TIENEN MA",NA,4,0,NA,NA
-"barometro-2024-06","En su opinión, ¿cómo de importante cree que es el medioambiente para su calidad de vida?","BCHVC73000",6,6,0.05,TRUE
-"barometro-2024-06","Y para terminar con este bloque, ¿qué aspectos del medioambiente son más importantes para ",NA,11,0,NA,NA
-"barometro-2024-06","Ahora, con respecto a la calidad del agua, ¿qué cree que se debería hacer más para mejorar","PBEV22011",12,11,0.05,TRUE
-"barometro-2024-06","¿Y cómo valora usted la calidad del agua corriente (del grifo) que tiene usted en su domic","PBEV22012",7,7,0.04,TRUE
-"barometro-2024-06","El agua que usted consume habitualmente en su casa es…","PBEV22013",7,5,0.05,TRUE
-"barometro-2024-06","Y con respecto a la calidad del aire, ¿qué cree que se puede hacer para mejorar su calidad","PBEV22014",12,10,0.04,TRUE
-"barometro-2024-06","¿Y quién cree que puede hacer más para proteger la calidad del agua? (LEER ALTERNANDO RESP","PBEV22015",10,9,0.05,TRUE
-"barometro-2024-06","Cuando se habla de política, normalmente se utilizan las expresiones izquierda y derecha. ","P2003",12,10,1.44,FALSE
-"barometro-2024-06","En relación con estas cuestiones, ¿usted personalmente con cuál de los siguientes términos","BVPCE100000",12,12,0.04,TRUE
-"barometro-2024-06","Conoce a José Ignacio García","P2002_CONOC_8",2,2,0.03,TRUE
-"barometro-2024-06","José Ignacio García. Puntuación (1-10)","P2002_VAL_8",12,10,0.62,FALSE
-"barometro-2024-06","¿Podría decirme por qué partido siente usted más simpatía o lo considera más cercano a sus","P2005",12,12,0.05,TRUE
-"barometro-2024-06","¿Si mañana se celebrasen elecciones al Parlamento de Andalucía, a qué partido votaría? (RE","P2007",13,13,0.05,TRUE
-"barometro-2024-06","¿Y podría decirme a qué partido o coalición votó en las últimas elecciones al Parlamento d","P2008A",13,12,0.05,TRUE
-"barometro-2024-06","¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ",NA,17,0,NA,NA
-"barometro-2024-06","¿Y cuál es la red social que más usa a diario?","BCHVC67000",11,10,0.05,TRUE
-"barometro-2024-06","¿Con qué frecuencia usa las redes sociales (por ejemplo, Facebook, Twitter, Instagram, etc",NA,7,0,NA,NA
-"barometro-2024-06","¿En qué tipo de hogar reside?","P221009",7,7,0.05,TRUE
-"barometro-2024-06","¿Cuál de las siguientes situaciones describe mejor cómo se siente respecto a los ingresos ","P2009",6,6,0.04,TRUE
-"barometro-2024-06","En su opinión, ¿qué probabilidad hay de que en los próximos seis meses usted o alguien de ","P2010",8,8,0.04,TRUE
-"barometro-2024-06","¿Cuáles son los estudios de más alto nivel para los que usted ha obtenido el correspondien","P2013",12,12,0.05,TRUE
-"barometro-2024-06","¿En cuál de las siguientes situaciones se encuentra usted actualmente?","P2014",9,9,0.05,TRUE
-"barometro-2024-06","¿Usted es...? (SÓLO A QUIENES «TRABAJAN» EN LA P2014)",NA,6,0,NA,NA
-"barometro-2023-12","Tamaño de hábitat","C2",5,5,0.05,TRUE
-"barometro-2023-12","Considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y 10 «Totalmente»","P1001_1",12,12,0.05,TRUE
-"barometro-2023-12","Considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y 10 «Totalmente»","P1001_2",12,12,0.04,TRUE
-"barometro-2023-12","¿Qué partido político cree que puede dar una mejor respuesta a los problemas de España que","P1005_1",12,12,0.05,TRUE
-"barometro-2023-12","¿Qué partido político cree que puede dar una mejor respuesta a los problemas de Andalucía ","P1005_2",11,11,0.04,TRUE
-"barometro-2023-12","¿Qué partido político cree que puede dar una mejor respuesta a los problemas que a usted m","P1005_3",11,11,0.04,TRUE
-"barometro-2023-12","Y refiriéndose ahora a su economía personal, ¿cómo calificaría usted su situación económic","P1012",7,7,0.05,TRUE
-"barometro-2023-12","Y en cuanto a usted, ¿su situación económica personal es ahora mejor, igual o peor que la ","P1013",5,4,0.05,TRUE
-"barometro-2023-12","Dentro de un año, ¿cree usted que su situación económica personal mejorará, se quedará igu","P1013_1",5,5,0.04,TRUE
-"barometro-2023-12","Volvamos ahora a hablar de política, ¿cómo calificaría usted la situación actual de Andalu","P1014",7,7,0.05,TRUE
-"barometro-2023-12","¿Diría usted que la situación política actual de Andalucía es mejor, igual o peor que la d","P1015",5,5,0.05,TRUE
-"barometro-2023-12","Dentro de un año, ¿cree usted que la situación política de Andalucía mejorará, se quedará ","P1016",5,5,0.05,TRUE
-"barometro-2023-12","¿Y cree usted que la situación política andaluza es positiva o negativa para el futuro de ",NA,5,0,NA,NA
-"barometro-2023-12","¿Y cree usted que la situación política española es positiva o negativa para el futuro de ",NA,5,0,NA,NA
-"barometro-2023-12","¿Y para el futuro de Andalucía?",NA,5,0,NA,NA
-"barometro-2023-12","Y en concreto, ¿cómo considera que irá la economía andaluza en los próximos meses respecto","P11017",7,7,0.04,TRUE
-"barometro-2023-12","¿Cómo valora el acuerdo firmado por el Gobierno central y la Junta de Andalucía para prote","PDON122023",7,7,0.05,TRUE
-"barometro-2023-12","Limitar el uso de los teléfonos móviles en los centros educativos","PMED122023_1",2,2,0.02,TRUE
-"barometro-2023-12","Prohibir la venta de bebidas energéticas a los menores de edad","PMED122023_2",2,2,0.01,TRUE
-"barometro-2023-12","Prohibir la venta de vapeadores a los menores de edad","PMED122023_3",2,2,0.04,TRUE
-"barometro-2023-12","Puntúe de 0 a 10 la percepción personal que tiene usted sobre su calidad de vida, siendo 1","PCAV1220231",12,12,0.03,TRUE
-"barometro-2023-12","¿Y cree que en Andalucía se vive mejor peor o igual que en otras comunidades autónomas?","PCAV1220232",4,4,0.05,TRUE
-"barometro-2023-12","¿Cuál cree que es el motivo por el que se vive mejor en Andalucía que en otras comunidades","PCAV1220233_1",9,9,0.05,TRUE
-"barometro-2023-12","Motivo por el que se vive peor en Andalucía que en otras comunidades. (RESPUESTA ESPONTÁNE","PCAV1220233_2",9,9,0.05,TRUE
-"barometro-2023-12","En relación con la situación económica actual, ¿cómo cree que los andaluces la están afron","PCAV1220235",7,7,0.04,TRUE
-"barometro-2023-12","Llenar el depósito del vehículo                           Ayuda en el hogar (servicio domé",NA,4,0,NA,NA
-"barometro-2023-12","Pagar los suministros básicos (agua, luz, gas)","BMGU11_3",5,4,2.91,FALSE
-"barometro-2023-12","En estas últimas semanas, ¿ha reducido el consumo de algún alimento por su precio?","PCAV1220236",4,4,0.05,TRUE
-"barometro-2023-12","¿Cuáles? (SÓLO A QUIENES AFIRMAN QUE HAN TENIDO QUE REDUCIR EL CONSUMO DE ALGÚN ALIMENTO P",NA,8,0,NA,NA
-"barometro-2023-12","¿Y cree que, con su situación económica personal, estas navidades serán peores, mejores o ","PCAV1220237",5,5,0.05,TRUE
-"barometro-2023-12","¿Y por qué motivo? (RESPUESTA ESPONTÁNEA. SÓLO A LOS QUE CONTESTAN QUE ESTAS NAVIDADES SER","PCAV1220237_P",7,7,0.05,TRUE
-"barometro-2023-12","Y, debido a esta situación, podría decirme si usted o alguien de su familia se está viendo","PCAV1220238",4,3,0.04,TRUE
-"barometro-2023-12","¿Ha tenido usted que prestar dinero a algún familiar cercano o amigo/a por cuestiones de n","PCAV122023X9",4,4,0.05,TRUE
-"barometro-2023-12","Cuando se habla de política, normalmente se utilizan las expresiones izquierda y derecha. ","P2003",12,12,0.04,TRUE
-"barometro-2023-12","Conoce a José Ignacio García","P2002_CONOC_8",2,2,0.01,TRUE
-"barometro-2023-12","Valoración Ignacio García","P2002_VAL_8",10,10,1.84,FALSE
-"barometro-2023-12","¿Y cómo calificaría usted la gestión realizada por Juanma Moreno como presidente de la Jun","P1018",7,7,0.04,TRUE
-"barometro-2023-12","¿Podría decirme por qué partido siente usted más simpatía o lo considera más cercano a sus","P2005",10,10,0.05,TRUE
-"barometro-2023-12","¿Si mañana se celebrasen elecciones al Parlamento de Andalucía, a qué partido votaría? (RE","P2007",12,12,0.05,TRUE
-"barometro-2023-12","¿Y podría decirme a qué partido o coalición votó en las últimas elecciones al Parlamento d","P2008A",13,13,0.05,TRUE
-"barometro-2023-12","¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ",NA,16,0,NA,NA
-"barometro-2023-12","¿Y cuál es la red social que más usa a diario?","BCHVC67000",11,10,0.05,TRUE
-"barometro-2023-12","¿Con qué frecuencia usa las redes sociales (por ejemplo, Facebook, Twitter, Instagram, etc","BCHVC68000",7,7,0.05,TRUE
-"barometro-2023-12","¿Cuál de las siguientes situaciones describe mejor cómo se siente respecto a los ingresos ","P2009",6,6,0.05,TRUE
-"barometro-2023-12","En su opinión, ¿qué probabilidad hay de que en los próximos seis meses usted o alguien de ","P2010",8,8,0.04,TRUE
-"barometro-2023-12","Con independencia de que profese o no alguna religión, ¿diría usted que es una persona nad","P2012",8,7,0.05,TRUE
-"barometro-2023-12","¿Cuáles son los estudios de más alto nivel para los que usted ha obtenido el correspondien","P2013",12,12,0.05,TRUE
-"barometro-2023-12","¿En cuál de las siguientes situaciones se encuentra usted actualmente?","P2014",9,8,0.04,TRUE
-"barometro-2023-12","¿Usted es…? (LEER. SÓLO PARA LOS QUE HAN CONTESTADO QUE «TRABAJAN»)","P2015",6,6,0.05,TRUE
-"estudio-preelectoral-elecciones-autonomicas-2026","Bloque I. Personal Provincia",NA,8,0,NA,NA
-"estudio-preelectoral-elecciones-autonomicas-2026","Tamaño de hábitat","C2",5,5,0.03,TRUE
-"estudio-preelectoral-elecciones-autonomicas-2026","¿Me podría indicar si usted tiene nacionalidad española, nacionalidad española y otra, o n","C6",2,2,0.03,TRUE
-"estudio-preelectoral-elecciones-autonomicas-2026","Para comenzar, considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y ","P1001_1",12,12,0.05,TRUE
-"estudio-preelectoral-elecciones-autonomicas-2026","Para comenzar, considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y ","P1001_2",12,12,0.05,TRUE
-"estudio-preelectoral-elecciones-autonomicas-2026","Y con su modo de vida actual, puntúe de 0 a 10 la percepción personal que tiene usted sobr","PCAV1220231_1",12,12,0.04,TRUE
-"estudio-preelectoral-elecciones-autonomicas-2026","En líneas generales, ¿la política le interesa...?","P1",6,5,0.05,TRUE
-"estudio-preelectoral-elecciones-autonomicas-2026","Como usted sabrá, el próximo 17 de mayo se celebrarán elecciones autonómicas en Andalucía.","P2",7,6,0.05,TRUE
-"estudio-preelectoral-elecciones-autonomicas-2026","¿Con qué frecuencia sigue usted de la actualidad política?","P3",7,6,0.04,TRUE
-"estudio-preelectoral-elecciones-autonomicas-2026","¿A través de qué medio o medios se informa usted de las noticias relacionadas con la campa",NA,12,0,NA,NA
-"estudio-preelectoral-elecciones-autonomicas-2026","¿Cómo valora usted, en general, la situación actual de Andalucía?","P5",7,6,0.04,TRUE
-"estudio-preelectoral-elecciones-autonomicas-2026","A la hora de votar en las próximas elecciones autonómicas, ¿qué será para usted más import","P6",8,7,0.05,TRUE
-"estudio-preelectoral-elecciones-autonomicas-2026","Valoración de Manuel Gavira Valoración de Antonio Maíllo",NA,11,0,NA,NA
-"estudio-preelectoral-elecciones-autonomicas-2026","Conoce a José Ignacio García","P7_CONOC_5",2,2,0.01,TRUE
-"estudio-preelectoral-elecciones-autonomicas-2026","¿De qué partido político es José Ignacio García? (RESPUESTA ESPONTÁNEA)","P7_P2002PARTIDO5",8,8,0.05,TRUE
-"estudio-preelectoral-elecciones-autonomicas-2026","Valoración de José Ignacio García",NA,12,0,NA,NA
-"estudio-preelectoral-elecciones-autonomicas-2026","Dígame si José Ignacio García le inspira las siguientes emociones: Entusiasmo/Esperanza","P8_P85EMOCION1",2,2,0.02,TRUE
-"estudio-preelectoral-elecciones-autonomicas-2026","Tranquilidad/Confianza",NA,2,0,NA,NA
-"estudio-preelectoral-elecciones-autonomicas-2026","Ansiedad/Preocupación",NA,2,0,NA,NA
-"estudio-preelectoral-elecciones-autonomicas-2026","Y de los políticos que le acabo de mencionar, ¿quién querría usted que fuera el nuevo pres","P9",8,8,0.05,TRUE
-"estudio-preelectoral-elecciones-autonomicas-2026","A la hora de decidir a quién votar (su voto), ¿qué tiene más peso en su decisión?","P10",11,11,0.05,TRUE
-"estudio-preelectoral-elecciones-autonomicas-2026","Cuando se habla de política, normalmente se utilizan las expresiones izquierda y derecha. ","P11",13,12,0.05,TRUE
-"estudio-preelectoral-elecciones-autonomicas-2026","En relación con estas cuestiones, ¿usted personalmente con cuál de los siguientes términos","P12",12,12,0.04,TRUE
-"estudio-preelectoral-elecciones-autonomicas-2026","Dígame si Adelante Andalucía le inspira las siguientes emociones: Entusiasmo/Esperanza","P135EMOCION1",2,2,0.02,TRUE
-"estudio-preelectoral-elecciones-autonomicas-2026","Tranquilidad/Confianza",NA,2,0,NA,NA
-"estudio-preelectoral-elecciones-autonomicas-2026","Ansiedad/Preocupación",NA,2,0,NA,NA
-"estudio-preelectoral-elecciones-autonomicas-2026","Me gustaría que me dijera cuál es la probabilidad de que usted vaya a votar en las eleccio","P14",13,12,0.05,TRUE
-"estudio-preelectoral-elecciones-autonomicas-2026","¿Y con qué probabilidad votaría usted a los siguientes partidos? Utilice una escala de 0 a","P15_1",13,13,0.05,TRUE
-"estudio-preelectoral-elecciones-autonomicas-2026","Probabilidad de votar al PSOE",NA,13,0,NA,NA
-"estudio-preelectoral-elecciones-autonomicas-2026","Probabilidad de votar a Vox",NA,13,0,NA,NA
-"estudio-preelectoral-elecciones-autonomicas-2026","Probabilidad de votar a Por Andalucía",NA,13,0,NA,NA
-"estudio-preelectoral-elecciones-autonomicas-2026","Probabilidad de votar a Adelante Andalucía",NA,13,0,NA,NA
-"estudio-preelectoral-elecciones-autonomicas-2026","Y en estas elecciones, cuando piense en votar, votaría para…","P16",7,7,0.05,TRUE
-"estudio-preelectoral-elecciones-autonomicas-2026","Cuando usted va a votar, ¿con cuál de las siguientes afirmaciones se siente más identifica","P17",11,11,0.05,TRUE
-"estudio-preelectoral-elecciones-autonomicas-2026","¿Usted es de las personas que, a la hora de decidir votar por un partido u otro, normalmen","P18",8,7,0.04,TRUE
-"estudio-preelectoral-elecciones-autonomicas-2026","¿Podría decirme por qué partido siente usted más simpatía o lo considera más cercano a sus","P19",12,12,0.04,TRUE
-"estudio-preelectoral-elecciones-autonomicas-2026","¿Y el próximo 17 de mayo en las elecciones andaluzas, a qué partido votará usted? (RESPUES","P20",13,13,0.05,TRUE
-"estudio-preelectoral-elecciones-autonomicas-2026","¿Y en caso de que por cualquier motivo no votase al partido que me ha comentado, a qué otr","P21",15,15,0.05,TRUE
-"estudio-preelectoral-elecciones-autonomicas-2026","¿Y podría decirme a qué partido o coalición votó en las últimas elecciones al Parlamento d","P22",15,15,0.04,TRUE
-"estudio-preelectoral-elecciones-autonomicas-2026","¿Y quién le gustaría que ganara? (RESPUESTA ESPONTÁNEA)","P23",12,12,0.05,TRUE
-"estudio-preelectoral-elecciones-autonomicas-2026","Y en las últimas elecciones al Congreso Diputados, ¿podría decirme a qué partido o coalici","P24",13,13,0.05,TRUE
-"estudio-preelectoral-elecciones-autonomicas-2026","¿Cuál es la red social es la que más usa a diario?","P25",14,13,0.04,TRUE
-"estudio-preelectoral-elecciones-autonomicas-2026","¿Con qué frecuencia usas las redes sociales (por ejemplo, WhatsApp, Facebook, X, Instagram",NA,7,0,NA,NA
-"estudio-preelectoral-elecciones-autonomicas-2026","¿Cuál de las siguientes situaciones describe mejor cómo se siente respecto a los ingresos ","P27",6,6,0.05,TRUE
-"estudio-preelectoral-elecciones-autonomicas-2026","En su opinión, ¿qué probabilidad hay de que en los próximos seis meses usted o alguien de ","P28",7,7,0.05,TRUE
-"estudio-preelectoral-elecciones-autonomicas-2026","Con independencia de que profese o no alguna religión, ¿diría usted que es una persona nad","P29",7,7,0.04,TRUE
-"estudio-preelectoral-elecciones-autonomicas-2026","¿Cuáles son los estudios de más alto nivel para los que usted ha obtenido el correspondien","P30",12,12,0.04,TRUE
-"estudio-preelectoral-elecciones-autonomicas-2026","¿En cuál de las siguientes situaciones se encuentra usted actualmente?","P31",9,9,0.05,TRUE
-"postelectoral-elecciones-autonomicas-2026","española y otra, o no tiene nacionalidad española?","PC6",3,2,0.02,TRUE
-"postelectoral-elecciones-autonomicas-2026","Para comenzar, considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y ","P1001_1",12,12,0.03,TRUE
-"postelectoral-elecciones-autonomicas-2026","Para comenzar, considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y ","P1001_2",12,12,0.05,TRUE
-"postelectoral-elecciones-autonomicas-2026","Y, con su modo de vida actual, puntúe de 0 a 10 la percepción personal que tiene usted sob","PCAV12202311_1",12,12,0.05,TRUE
-"postelectoral-elecciones-autonomicas-2026","A la hora de votar en las próximas elecciones autonómicas, ¿qué ha sido para usted más imp","P1",8,8,0.05,TRUE
-"postelectoral-elecciones-autonomicas-2026","¿Hasta qué punto diría usted que se siente orgulloso de ser andaluz/a: muy orgulloso/a, ba","P2",7,7,0.05,TRUE
-"postelectoral-elecciones-autonomicas-2026","¿Hasta qué punto diría usted que se siente orgulloso/a de ser español/a: muy orgulloso/a, ","P3",7,7,0.03,TRUE
-"postelectoral-elecciones-autonomicas-2026","En general, en cuanto a su sentimiento de pertenencia al territorio, ¿diría usted que…?","P4",8,8,0.05,TRUE
-"postelectoral-elecciones-autonomicas-2026","¿Y tras los resultados electorales, cree usted que la situación política andaluza es posit","P5",5,5,0.05,TRUE
-"postelectoral-elecciones-autonomicas-2026","El pasado 17 de mayo se celebraron elecciones autonómicas en Andalucía. ¿Con qué interés h","P6",7,6,0.05,TRUE
-"postelectoral-elecciones-autonomicas-2026","¿A través de qué medio o medios se ha informado usted de las noticias relacionadas con la ",NA,12,0,NA,NA
-"postelectoral-elecciones-autonomicas-2026","¿Diría usted que alguna acción de campaña le animó especialmente a ir a votar?","P10",4,4,0.05,TRUE
-"postelectoral-elecciones-autonomicas-2026","Los resultados que pronosticaban las encuestas, ¿le han animado o desanimado a ir a votar?","P11",6,6,0.05,TRUE
-"postelectoral-elecciones-autonomicas-2026","¿Y diría usted que las encuestas que se publicaban le han animado a decidir su voto mucho,","P12",6,6,0.05,TRUE
-"postelectoral-elecciones-autonomicas-2026","Con respecto a las encuestas que los medios han publicado durante la campaña electoral en ","P13",6,6,0.05,TRUE
-"postelectoral-elecciones-autonomicas-2026","Y con respecto a los debates electorales, ¿vio usted alguno de los dos debates televisados","P14",6,6,0.05,TRUE
-"postelectoral-elecciones-autonomicas-2026","¿Y ver alguno de estos debates...? (SOLO A QUIENES VIERON AL MENOS UN DEBATE)","P15",8,7,0.04,TRUE
-"postelectoral-elecciones-autonomicas-2026","¿Y cómo valora usted los resultados de las elecciones autonómicas celebradas en Andalucía?","P17",7,7,0.05,TRUE
-"postelectoral-elecciones-autonomicas-2026","En estas elecciones, cuando pensó en ir a votar, fue para...","P19",8,8,0.05,TRUE
-"postelectoral-elecciones-autonomicas-2026","¿Y cuándo o en qué momento decidió usted ir a votar?","P20",6,5,0.03,TRUE
-"postelectoral-elecciones-autonomicas-2026","Cuando se habla de política, normalmente se utilizan las expresiones izquierda y derecha. ","P21",12,12,0.05,TRUE
-"postelectoral-elecciones-autonomicas-2026","En relación con estas cuestiones, ¿usted personalmente con cuál de los siguientes términos","BVPCE100000",12,12,0.05,TRUE
-"postelectoral-elecciones-autonomicas-2026","¿Podría decirme por qué partido siente usted más simpatía o lo considera más cercano a sus","P2005",12,12,0.05,TRUE
-"postelectoral-elecciones-autonomicas-2026","¿Podría decirme a qué partido o coalición votó en las últimas elecciones al Parlamento de ","P2008A",15,14,0.05,TRUE
-"postelectoral-elecciones-autonomicas-2026","A la hora de decidir a quién votar (su voto), ¿qué ha tenido más peso en su decisión? (ALT","P25",10,10,0.05,TRUE
-"postelectoral-elecciones-autonomicas-2026","¿Cuáles son los estudios de más alto nivel para los que usted ha obtenido el correspondien","P2013",12,12,0.05,TRUE
-"postelectoral-elecciones-autonomicas-2026","¿En cuál de las siguientes situaciones se encuentra usted actualmente?","P2014",9,8,0.05,TRUE
-"postelectoral-elecciones-autonomicas-2026","¿Usted es...? (SOLO A QUIENES HAN CONTESTADO QUE “TRABAJAN”)","P2015",6,5,0.03,TRUE
-"postelectoral-elecciones-autonomicas-2026","¿En qué sector trabaja usted más concretamente? (SOLO A QUIENES HAN CONTESTADO QUE «TRABAJ","P29",12,12,0.05,TRUE
-"identidad-de-andalucia-2025","¿Preferiría usted vivir ahora en otra localidad, provincia, comunidad autónoma o país dife","C2",4,3,0.04,TRUE
-"identidad-de-andalucia-2025","¿En dónde? (SÓLO A LOS QUE DICEN QUE LES GUSTARÍA VIVIR EN OTRA LOCALIDAD)",NA,3,0,NA,NA
-"identidad-de-andalucia-2025","¿Y podría indicarme el motivo principal? (SÓLO A LOS QUE DICEN QUE LES GUSTARÍA VIVIR EN O",NA,9,0,NA,NA
-"identidad-de-andalucia-2025","¿Dónde nació usted?","P1",6,2,0.01,TRUE
-"identidad-de-andalucia-2025","¿Ha vivido fuera de Andalucía?","P2",4,2,0.02,TRUE
-"identidad-de-andalucia-2025","¿Dónde? (SOLO LOS QUE DICEN QUE HAN VIVIDO FUERA DE ANDALUCÍA)",NA,5,0,NA,NA
-"identidad-de-andalucia-2025","¿Cuántos años vivió fuera? (SOLO LOS QUE DICEN QUE HAN VIVIDO FUERA DE ANDALUCÍA)",NA,6,0,NA,NA
-"identidad-de-andalucia-2025","¿Cómo se posicionaría usted en una escala de 0 a 10, teniendo en cuenta que 0 es «Nada dis","P5",13,13,0.05,TRUE
-"identidad-de-andalucia-2025","En general, ¿diría usted que...?",NA,4,0,NA,NA
-"identidad-de-andalucia-2025","Me cuesta mantener la calma cuando tengo estrés","P7_7",7,6,0.05,TRUE
-"identidad-de-andalucia-2025","Me considero una persona de ideas fijas","P7_8",7,5,0.05,TRUE
-"identidad-de-andalucia-2025","Me cuesta adaptarme a las novedades","P7_9",7,6,0.05,TRUE
-"identidad-de-andalucia-2025","Dígame, de las siguientes características, ¿cuál definiría mejor lo que representa Andaluc",NA,10,0,NA,NA
-"identidad-de-andalucia-2025","¿Está usted muy, bastante, poco o nada satisfecho/a con el funcionamiento de nuestra democ","P10",6,6,0.05,TRUE
-"identidad-de-andalucia-2025","¿Y de la democracia en Andalucía?","P11",6,6,0.04,TRUE
-"identidad-de-andalucia-2025","¿Cree usted que el Gobierno central trata a Andalucía mejor, igual o peor que al resto de ","P12",5,5,0.05,TRUE
-"identidad-de-andalucia-2025","Andalucía ha cambiado mucho en estos últimos diez años. ¿Cree que dentro de diez años Anda","P13",5,4,0.04,TRUE
-"identidad-de-andalucia-2025","Y cuándo hablamos de la bandera de Andalucía, ¿qué o quién se le viene a la cabeza?","P18",26,25,0.05,TRUE
-"identidad-de-andalucia-2025","Y cuando hablamos de la bandera de Andalucía, ¿piensa en alguna ideología o partido políti","P19",13,12,0.05,TRUE
-"identidad-de-andalucia-2025","¿Cree que en el resto de España se habla bien o mal de Andalucía?","P20",5,5,0.05,TRUE
-"identidad-de-andalucia-2025","En el último año, ¿cree que la imagen de Andalucía en el resto de España ha mejorado o emp","P21",5,5,0.05,TRUE
-"identidad-de-andalucia-2025","En su opinión, la forma de expresarnos/de hablar de los andaluces se puede considerar:","P22",7,4,0.04,TRUE
-"identidad-de-andalucia-2025","¿Hasta qué punto diría usted que se siente orgulloso de ser andaluz/a: muy orgulloso o nad","P23",7,7,0.03,TRUE
-"identidad-de-andalucia-2025","¿Por qué se siente orgulloso/a de ser andaluz/a? (MÁXIMO DOS OPCIONES DE RESPUESTA. PERSON",NA,10,0,NA,NA
-"identidad-de-andalucia-2025","¿En el último año ha asistido o participado usted en alguna fiesta o manifestación popular","P25",4,3,0.04,TRUE
-"identidad-de-andalucia-2025","¿A cuál? (MÁXIMO DOS RESPUESTAS. EN CASO DE MÁS DE DOS QUE NOMBREN A LAS QUE SUELA ASISTIR",NA,9,0,NA,NA
-"identidad-de-andalucia-2025","¿Hasta qué punto diría usted que se siente orgulloso/a de ser español/a: muy orgulloso/a ","P27",7,6,0.05,TRUE
-"identidad-de-andalucia-2025","¿Por qué se siente orgulloso/a de ser español/a? (MÁXIMO DOS OPCIONES DE RESPUESTA. PERSON",NA,13,0,NA,NA
-"identidad-de-andalucia-2025","En general, en cuanto a su sentimiento de pertenencia al territorio, ¿diría usted que…?","P29",8,7,0.05,TRUE
-"identidad-de-andalucia-2025","En general, en cuanto a su sentimiento de pertenencia al territorio, ¿diría usted que…? (L",NA,8,0,NA,NA
-"identidad-de-andalucia-2025","En su opinión, ¿cree usted que la imagen de Andalucía en los últimos cuatro años ha mejora","P31",7,7,0.04,TRUE
-"identidad-de-andalucia-2025","¿Y cree que esto es así…? (RESPUESTA ESPONTÁNEA)","P32",9,9,0.05,TRUE
-"identidad-de-andalucia-2025","En relación con estas cuestiones, ¿usted personalmente con cuál de los siguientes términos","BVPCE100000",12,8,0.04,TRUE
-"identidad-de-andalucia-2025","¿Podría decirme por qué partido siente usted más simpatía o lo considera más cercano a sus","P2005",12,12,0.05,TRUE
-"identidad-de-andalucia-2025","¿Cuáles son los estudios de más alto nivel para los que usted ha obtenido el correspondien","P2013",12,10,0.04,TRUE
-"identidad-de-andalucia-2025","¿En cuál de las siguientes situaciones se encuentra usted actualmente?","P2014",12,8,0.05,TRUE
-"identidad-de-andalucia-2025","Y en un futuro, cuando deje de trabajar ¿le gustaría vivir en otra localidad de Andalucía ","P33",4,4,0.05,TRUE
-"identidad-de-andalucia-2025","¿Dónde? (SOLO A LOS QUE DICEN QUE VIVIRÍAN EN OTRA LOCALIDAD CUANDO DEJEN DE TRABAJAR)",NA,5,0,NA,NA
-"identidad-de-andalucia-2025","¿Y por qué motivo principalmente? (SOLO A LOS QUE DICEN QUE VIVIRÍAN EN OTRA LOCALIDAD CUA",NA,8,0,NA,NA
-"identidad-de-andalucia-2025","¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ",NA,15,0,NA,NA
-"identidad-de-andalucia-2026","¿Dónde nació usted?",NA,6,0,NA,NA
-"identidad-de-andalucia-2026","¿Ha vivido fuera de Andalucía?","P2",4,3,0.04,TRUE
-"identidad-de-andalucia-2026","¿Cuántos años? (SOLO A QUIENES HAN VIVIDO FUERA DE ANDALUCÍA)","P3",5,5,0.05,TRUE
-"identidad-de-andalucia-2026","¿Y por qué motivo? (RESPUESTA MÚLTIPLE)",NA,4,0,NA,NA
-"identidad-de-andalucia-2026","Para comenzar, considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y ","P1001_1",12,11,0.14,FALSE
-"identidad-de-andalucia-2026","Para comenzar, considerando una escala de 0 a 10 donde 0 significa «Nada, en absoluto» y 1","P1001_2",12,11,0.1,TRUE
-"identidad-de-andalucia-2026","Y con su modo de vida actual, puntúe de 0 a 10 la percepción personal que tiene usted sobr","PCAV1220231",13,11,0.05,TRUE
-"identidad-de-andalucia-2026","La gente se enfrenta, a menudo, a riesgos cuando debe tomar decisiones económicas, profesi","P5",13,11,0.11,FALSE
-"identidad-de-andalucia-2026","Me puede decir, siendo 0 «Nada andaluz» y 10 «Muy andaluz», ¿dónde se ubicaría?","P6",13,11,0.05,TRUE
-"identidad-de-andalucia-2026","Y siendo 0 «Nada español» y 10 «Muy español», ¿dónde se ubicaría?","P7",13,11,0.04,TRUE
-"identidad-de-andalucia-2026","Y cuándo hablamos de la bandera de Andalucía, ¿qué o quién se le viene a la cabeza? (ABIER","P9",26,24,0.05,TRUE
-"identidad-de-andalucia-2026","Y cuando hablamos de la bandera de Andalucía, ¿piensa en alguna ideología o partido políti","P10",13,11,0.04,TRUE
-"identidad-de-andalucia-2026","¿Hasta qué punto diría usted que se siente orgulloso de ser andaluz/a: muy orgulloso/a, ba","P11",7,6,0.05,TRUE
-"identidad-de-andalucia-2026","¿Por qué se siente orgulloso/a de ser andaluz/a? (MÁXIMO DOS RESPUESTAS. PERSONAS QUE HAN ",NA,10,0,NA,NA
-"identidad-de-andalucia-2026","Y en los últimos años, su orgullo de ser andaluz/a...","P13",5,5,0.04,TRUE
-"identidad-de-andalucia-2026","¿Y a qué se debe principalmente? (PERSONAS QUE HAN CONTESTADO QUE «HA AUMENTADO SU ORGULLO",NA,7,0,NA,NA
-"identidad-de-andalucia-2026","¿Hasta qué punto diría usted que se siente orgulloso/a de ser español/a: muy orgulloso/a, ",NA,7,0,NA,NA
-"identidad-de-andalucia-2026","¿Por qué se siente orgulloso/a de ser español/a? (MÁXIMO DOS RESPUESTAS. PERSONAS QUE HAN ",NA,13,0,NA,NA
-"identidad-de-andalucia-2026","En general, en cuanto a su sentimiento de pertenencia al territorio, ¿diría usted que…?","P17",8,3,0.02,TRUE
-"identidad-de-andalucia-2026","En general, en cuanto a su sentimiento de pertenencia al territorio, ¿diría usted que…? (L",NA,8,0,NA,NA
-"identidad-de-andalucia-2026","¿Cree que en el resto de España se habla bien o mal de Andalucía?","P19",5,5,0.04,TRUE
-"identidad-de-andalucia-2026","En el último año, ¿cree que la imagen de Andalucía ha mejorado o ha empeorado en el resto ","P20",5,5,0.04,TRUE
-"identidad-de-andalucia-2026","¿Podría decirme por qué partido político siente usted más simpatía o lo considera más cerc","P2005",12,12,0.04,TRUE
-"identidad-de-andalucia-2026","¿En qué tipo de hogar reside?","P23",5,4,0.05,TRUE
-"identidad-de-andalucia-2026","¿Cuál de las siguientes situaciones describe mejor cómo se siente respecto a los ingresos ","P24",6,6,0.05,TRUE
-"identidad-de-andalucia-2026","¿Cuáles son los estudios de más alto nivel para los que usted ha obtenido el correspondien","P25",12,11,0.04,TRUE
-"identidad-de-andalucia-2026","¿En cuál de las siguientes situaciones se encuentra usted actualmente?","P26",12,9,0.05,TRUE
-"identidad-de-andalucia-2026","¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ",NA,16,0,NA,NA
+"study","question","variable","answers","matched","max_diff","agrees","note"
+"barometro-2026-09","Provincia                                             Sexo",NA,4,0,NA,NA,"no variable matches"
+"barometro-2026-09","Provincia                                             Sexo Porcentaje",NA,4,0,NA,NA,"no variable matches"
+"barometro-2026-09","¿Me podría indicar si usted tiene nacionalidad española, nacionalidad española y otra, o n","PC6",2,2,0,TRUE,""
+"barometro-2026-09","Y con su modo de vida actual, puntúe de 0 a 10 la percepción personal que tiene usted sobr","PCAV1220231",13,12,0.05,TRUE,""
+"barometro-2026-09","¿Qué partido político cree que puede dar una mejor respuesta a los problemas de España que","P1005_1",11,11,0.05,TRUE,""
+"barometro-2026-09","¿Qué partido político cree que puede dar una mejor respuesta a los problemas de Andalucía ","P1005_2",10,10,0.03,TRUE,""
+"barometro-2026-09","¿Qué partido político cree que puede dar una mejor respuesta a los problemas que a usted m","P1005_3",10,10,0.05,TRUE,""
+"barometro-2026-09","Refiriéndose ahora a su economía personal, ¿cómo calificaría usted su situación económica ","P1012",7,7,0.05,TRUE,""
+"barometro-2026-09","¿Su situación económica personal es ahora mejor, igual o peor que la de hace un año?","P1013",5,4,0.02,TRUE,""
+"barometro-2026-09","Dentro de un año, ¿cree usted que su situación económica personal mejorará, se quedará igu","P10131",5,5,0.05,TRUE,""
+"barometro-2026-09","Y en concreto, ¿cómo considera que irá la economía andaluza en los próximos meses respecto","P11017",7,7,0.05,TRUE,""
+"barometro-2026-09","¿Cree usted que la situación política andaluza es positiva o negativa para el futuro de An","BS58000",5,5,0.04,TRUE,""
+"barometro-2026-09","¿Y cree usted que la situación política española es positiva o negativa para el futuro de ","BS58000B",5,4,0.05,TRUE,""
+"barometro-2026-09","¿Y para el futuro de Andalucía?","BS58000C",5,5,0.05,TRUE,""
+"barometro-2026-09","¿Cómo diría usted que se han gestionado desde la Junta de Andalucía los incendios este ver","BAREMER_1",7,6,0.04,TRUE,""
+"barometro-2026-09","¿Diría usted que los incendios en Andalucía han sido mejor o peor gestionados que en el re","BAREMER_2",7,7,0.04,TRUE,""
+"barometro-2026-09","¿Cómo diría usted que se han atendido por parte de la Junta de Andalucía las emergencias p","BAREMER_3",7,7,0.04,TRUE,""
+"barometro-2026-09","¿Se ha visto usted, o alguien de su entorno, afectado por incendios o terremotos este vera","BAREMER_4",6,5,0.04,TRUE,""
+"barometro-2026-09","La Unión Europea",NA,13,0,NA,NA,"no variable matches"
+"barometro-2026-09","Financiación autonómica Por lo que usted sabe, ¿considera que el nuevo modelo de financiac","BARFIN1",6,6,0.05,TRUE,""
+"barometro-2026-09","Con independencia de su valoración anterior, ¿cree que Andalucía debería aceptar o rechaza","BARFIN2",4,4,0.03,TRUE,""
+"barometro-2026-09","En comparación con otras comunidades autónomas, ¿cree que, con el nuevo modelo de financia","BARFIN3",5,5,0.03,TRUE,""
+"barometro-2026-09","¿Hasta qué punto diría usted que está informado/a sobre la situación actual de Ceuta?","BARCEU1",6,6,0.05,TRUE,""
+"barometro-2026-09","En una escala de 0 a 10, donde 0 significa «Ninguna preocupación» y 10 «Máxima preocupació","BARCEU2",13,13,0.05,TRUE,""
+"barometro-2026-09","En su opinión, ¿qué medidas deberían adoptarse ante la situación de Ceuta? (RESPUESTA MÚLT",NA,9,0,NA,NA,"no variable matches"
+"barometro-2026-09","¿En qué medida le preocupa que la situación de Ceuta pueda repercutir en Andalucía?","BARCEU4",6,6,0.03,TRUE,""
+"barometro-2026-09","En su opinión, lo ocurrido en Ceuta ha sido:","BARCEU5",8,8,0.03,TRUE,""
+"barometro-2026-09","Cuando se habla de política, normalmente se utilizan las expresiones izquierda y derecha. ","P2003",12,12,0.05,TRUE,""
+"barometro-2026-09","En relación con estas cuestiones, ¿usted personalmente con cuál de los siguientes términos","BVPCE100000",12,12,0.04,TRUE,""
+"barometro-2026-09","Conoce a Antonio Maíllo","P2002_CONOC_12",4,4,0.04,TRUE,""
+"barometro-2026-09","Valoración de Antonio Maíllo","P2002_VAL_12",10,10,0.05,TRUE,""
+"barometro-2026-09","En términos generales, ¿cómo calificaría usted la gestión que está realizando el Gobierno ","P1017",7,7,0.05,TRUE,""
+"barometro-2026-09","¿Cómo calificaría usted la gestión realizada por Juanma Moreno como presidente de la Junta","P1018",7,7,0.05,TRUE,""
+"barometro-2026-09","¿Y cómo calificaría la gestión de Pedro Sánchez al frente del Gobierno de España?","P200110",7,7,0.05,TRUE,""
+"barometro-2026-09","¿Podría decirme por qué partido siente usted más simpatía o lo considera más cercano a sus","P2005",12,12,0.05,TRUE,""
+"barometro-2026-09","Si mañana se celebrasen elecciones al Parlamento de Andalucía, ¿a qué partido votaría? (RE","P2007",12,12,0.05,TRUE,""
+"barometro-2026-09","¿Y podría decirme a qué partido o coalición votó en las últimas elecciones al Parlamento d","P2008A",15,15,0.05,TRUE,""
+"barometro-2026-09","Y en las últimas elecciones al Congreso de los Diputados, ¿podría decirme a qué partido o ","P2105A",13,13,0.05,TRUE,""
+"barometro-2026-09","¿Y quién le gustaría que fuera ahora el presidente o presidenta del Gobierno de España?","BAREPRE251",7,7,0.05,TRUE,""
+"barometro-2026-09","¿A través de qué medio se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNE",NA,17,0,NA,NA,"no variable matches"
+"barometro-2026-09","¿Y cuál es la red social que más usa a diario?","BCHVC67000",14,13,0.04,TRUE,""
+"barometro-2026-09","¿En qué tipo de hogar reside?","P221009",5,5,0.04,TRUE,""
+"barometro-2026-09","¿Cuál de las siguientes situaciones describe mejor cómo se siente respecto a los ingresos ","P2009",6,6,0.05,TRUE,""
+"barometro-2026-09","En su opinión, ¿qué probabilidad hay de que en los próximos seis meses usted o alguien de ","P2010",7,7,0.04,TRUE,""
+"barometro-2026-09","¿Cuáles son los estudios de más alto nivel para los que usted ha obtenido el correspondien","P2013",12,12,0.05,TRUE,""
+"barometro-2026-09","¿En cuál de las siguientes situaciones se encuentra usted actualmente?","P2014",9,9,0.05,TRUE,""
+"barometro-2026-09","¿Usted es...? (SOLO A QUIENES TRABAJAN)","P2015",6,6,0.05,TRUE,""
+"barometro-2026-09","¿En qué sector trabaja usted más concretamente? (SOLO A QUIENES TRABAJAN)","BARSEP2514",12,12,0.04,TRUE,""
+"barometro-2026-06","¿Me podría indicar si usted tiene nacionalidad española, nacionalidad española y otra, o n","C6",2,2,0.01,TRUE,""
+"barometro-2026-06","Y con su modo de vida actual, puntúe de 0 a 10 la percepción personal que tiene usted sobr","PCAV1220231_1",13,13,0.04,TRUE,""
+"barometro-2026-06","¿Qué partido político cree que puede dar una mejor respuesta a los problemas de España que","P1005_1",11,11,0.05,TRUE,""
+"barometro-2026-06","¿Qué partido político cree que puede dar una mejor respuesta a los problemas de Andalucía ","P1005_2",10,10,0.05,TRUE,""
+"barometro-2026-06","Refiriéndose ahora a su economía personal, ¿cómo calificaría usted su situación económica ","P1012",7,5,0.05,TRUE,""
+"barometro-2026-06","¿Su situación económica personal es ahora mejor, igual o peor que la de hace un año?","P1013",5,3,0.04,TRUE,""
+"barometro-2026-06","Dentro de un año, ¿cree usted que su situación económica personal mejorará, se quedará igu","P10131",5,5,0.05,TRUE,""
+"barometro-2026-06","Y en concreto, ¿cómo considera que irá la economía andaluza en los próximos meses respecto","P11017",7,7,0.04,TRUE,""
+"barometro-2026-06","Se acerca el periodo de vacaciones, ¿tiene usted pensado irse de vacaciones este año?","BARVAC_1",6,5,0.05,TRUE,""
+"barometro-2026-06","¿Diría usted que, debido a la situación económica actual, este año afronta las vacaciones ","BARVAC_2",6,6,0.04,TRUE,""
+"barometro-2026-06","Con respecto a las vacaciones, ¿este verano...?","BARVAC_3",9,7,0.05,TRUE,""
+"barometro-2026-06","¿Qué tipo de vacaciones suele disfrutar habitualmente? (MÁXIMO DOS RESPUESTAS)",NA,17,0,NA,NA,"no variable matches"
+"barometro-2026-06","¿Dónde suele disfrutar habitualmente de sus vacaciones?","BARVAC_5",8,8,0.05,TRUE,""
+"barometro-2026-06","¿Ha utilizado alguna vez alguna herramienta de inteligencia artificial?","BARIA01",4,3,0.05,TRUE,""
+"barometro-2026-06","¿Con qué frecuencia utiliza herramientas de inteligencia artificial? (SOLO A QUIENES HAN U",NA,11,0,NA,NA,"no variable matches"
+"barometro-2026-06","¿Cuál o cuáles de las siguientes herramientas ha utilizado alguna vez? (SOLO A QUIENES HAN",NA,12,0,NA,NA,"no variable matches"
+"barometro-2026-06","¿Para qué temas o cuestiones utiliza principalmente la inteligencia artificial? (SOLO A QU",NA,17,0,NA,NA,"no variable matches"
+"barometro-2026-06","¿Y diría que usar la inteligencia artificial le resulta muy útil, bastante útil, poco útil","BARIA05",6,6,0.05,TRUE,""
+"barometro-2026-06","¿Cuál diría que es el principal motivo por el que no utiliza herramientas de inteligencia ","BARIA06",12,12,0.05,TRUE,""
+"barometro-2026-06","¿Cree que utilizará herramientas de inteligencia artificial en los próximos doce meses? (S","BARIA07",6,6,0.05,TRUE,""
+"barometro-2026-06","En una escala de 0 a 10, donde 0 significa «Nada fiable» y 10 «Completamente fiable», ¿has","BARIA08",13,13,0.05,TRUE,""
+"barometro-2026-06","Pensando en los próximos años, ¿cree que la inteligencia artificial tendrá un efecto posit","BARIA09",7,7,0.04,TRUE,""
+"barometro-2026-06","¿Y cree que la inteligencia artificial, en general, generará más empleo, destruirá empleo ","BARIA10",6,6,0.04,TRUE,""
+"barometro-2026-06","Como usted sabrá, hay una gran preocupación por la proliferación de noticias falsas y desi","BARIA11",7,7,0.05,TRUE,""
+"barometro-2026-06","Cuando utiliza inteligencia artificial para obtener información o apoyo en temas important","BARIA12",7,6,0.04,TRUE,""
+"barometro-2026-06","Con relación al uso de la inteligencia artificial, ¿cuál de los siguientes aspectos le dar","BARIA13",7,6,0.04,TRUE,""
+"barometro-2026-06","¿Ha utilizado alguna vez una herramienta de inteligencia artificial para informarse sobre ","BARIA14",4,4,0.04,TRUE,""
+"barometro-2026-06","En una escala de 0 a 10, donde 0 significa «Nada» y 10 «Mucho», ¿considera que la informac","BARIA15",13,12,0.05,TRUE,""
+"barometro-2026-06","Cuando se habla de política, normalmente se utilizan las expresiones izquierda y derecha. ","P2003",12,12,0.04,TRUE,""
+"barometro-2026-06","En relación con estas cuestiones, ¿usted, personalmente, con cuál de los siguientes términ","BVPCE100000",12,12,0.05,TRUE,""
+"barometro-2026-06","¿Podría decirme por qué partido siente usted más simpatía o lo considera más cercano a sus","P2005",11,11,0.04,TRUE,""
+"barometro-2026-06","¿Y podría decirme a qué partido o coalición votó en las últimas elecciones al Parlamento d","P2008A",14,14,0.05,TRUE,""
+"barometro-2026-06","¿A través de qué medio/s se informa usted de las noticias de Andalucía? (MÁXIMO DOS RESPUE",NA,17,0,NA,NA,"no variable matches"
+"barometro-2026-06","¿Y cuál es la red social que más usa a diario?","BCHVC67000",13,12,0.04,TRUE,""
+"barometro-2026-06","¿Con qué frecuencia usa las redes sociales (por ejemplo, Facebook, X, Instagram, etc.)?","BCHVC68000",7,6,0.04,TRUE,""
+"barometro-2026-06","Y en su opinión, en general ¿las redes sociales son positivas o negativas para la sociedad","BARRED1",6,6,0.04,TRUE,""
+"barometro-2026-06","Algunos países están prohibiendo el acceso a las redes sociales de menores de 16 años. ¿Es","BARRED2",7,7,0.04,TRUE,""
+"barometro-2026-06","¿Y cree que las redes sociales crean o no crean dependencia?","BARRED3",6,6,0.03,TRUE,""
+"barometro-2026-06","Y en su caso, ¿cree usted que tiene algún tipo de dependencia de las redes sociales o no?","BARRED4",7,7,0.05,TRUE,""
+"barometro-2026-06","¿En qué tipo de hogar reside?","P221009",6,6,0.05,TRUE,""
+"barometro-2026-06","¿Cuál de las siguientes situaciones describe mejor cómo se siente respecto a los ingresos ","P2009",6,5,0.05,TRUE,""
+"barometro-2026-06","En su opinión, ¿qué probabilidad hay de que en los próximos seis meses usted o alguien de ","P2010",7,7,0.05,TRUE,""
+"barometro-2026-06","¿Cuáles son los estudios de más alto nivel para los que usted ha obtenido el correspondien","P2013",12,12,0.05,TRUE,""
+"barometro-2026-06","¿En cuál de las siguientes situaciones se encuentra usted actualmente?","P2014",9,8,0.03,TRUE,""
+"barometro-2026-06","¿Usted es...? (SOLO A QUIENES TRABAJAN)","P2015",6,5,0.04,TRUE,""
+"barometro-2026-06","¿En qué sector trabaja usted más concretamente?","BARSEC2514",12,12,0.04,TRUE,""
+"barometro-2026-03","¿Me podría indicar si usted tiene nacionalidad española, nacionalidad española y otra, o n","C6",2,2,0,TRUE,""
+"barometro-2026-03","Y, con su modo de vida actual, puntúe de 0 a 10 la percepción personal que tiene usted sob","PCAV1220231_1",13,13,0.04,TRUE,""
+"barometro-2026-03","¿Qué partido político cree que puede dar una mejor respuesta a los problemas que a usted m","P1005_3",10,10,0.05,TRUE,""
+"barometro-2026-03","Bloque III. Economía familiar En general, en Andalucía, ¿cree que el coste de la vida en e","BARECFA1",7,6,0.05,TRUE,""
+"barometro-2026-03","¿En los últimos doce meses su hogar ha podido ahorrar?","BARECFA2",7,7,0.05,TRUE,""
+"barometro-2026-03","Si mañana surgiera un gasto imprevisto de 3.000 €, su hogar podría afrontarlo…","BARECFA3",6,5,0.03,TRUE,""
+"barometro-2026-03","En los últimos doce meses, de las siguientes cuestiones, dígame dónde cree que han subido ",NA,12,0,NA,NA,"no variable matches"
+"barometro-2026-03","¿Y dónde cree que han subido menos? (MÁXIMO DOS RESPUESTAS)",NA,14,0,NA,NA,"no variable matches"
+"barometro-2026-03","Si usted tuviera más ingresos, ¿en qué los emplearía principalmente?","BARECFA6",13,11,0.04,TRUE,""
+"barometro-2026-03","¿Y si tuviera que reducir gastos, qué es lo primero que reduciría?","BARECFA7",14,13,0.05,TRUE,""
+"barometro-2026-03","En los últimos doce meses, ¿ha tenido que reducir o renunciar por motivos económicos a…? (",NA,10,0,NA,NA,"no variable matches"
+"barometro-2026-03","Y llegados a este punto, teniendo en cuenta su situación económica familiar, considera que","BARECFA9",7,6,0.03,TRUE,""
+"barometro-2026-03","¿Y considera que los impuestos que usted paga influyen directamente en aumentar o disminui","BARECFA10",5,5,0.04,TRUE,""
+"barometro-2026-03","Cuando se habla de política, normalmente se utilizan las expresiones izquierda y derecha. ","P2003",12,12,0.04,TRUE,""
+"barometro-2026-03","En relación con estas cuestiones, ¿usted personalmente con cuál de los siguientes términos","BVPCE100000",12,12,0.05,TRUE,""
+"barometro-2026-03","¿Y cómo calificaría usted la gestión realizada por Juanma Moreno como presidente de la Jun","P1018",7,7,0.04,TRUE,""
+"barometro-2026-03","¿Y quién le gustaría que fuera ahora presidente/a de la Junta de Andalucía? (RESPUESTA ESP","BARAPRE251",10,10,0.05,TRUE,""
+"barometro-2026-03","En términos generales, ¿cómo calificaría usted la gestión que está realizando el Gobierno ","P200110",7,7,0.05,TRUE,""
+"barometro-2026-03","¿Podría decirme por qué partido siente usted más simpatía o lo considera más cercano a sus","P2005",12,12,0.05,TRUE,""
+"barometro-2026-03","¿Si mañana se celebrasen elecciones al Parlamento de Andalucía, a qué partido votaría? (RE","P2007",14,14,0.05,TRUE,""
+"barometro-2026-03","¿Y podría decirme a qué partido o coalición votó en las últimas elecciones al Parlamento d","P2008A",15,15,0.05,TRUE,""
+"barometro-2026-03","Y en las últimas elecciones al Congreso de los Diputados, ¿podría decirme a qué partido o ","P2105A",13,13,0.05,TRUE,""
+"barometro-2026-03","¿A través de qué medio se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNE",NA,18,0,NA,NA,"no variable matches"
+"barometro-2026-03","¿En qué tipo de hogar reside?","P221009",6,5,0.05,TRUE,""
+"barometro-2026-03","¿Cuál de las siguientes frases describe mejor cómo se siente respecto a los ingresos de su","P2009",6,5,0.04,TRUE,""
+"barometro-2026-03","En su opinión, ¿qué probabilidad hay de que en los próximos seis meses usted o alguien de ","P2010",7,7,0.04,TRUE,""
+"barometro-2026-03","¿Cuáles son los estudios de más alto nivel para los que usted ha obtenido el correspondien","P2013",12,12,0.05,TRUE,""
+"barometro-2026-03","¿En cuál de las siguientes situaciones se encuentra usted actualmente?","P2014",9,8,0.05,TRUE,""
+"barometro-2026-03","¿Usted es...? (SOLO A QUIENES TRABAJAN)","P2015",6,5,0.04,TRUE,""
+"barometro-2025-12","¿Me podría indicar si usted tiene nacionalidad española, nacionalidad española y otra, o n","C6",3,2,0.03,TRUE,""
+"barometro-2025-12","Y, con su modo de vida actual, puntúe de 0 a 10 la percepción personal que tiene usted sob","PCAV1220231",12,12,0.05,TRUE,""
+"barometro-2025-12","¿Qué partido político cree que puede dar una mejor respuesta a los problemas de Andalucía ","P1005_2",12,11,0.05,TRUE,""
+"barometro-2025-12","¿Qué partido político cree que puede dar una mejor respuesta a los problemas que a usted m","P1005_3",12,11,0.05,TRUE,""
+"barometro-2025-12","Refiriéndose ahora a su economía personal, ¿cómo calificaría usted su situación económica ","P1012",7,5,0.05,TRUE,""
+"barometro-2025-12","Y en cuanto a usted, ¿su situación económica personal es ahora mejor, igual o peor que la ","P1013",5,4,0.05,TRUE,""
+"barometro-2025-12","Dentro de un año, ¿cree usted que su situación económica personal mejorará, se quedará igu","P1013_1",5,5,0.05,TRUE,""
+"barometro-2025-12","Volvamos ahora a hablar de política. ¿Cómo calificaría usted la situación política actual ","P1014",7,6,0.04,TRUE,""
+"barometro-2025-12","¿Diría usted que la situación política actual de Andalucía es mejor, igual o peor que la d","P1015",5,5,0.05,TRUE,""
+"barometro-2025-12","Dentro de un año, ¿cree usted que la situación política de Andalucía mejorará, se quedará ","P1016",5,5,0.04,TRUE,""
+"barometro-2025-12","¿Y cree usted que la situación política andaluza es positiva o negativa para el futuro de ","BS58000",5,5,0.05,TRUE,""
+"barometro-2025-12","¿Y cree usted que la situación política española es positiva o negativa para el futuro de ","BS58000B",5,5,0.05,TRUE,""
+"barometro-2025-12","¿Y para el futuro de Andalucía?","BS58000C",5,5,0.04,TRUE,""
+"barometro-2025-12","En concreto, ¿cómo considera que irá la economía andaluza en los próximos meses respecto a","P11017",7,7,0.05,TRUE,""
+"barometro-2025-12","¿Sabe usted si el Gobierno de la Junta de Andalucía ha presentado ya nuevos presupuestos p","PBARPRES_1",4,3,0.04,TRUE,""
+"barometro-2025-12","Como usted sabrá, los recursos presupuestarios son limitados; en caso de que la Junta de A","PBARPRES_3",7,7,0.05,TRUE,""
+"barometro-2025-12","Cuando se habla de política, normalmente se utilizan las expresiones izquierda y derecha. ","P2003",12,12,0.05,TRUE,""
+"barometro-2025-12","En relación con estas cuestiones, ¿usted personalmente con cuál de los siguientes términos","BVPCE100000",12,12,0.04,TRUE,""
+"barometro-2025-12","En términos generales, ¿cómo calificaría usted la gestión que ha realizado en estos tres ú","P1017",7,7,0.04,TRUE,""
+"barometro-2025-12","¿Y cómo calificaría usted la gestión realizada por Juanma Moreno como presidente de la Jun","P1018",7,7,0.05,TRUE,""
+"barometro-2025-12","¿Y quién le gustaría que fuera ahora presidente/a de la Junta de Andalucía?","BARJUN25_14",9,9,0.04,TRUE,""
+"barometro-2025-12","En términos generales, ¿cómo calificaría usted la gestión que está realizando el Gobierno ","P200110",7,7,0.05,TRUE,""
+"barometro-2025-12","¿Podría decirme por qué partido siente usted más simpatía o lo considera más cercano a sus","P2005",12,12,0.05,TRUE,""
+"barometro-2025-12","Si mañana se celebrasen las elecciones autonómicas, ¿cuál es la probabilidad de que usted ","BARPRO2513",13,13,0.05,TRUE,""
+"barometro-2025-12","Si mañana se celebrasen elecciones al Parlamento de Andalucía, ¿a qué partido votaría? (RE","P2007",13,13,0.05,TRUE,""
+"barometro-2025-12","¿Y podría decirme a qué partido o coalición votó en las últimas elecciones al Parlamento d","P2008A",14,14,0.05,TRUE,""
+"barometro-2025-12","Y en las últimas elecciones al Congreso de los Diputados, ¿podría decirme a qué partido o ","P2105A",12,12,0.04,TRUE,""
+"barometro-2025-12","¿A través de qué medio o medios se informa usted de las noticias de Andalucía?",NA,16,0,NA,NA,"no variable matches"
+"barometro-2025-12","¿Y cuál es la red social que más usa a diario?","BCHVC67000",13,13,0.05,TRUE,""
+"barometro-2025-12","¿Con qué frecuencia usa las redes sociales (por ejemplo, Facebook, X, Instagram, etc.)?","BCHVC68000",7,7,0.04,TRUE,""
+"barometro-2025-12","¿En qué tipo de hogar reside?","P221009",6,5,0.02,TRUE,""
+"barometro-2025-12","¿Cuál de las siguientes frases describe mejor cómo se siente respecto a los ingresos de su","P2009",6,5,0.04,TRUE,""
+"barometro-2025-12","En su opinión, ¿qué probabilidad hay de que en los próximos seis meses usted o alguien de ","P2010",8,8,0.05,TRUE,""
+"barometro-2025-12","¿Cuáles son los estudios de más alto nivel para los que usted ha obtenido el correspondien","P2013",12,12,0.05,TRUE,""
+"barometro-2025-12","¿En cuál de las siguientes situaciones se encuentra usted actualmente?","P2014",9,8,0.04,TRUE,""
+"barometro-2025-12","¿Usted es…? (SOLO A QUIENES TRABAJAN)","P2015",6,5,0.05,TRUE,""
+"barometro-2025-09","¿Me podría indicar si usted tiene nacionalidad española, nacionalidad española y otra, o n","C6",2,2,0,TRUE,""
+"barometro-2025-09","Y, con su modo de vida actual, puntúe de 0 a 10 la percepción personal que tiene usted sob","PCAV1220231",12,12,0.05,TRUE,""
+"barometro-2025-09","¿Qué partido político cree que puede dar una mejor respuesta a los problemas de Andalucía ","P1005_2",12,12,0.05,TRUE,"chosen by values among P1005_2, P1005_3"
+"barometro-2025-09","¿Qué partido político cree que puede dar una mejor respuesta a los problemas que a usted m","P1005_3",12,12,0.05,TRUE,""
+"barometro-2025-09","Refiriéndose ahora a su economía personal, ¿cómo calificaría usted su situación económica ","P1012",7,7,0.05,TRUE,""
+"barometro-2025-09","Y en cuanto a usted, ¿su situación económica personal es ahora mejor, igual o peor que la ","P1013",5,5,0.04,TRUE,""
+"barometro-2025-09","Dentro de un año, ¿cree usted que su situación económica personal mejorará, se quedará igu","P1013_1",5,4,0.05,TRUE,""
+"barometro-2025-09","Volvamos ahora a hablar de política. ¿Cómo calificaría usted la situación política actual ","P1014",7,7,0.04,TRUE,""
+"barometro-2025-09","¿Diría usted que la situación política actual de Andalucía es mejor, igual o peor que la d","P1015",5,5,0.05,TRUE,""
+"barometro-2025-09","Dentro de un año, ¿cree usted que la situación política de Andalucía mejorará, se quedará ","P1016",5,5,0.05,TRUE,""
+"barometro-2025-09","¿Y cree usted que la situación política andaluza es positiva o negativa para el futuro de ","BS58000",5,5,0.04,TRUE,""
+"barometro-2025-09","¿Y cree usted que la situación política española es positiva o negativa para el futuro de ","BS58000B",5,5,0.04,TRUE,""
+"barometro-2025-09","¿Y para el futuro de Andalucía?","BS58000C",5,5,0.03,TRUE,""
+"barometro-2025-09","En concreto, ¿cómo considera que irá la economía andaluza en los próximos meses respecto a","P11017",7,7,0.05,TRUE,""
+"barometro-2025-09","Ahora, hablemos sobre la financiación autonómica y la condonación de la deuda. ¿Cuál de es","PBARSEP251",5,3,0.04,TRUE,""
+"barometro-2025-09","En cualquier caso, ¿cree que la propuesta que hace el Gobierno central de condonación de l","PBARSEP252",5,5,0.05,TRUE,""
+"barometro-2025-09","En su opinión, para los ciudadanos como usted, y por lo que usted sabe, que el Gobierno le",NA,7,0,NA,NA,"no variable matches"
+"barometro-2025-09","¿Con esta redistribución de la deuda a las comunidades autónomas, cree que Andalucía tendr","PBARSEP254",5,5,0.04,TRUE,""
+"barometro-2025-09","Durante este curso se ha implantado la gratuidad de las guarderías para niños/as de 0 a 2 ","PBARSEP255",7,7,0.05,TRUE,""
+"barometro-2025-09","Cuando se habla de política, normalmente se utilizan las expresiones izquierda y derecha. ","P2003",12,12,0.05,TRUE,""
+"barometro-2025-09","En relación con estas cuestiones, ¿usted personalmente con cuál de los siguientes términos","BVPCE100000",12,12,0.05,TRUE,""
+"barometro-2025-09","Conoce a Jose Ignacio García",NA,2,0,NA,NA,"no variable matches"
+"barometro-2025-09","Valoración de José Ignacio García",NA,10,0,NA,NA,"no variable matches"
+"barometro-2025-09","¿Cómo calificaría usted la gestión realizada por Juanma Moreno como presidente de la Junta","P1018",7,7,0.04,TRUE,""
+"barometro-2025-09","¿Y quién le gustaría que fuera ahora presidente o presidenta de la Junta de Andalucía?","PBARSEP256",9,9,0.05,TRUE,""
+"barometro-2025-09","¿Podría decirme por qué partido siente usted más simpatía o lo considera más cercano a sus","P2005",12,12,0.05,TRUE,""
+"barometro-2025-09","Si mañana se celebrasen elecciones al Parlamento de Andalucía, ¿a qué partido votaría? (RE","P2007",13,13,0.05,TRUE,""
+"barometro-2025-09","¿Y podría decirme a qué partido o coalición votó en las últimas elecciones al Parlamento d","P2008A",14,13,0.05,TRUE,""
+"barometro-2025-09","¿Y quién le gustaría que fuera ahora el presidente o presidenta del gobierno de España?","PBARSEP257",8,8,0.04,TRUE,""
+"barometro-2025-09","¿Y cuál es la red social que más usa a diario?","BCHVC67000",13,12,0.05,TRUE,""
+"barometro-2025-09","¿Con qué frecuencia usa las redes sociales (por ejemplo, Facebook, X, Instagram, etc.)?",NA,5,0,NA,NA,"no variable matches"
+"barometro-2025-09","¿En qué tipo de hogar reside?","P221009",6,6,0.05,TRUE,""
+"barometro-2025-09","¿Cuál de las siguientes frases describe mejor cómo se siente respecto a los ingresos de su","P2009",6,6,0.04,TRUE,""
+"barometro-2025-09","En su opinión, ¿qué probabilidad hay de que en los próximos seis meses usted o alguien de ","P2010",7,7,0.05,TRUE,""
+"barometro-2025-09","¿Cuáles son los estudios de más alto nivel para los que usted ha obtenido el correspondien","P2013",12,12,0.05,TRUE,""
+"barometro-2025-09","¿En cuál de las siguientes situaciones se encuentra usted actualmente?","P2014",9,8,0.05,TRUE,""
+"barometro-2025-09","¿Usted es...? (SOLO A QUIENES TRABAJAN)","P2015",4,4,0.05,TRUE,""
+"barometro-2025-06","¿Me podría indicar si usted tiene nacionalidad española, nacionalidad española y otra, o n",NA,3,0,NA,NA,"no variable matches"
+"barometro-2025-06","Para comenzar, considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y ","P1001_1",12,12,0.05,TRUE,""
+"barometro-2025-06","Para comenzar, considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y ","P1001_2",12,12,0.04,TRUE,""
+"barometro-2025-06","¿Qué partido político cree que puede dar una mejor respuesta a los problemas de España que","P1005_1",13,13,0.05,TRUE,""
+"barometro-2025-06","¿Qué partido político cree que puede dar una mejor respuesta a los problemas de Andalucía ","P1005_2",12,12,0.04,TRUE,""
+"barometro-2025-06","¿Qué partido político cree que puede dar una mejor respuesta a los problemas que a usted m","P1005_3",12,12,0.05,TRUE,""
+"barometro-2025-06","Y, refiriéndose ahora a su economía personal, ¿cómo calificaría usted su situación económi","P1012",7,6,0.03,TRUE,""
+"barometro-2025-06","Y en cuanto a usted, ¿su situación económica personal es ahora mejor, igual o peor que la ","P1013",5,4,0.04,TRUE,""
+"barometro-2025-06","Dentro de un año, ¿cree usted que su situación económica personal mejorará, se quedará igu","P1013_1",5,4,0.01,TRUE,""
+"barometro-2025-06","Volvamos ahora a hablar de política. ¿Cómo calificaría usted la situación política actual ","P1014",7,7,0.03,TRUE,""
+"barometro-2025-06","¿Diría usted que la situación política actual de Andalucía es mejor, igual o peor que la d","P1015",5,5,0.04,TRUE,""
+"barometro-2025-06","Dentro de un año, ¿cree usted que la situación política de Andalucía mejorará, se quedará ","P1016",5,5,0.03,TRUE,""
+"barometro-2025-06","¿Y cree usted que la situación política andaluza es positiva o negativa para el futuro de ","BS58000",5,5,0.03,TRUE,""
+"barometro-2025-06","¿Y cree usted que la situación política española es positiva o negativa para el futuro de ","BS58000B",5,4,0.04,TRUE,""
+"barometro-2025-06","¿Y para el futuro de Andalucía?","BS58000C",5,5,0.04,TRUE,""
+"barometro-2025-06","En concreto, ¿cómo considera que irá la economía andaluza en los próximos meses respecto a","P11017",7,7,0.05,TRUE,""
+"barometro-2025-06","Soledad no deseada ¿Diría usted que tiene a alguien con quien hablar cuando necesita compa","PBARJUN25_1",4,3,0.04,TRUE,""
+"barometro-2025-06","¿Cree usted que hay personas que se preocupan sinceramente por usted?","PBARJUN25_2",6,5,0.05,TRUE,""
+"barometro-2025-06","Cuando necesita ayuda para hacer alguna gestión o resolver algún problema práctico, ¿tiene","PBARJUN_3",5,5,0.04,TRUE,""
+"barometro-2025-06","¿Con qué frecuencia se siente usted solo/a aunque preferiría estar acompañado/a?","PBARJUN25_4",7,7,0.04,TRUE,""
+"barometro-2025-06","Vacaciones Se acerca el periodo de vacaciones, ¿tiene usted pensado irse de vacaciones est","PBARJUN25_6",5,4,0.05,TRUE,""
+"barometro-2025-06","¿Diría usted que, debido a la situación económica actual, este año afronta las vacaciones ","PBARJUN25_7",6,6,0.04,TRUE,""
+"barometro-2025-06","¿Dónde disfruta habitualmente de sus vacaciones? (SOLO A QUIENES TIENEN PENSADO IRSE DE VA","P1316",14,13,0.05,TRUE,""
+"barometro-2025-06","Cambio climático ¿Usted cree que existe el cambio climático o no?","PBARJUN25_8",4,4,0.04,TRUE,""
+"barometro-2025-06","En relación con el cambio climático, de 0 a 10, ¿cómo es de importante el cambio climático","PCIBD225",13,13,0.05,TRUE,""
+"barometro-2025-06","¿Cree usted que, ante las políticas sobre medioambiente...?","PBARJUN25_9",6,4,0.04,TRUE,""
+"barometro-2025-06","Cuando ve un huerto solar o una planta eólica ve:","PBARJUN25_10",7,6,0.04,TRUE,""
+"barometro-2025-06","Después del apagón eléctrico que se produjo en España el pasado 28 de abril, ¿considera qu","PBARJUN25_11",5,5,0.03,TRUE,""
+"barometro-2025-06","Medioambiente y economía sostenible En su opinión, ¿cómo de importante cree que es el medi","BCHVC73000",6,6,0.05,TRUE,""
+"barometro-2025-06","Tras las últimas lluvias que se han producido en Andalucía...",NA,6,0,NA,NA,"no variable matches"
+"barometro-2025-06","Cuando se habla de política, normalmente se utilizan las expresiones izquierda y derecha. ","P2003",12,12,0.05,TRUE,""
+"barometro-2025-06","En relación con estas cuestiones, ¿usted personalmente con cuál de los siguientes términos","BVPCE100000",12,12,0.04,TRUE,""
+"barometro-2025-06","Y hablando ahora de instituciones, ¿podría decirme cuáles son las dos que le inspiran más ",NA,18,0,NA,NA,"no variable matches"
+"barometro-2025-06","¿Y quién le gustaría que fuera ahora presidente/a de la Junta de Andalucía? (RESPUESTA ESP","PBARJUN25_14",10,10,0.04,TRUE,""
+"barometro-2025-06","¿Podría decirme por qué partido siente usted más simpatía o lo considera más cercano a sus","P2005",12,12,0.04,TRUE,""
+"barometro-2025-06","Si mañana se celebrasen elecciones al Parlamento de Andalucía, ¿a qué partido votaría? (RE","P2007",13,13,0.04,TRUE,""
+"barometro-2025-06","¿Y podría decirme a qué partido o coalición votó en las últimas elecciones al Parlamento d","P2008A",13,13,0.05,TRUE,""
+"barometro-2025-06","¿Y quién le gustaría que fuera ahora el presidente o presidenta del Gobierno de España? (R","PBARJUN25_15",8,8,0.04,TRUE,""
+"barometro-2025-06","En general, considera que los medios de comunicación normalmente:","PBARJUN25_16",6,4,0.05,TRUE,""
+"barometro-2025-06","Con respecto a la información de actualidad y política, ¿cuáles de los siguientes tipos de","PBARJUN25_17",9,9,0.05,TRUE,""
+"barometro-2025-06","¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ",NA,18,0,NA,NA,"no variable matches"
+"barometro-2025-06","¿Y cuál es la red social que más usa a diario?","BCHVC67000",13,13,0.05,TRUE,""
+"barometro-2025-06","¿Con qué frecuencia usa las redes sociales (por ejemplo, Facebook, X (antes Twitter), Inst",NA,7,0,NA,NA,"no variable matches"
+"barometro-2025-06","¿En qué tipo de hogar reside?","P221009",7,6,0.05,TRUE,""
+"barometro-2025-06","¿Cuál de las siguientes situaciones describe mejor cómo se siente respecto a los ingresos ","P2009",6,6,0.03,TRUE,""
+"barometro-2025-06","En su opinión, ¿qué probabilidad hay de que en los próximos seis meses usted o alguien de ","P2010",8,8,0.05,TRUE,""
+"barometro-2025-06","¿Cuáles son los estudios de más alto nivel para los que usted ha obtenido el correspondien","P2013",12,12,0.05,TRUE,""
+"barometro-2025-06","¿En cuál de las siguientes situaciones se encuentra usted actualmente?","P2014",9,9,0.05,TRUE,""
+"barometro-2025-06","¿Usted es…? (SOLO A QUIENES TRABAJAN)",NA,6,0,NA,NA,"no variable matches"
+"barometro-2025-03","¿Me podría indicar si usted tiene nacionalidad española, nacionalidad española y otra, o n","C6",3,2,0,TRUE,""
+"barometro-2025-03","Y, con su modo de vida actual, puntúe de 0 a 10 la percepción personal que tiene usted sob","PCAV1220231",12,12,0.05,TRUE,""
+"barometro-2025-03","¿Qué partido político cree que puede dar una mejor respuesta a los problemas de España que","P1005_1",12,12,0.04,TRUE,""
+"barometro-2025-03","¿Qué partido político cree que puede dar una mejor respuesta a los problemas de Andalucía ","P1005_2",11,11,0.05,TRUE,""
+"barometro-2025-03","Volvamos ahora a hablar de política. ¿Cómo calificaría usted la situación política actual ","P1014",7,7,0.03,TRUE,""
+"barometro-2025-03","¿Diría usted que la situación política actual de Andalucía es mejor, igual o peor que la d","P1015",5,5,0.04,TRUE,""
+"barometro-2025-03","Dentro de un año, ¿cree usted que la situación política de Andalucía mejorará, se quedará ","P1016",5,5,0.05,TRUE,""
+"barometro-2025-03","¿Y cree usted que la situación política andaluza es positiva o negativa para el futuro de ","BS58000",5,5,0.03,TRUE,""
+"barometro-2025-03","¿Y cree usted que la situación política española es positiva o negativa para el futuro de ","BS58000B",5,5,0.03,TRUE,""
+"barometro-2025-03","Y, en concreto, ¿cómo considera que irá la economía andaluza en los próximos meses respect","P11017",7,7,0.05,TRUE,""
+"barometro-2025-03","Señale de 0 a 10, donde 0 significa «Nada preocupado» y 10 «Muy preocupado», el grado de p","BMGU1",11,11,0.05,TRUE,""
+"barometro-2025-03","Señale de 0 a 10, donde 0 significa «Nada preocupado» y 10 «Muy preocupado», el grado de p","BMGU2",11,11,0.05,TRUE,""
+"barometro-2025-03","Con respecto a la guerra de Ucrania, ¿cómo cree que terminará el conflicto?","BMGUP3",10,9,0.05,TRUE,""
+"barometro-2025-03","Como sabrá, Donald Trump ha llegado a la presidencia de los Estados Unidos y ha tomado alg","BMAR01_1",4,4,0.05,TRUE,""
+"barometro-2025-03","Forzar a Ucrania a intentar llegar a un final rápido de la guerra con Rusia",NA,4,0,NA,NA,"no variable matches"
+"barometro-2025-03","En su opinión, los aranceles impuestos recientemente por el presidente de Estados Unidos, ","BMAR02",7,7,0.05,TRUE,""
+"barometro-2025-03","En su opinión, respecto al Ejército en España, con cuál de las siguientes frases está más ","BMAR03",7,5,0.05,TRUE,""
+"barometro-2025-03","Últimamente se está hablando de crear un Ejército europeo. ¿Está usted de acuerdo o en des","BMAR04",7,7,0.05,TRUE,""
+"barometro-2025-03","En su opinión, los partidos políticos en España:","BMAR05",5,5,0.02,TRUE,""
+"barometro-2025-03","Se está hablando mucho de la financiación de las comunidades autónomas y por otro lado de ","BMAR06",5,5,0.04,TRUE,""
+"barometro-2025-03","En relación con la financiación autonómica, ¿quién considera usted que está haciendo más y","BMAR07_1",7,7,0.05,TRUE,"chosen by values among BMAR07_1, BMAR07_2"
+"barometro-2025-03","Haciendo menos (LEER OPCIONES)",NA,7,0,NA,NA,"no variable matches"
+"barometro-2025-03","¿Cómo valora que el presidente de la Junta de Andalucía se haya manifestado en contra de l","BMAR8",7,7,0.05,TRUE,""
+"barometro-2025-03","En su opinión, para los ciudadanos como usted, y por lo que usted sabe, que el Gobierno le",NA,7,0,NA,NA,"no variable matches"
+"barometro-2025-03","Conoce a José Ignacio García","P2002_CONOC_8",4,4,0.05,TRUE,""
+"barometro-2025-03","Valoración de José Ignacio García","P2002_VAL_8",12,12,0.04,TRUE,""
+"barometro-2025-03","Cuando se habla de política, normalmente se utilizan las expresiones izquierda y derecha. ","P2003",12,12,0.05,TRUE,""
+"barometro-2025-03","En relación con estas cuestiones, ¿usted personalmente con cuál de los siguientes términos","BVPCE100000",12,12,0.05,TRUE,""
+"barometro-2025-03","¿Podría decirme por qué partido siente usted más simpatía o considera más cercano a sus pr","P2005",12,12,0.05,TRUE,""
+"barometro-2025-03","Si mañana se celebrasen elecciones al Parlamento de Andalucía, ¿a qué partido votaría? (RE","P2007",13,13,0.05,TRUE,""
+"barometro-2025-03","¿Y podría decirme a qué partido o coalición votó en las últimas elecciones al Parlamento d","P2008A",13,13,0.04,TRUE,""
+"barometro-2025-03","¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ",NA,18,0,NA,NA,"no variable matches"
+"barometro-2025-03","¿Y cuál es la red social que más usa a diario?","BCHVC67000",13,13,0.05,TRUE,""
+"barometro-2025-03","¿Con qué frecuencia usas las redes sociales (por ejemplo, Facebook, X (antes Twitter), Ins",NA,7,0,NA,NA,"no variable matches"
+"barometro-2025-03","¿En qué tipo de hogar reside?","P221009",6,5,0.04,TRUE,""
+"barometro-2025-03","¿Cuál de las siguientes situaciones describe mejor cómo se siente respecto a los ingresos ","P2009",6,6,0.03,TRUE,""
+"barometro-2025-03","En su opinión, ¿qué probabilidad hay de que en los próximos seis meses usted o alguien de ","P2010",7,7,0.05,TRUE,""
+"barometro-2025-03","Con independencia de que profese o no alguna religión, ¿diría usted que es una persona nad","P2012",8,7,0.04,TRUE,""
+"barometro-2025-03","¿Cuáles son los estudios de más alto nivel para los que usted ha obtenido el correspondien","P2013",12,11,0.04,TRUE,""
+"barometro-2024-12","¿Me podría indicar si usted tiene nacionalidad española, nacionalidad española y otra, o n","C6",2,2,0.04,TRUE,""
+"barometro-2024-12","Y, con su modo de vida actual, puntúe de 0 a 10 la percepción personal que tiene usted sob","PCAV1220231",12,11,0.05,TRUE,""
+"barometro-2024-12","40                                                                      Barómetro Andaluz ",NA,10,0,NA,NA,"no variable matches"
+"barometro-2024-12","¿Qué partido político cree que puede dar una mejor respuesta a los problemas de España que","P1005_1",13,13,0.05,TRUE,"chosen by values among P1005_1, P1005_3"
+"barometro-2024-12","¿Qué partido político cree que puede dar una mejor respuesta a los problemas de Andalucía ","P1005_2",12,12,0.03,TRUE,"chosen by values among P1005_2, P1005_3"
+"barometro-2024-12","¿Qué partido político cree que puede dar una mejor respuesta a los problemas que a usted m","P1005_3",12,12,0.05,TRUE,""
+"barometro-2024-12","Y refiriéndose ahora a su economía personal, ¿cómo calificaría usted su situación económic","P1012",7,7,0.04,TRUE,""
+"barometro-2024-12","Y en cuanto a usted, ¿su situación económica personal es ahora mejor, igual o peor que la ","P1013",5,4,0.05,TRUE,""
+"barometro-2024-12","Dentro de un año, ¿cree usted que su situación económica personal mejorará, se quedará igu","P1013_1",5,5,0.04,TRUE,""
+"barometro-2024-12","Volvamos ahora a hablar de política. ¿Cómo calificaría usted la situación política actual ","P1014",7,7,0.03,TRUE,""
+"barometro-2024-12","¿Diría usted que la situación política actual de Andalucía es mejor, igual o peor que la d","P1015",5,5,0.04,TRUE,""
+"barometro-2024-12","Dentro de un año, ¿cree usted que la situación política de Andalucía mejorará, se quedará ","P1016",5,5,0.04,TRUE,""
+"barometro-2024-12","¿Y cree usted que la situación política andaluza es positiva o negativa para el futuro de ","BS58000",5,5,0.04,TRUE,""
+"barometro-2024-12","¿Y cree usted que la situación política española es positiva o negativa para el futuro de ","BS58000B",5,5,0.04,TRUE,""
+"barometro-2024-12","¿Y para el futuro de Andalucía?",NA,5,0,NA,NA,"no variable matches"
+"barometro-2024-12","Y, en concreto, ¿cómo considera que irá la economía andaluza en los próximos meses respect","P11017",7,7,0.05,TRUE,""
+"barometro-2024-12","¿Cree que la sociedad organizada puede dar mejor respuesta a sus problemas que las institu","PBARDIC24_2",4,4,0.04,TRUE,""
+"barometro-2024-12","¿Sabe usted si el gobierno de la Junta de Andalucía ha presentado ya nuevos presupuestos p","PBARDIC24_3",4,4,0.05,TRUE,""
+"barometro-2024-12","Oportunidades para la juventud",NA,5,0,NA,NA,"no variable matches"
+"barometro-2024-12","Como usted sabrá, los recursos presupuestarios son limitados; en el caso de la Junta de An","PBARDIC24_5",9,9,0.04,TRUE,""
+"barometro-2024-12","Señale de 0 a 10, donde 0 significa «Nada preocupado» y 10 «Muy preocupado», el grado de p","PBARDIC24_6",13,13,0.05,TRUE,""
+"barometro-2024-12","Si ocurriese una catástrofe natural en su zona (lluvia, granizo, terremotos o incendios), ","PBARDIC24_7",7,7,0.05,TRUE,""
+"barometro-2024-12","En relación con estas catástrofes naturales, ¿qué medidas cree que podrían ayudar más a re",NA,7,0,NA,NA,"no variable matches"
+"barometro-2024-12","Y ante estas catástrofes, en su opinión, usted cree que:","PBARDIC24_9",5,3,0.04,TRUE,""
+"barometro-2024-12","¿Y cómo valora la gestión realizada hasta ahora de la Junta de Andalucía en las últimas em","PBARDIC24_10",7,7,0.04,TRUE,""
+"barometro-2024-12","Cuando se habla de política, normalmente se utilizan las expresiones izquierda y derecha. ","P2003",12,12,0.05,TRUE,""
+"barometro-2024-12","términos se identifica más?",NA,12,0,NA,NA,"no variable matches"
+"barometro-2024-12","Conoce a a José Ignacio García","P2002_CONOC_8",2,2,0.02,TRUE,""
+"barometro-2024-12","Valora a a José Ignacio García","P2002_VAL_8",12,11,0.04,TRUE,""
+"barometro-2024-12","¿Y cómo calificaría usted la gestión realizada por Juanma Moreno como presidente de la Jun","P1018",7,7,0.04,TRUE,""
+"barometro-2024-12","En términos generales, ¿cómo calificaría usted la gestión que está realizando el gobierno ","P200110",7,7,0.04,TRUE,""
+"barometro-2024-12","¿Podría decirme por qué partido siente usted más simpatía o lo considera más cercano a sus","P2005",12,12,0.05,TRUE,""
+"barometro-2024-12","Si mañana se celebrasen elecciones al Parlamento de Andalucía, ¿a qué partido votaría? (RE","P2007",13,13,0.05,TRUE,""
+"barometro-2024-12","¿Y podría decirme a qué partido o coalición votó en las últimas elecciones al Parlamento d","P2008A",13,13,0.05,TRUE,""
+"barometro-2024-12","Y en las últimas elecciones al Congreso de los Diputados, ¿podría decirme a qué partido o ","P2105A",12,12,0.04,TRUE,""
+"barometro-2024-12","¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ",NA,17,0,NA,NA,"no variable matches"
+"barometro-2024-12","¿Y cuál es la red social que más usa a diario?","BCHVC67000",13,13,0.05,TRUE,""
+"barometro-2024-12","¿Con qué frecuencia usas las redes sociales (por ejemplo, Facebook, X (antes Twitter), Ins",NA,7,0,NA,NA,"no variable matches"
+"barometro-2024-12","¿En qué tipo de hogar reside?","P221009",7,6,0.05,TRUE,""
+"barometro-2024-12","¿Cuál de las siguientes situaciones describe mejor cómo se siente respecto a los ingresos ","P2009",6,6,0.05,TRUE,""
+"barometro-2024-12","En su opinión, ¿qué probabilidad hay de que en los próximos seis meses usted o alguien de ","P2010",8,8,0.04,TRUE,""
+"barometro-2024-12","Con independencia de que profese o no alguna religión, ¿diría usted que es una persona nad","P2012",8,7,0.05,TRUE,""
+"barometro-2024-12","¿Cuáles son los estudios de más alto nivel para los que usted ha obtenido el correspondien","P2013",12,11,0.05,TRUE,""
+"barometro-2024-12","¿En cuál de las siguientes situaciones se encuentra usted actualmente?","P2014",9,8,0.04,TRUE,""
+"barometro-2024-06","¿Me podría indicar si usted tiene nacionalidad española, nacionalidad española y otra, o n",NA,2,0,NA,NA,"no variable matches"
+"barometro-2024-06","Para comenzar, considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y ",NA,12,0,NA,NA,"no variable matches"
+"barometro-2024-06","Para comenzar, considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y ",NA,12,0,NA,NA,"no variable matches"
+"barometro-2024-06","¿Qué partido político cree que puede dar una mejor respuesta a los problemas de Andalucía ","P1005_2",12,11,0.05,TRUE,""
+"barometro-2024-06","¿Qué partido político cree que puede dar una mejor respuesta a los problemas que a usted m","P1005_3",12,12,0.05,TRUE,""
+"barometro-2024-06","Y refiriéndose ahora a su economía personal, ¿cómo calificaría usted su situación económic","P1012",7,6,0.04,TRUE,""
+"barometro-2024-06","Y en cuanto a usted, ¿su situación económica personal es ahora mejor, igual o peor que la ","P1013",5,4,0.05,TRUE,""
+"barometro-2024-06","Dentro de un año, ¿cree usted que su situación económica personal mejorará, se quedará igu","P1013_1",5,4,0.04,TRUE,""
+"barometro-2024-06","Volvamos ahora a hablar de política. ¿Cómo calificaría usted la situación política actual ","P1014",7,7,0.05,TRUE,""
+"barometro-2024-06","¿Diría usted que la situación política actual de Andalucía es mejor, igual o peor que la d","P1015",5,5,0.04,TRUE,""
+"barometro-2024-06","Dentro de un año, ¿cree usted que la situación política de Andalucía mejorará, se quedará ","P1016",5,5,0.05,TRUE,""
+"barometro-2024-06","Y en concreto, ¿cómo considera que irá la economía andaluza en los próximos meses respecto","P11017",7,7,0.05,TRUE,""
+"barometro-2024-06","¿Cómo se definiría en sus hábitos alimentarios? (LEER. SÓLO UNA RESPUESTA)","P1306",11,10,0.04,TRUE,""
+"barometro-2024-06","¿Considera que llevar este tipo de dieta le supone gastar más o menos que otras personas?","PBEV2201",7,7,0.04,TRUE,""
+"barometro-2024-06","¿Sabría decirme cuántas horas suele dormir al día?","PBEV2205_COD",4,4,0.05,TRUE,""
+"barometro-2024-06","¿Habitualmente toma usted algún tipo de complemento en su dieta como complejos vitamínicos","PBEV2206",4,3,0.04,TRUE,""
+"barometro-2024-06","¿Y con qué finalidad? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS SOLO A LOS QUE RESPONDE",NA,9,0,NA,NA,"no variable matches"
+"barometro-2024-06","¿usted o algún miembro de su familia tiene alguna alergia o intolerancia alimentaria? (MÁX",NA,11,0,NA,NA,"no variable matches"
+"barometro-2024-06","¿Y esta alimentación le supone un coste adicional en su cesta de la compra? (SÓLO A QUIENE",NA,7,0,NA,NA,"no variable matches"
+"barometro-2024-06","Independientemente de que usted practique o no deporte, ¿suele andar o pasear?","BCHVC56000",6,4,0.04,TRUE,""
+"barometro-2024-06","Sin incluir pasear, ¿practica usted actualmente algún deporte? Por favor, díganos si pract","BCHVC58000",5,4,0.05,TRUE,""
+"barometro-2024-06","Por lo general, ¿con qué frecuencia suele practicar deporte? (SÓLO A QUIENES PRACTICAN DEP","BCHVC59000",5,3,0.04,TRUE,""
+"barometro-2024-06","¿Lo hace por una cuestión de salud o porque le gusta? (SÓLO A QUIENES CONTESTAN QUE PRACTI",NA,7,0,NA,NA,"no variable matches"
+"barometro-2024-06","Y más en concreto, ¿qué deporte o deportes practica? (SÓLO LOS QUE PRACTICAN DEPORTE. RESP",NA,26,0,NA,NA,"no variable matches"
+"barometro-2024-06","Hablando ahora sobre su tiempo libre y tiempo de ocio. Además del tiempo que le dedica al ","PBEV2202",9,6,0.03,TRUE,""
+"barometro-2024-06","¿Cómo valora tener este tiempo libre? (SÓLO A QUIENES CONTESTAN QUE TIENEN TIEMPO LIBRE EN",NA,7,0,NA,NA,"no variable matches"
+"barometro-2024-06","Después de su jornada laboral, ¿qué otras actividades realiza habitualmente? (MÁXIMO TRES ",NA,11,0,NA,NA,"no variable matches"
+"barometro-2024-06","Con respecto a la percepción que tiene sobre su tiempo libre, ¿cree que ahora tiene menos ","PBEV2208",5,5,0.04,TRUE,""
+"barometro-2024-06","¿Cuál cree que es la razón por la que ha variado el tiempo libre del que dispone? (SÓLO A ",NA,9,0,NA,NA,"no variable matches"
+"barometro-2024-06","¿Considera que la digitalización y el uso que usted hace de las tecnologías digitales ha m","PBEV2210",5,5,0.05,TRUE,""
+"barometro-2024-06","¿Se considera consumidor habitual de cultura?","P1317",4,3,0.03,TRUE,""
+"barometro-2024-06","¿Y qué consume habitualmente? (RESPUESTA MÚLTIPLE. SÓLO A QUIENES CONTESTAN 1 EN LA PREGUN",NA,10,0,NA,NA,"no variable matches"
+"barometro-2024-06","¿Le importaría decirme si tiene mascota/s en casa? (RESPUESTA MÚLTIPLE)",NA,8,0,NA,NA,"no variable matches"
+"barometro-2024-06","¿Y ha adquirido una mascota en el último año? (SÓLO A QUIENES HAN CONTESTADO QUE TIENEN MA",NA,4,0,NA,NA,"no variable matches"
+"barometro-2024-06","En su opinión, ¿cómo de importante cree que es el medioambiente para su calidad de vida?","BCHVC73000",6,6,0.05,TRUE,""
+"barometro-2024-06","Y para terminar con este bloque, ¿qué aspectos del medioambiente son más importantes para ",NA,11,0,NA,NA,"no variable matches"
+"barometro-2024-06","Ahora, con respecto a la calidad del agua, ¿qué cree que se debería hacer más para mejorar","PBEV22011",12,11,0.05,TRUE,""
+"barometro-2024-06","¿Y cómo valora usted la calidad del agua corriente (del grifo) que tiene usted en su domic","PBEV22012",7,7,0.04,TRUE,""
+"barometro-2024-06","El agua que usted consume habitualmente en su casa es…","PBEV22013",7,5,0.05,TRUE,""
+"barometro-2024-06","Y con respecto a la calidad del aire, ¿qué cree que se puede hacer para mejorar su calidad","PBEV22014",12,10,0.04,TRUE,""
+"barometro-2024-06","¿Y quién cree que puede hacer más para proteger la calidad del agua? (LEER ALTERNANDO RESP","PBEV22015",10,9,0.05,TRUE,""
+"barometro-2024-06","Cuando se habla de política, normalmente se utilizan las expresiones izquierda y derecha. ","P2003",12,12,0.05,TRUE,""
+"barometro-2024-06","En relación con estas cuestiones, ¿usted personalmente con cuál de los siguientes términos","BVPCE100000",12,12,0.04,TRUE,""
+"barometro-2024-06","Conoce a José Ignacio García","P2002_CONOC_8",2,2,0.03,TRUE,""
+"barometro-2024-06","José Ignacio García. Puntuación (1-10)","P2002_VAL_8",12,12,0.04,TRUE,""
+"barometro-2024-06","¿Podría decirme por qué partido siente usted más simpatía o lo considera más cercano a sus","P2005",12,12,0.05,TRUE,""
+"barometro-2024-06","¿Si mañana se celebrasen elecciones al Parlamento de Andalucía, a qué partido votaría? (RE","P2007",13,13,0.05,TRUE,""
+"barometro-2024-06","¿Y podría decirme a qué partido o coalición votó en las últimas elecciones al Parlamento d","P2008A",13,12,0.05,TRUE,""
+"barometro-2024-06","¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ",NA,17,0,NA,NA,"no variable matches"
+"barometro-2024-06","¿Y cuál es la red social que más usa a diario?","BCHVC67000",11,10,0.05,TRUE,""
+"barometro-2024-06","¿Con qué frecuencia usa las redes sociales (por ejemplo, Facebook, Twitter, Instagram, etc",NA,7,0,NA,NA,"no variable matches"
+"barometro-2024-06","¿En qué tipo de hogar reside?","P221009",7,7,0.05,TRUE,""
+"barometro-2024-06","¿Cuál de las siguientes situaciones describe mejor cómo se siente respecto a los ingresos ","P2009",6,6,0.04,TRUE,""
+"barometro-2024-06","En su opinión, ¿qué probabilidad hay de que en los próximos seis meses usted o alguien de ","P2010",8,8,0.04,TRUE,""
+"barometro-2024-06","¿Cuáles son los estudios de más alto nivel para los que usted ha obtenido el correspondien","P2013",12,12,0.05,TRUE,""
+"barometro-2024-06","¿En cuál de las siguientes situaciones se encuentra usted actualmente?","P2014",9,9,0.05,TRUE,""
+"barometro-2024-06","¿Usted es...? (SÓLO A QUIENES «TRABAJAN» EN LA P2014)",NA,6,0,NA,NA,"no variable matches"
+"barometro-2023-12","Tamaño de hábitat","C2",5,5,0.05,TRUE,""
+"barometro-2023-12","Considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y 10 «Totalmente»","P1001_1",12,12,0.05,TRUE,""
+"barometro-2023-12","Considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y 10 «Totalmente»","P1001_2",12,12,0.04,TRUE,""
+"barometro-2023-12","¿Qué partido político cree que puede dar una mejor respuesta a los problemas de España que","P1005_1",12,12,0.05,TRUE,""
+"barometro-2023-12","¿Qué partido político cree que puede dar una mejor respuesta a los problemas de Andalucía ","P1005_2",11,11,0.04,TRUE,""
+"barometro-2023-12","¿Qué partido político cree que puede dar una mejor respuesta a los problemas que a usted m","P1005_3",11,11,0.04,TRUE,""
+"barometro-2023-12","Y refiriéndose ahora a su economía personal, ¿cómo calificaría usted su situación económic","P1012",7,7,0.05,TRUE,""
+"barometro-2023-12","Y en cuanto a usted, ¿su situación económica personal es ahora mejor, igual o peor que la ","P1013",5,4,0.05,TRUE,""
+"barometro-2023-12","Dentro de un año, ¿cree usted que su situación económica personal mejorará, se quedará igu","P1013_1",5,5,0.04,TRUE,""
+"barometro-2023-12","Volvamos ahora a hablar de política, ¿cómo calificaría usted la situación actual de Andalu","P1014",7,7,0.05,TRUE,""
+"barometro-2023-12","¿Diría usted que la situación política actual de Andalucía es mejor, igual o peor que la d","P1015",5,5,0.05,TRUE,""
+"barometro-2023-12","Dentro de un año, ¿cree usted que la situación política de Andalucía mejorará, se quedará ","P1016",5,5,0.05,TRUE,""
+"barometro-2023-12","¿Y cree usted que la situación política andaluza es positiva o negativa para el futuro de ",NA,5,0,NA,NA,"no variable matches"
+"barometro-2023-12","¿Y cree usted que la situación política española es positiva o negativa para el futuro de ",NA,5,0,NA,NA,"no variable matches"
+"barometro-2023-12","¿Y para el futuro de Andalucía?",NA,5,0,NA,NA,"no variable matches"
+"barometro-2023-12","Y en concreto, ¿cómo considera que irá la economía andaluza en los próximos meses respecto","P11017",7,7,0.04,TRUE,""
+"barometro-2023-12","¿Cómo valora el acuerdo firmado por el Gobierno central y la Junta de Andalucía para prote","PDON122023",7,7,0.05,TRUE,""
+"barometro-2023-12","Limitar el uso de los teléfonos móviles en los centros educativos","PMED122023_1",2,2,0.02,TRUE,""
+"barometro-2023-12","Prohibir la venta de bebidas energéticas a los menores de edad","PMED122023_2",2,2,0.01,TRUE,""
+"barometro-2023-12","Prohibir la venta de vapeadores a los menores de edad","PMED122023_3",2,2,0.04,TRUE,""
+"barometro-2023-12","Puntúe de 0 a 10 la percepción personal que tiene usted sobre su calidad de vida, siendo 1","PCAV1220231",12,12,0.03,TRUE,""
+"barometro-2023-12","¿Y cree que en Andalucía se vive mejor peor o igual que en otras comunidades autónomas?","PCAV1220232",4,4,0.05,TRUE,""
+"barometro-2023-12","¿Cuál cree que es el motivo por el que se vive mejor en Andalucía que en otras comunidades","PCAV1220233_1",9,9,0.05,TRUE,""
+"barometro-2023-12","Motivo por el que se vive peor en Andalucía que en otras comunidades. (RESPUESTA ESPONTÁNE","PCAV1220233_2",9,9,0.05,TRUE,""
+"barometro-2023-12","En relación con la situación económica actual, ¿cómo cree que los andaluces la están afron","PCAV1220235",7,7,0.04,TRUE,""
+"barometro-2023-12","Llenar el depósito del vehículo                           Ayuda en el hogar (servicio domé",NA,4,0,NA,NA,"no variable matches"
+"barometro-2023-12","Pagar los suministros básicos (agua, luz, gas)","BMGU11_3",5,5,0.05,TRUE,""
+"barometro-2023-12","En estas últimas semanas, ¿ha reducido el consumo de algún alimento por su precio?","PCAV1220236",4,4,0.05,TRUE,""
+"barometro-2023-12","¿Cuáles? (SÓLO A QUIENES AFIRMAN QUE HAN TENIDO QUE REDUCIR EL CONSUMO DE ALGÚN ALIMENTO P",NA,8,0,NA,NA,"no variable matches"
+"barometro-2023-12","¿Y cree que, con su situación económica personal, estas navidades serán peores, mejores o ","PCAV1220237",5,5,0.05,TRUE,""
+"barometro-2023-12","¿Y por qué motivo? (RESPUESTA ESPONTÁNEA. SÓLO A LOS QUE CONTESTAN QUE ESTAS NAVIDADES SER","PCAV1220237_P",7,7,0.05,TRUE,""
+"barometro-2023-12","Y, debido a esta situación, podría decirme si usted o alguien de su familia se está viendo","PCAV1220238",4,3,0.04,TRUE,""
+"barometro-2023-12","¿Ha tenido usted que prestar dinero a algún familiar cercano o amigo/a por cuestiones de n","PCAV122023X9",4,4,0.05,TRUE,""
+"barometro-2023-12","Cuando se habla de política, normalmente se utilizan las expresiones izquierda y derecha. ","P2003",12,12,0.04,TRUE,""
+"barometro-2023-12","Conoce a José Ignacio García","P2002_CONOC_8",2,2,0.01,TRUE,""
+"barometro-2023-12","Valoración Ignacio García","P2002_VAL_8",10,10,0.05,TRUE,""
+"barometro-2023-12","¿Y cómo calificaría usted la gestión realizada por Juanma Moreno como presidente de la Jun","P1018",7,7,0.04,TRUE,""
+"barometro-2023-12","¿Podría decirme por qué partido siente usted más simpatía o lo considera más cercano a sus","P2005",10,10,0.05,TRUE,""
+"barometro-2023-12","¿Si mañana se celebrasen elecciones al Parlamento de Andalucía, a qué partido votaría? (RE","P2007",12,12,0.05,TRUE,""
+"barometro-2023-12","¿Y podría decirme a qué partido o coalición votó en las últimas elecciones al Parlamento d","P2008A",13,13,0.05,TRUE,""
+"barometro-2023-12","¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ",NA,16,0,NA,NA,"no variable matches"
+"barometro-2023-12","¿Y cuál es la red social que más usa a diario?","BCHVC67000",11,10,0.05,TRUE,""
+"barometro-2023-12","¿Con qué frecuencia usa las redes sociales (por ejemplo, Facebook, Twitter, Instagram, etc","BCHVC68000",7,7,0.05,TRUE,""
+"barometro-2023-12","¿Cuál de las siguientes situaciones describe mejor cómo se siente respecto a los ingresos ","P2009",6,6,0.05,TRUE,""
+"barometro-2023-12","En su opinión, ¿qué probabilidad hay de que en los próximos seis meses usted o alguien de ","P2010",8,8,0.04,TRUE,""
+"barometro-2023-12","Con independencia de que profese o no alguna religión, ¿diría usted que es una persona nad","P2012",8,7,0.05,TRUE,""
+"barometro-2023-12","¿Cuáles son los estudios de más alto nivel para los que usted ha obtenido el correspondien","P2013",12,12,0.05,TRUE,""
+"barometro-2023-12","¿En cuál de las siguientes situaciones se encuentra usted actualmente?","P2014",9,8,0.04,TRUE,""
+"barometro-2023-12","¿Usted es…? (LEER. SÓLO PARA LOS QUE HAN CONTESTADO QUE «TRABAJAN»)","P2015",6,6,0.05,TRUE,""
+"estudio-preelectoral-elecciones-autonomicas-2026","Bloque I. Personal Provincia",NA,8,0,NA,NA,"no variable matches"
+"estudio-preelectoral-elecciones-autonomicas-2026","Tamaño de hábitat","C2",5,5,0.03,TRUE,""
+"estudio-preelectoral-elecciones-autonomicas-2026","¿Me podría indicar si usted tiene nacionalidad española, nacionalidad española y otra, o n","C6",2,2,0.03,TRUE,""
+"estudio-preelectoral-elecciones-autonomicas-2026","Para comenzar, considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y ","P1001_1",12,12,0.05,TRUE,""
+"estudio-preelectoral-elecciones-autonomicas-2026","Para comenzar, considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y ","P1001_2",12,12,0.05,TRUE,""
+"estudio-preelectoral-elecciones-autonomicas-2026","Y con su modo de vida actual, puntúe de 0 a 10 la percepción personal que tiene usted sobr","PCAV1220231_1",12,12,0.04,TRUE,""
+"estudio-preelectoral-elecciones-autonomicas-2026","En líneas generales, ¿la política le interesa...?","P1",6,5,0.05,TRUE,""
+"estudio-preelectoral-elecciones-autonomicas-2026","Como usted sabrá, el próximo 17 de mayo se celebrarán elecciones autonómicas en Andalucía.","P2",7,6,0.05,TRUE,""
+"estudio-preelectoral-elecciones-autonomicas-2026","¿Con qué frecuencia sigue usted de la actualidad política?","P3",7,6,0.04,TRUE,""
+"estudio-preelectoral-elecciones-autonomicas-2026","¿A través de qué medio o medios se informa usted de las noticias relacionadas con la campa",NA,12,0,NA,NA,"no variable matches"
+"estudio-preelectoral-elecciones-autonomicas-2026","¿Cómo valora usted, en general, la situación actual de Andalucía?","P5",7,6,0.04,TRUE,""
+"estudio-preelectoral-elecciones-autonomicas-2026","A la hora de votar en las próximas elecciones autonómicas, ¿qué será para usted más import","P6",8,7,0.05,TRUE,""
+"estudio-preelectoral-elecciones-autonomicas-2026","Valoración de Manuel Gavira Valoración de Antonio Maíllo",NA,11,0,NA,NA,"no variable matches"
+"estudio-preelectoral-elecciones-autonomicas-2026","Conoce a José Ignacio García","P7_CONOC_5",2,2,0.01,TRUE,""
+"estudio-preelectoral-elecciones-autonomicas-2026","¿De qué partido político es José Ignacio García? (RESPUESTA ESPONTÁNEA)","P7_P2002PARTIDO5",8,8,0.05,TRUE,""
+"estudio-preelectoral-elecciones-autonomicas-2026","Valoración de José Ignacio García",NA,12,0,NA,NA,"no variable matches"
+"estudio-preelectoral-elecciones-autonomicas-2026","Dígame si José Ignacio García le inspira las siguientes emociones: Entusiasmo/Esperanza","P8_P85EMOCION1",2,2,0.02,TRUE,""
+"estudio-preelectoral-elecciones-autonomicas-2026","Tranquilidad/Confianza",NA,2,0,NA,NA,"no variable matches"
+"estudio-preelectoral-elecciones-autonomicas-2026","Ansiedad/Preocupación",NA,2,0,NA,NA,"no variable matches"
+"estudio-preelectoral-elecciones-autonomicas-2026","Y de los políticos que le acabo de mencionar, ¿quién querría usted que fuera el nuevo pres","P9",8,8,0.05,TRUE,""
+"estudio-preelectoral-elecciones-autonomicas-2026","A la hora de decidir a quién votar (su voto), ¿qué tiene más peso en su decisión?","P10",11,11,0.05,TRUE,""
+"estudio-preelectoral-elecciones-autonomicas-2026","Cuando se habla de política, normalmente se utilizan las expresiones izquierda y derecha. ","P11",13,12,0.05,TRUE,""
+"estudio-preelectoral-elecciones-autonomicas-2026","En relación con estas cuestiones, ¿usted personalmente con cuál de los siguientes términos","P12",12,12,0.04,TRUE,""
+"estudio-preelectoral-elecciones-autonomicas-2026","Dígame si Adelante Andalucía le inspira las siguientes emociones: Entusiasmo/Esperanza","P135EMOCION1",2,2,0.02,TRUE,""
+"estudio-preelectoral-elecciones-autonomicas-2026","Tranquilidad/Confianza",NA,2,0,NA,NA,"no variable matches"
+"estudio-preelectoral-elecciones-autonomicas-2026","Ansiedad/Preocupación",NA,2,0,NA,NA,"no variable matches"
+"estudio-preelectoral-elecciones-autonomicas-2026","Me gustaría que me dijera cuál es la probabilidad de que usted vaya a votar en las eleccio","P14",13,12,0.05,TRUE,""
+"estudio-preelectoral-elecciones-autonomicas-2026","¿Y con qué probabilidad votaría usted a los siguientes partidos? Utilice una escala de 0 a","P15_1",13,13,0.05,TRUE,""
+"estudio-preelectoral-elecciones-autonomicas-2026","Probabilidad de votar al PSOE",NA,13,0,NA,NA,"no variable matches"
+"estudio-preelectoral-elecciones-autonomicas-2026","Probabilidad de votar a Vox",NA,13,0,NA,NA,"no variable matches"
+"estudio-preelectoral-elecciones-autonomicas-2026","Probabilidad de votar a Por Andalucía",NA,13,0,NA,NA,"no variable matches"
+"estudio-preelectoral-elecciones-autonomicas-2026","Probabilidad de votar a Adelante Andalucía",NA,13,0,NA,NA,"no variable matches"
+"estudio-preelectoral-elecciones-autonomicas-2026","Y en estas elecciones, cuando piense en votar, votaría para…","P16",7,7,0.05,TRUE,""
+"estudio-preelectoral-elecciones-autonomicas-2026","Cuando usted va a votar, ¿con cuál de las siguientes afirmaciones se siente más identifica","P17",11,11,0.05,TRUE,""
+"estudio-preelectoral-elecciones-autonomicas-2026","¿Usted es de las personas que, a la hora de decidir votar por un partido u otro, normalmen","P18",8,7,0.04,TRUE,""
+"estudio-preelectoral-elecciones-autonomicas-2026","¿Podría decirme por qué partido siente usted más simpatía o lo considera más cercano a sus","P19",12,12,0.04,TRUE,""
+"estudio-preelectoral-elecciones-autonomicas-2026","¿Y el próximo 17 de mayo en las elecciones andaluzas, a qué partido votará usted? (RESPUES","P20",13,13,0.05,TRUE,""
+"estudio-preelectoral-elecciones-autonomicas-2026","¿Y en caso de que por cualquier motivo no votase al partido que me ha comentado, a qué otr","P21",15,15,0.05,TRUE,""
+"estudio-preelectoral-elecciones-autonomicas-2026","¿Y podría decirme a qué partido o coalición votó en las últimas elecciones al Parlamento d","P22",15,15,0.04,TRUE,""
+"estudio-preelectoral-elecciones-autonomicas-2026","¿Y quién le gustaría que ganara? (RESPUESTA ESPONTÁNEA)","P23",12,12,0.05,TRUE,""
+"estudio-preelectoral-elecciones-autonomicas-2026","Y en las últimas elecciones al Congreso Diputados, ¿podría decirme a qué partido o coalici","P24",13,13,0.05,TRUE,""
+"estudio-preelectoral-elecciones-autonomicas-2026","¿Cuál es la red social es la que más usa a diario?","P25",14,13,0.04,TRUE,""
+"estudio-preelectoral-elecciones-autonomicas-2026","¿Con qué frecuencia usas las redes sociales (por ejemplo, WhatsApp, Facebook, X, Instagram",NA,7,0,NA,NA,"no variable matches"
+"estudio-preelectoral-elecciones-autonomicas-2026","¿Cuál de las siguientes situaciones describe mejor cómo se siente respecto a los ingresos ","P27",6,6,0.05,TRUE,""
+"estudio-preelectoral-elecciones-autonomicas-2026","En su opinión, ¿qué probabilidad hay de que en los próximos seis meses usted o alguien de ","P28",7,7,0.05,TRUE,""
+"estudio-preelectoral-elecciones-autonomicas-2026","Con independencia de que profese o no alguna religión, ¿diría usted que es una persona nad","P29",7,7,0.04,TRUE,""
+"estudio-preelectoral-elecciones-autonomicas-2026","¿Cuáles son los estudios de más alto nivel para los que usted ha obtenido el correspondien","P30",12,12,0.04,TRUE,""
+"estudio-preelectoral-elecciones-autonomicas-2026","¿En cuál de las siguientes situaciones se encuentra usted actualmente?","P31",9,9,0.05,TRUE,""
+"postelectoral-elecciones-autonomicas-2026","española y otra, o no tiene nacionalidad española?","PC6",3,2,0.02,TRUE,""
+"postelectoral-elecciones-autonomicas-2026","Para comenzar, considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y ","P1001_1",12,12,0.03,TRUE,""
+"postelectoral-elecciones-autonomicas-2026","Para comenzar, considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y ","P1001_2",12,12,0.05,TRUE,""
+"postelectoral-elecciones-autonomicas-2026","Y, con su modo de vida actual, puntúe de 0 a 10 la percepción personal que tiene usted sob","PCAV12202311_1",12,12,0.05,TRUE,""
+"postelectoral-elecciones-autonomicas-2026","A la hora de votar en las próximas elecciones autonómicas, ¿qué ha sido para usted más imp","P1",8,8,0.05,TRUE,""
+"postelectoral-elecciones-autonomicas-2026","¿Hasta qué punto diría usted que se siente orgulloso de ser andaluz/a: muy orgulloso/a, ba","P2",7,7,0.05,TRUE,""
+"postelectoral-elecciones-autonomicas-2026","¿Hasta qué punto diría usted que se siente orgulloso/a de ser español/a: muy orgulloso/a, ","P3",7,7,0.03,TRUE,""
+"postelectoral-elecciones-autonomicas-2026","En general, en cuanto a su sentimiento de pertenencia al territorio, ¿diría usted que…?","P4",8,8,0.05,TRUE,""
+"postelectoral-elecciones-autonomicas-2026","¿Y tras los resultados electorales, cree usted que la situación política andaluza es posit","P5",5,5,0.05,TRUE,""
+"postelectoral-elecciones-autonomicas-2026","El pasado 17 de mayo se celebraron elecciones autonómicas en Andalucía. ¿Con qué interés h","P6",7,6,0.05,TRUE,""
+"postelectoral-elecciones-autonomicas-2026","¿A través de qué medio o medios se ha informado usted de las noticias relacionadas con la ",NA,12,0,NA,NA,"no variable matches"
+"postelectoral-elecciones-autonomicas-2026","¿Diría usted que alguna acción de campaña le animó especialmente a ir a votar?","P10",4,4,0.05,TRUE,""
+"postelectoral-elecciones-autonomicas-2026","Los resultados que pronosticaban las encuestas, ¿le han animado o desanimado a ir a votar?","P11",6,6,0.05,TRUE,""
+"postelectoral-elecciones-autonomicas-2026","¿Y diría usted que las encuestas que se publicaban le han animado a decidir su voto mucho,","P12",6,6,0.05,TRUE,""
+"postelectoral-elecciones-autonomicas-2026","Con respecto a las encuestas que los medios han publicado durante la campaña electoral en ","P13",6,6,0.05,TRUE,""
+"postelectoral-elecciones-autonomicas-2026","Y con respecto a los debates electorales, ¿vio usted alguno de los dos debates televisados","P14",6,6,0.05,TRUE,""
+"postelectoral-elecciones-autonomicas-2026","¿Y ver alguno de estos debates...? (SOLO A QUIENES VIERON AL MENOS UN DEBATE)","P15",8,7,0.04,TRUE,""
+"postelectoral-elecciones-autonomicas-2026","¿Y cómo valora usted los resultados de las elecciones autonómicas celebradas en Andalucía?","P17",7,7,0.05,TRUE,""
+"postelectoral-elecciones-autonomicas-2026","En estas elecciones, cuando pensó en ir a votar, fue para...","P19",8,8,0.05,TRUE,""
+"postelectoral-elecciones-autonomicas-2026","¿Y cuándo o en qué momento decidió usted ir a votar?","P20",6,5,0.03,TRUE,""
+"postelectoral-elecciones-autonomicas-2026","Cuando se habla de política, normalmente se utilizan las expresiones izquierda y derecha. ","P21",12,12,0.05,TRUE,""
+"postelectoral-elecciones-autonomicas-2026","En relación con estas cuestiones, ¿usted personalmente con cuál de los siguientes términos","BVPCE100000",12,12,0.05,TRUE,""
+"postelectoral-elecciones-autonomicas-2026","¿Podría decirme por qué partido siente usted más simpatía o lo considera más cercano a sus","P2005",12,12,0.05,TRUE,""
+"postelectoral-elecciones-autonomicas-2026","¿Podría decirme a qué partido o coalición votó en las últimas elecciones al Parlamento de ","P2008A",15,14,0.05,TRUE,""
+"postelectoral-elecciones-autonomicas-2026","A la hora de decidir a quién votar (su voto), ¿qué ha tenido más peso en su decisión? (ALT","P25",10,10,0.05,TRUE,""
+"postelectoral-elecciones-autonomicas-2026","¿Cuáles son los estudios de más alto nivel para los que usted ha obtenido el correspondien","P2013",12,12,0.05,TRUE,""
+"postelectoral-elecciones-autonomicas-2026","¿En cuál de las siguientes situaciones se encuentra usted actualmente?","P2014",9,8,0.05,TRUE,""
+"postelectoral-elecciones-autonomicas-2026","¿Usted es...? (SOLO A QUIENES HAN CONTESTADO QUE “TRABAJAN”)","P2015",6,5,0.03,TRUE,""
+"postelectoral-elecciones-autonomicas-2026","¿En qué sector trabaja usted más concretamente? (SOLO A QUIENES HAN CONTESTADO QUE «TRABAJ","P29",12,12,0.05,TRUE,""
+"identidad-de-andalucia-2025","¿Preferiría usted vivir ahora en otra localidad, provincia, comunidad autónoma o país dife","C2",4,3,0.04,TRUE,""
+"identidad-de-andalucia-2025","¿En dónde? (SÓLO A LOS QUE DICEN QUE LES GUSTARÍA VIVIR EN OTRA LOCALIDAD)",NA,3,0,NA,NA,"no variable matches"
+"identidad-de-andalucia-2025","¿Y podría indicarme el motivo principal? (SÓLO A LOS QUE DICEN QUE LES GUSTARÍA VIVIR EN O",NA,9,0,NA,NA,"no variable matches"
+"identidad-de-andalucia-2025","¿Dónde nació usted?","P1",6,2,0.01,TRUE,""
+"identidad-de-andalucia-2025","¿Ha vivido fuera de Andalucía?","P2",4,2,0.02,TRUE,""
+"identidad-de-andalucia-2025","¿Dónde? (SOLO LOS QUE DICEN QUE HAN VIVIDO FUERA DE ANDALUCÍA)",NA,5,0,NA,NA,"no variable matches"
+"identidad-de-andalucia-2025","¿Cuántos años vivió fuera? (SOLO LOS QUE DICEN QUE HAN VIVIDO FUERA DE ANDALUCÍA)",NA,6,0,NA,NA,"no variable matches"
+"identidad-de-andalucia-2025","¿Cómo se posicionaría usted en una escala de 0 a 10, teniendo en cuenta que 0 es «Nada dis","P5",13,13,0.05,TRUE,""
+"identidad-de-andalucia-2025","En general, ¿diría usted que...?","P6",4,3,0.03,TRUE,""
+"identidad-de-andalucia-2025","Me cuesta mantener la calma cuando tengo estrés","P7_7",7,6,0.05,TRUE,""
+"identidad-de-andalucia-2025","Me considero una persona de ideas fijas","P7_8",7,5,0.05,TRUE,""
+"identidad-de-andalucia-2025","Me cuesta adaptarme a las novedades","P7_9",7,6,0.05,TRUE,""
+"identidad-de-andalucia-2025","Dígame, de las siguientes características, ¿cuál definiría mejor lo que representa Andaluc",NA,10,0,NA,NA,"no variable matches"
+"identidad-de-andalucia-2025","¿Está usted muy, bastante, poco o nada satisfecho/a con el funcionamiento de nuestra democ","P10",6,6,0.05,TRUE,""
+"identidad-de-andalucia-2025","¿Y de la democracia en Andalucía?","P11",6,6,0.04,TRUE,""
+"identidad-de-andalucia-2025","¿Cree usted que el Gobierno central trata a Andalucía mejor, igual o peor que al resto de ","P12",5,5,0.05,TRUE,""
+"identidad-de-andalucia-2025","Andalucía ha cambiado mucho en estos últimos diez años. ¿Cree que dentro de diez años Anda","P13",5,4,0.04,TRUE,""
+"identidad-de-andalucia-2025","Y cuándo hablamos de la bandera de Andalucía, ¿qué o quién se le viene a la cabeza?","P18",26,25,0.05,TRUE,""
+"identidad-de-andalucia-2025","Y cuando hablamos de la bandera de Andalucía, ¿piensa en alguna ideología o partido políti","P19",13,12,0.05,TRUE,""
+"identidad-de-andalucia-2025","¿Cree que en el resto de España se habla bien o mal de Andalucía?","P20",5,5,0.05,TRUE,""
+"identidad-de-andalucia-2025","En el último año, ¿cree que la imagen de Andalucía en el resto de España ha mejorado o emp","P21",5,5,0.05,TRUE,""
+"identidad-de-andalucia-2025","En su opinión, la forma de expresarnos/de hablar de los andaluces se puede considerar:","P22",7,4,0.04,TRUE,""
+"identidad-de-andalucia-2025","¿Hasta qué punto diría usted que se siente orgulloso de ser andaluz/a: muy orgulloso o nad","P23",7,7,0.03,TRUE,""
+"identidad-de-andalucia-2025","¿Por qué se siente orgulloso/a de ser andaluz/a? (MÁXIMO DOS OPCIONES DE RESPUESTA. PERSON",NA,10,0,NA,NA,"no variable matches"
+"identidad-de-andalucia-2025","¿En el último año ha asistido o participado usted en alguna fiesta o manifestación popular","P25",4,3,0.04,TRUE,""
+"identidad-de-andalucia-2025","¿A cuál? (MÁXIMO DOS RESPUESTAS. EN CASO DE MÁS DE DOS QUE NOMBREN A LAS QUE SUELA ASISTIR",NA,9,0,NA,NA,"no variable matches"
+"identidad-de-andalucia-2025","¿Hasta qué punto diría usted que se siente orgulloso/a de ser español/a: muy orgulloso/a ","P27",7,6,0.05,TRUE,""
+"identidad-de-andalucia-2025","¿Por qué se siente orgulloso/a de ser español/a? (MÁXIMO DOS OPCIONES DE RESPUESTA. PERSON",NA,13,0,NA,NA,"no variable matches"
+"identidad-de-andalucia-2025","En general, en cuanto a su sentimiento de pertenencia al territorio, ¿diría usted que…?","P29",8,7,0.05,TRUE,""
+"identidad-de-andalucia-2025","En general, en cuanto a su sentimiento de pertenencia al territorio, ¿diría usted que…? (L",NA,8,0,NA,NA,"no variable matches"
+"identidad-de-andalucia-2025","En su opinión, ¿cree usted que la imagen de Andalucía en los últimos cuatro años ha mejora","P31",7,7,0.04,TRUE,""
+"identidad-de-andalucia-2025","¿Y cree que esto es así…? (RESPUESTA ESPONTÁNEA)","P32",9,9,0.05,TRUE,""
+"identidad-de-andalucia-2025","En relación con estas cuestiones, ¿usted personalmente con cuál de los siguientes términos","BVPCE100000",12,8,0.04,TRUE,""
+"identidad-de-andalucia-2025","¿Podría decirme por qué partido siente usted más simpatía o lo considera más cercano a sus","P2005",12,12,0.05,TRUE,""
+"identidad-de-andalucia-2025","¿Cuáles son los estudios de más alto nivel para los que usted ha obtenido el correspondien","P2013",12,10,0.04,TRUE,""
+"identidad-de-andalucia-2025","¿En cuál de las siguientes situaciones se encuentra usted actualmente?","P2014",12,8,0.05,TRUE,""
+"identidad-de-andalucia-2025","Y en un futuro, cuando deje de trabajar ¿le gustaría vivir en otra localidad de Andalucía ","P33",4,4,0.05,TRUE,""
+"identidad-de-andalucia-2025","¿Dónde? (SOLO A LOS QUE DICEN QUE VIVIRÍAN EN OTRA LOCALIDAD CUANDO DEJEN DE TRABAJAR)",NA,5,0,NA,NA,"no variable matches"
+"identidad-de-andalucia-2025","¿Y por qué motivo principalmente? (SOLO A LOS QUE DICEN QUE VIVIRÍAN EN OTRA LOCALIDAD CUA",NA,8,0,NA,NA,"no variable matches"
+"identidad-de-andalucia-2025","¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ",NA,15,0,NA,NA,"no variable matches"
+"identidad-de-andalucia-2026","¿Dónde nació usted?",NA,6,0,NA,NA,"no variable matches"
+"identidad-de-andalucia-2026","¿Ha vivido fuera de Andalucía?","P2",4,3,0.04,TRUE,""
+"identidad-de-andalucia-2026","¿Cuántos años? (SOLO A QUIENES HAN VIVIDO FUERA DE ANDALUCÍA)","P3",5,5,0.05,TRUE,""
+"identidad-de-andalucia-2026","¿Y por qué motivo? (RESPUESTA MÚLTIPLE)",NA,4,0,NA,NA,"no variable matches"
+"identidad-de-andalucia-2026","Para comenzar, considerando una escala de 0 a 10, donde 0 significa «Nada, en absoluto» y ","P1001_1",12,12,0.04,TRUE,""
+"identidad-de-andalucia-2026","Para comenzar, considerando una escala de 0 a 10 donde 0 significa «Nada, en absoluto» y 1","P1001_2",12,12,0.04,TRUE,""
+"identidad-de-andalucia-2026","Y con su modo de vida actual, puntúe de 0 a 10 la percepción personal que tiene usted sobr","PCAV1220231",13,13,0.04,TRUE,""
+"identidad-de-andalucia-2026","La gente se enfrenta, a menudo, a riesgos cuando debe tomar decisiones económicas, profesi","P5",13,13,0.05,TRUE,""
+"identidad-de-andalucia-2026","Me puede decir, siendo 0 «Nada andaluz» y 10 «Muy andaluz», ¿dónde se ubicaría?","P6",13,11,0.05,TRUE,""
+"identidad-de-andalucia-2026","Y siendo 0 «Nada español» y 10 «Muy español», ¿dónde se ubicaría?","P7",13,11,0.04,TRUE,""
+"identidad-de-andalucia-2026","Y cuándo hablamos de la bandera de Andalucía, ¿qué o quién se le viene a la cabeza? (ABIER","P9",26,24,0.05,TRUE,""
+"identidad-de-andalucia-2026","Y cuando hablamos de la bandera de Andalucía, ¿piensa en alguna ideología o partido políti","P10",13,11,0.04,TRUE,""
+"identidad-de-andalucia-2026","¿Hasta qué punto diría usted que se siente orgulloso de ser andaluz/a: muy orgulloso/a, ba","P11",7,6,0.05,TRUE,""
+"identidad-de-andalucia-2026","¿Por qué se siente orgulloso/a de ser andaluz/a? (MÁXIMO DOS RESPUESTAS. PERSONAS QUE HAN ",NA,10,0,NA,NA,"no variable matches"
+"identidad-de-andalucia-2026","Y en los últimos años, su orgullo de ser andaluz/a...","P13",5,5,0.04,TRUE,""
+"identidad-de-andalucia-2026","¿Y a qué se debe principalmente? (PERSONAS QUE HAN CONTESTADO QUE «HA AUMENTADO SU ORGULLO",NA,7,0,NA,NA,"no variable matches"
+"identidad-de-andalucia-2026","¿Hasta qué punto diría usted que se siente orgulloso/a de ser español/a: muy orgulloso/a, ","P15",7,6,0.04,TRUE,"chosen by values among P11, P15"
+"identidad-de-andalucia-2026","¿Por qué se siente orgulloso/a de ser español/a? (MÁXIMO DOS RESPUESTAS. PERSONAS QUE HAN ",NA,13,0,NA,NA,"no variable matches"
+"identidad-de-andalucia-2026","En general, en cuanto a su sentimiento de pertenencia al territorio, ¿diría usted que…?","P17",8,3,0.02,TRUE,""
+"identidad-de-andalucia-2026","En general, en cuanto a su sentimiento de pertenencia al territorio, ¿diría usted que…? (L",NA,8,0,NA,NA,"no variable matches"
+"identidad-de-andalucia-2026","¿Cree que en el resto de España se habla bien o mal de Andalucía?","P19",5,5,0.04,TRUE,""
+"identidad-de-andalucia-2026","En el último año, ¿cree que la imagen de Andalucía ha mejorado o ha empeorado en el resto ","P20",5,5,0.04,TRUE,""
+"identidad-de-andalucia-2026","¿Podría decirme por qué partido político siente usted más simpatía o lo considera más cerc","P2005",12,12,0.04,TRUE,""
+"identidad-de-andalucia-2026","¿En qué tipo de hogar reside?","P23",5,4,0.05,TRUE,""
+"identidad-de-andalucia-2026","¿Cuál de las siguientes situaciones describe mejor cómo se siente respecto a los ingresos ","P24",6,6,0.05,TRUE,""
+"identidad-de-andalucia-2026","¿Cuáles son los estudios de más alto nivel para los que usted ha obtenido el correspondien","P25",12,11,0.04,TRUE,""
+"identidad-de-andalucia-2026","¿En cuál de las siguientes situaciones se encuentra usted actualmente?","P26",12,9,0.05,TRUE,""
+"identidad-de-andalucia-2026","¿A través de qué medio o medios se informa usted de las noticias de Andalucía? (RESPUESTA ",NA,16,0,NA,NA,"no variable matches"

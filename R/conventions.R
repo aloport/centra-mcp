@@ -17,9 +17,11 @@ DK_NA_PATTERN <- paste0(
   "no (lo|la)/(lo|la) conoce|prefiere no (contestar|responder|opinar))\\b"
 )
 
-# The question did not apply to the respondent: never an answer. Only the bare
-# label: the CENTRA counts "No procede, ya lo perdí" (the job) or "No procede
-# porque no tiene móvil" as answers in its tables, and so does the server.
+# The question did not apply to the respondent. Unlike the CIS, the CENTRA
+# shows "No procede" as a category in its tables, so here it is kept in
+# percentages, like "No sabe" and "No contesta", left out with drop_dk_na, and
+# never averaged. "No procede, ya lo perdí" (the job) or "No procede porque no
+# tiene móvil" are answers.
 STRUCTURAL_LABEL_PATTERN <- "^\\W*(no procede|np|no aplicable|pregunta no realizada|no se pregunta)\\W*$"
 
 clean_answer_label <- function(label) {
@@ -45,10 +47,12 @@ canonical_answer_label <- function(labels) {
   x
 }
 
-# Type of a missing-value label: "structural" (the question did not apply) or NA.
+# Type of a missing-value label: "not_applicable" (a bare "No procede") or NA.
+# The type "structural", always excluded, is kept in stats.R for the code
+# shared with cis-mcp, and no CENTRA label has it.
 missing_code_type <- function(label) {
   out <- rep(NA_character_, length(label))
-  out[!is.na(label) & grepl(STRUCTURAL_LABEL_PATTERN, clean_answer_label(label), perl = TRUE)] <- "structural"
+  out[!is.na(label) & grepl(STRUCTURAL_LABEL_PATTERN, clean_answer_label(label), perl = TRUE)] <- "not_applicable"
   out
 }
 

@@ -34,3 +34,12 @@ test_that("trends stop when a code means different things", {
   r <- svy_trend(list(a, c), "P2003", statistic = "mean", drop_dk_na = TRUE)
   expect_length(r$waves, 2)
 })
+
+test_that("don't know declared missing in the file is a category, as when it is not", {
+  ds <- fake_barometer()
+  plain <- svy_frequencies(ds, "P2007")
+  attr(ds$meta$P2007, "na_values") <- c(98, 99)
+  declared <- svy_frequencies(ds, "P2007")
+  expect_equal(vapply(declared$rows, `[[`, 1, "percent"), vapply(plain$rows, `[[`, 1, "percent"))
+  expect_equal(length(svy_frequencies(ds, "P2007", drop_dk_na = TRUE)$rows), 5)
+})

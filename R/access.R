@@ -50,7 +50,11 @@ download_microdata <- function(record, file) {
   target <- file.path(dir, paste0("data.", file$format))
   tmp <- tempfile(pattern = ".part-", tmpdir = dir)
   on.exit(unlink(tmp), add = TRUE)
-  result <- http_download(file$url, tmp)
+  # The direct address first, then the website's own download link.
+  for (url in c(file$url, file$alt_url)) {
+    result <- http_download(url, tmp)
+    if (result$status == 200 && looks_like(tmp, file$format)) break
+  }
   if (result$status != 200 || !looks_like(tmp, file$format)) {
     return(sprintf("%s (%s) did not return a %s file (HTTP %s)", file$name, file$source, toupper(file$format), result$status))
   }

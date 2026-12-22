@@ -306,7 +306,8 @@ describe_variable <- function(ds, var, max_labels = 60) {
     if (length(labels) > max_labels) info$value_labels_truncated <- length(labels) - max_labels
     if (any(!is.na(types))) {
       info$missing_codes_note <- paste(
-        "Codes with missing_type 'structural' (\"No procede\": the question did not apply) are always excluded."
+        "Codes with missing_type 'not_applicable' (\"No procede\") are kept as a category in percentages, as in the",
+        "CENTRA's tables, and left out with drop_dk_na; means never include them."
       )
     }
   } else if (is.numeric(v) && any(!is.na(v))) {

@@ -4,7 +4,7 @@
 
 ANALYSIS_NOTE <- paste(
   "The weight is chosen automatically and the result says which. \"No sabe\" and \"No contesta\" are kept as categories unless",
-  "drop_dk_na is true; \"No procede\" is always left out. The strata (province x size of municipality) are rebuilt from the file. Report the weight, the base (n) and the confidence level given in",
+  "drop_dk_na is true; so is \"No procede\", as in the CENTRA's tables. Means leave all three out. The strata (province x size of municipality) are rebuilt from the file. Report the weight, the base (n) and the confidence level given in",
   "method, and print source_note under any table or chart. Use the percentages and intervals as they are returned: do not",
   "recalculate them. Mark or leave out estimates with low_base or suppressed."
 )

@@ -75,7 +75,7 @@ The CENTRA has no catalogue API. The server joins two sources:
 - **Zenodo**, communities [`fcentra`](https://zenodo.org/communities/fcentra) and [`fcentrabar`](https://zenodo.org/communities/fcentrabar): every Barómetro with its microdata, record layout and README, fieldwork dates, licence and DOI, and some other studies.
 - **The CENTRA's website**, sections [Barómetro](https://www.centrodeestudiosandaluces.es/barometro) and [Encuestas](https://www.centrodeestudiosandaluces.es/encuestas): the technical details of each study, its summary, the blocks of its questionnaire and its documents. Electoral and identity studies keep their microdata there.
 
-A page and a Zenodo record are the same study when the page cites the record's DOI or, for the Barómetro, when they have the same year and month. The pages link to their files through an address that answers with the page itself; the server uses the address where the website really keeps them, and checks that every download starts as its format does, because the website answers some missing files with its home page.
+A page and a Zenodo record are the same study when the page cites the record's DOI or, for the Barómetro, when they have the same year and month. The pages link to their files through an address that answers with the page itself; the server uses the address where the website really keeps them (and, if that fails, the website's own download link), and checks that every download starts as its format does, because the website answers some missing files with its home page.
 
 A [GitHub workflow](.github/workflows/catalogue.yml) rebuilds the catalogue of studies and the index of questions every week and publishes them in the [`catalogue` release](https://github.com/aloport/centra-mcp/releases/tag/catalogue). The server downloads them on first use, checks their SHA-256 checksums, and then reads only the pages of newer studies, about five seconds once a day. It needs no registration and sends no information about you. Requests are sent as `centra-mcp`, one per second on average.
 
@@ -101,16 +101,16 @@ Things to know about the data:
 
 - **Weights** are found by themselves: `Peso`, `PESO` or `C_PESOS`, labelled "Coeficiente de Ponderación". Some files have none (the Barómetro of June 2019, Identidad 2026, the post-electoral study of 2026); estimates are then unweighted and say so. If a file seems to have a weight that cannot be used, the analysis stops instead of running unweighted.
 - **Design.** The CENTRA's samples are telephone surveys stratified by province and size of municipality, with quotas of sex and age. The server rebuilds the strata from the province and size variables of each file, which it recognises by their labels because the names change (`C1`, `PC1`, `P.C.1`), and uses them in the variance. There are no clusters.
-- **Don't know and no answer** are recognised by their labels and kept as categories unless `drop_dk_na` is set. Means refuse codes that are not answers on the scale. A bare "No procede" is always left out; "No procede, ya lo perdí" is an answer, as in the CENTRA's tables.
+- **Don't know and no answer** are recognised by their labels and kept as categories unless `drop_dk_na` is set, also when a file declares them missing, so that every wave of a trend is treated alike. "No procede" too, as in the CENTRA's tables (unlike the CIS server, which always leaves it out). Means refuse codes that are not answers on the scale.
 - **Vote intention is not the CENTRA's estimate.** Results on intention, party sympathy and recall say so, and point to the study's "Estimación de voto".
 - **Trends** use the file of each wave, each with its own weight and design. Names change between waves, so they can be given per study. The trend stops if a code means different things in two studies: in June 2019 code 3 was Adelante Andalucía, in 2026 it is Vox.
 - **Only SPSS files are used** when a study has one. A CSV, without labels or missing values, is used only when there is nothing else. A study with one SPSS file for each place (the capitals of 2023) becomes one study for each file.
 
-Compared with the frequency tables the CENTRA publishes for 14 studies from 2023 to 2026, 472 of 482 questions agree within 0.1 points. The other ten are filtered questions where the CENTRA uses another base, categories grouped in the table, or tables laid out in a way the automatic reading gets wrong. `dev/published-tables/` repeats the check.
+Compared with the frequency tables the CENTRA publishes for 14 studies from 2023 to 2026, all 485 questions that the automatic reading could match to a variable agree within 0.1 points. Another 94 tables could not be matched, mostly crosstabs and tables laid out in other ways. Among questions worded almost alike, with the same answers, the check takes the variable whose figures are closest, and says so. `dev/published-tables/` repeats it.
 
 ## Known problems on the CENTRA's side
 
-- The SPSS file of Identidad de Andalucía 2023, and the questionnaires of 2021 and 2022, are linked from their pages but the server does not return them. The tools say so and offer the study's other documents.
+- The SPSS file of Identidad de Andalucía 2023 is linked from its page, but the CENTRA's server does not have it at any address. The tools say so and offer the study's documents.
 - Older pages do not give the universe or the sampling error: they are in the technical sheet.
 
 ## Settings
