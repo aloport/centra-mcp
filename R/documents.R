@@ -15,7 +15,7 @@ DOCUMENT_PATTERNS <- c(
   technical_sheet = "ficha.tecnica|ficha_tecnica|_ft\\b|_ft[._]",
   codebook = "dise.o.de.registro",
   readme = "readme",
-  press_release = "nota de prensa",
+  press_release = "nota de prensa|prensa",
   report = "informe|resultados"
 )
 
@@ -107,7 +107,7 @@ fetch_document <- function(id, doc) {
     !grepl("^\\s*<(!doctype html|html)", bytes_to_text(readBin(tmp, "raw", min(size, 2000))), ignore.case = TRUE, perl = TRUE) || doc$format == "html"
   )
   if (status != 200 || size == 0 || !ok) {
-    blocked("Could not download '%s' (HTTP %s): the address the centrA gives does not return the file. The user can open %s.", doc$name, status, doc$url)
+    blocked("Could not download '%s' (HTTP %s): the centrA links to it, but its server does not return the file.", doc$name, status)
   }
   if (size > max_download_bytes()) blocked("The document '%s' is over the size limit.", doc$name)
   if (!file.rename(tmp, path)) stop("Could not save the document in the cache.", call. = FALSE)
@@ -283,7 +283,19 @@ PDF_TABLE_WARNING <- paste(
 read_document <- function(study, document = "questionnaire", search = NULL, start_page = 1, max_chars = 12000) {
   record <- resolve_study(study)
   doc <- pick_document(record$documents %||% list(), document)
-  path <- fetch_document(record$id, doc)
+  path <- tryCatch(fetch_document(record$id, doc), error = function(e) {
+    others <- Filter(function(d) d$name != doc$name && d$format %in% READABLE_FORMATS, record$documents %||% list())
+    hint <- if (length(others)) {
+      paste0(
+        " Other documents of the study: ", paste(vapply(others, function(d) paste0(d$name, " (", d$type, ")"), ""), collapse = ", "),
+        ". Frequency tables and the codebook also give the wording of the questions."
+      )
+    } else {
+      ""
+    }
+    page <- if (!is.null(record$web_url)) paste0(" The study's page: ", record$web_url, ".") else ""
+    blocked("%s%s%s", sub("^BLOCKED: ", "", conditionMessage(e)), hint, page)
+  })
   out <- compact_list(list(
     study = record$id, study_title = record$title, document = doc$name, title = doc$title, type = doc$type,
     format = doc$format, source = doc$source, url = doc$url, note = doc$note

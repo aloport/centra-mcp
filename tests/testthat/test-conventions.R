@@ -27,3 +27,10 @@ test_that("the weight and the strata are found", {
   expect_true("ESTRATO_CENTRA" %in% ds$variables)
   expect_error(centramcp:::analytic_var(ds, "ESTRATO_CENTRA", "a filter"), "BLOCKED")
 })
+
+test_that("don't-know labels written in different ways are the same answer", {
+  expect_equal(
+    centramcp:::canonical_answer_label(c("NS", "No sabe", "NC", "No contesta", "N.S./N.C.", "PP")),
+    c("no sabe", "no sabe", "no contesta", "no contesta", "ns/nc", "pp")
+  )
+})

@@ -144,7 +144,7 @@ same_question <- function(waves) {
   newest <- waves[[length(waves)]]
   labels <- function(w) {
     x <- value_labels(w$ds, w$variables[1])
-    stats::setNames(clean_answer_label(x), names(x))
+    stats::setNames(canonical_answer_label(x), names(x))
   }
   now <- labels(newest)
   changed <- list()

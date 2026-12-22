@@ -30,6 +30,19 @@ is_dk_na_label <- function(label) {
   !is.na(label) & grepl(DK_NA_PATTERN, clean_answer_label(label), perl = TRUE)
 }
 
+# Don't-know labels written the same way, so that "NS" and "No sabe" in two
+# studies are not taken as different answers.
+canonical_answer_label <- function(labels) {
+  x <- clean_answer_label(labels)
+  dk <- is_dk_na_label(labels)
+  both <- grepl("^\\W*(ns\\s*/\\s*nc|ns-nc|no sabe\\s*/\\s*no contesta)", x, perl = TRUE)
+  nc <- grepl("^\\W*(n/?c|no contesta|no responde|prefiere no)\\b", x, perl = TRUE)
+  x[dk & both] <- "ns/nc"
+  x[dk & !both & nc] <- "no contesta"
+  x[dk & !both & !nc] <- "no sabe"
+  x
+}
+
 # Type of a missing-value label: "structural" (the question did not apply) or NA.
 missing_code_type <- function(label) {
   out <- rep(NA_character_, length(label))
