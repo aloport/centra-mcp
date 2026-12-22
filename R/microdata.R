@@ -90,6 +90,43 @@ quiet_read <- function(expr) {
   result
 }
 
+# Some UTF-8 files have a few Latin-1 bytes (the Barómetro of December 2020 has
+# "cumplea\\xf1os"). Where iconv is strict, as on Linux, they cannot be read as
+# UTF-8 and are read as Latin-1, which garbles every other accent ("Almería"
+# becomes "AlmerÃ\u00ada"). Each text then goes back to its bytes, and is read
+# as UTF-8 if they are valid UTF-8; otherwise the Latin-1 reading was right.
+repair_latin1 <- function(x) {
+  if (!is.character(x) || !length(x)) {
+    return(x)
+  }
+  bytes <- iconv(x, from = "UTF-8", to = "latin1")
+  ok <- !is.na(bytes) & validUTF8(bytes)
+  out <- x
+  if (any(ok)) {
+    fixed <- bytes[ok]
+    Encoding(fixed) <- "UTF-8"
+    out[ok] <- fixed
+  }
+  out
+}
+
+repair_labels <- function(column) {
+  label <- attr(column, "label", exact = TRUE)
+  if (!is.null(label)) attr(column, "label") <- repair_latin1(label)
+  labels <- attr(column, "labels", exact = TRUE)
+  if (!is.null(labels)) {
+    names(labels) <- repair_latin1(names(labels))
+    attr(column, "labels") <- labels
+  }
+  if (is.character(column) && !inherits(column, "haven_labelled")) column[] <- repair_latin1(column)
+  column
+}
+
+repair_frame <- function(data) {
+  for (name in names(data)) data[[name]] <- repair_labels(data[[name]])
+  data
+}
+
 read_spss_header <- function(path) {
   meta <- tryCatch(quiet_read(haven::read_sav(path, n_max = 0, user_na = TRUE)), error = function(e) NULL)
   if (!is.null(meta)) return(list(meta = meta))
@@ -97,7 +134,7 @@ read_spss_header <- function(path) {
     quiet_read(haven::read_sav(path, n_max = 0, user_na = TRUE, encoding = "latin1")),
     error = function(e) blocked("Could not read SPSS file: %s", conditionMessage(e))
   )
-  list(meta = meta, encoding = "latin1")
+  list(meta = repair_frame(meta), encoding = "latin1")
 }
 
 read_microdata <- function(path, format, code, title, url, merged = FALSE) {
@@ -105,9 +142,10 @@ read_microdata <- function(path, format, code, title, url, merged = FALSE) {
     header <- read_spss_header(path)
     meta <- header$meta
     encoding <- header$encoding
-    notes <- if (is.null(encoding)) character() else "File read with encoding latin1."
+    notes <- if (is.null(encoding)) character() else "The file has characters that are not valid UTF-8: it was read as Latin-1, and the texts that were UTF-8 were restored."
     reader <- function(columns) {
-      quiet_read(haven::read_sav(path, col_select = tidyselect::all_of(columns), user_na = TRUE, encoding = encoding))
+      data <- quiet_read(haven::read_sav(path, col_select = tidyselect::all_of(columns), user_na = TRUE, encoding = encoding))
+      if (identical(encoding, "latin1")) repair_frame(data) else data
     }
     # haven reports no row count without reading data; one column gives it.
     first <- reader(names(meta)[1])

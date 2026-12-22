@@ -37,3 +37,13 @@ test_that("don't-know labels written in different ways are the same answer", {
     c("no sabe", "no sabe", "no contesta", "no contesta", "ns/nc", "pp")
   )
 })
+
+test_that("UTF-8 texts read as Latin-1 are restored, and true Latin-1 is kept", {
+  utf8 <- "Almería, ¿Podría?"
+  garbled <- iconv(utf8, from = "latin1", to = "UTF-8")
+  expect_false(identical(garbled, utf8))
+  expect_identical(centramcp:::repair_latin1(garbled), utf8)
+  latin1 <- "cumpleaños"
+  expect_identical(centramcp:::repair_latin1(latin1), latin1)
+  expect_identical(centramcp:::repair_latin1(c("PP", NA)), c("PP", NA))
+})

@@ -10,7 +10,8 @@ questions_dir <- function() file.path(cache_dir(), "questions")
 .questions <- new.env(parent = emptyenv())
 
 index_study <- function(ds, record) {
-  variables <- lapply(ds$variables, function(v) {
+  # The strata rebuilt by the server are not a question.
+  variables <- lapply(setdiff(ds$variables, STRATA_VARIABLE), function(v) {
     labels <- value_labels(ds, v)
     list(
       name = v, label = variable_label(ds, v) %|NA|% "",
