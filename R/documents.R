@@ -160,7 +160,7 @@ docx_lines <- function(path) {
       }, ""))
     }
   }
-  trim(gsub("[ \t ]+", " ", lines, perl = TRUE))
+  trim(gsub("[ \t\u00a0]+", " ", lines, perl = TRUE))
 }
 
 # Bytes as UTF-8 text. Older pages are in Windows-1252, and some do not say so.

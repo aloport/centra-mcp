@@ -1,106 +1,149 @@
 # centra-mcp
 
-Servidor MCP (Model Context Protocol), escrito en R, para las encuestas de la Fundación Pública Andaluza Centro de Estudios Andaluces (centrA, Junta de Andalucía): el Barómetro Andaluz desde junio de 2019, los estudios preelectorales y postelectorales, la encuesta anual de Identidad de Andalucía, los estudios de tendencias sociales y los demás datos de investigación que el centrA publica en Zenodo. Permite a un asistente de IA buscar estudios y preguntas, leer sus documentos y calcular estimaciones ponderadas, con errores típicos basados en el diseño muestral, a partir de los microdatos.
+**English** · [Español](README.es.md)
 
-Es una adaptación de [cis-mcp](https://github.com/jordi-munoz/cis-mcp), de Jordi Muñoz, del que toma el núcleo estadístico, la lectura de documentos y el diseño de las herramientas. El paquete se llama `centramcp`.
+An MCP server for the surveys of the Fundación Centro de Estudios Andaluces (centrA, Junta de Andalucía), in R. It lets an AI assistant search the Barómetro Andaluz since 2019 and the centrA's electoral, identity and social trends studies, find which studies asked a question, read questionnaires, technical sheets and frequency tables, and compute weighted estimates and trends from the microdata.
 
-## Fuentes de datos
+**In development.** The tools and their names can still change.
 
-El centrA no tiene una API de catálogo. El servidor une dos fuentes:
+This is an independent project. It is not affiliated with or endorsed by the centrA.
 
-* **Zenodo**, comunidades [`fcentra`](https://zenodo.org/communities/fcentra) y [`fcentrabar`](https://zenodo.org/communities/fcentrabar): todos los Barómetros con sus microdatos (`.sav`, `.csv`, `.xlsx`), el diseño de registro, un README, las fechas de campo, la licencia y el DOI. También algunos estudios propios (Seguimiento de Tendencias y Actitudes 2022-2023, encuestas sobre populismo, videojuegos).
-* **La web del centrA**, secciones [Barómetro](https://www.centrodeestudiosandaluces.es/barometro) y [Encuestas](https://www.centrodeestudiosandaluces.es/encuestas): la ficha técnica de cada estudio (periodo, muestra, universo, diseño, error muestral, empresa de campo, importe), el resumen, los bloques del cuestionario y los documentos en PDF. Los estudios electorales y de identidad tienen aquí sus microdatos.
+It is adapted from [cis-mcp](https://github.com/jordi-munoz/cis-mcp) by Jordi Muñoz, which gives it its statistical core, its reading of documents and the design of its tools. There is a [user guide in Spanish](docs/guia-de-uso.md), with examples of questions, how to read the results and solutions to common problems.
 
-Una página y un registro de Zenodo son el mismo estudio cuando la página cita el DOI del registro o, en el Barómetro, cuando coinciden año y mes. El catálogo se guarda en la caché y se actualiza una vez al día leyendo solo las páginas nuevas (unos 5 segundos); el paquete trae una copia para que la primera búsqueda no espere.
+## Installation
 
-No hace falta registrarse. Los datos de Zenodo tienen licencia CC BY-NC-ND 4.0: hay que citar al centrA, no se pueden usar con fines comerciales ni distribuir versiones modificadas de los datos.
-
-## Herramientas
-
-| Herramienta | Qué hace |
-|---|---|
-| `centra_search_studies` | Busca estudios por título, resumen, bloques del cuestionario, palabras clave y etiquetas de sus preguntas. Filtra por serie, años y disponibilidad de microdatos. |
-| `centra_search_questions` | Busca preguntas en las etiquetas de las variables de todos los ficheros SPSS: qué estudios preguntaron algo, cuándo y con qué nombre de variable. |
-| `centra_get_study` | Ficha completa de un estudio: fechas, universo, muestra, diseño, error, empresa, importe, documentos, microdatos, DOI, licencia y cita. |
-| `centra_read_document` | Lee o busca en un documento: ficha técnica, cuestionario, tablas de frecuencias, estimación de voto, cruces, informe completo del Barómetro, diseño de registro, README. PDF, Word, Excel y texto. |
-| `centra_list_variables` | Variables de un estudio, con su peso y su diseño. |
-| `centra_describe_variables` | Etiquetas, códigos, valores perdidos y rango. Avisa de variables de voto y de preguntas con varias respuestas. |
-| `centra_frequencies` | Porcentajes ponderados con intervalos de confianza, efecto de diseño y n efectiva. |
-| `centra_multiple_response` | Preguntas con varias respuestas guardadas en varias variables. |
-| `centra_crosstab` | Tabla cruzada con intervalos por celda y prueba de Rao-Scott. |
-| `centra_summarize` | Medias (o índices de varios ítems), por grupos y con prueba de igualdad. |
-| `centra_compare` | Diferencias entre grupos en un porcentaje o una media, con error típico y valor p. |
-| `centra_trend` | Evolución de una pregunta en varios estudios, cada uno con su peso y su diseño; por ejemplo, toda la serie del Barómetro. |
-| `centra_available_datasets` | Microdatos ya descargados y en memoria. |
-
-Los identificadores de estudio tienen esta forma: `barometro-2026-06`, `identidad-de-andalucia-2025`, `estudio-preelectoral-elecciones-autonomicas-2026`, `zenodo-8207465`. También se aceptan el número de registro de Zenodo, el DOI o expresiones como `"barómetro junio 2026"`.
-
-## Notas metodológicas
-
-* **Peso.** Se detecta solo: `Peso`, `PESO` o `C_PESOS`, con la etiqueta "Coeficiente de Ponderación". Algunos ficheros no tienen peso (el Barómetro de junio de 2019, Identidad 2026, Jóvenes 2021, el Postelectoral de 2026, las capitales de 2023) y entonces la estimación va sin ponderar y lo dice. En el Postelectoral de 2026 las estimaciones sin ponderar reproducen las tablas publicadas a ±0,1 puntos.
-* **Diseño.** Las muestras del centrA son telefónicas (CATI), estratificadas por provincia y tamaño de municipio, con cuotas de sexo y edad. El servidor reconstruye los estratos a partir de las variables de provincia y tamaño de hábitat de cada fichero (las reconoce por sus etiquetas, porque los nombres cambian: `C1`, `PC1`, `P.C.1`) y los usa en la estimación de la varianza. No hay conglomerados.
-* **No sabe y no contesta** se reconocen por su etiqueta ("No sabe", "No contesta", "NS/NC", "No la recuerda"...). Se mantienen como categorías salvo con `drop_dk_na`; las medias se niegan a promediar códigos que no son respuestas de la escala. "No procede" se excluye siempre.
-* **Voto.** La intención directa, la simpatía y el recuerdo se identifican por la etiqueta de la pregunta, y el resultado avisa de que no son la estimación de voto del centrA, que se publica en el documento "Estimación de voto".
-* **Tendencias.** No hay ficheros acumulados: cada oleada es su propio fichero y se estima con su propio peso y diseño. Si un código significa cosas distintas en dos oleadas (en junio de 2019 el 3 era Adelante Andalucía; en 2026 es Vox), la herramienta se detiene. Los nombres de variable cambian (`P2008b`, `P2008A`): se pueden dar por estudio.
-* **Ficheros.** Se usa siempre el `.sav`. El `.csv` solo cuando el estudio no publica `.sav`, porque no tiene etiquetas ni valores perdidos. Si un estudio publica un `.sav` por cada lugar (capitales de 2023), cada fichero es un estudio propio: `estudio-opinion-publica-capitales-andaluzas-2023-sevilla`.
-* **Fuente.** Cada resultado trae un bloque `method` (peso, filtros, exclusiones, bases, diseño) y una `source_note` para poner bajo tablas y gráficos.
-
-## Problemas conocidos del lado del centrA
-
-* El `.sav` de **Identidad de Andalucía 2023** está roto en la web: el servidor del centrA devuelve una página HTML en lugar del fichero. La herramienta lo explica y remite a `investigacion@fundacioncentra.es`.
-* Las páginas antiguas no publican el universo ni el error muestral: están en la ficha técnica en PDF.
-* El **Preelectoral de las Generales 2026** aún no tiene microdatos (solo documentos).
-
-## Instalación
-
-Requisitos: R 4.1 o posterior.
+You need R 4.1 or later. In R:
 
 ```r
 install.packages("remotes")
-remotes::install_local("ruta/a/centra-mcp")
+remotes::install_github("aloport/centra-mcp")
+centramcp::check()
 ```
 
-Para comprobar la instalación y descargar de antemano todos los microdatos (unos 60 ficheros, un par de minutos), lo que además indexa las preguntas para `centra_search_questions`:
+`check()` reads the catalogue, describes the latest Barómetro and loads its microdata. Then add the server to your assistant. For Claude Code:
 
 ```bash
-Rscript -e "centramcp::check()"
-Rscript -e "centramcp::update_questions()"
+claude mcp add --scope user centra -- Rscript -e "centramcp::serve()"
 ```
 
-## Conectar un cliente
-
-### Claude Code
-
-```bash
-claude mcp add -s user centra -- Rscript -e "centramcp::serve()"
-```
-
-### Claude Desktop, Cursor y otros
+For Claude Desktop, in `claude_desktop_config.json` (Settings → Developer → Edit Config):
 
 ```json
-{
-  "mcpServers": {
-    "centra": {
-      "command": "Rscript",
-      "args": ["-e", "centramcp::serve()"]
-    }
-  }
-}
+{ "mcpServers": { "centra": { "command": "Rscript", "args": ["-e", "centramcp::serve()"] } } }
 ```
 
-Si el cliente no encuentra `Rscript`, hay que dar la ruta completa. La caché está en `~/.cache/centra-mcp` (se cambia con `CENTRA_MCP_CACHE_DIR`).
+If `Rscript` is not found, which is usual on Windows, give its full path. In R, `file.path(R.home("bin"), "Rscript")` shows it.
 
-## Desde R
+To update, close the assistant, run `remotes::install_github()` again and restart it.
+
+## What you can ask
+
+- Which Barómetros asked about immigration? With which wording?
+- Show me the technical sheet of the pre-electoral study of 2026.
+- What share of Andalusians feel closest to each party, by province?
+- Has the rating of Juanma Moreno changed since 2023? Is the change significant?
+- How has self-placement on the left-right scale evolved since 2019?
+- What does the Identidad de Andalucía survey say about the Linz-Moreno question?
+
+The assistant chooses the variables and words the conclusions, and it can make mistakes. Check the wording of the question, the variable and the base before you publish a figure.
+
+## Tools
+
+| Tool | What it does |
+|---|---|
+| `centra_search_studies` | Finds studies by title, summary, blocks of the questionnaire, keywords and the labels of their questions |
+| `centra_search_questions` | Finds questions by the labels of the variables, with the studies and dates that asked them, or lists the questions of a study |
+| `centra_get_study` | Fieldwork, universe, sample, design, sampling error, fieldwork firm, cost, documents, microdata, DOI, licence and citation of a study |
+| `centra_read_document` | Reads or searches a technical sheet, questionnaire, frequency tables, vote estimate, crosstabs, the full report of a Barómetro, the record layout or the README |
+| `centra_list_variables`, `centra_describe_variables` | Variables in the microdata of a study: labels, categories, missing values, weight, design |
+| `centra_frequencies`, `centra_crosstab` | Weighted percentages, with confidence intervals |
+| `centra_multiple_response` | Questions with several answers stored in several variables |
+| `centra_summarize`, `centra_compare` | Means of scales and indices, and differences between groups |
+| `centra_trend` | Evolution of an answer or a mean over several studies, for example every Barómetro since 2019 |
+| `centra_available_datasets` | Microdata already on your computer |
+
+Good to know:
+
+- The search works by words, in Spanish. The assistant is told to try synonyms.
+- Study ids look like `barometro-2026-06`, `identidad-de-andalucia-2025` or `estudio-preelectoral-elecciones-autonomicas-2026`. Zenodo record numbers, DOIs and phrases like "barómetro junio 2026" work too.
+- Every Barómetro publishes its technical sheet, questionnaire, frequency tables, vote estimate and crosstabs as one PDF. Searching it for a question number, such as `P2007`, goes to the part needed.
+
+## Where the data come from
+
+The centrA has no catalogue API. The server joins two sources:
+
+- **Zenodo**, communities [`fcentra`](https://zenodo.org/communities/fcentra) and [`fcentrabar`](https://zenodo.org/communities/fcentrabar): every Barómetro with its microdata, record layout and README, fieldwork dates, licence and DOI, and some other studies.
+- **The centrA's website**, sections [Barómetro](https://www.centrodeestudiosandaluces.es/barometro) and [Encuestas](https://www.centrodeestudiosandaluces.es/encuestas): the technical details of each study, its summary, the blocks of its questionnaire and its documents. Electoral and identity studies keep their microdata there.
+
+A page and a Zenodo record are the same study when the page cites the record's DOI or, for the Barómetro, when they have the same year and month. The pages link to their files through an address that answers with the page itself; the server uses the address where the website really keeps them, and checks that every download starts as its format does, because the website answers some missing files with its home page.
+
+A [GitHub workflow](.github/workflows/catalogue.yml) rebuilds the catalogue of studies and the index of questions every week and publishes them in the [`catalogue` release](https://github.com/aloport/centra-mcp/releases/tag/catalogue). The server downloads them on first use, checks their SHA-256 checksums, and then reads only the pages of newer studies, about five seconds once a day. It needs no registration and sends no information about you. Requests are sent as `centra-mcp`, one per second on average.
+
+The data on Zenodo are licensed CC BY-NC-ND 4.0: cite the centrA, no commercial use, and no distribution of modified versions of the data.
+
+## Estimates
+
+The tools use these R functions, which you can also call yourself:
 
 ```r
 library(centramcp)
-search_studies("identidad andaluza")
+
 ds <- load_study("barometro-2026-09")
 svy_frequencies(ds, "P2005")
 svy_mean(ds, "P2003", by = "C1", drop_dk_na = TRUE)
+svy_crosstab(ds, "P2005", "C3")
 svy_trend(lapply(c("barometro-2025-09", "barometro-2026-09"), load_study), "P2003", statistic = "mean", drop_dk_na = TRUE)
 ```
 
-## Licencia y créditos
+Every result has a `method` block with the weight, the cases excluded, the base and the design, and a `source_note` with the citation.
 
-GPL-3, como cis-mcp. El núcleo estadístico (`stats.R`, `compare.R`, `multiple.R`, `microdata.R`, `trend.R`), la extracción de texto de los documentos y el diseño de las herramientas son de Jordi Muñoz (cis-mcp, adaptado a su vez de ceo-mcp). Lo propio de este paquete es el catálogo del centrA (Zenodo y web), el acceso a los ficheros, las convenciones de sus datos (pesos, estratos, etiquetas, voto) y las herramientas de búsqueda local.
+Things to know about the data:
+
+- **Weights** are found by themselves: `Peso`, `PESO` or `C_PESOS`, labelled "Coeficiente de Ponderación". Some files have none (the Barómetro of June 2019, Identidad 2026, the post-electoral study of 2026); estimates are then unweighted and say so. If a file seems to have a weight that cannot be used, the analysis stops instead of running unweighted.
+- **Design.** The centrA's samples are telephone surveys stratified by province and size of municipality, with quotas of sex and age. The server rebuilds the strata from the province and size variables of each file, which it recognises by their labels because the names change (`C1`, `PC1`, `P.C.1`), and uses them in the variance. There are no clusters.
+- **Don't know and no answer** are recognised by their labels and kept as categories unless `drop_dk_na` is set. Means refuse codes that are not answers on the scale. A bare "No procede" is always left out; "No procede, ya lo perdí" is an answer, as in the centrA's tables.
+- **Vote intention is not the centrA's estimate.** Results on intention, party sympathy and recall say so, and point to the study's "Estimación de voto".
+- **Trends** use the file of each wave, each with its own weight and design. Names change between waves, so they can be given per study. The trend stops if a code means different things in two studies: in June 2019 code 3 was Adelante Andalucía, in 2026 it is Vox.
+- **Only SPSS files are used** when a study has one. A CSV, without labels or missing values, is used only when there is nothing else. A study with one SPSS file for each place (the capitals of 2023) becomes one study for each file.
+
+Compared with the frequency tables the centrA publishes for 14 studies from 2023 to 2026, 472 of 482 questions agree within 0.1 points. The other ten are filtered questions where the centrA uses another base, categories grouped in the table, or tables laid out in a way the automatic reading gets wrong. `dev/published-tables/` repeats the check.
+
+## Known problems on the centrA's side
+
+- The SPSS file of Identidad de Andalucía 2023, and the questionnaires of 2021 and 2022, are linked from their pages but the server does not return them. The tools say so and offer the study's other documents.
+- Older pages do not give the universe or the sampling error: they are in the technical sheet.
+
+## Settings
+
+They are optional environment variables, for the `env` block of the client's configuration.
+
+| Variable | What it sets | Default |
+|---|---|---|
+| `CENTRA_MCP_CACHE_DIR` | Folder for what the server downloads | `.cache/centra-mcp` in your user folder |
+| `CENTRA_MCP_CATALOGUE_URL`, `CENTRA_MCP_QUESTIONS_URL` | Published catalogue and index of questions; `none` turns them off | the `catalogue` release |
+| `CENTRA_MCP_CATALOGUE_REFRESH` | Seconds between checks for new studies | 86400 |
+| `CENTRA_MCP_MIN_BASE` | Estimates with fewer cases have a warning | 50 |
+| `CENTRA_MCP_SUPPRESS_BASE` | Estimates with fewer cases are not shown | 10 |
+| `CENTRA_MCP_MAX_DOWNLOAD_MB` | Largest download, in MB | 200 |
+| `CENTRA_MCP_DOWNLOAD_TIMEOUT` | Longest download, in seconds | 300 |
+
+## Development
+
+| Path | Contents |
+|---|---|
+| `R/conventions.R` | Every rule that is specific to the centrA: weights, strata, missing values, vote variables, citation |
+| `R/tools.R`, `R/tools-analysis.R`, `R/tools-trend.R`, `R/server.R` | The MCP tools and the server |
+| `R/catalogue.R`, `R/search.R`, `R/questions.R`, `R/documents.R` | The catalogue from Zenodo and the website, the searches, the index of questions and the documents |
+| `R/published.R` | The weekly catalogue published on GitHub |
+| `R/http.R` | The only network access |
+| `R/access.R` | Finding and downloading microdata |
+| `R/microdata.R`, `R/stats.R`, `R/multiple.R`, `R/compare.R`, `R/trend.R` | Reading files and computing estimates, from cis-mcp |
+| `tests/` | Offline tests |
+| `dev/published-tables/` | Live check of the estimates against the tables published by the centrA |
+| `.github/` | The weekly workflow that builds and publishes the catalogue |
+
+The tests never contact the centrA or Zenodo.
+
+## Credits and licence
+
+GPL-3 (see `LICENSE.md`), as cis-mcp. The statistical core (`stats.R`, `compare.R`, `multiple.R`, `microdata.R`, `trend.R`), the extraction of text from documents, the published catalogue and the design of the tools are adapted from [cis-mcp](https://github.com/jordi-munoz/cis-mcp) and [ceo-mcp](https://github.com/jordi-munoz/ceo-mcp) by Jordi Muñoz. The data are published by the Fundación Centro de Estudios Andaluces.

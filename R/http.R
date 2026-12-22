@@ -6,7 +6,10 @@
 # challenge or presents itself as a browser. If a site says that there are too
 # many requests, it gets no more for some minutes. Adapted from cis-mcp.
 
-ALLOWED_HOSTS <- c(CENTRA_HOST, ZENODO_HOST)
+ALLOWED_HOSTS <- c(CENTRA_HOST, ZENODO_HOST, "github.com")
+
+# GitHub serves release assets from another host after a redirect.
+REDIRECT_HOSTS <- list("github.com" = "^(release-assets|objects)\\.githubusercontent\\.com$")
 
 .http <- new.env(parent = emptyenv())
 .http$paused <- list()
@@ -28,7 +31,9 @@ http_request <- function(url, timeout = http_timeout()) {
 
 url_host <- function(url) tolower(sub("^https?://([^/?#]+).*$", "\\1", url))
 
-site_name <- function(host) if (identical(host, CENTRA_HOST)) "the centrA" else if (identical(host, ZENODO_HOST)) "Zenodo" else host
+site_name <- function(host) {
+  if (identical(host, CENTRA_HOST)) "the centrA" else if (identical(host, ZENODO_HOST)) "Zenodo" else if (identical(host, "github.com")) "GitHub" else host
+}
 
 check_pause <- function(host) {
   until <- .http$paused[[host]]
@@ -49,7 +54,8 @@ http_perform <- function(req, ...) {
     stop("Could not reach ", site_name(host), ": ", conditionMessage(e), call. = FALSE)
   })
   # A redirect must not lead to another site.
-  if (!identical(url_host(httr2::resp_url(resp)), host)) {
+  final <- url_host(httr2::resp_url(resp))
+  if (!identical(final, host) && !grepl(REDIRECT_HOSTS[[host]] %||% "^$", final)) {
     stop("The website of ", site_name(host), " redirected to an unexpected address: ", httr2::resp_url(resp), call. = FALSE)
   }
   if (httr2::resp_status(resp) == 429) {

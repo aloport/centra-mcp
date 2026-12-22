@@ -1,0 +1,69 @@
+# Build the catalogue of studies and the index of questions, and publish them
+# as assets of the catalogue release, so that servers can download them
+# instead of reading every page and SPSS file. Runs weekly and on demand.
+# As the questions-catalogue workflow of ceo-mcp (Jordi Muñoz).
+
+name: catalogue
+
+on:
+  schedule:
+    - cron: "0 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: catalogue
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      CENTRA_MCP_CACHE_DIR: ${{ github.workspace }}/.centra-cache
+      # The build reads the sites, not an older copy of itself.
+      CENTRA_MCP_CATALOGUE_URL: none
+      CENTRA_MCP_QUESTIONS_URL: none
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          extra-packages: local::.
+
+      # The microdata are kept between runs, so that a run downloads only
+      # new files.
+      - name: Restore downloaded files
+        uses: actions/cache/restore@v4
+        with:
+          path: .centra-cache
+          key: centra-cache-${{ github.run_id }}
+          restore-keys: centra-cache-
+
+      - name: Build and export the catalogue
+        run: Rscript .github/scripts/build-catalogue.R catalogue
+
+      - name: Save downloaded files
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .centra-cache
+          key: centra-cache-${{ github.run_id }}
+
+      - name: Publish the release assets
+        run: |
+          if ! gh release view catalogue > /dev/null 2>&1; then
+            gh release create catalogue --prerelease --latest=false \
+              --title "Catálogo del centrA" --notes-file catalogue/release-notes.md
+          fi
+          gh release upload catalogue \
+            catalogue/catalogue.json.gz catalogue/catalogue.json.gz.sha256 \
+            catalogue/questions.json.gz catalogue/questions.json.gz.sha256 --clobber
+          gh release edit catalogue --notes-file catalogue/release-notes.md

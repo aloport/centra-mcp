@@ -30,27 +30,35 @@ index_study <- function(ds, record) {
 
 `%|NA|%` <- function(a, b) if (is.null(a) || is.na(a)) b else a
 
-# Every indexed question as a data frame.
+# One study's entry of the index as rows.
+question_rows <- function(x) {
+  if (is.null(x) || !length(x$variables)) {
+    return(NULL)
+  }
+  data.frame(
+    study = x$id, title = x$title %||% "", date = x$date %||% "", file = x$file %||% "",
+    variable = vapply(x$variables, function(v) v$name %||% "", ""),
+    label = vapply(x$variables, function(v) v$label %||% "", ""),
+    values = vapply(x$variables, function(v) v$values %||% "", ""),
+    stringsAsFactors = FALSE
+  )
+}
+
+# Every indexed question as a data frame: the studies loaded on this computer,
+# and the published index for the others (see published.R).
 question_table <- function() {
   files <- list.files(questions_dir(), pattern = "[.]json$", full.names = TRUE)
-  stamp <- paste(files, file.mtime(files), collapse = ";")
+  published <- published_question_rows()
+  stamp <- paste(c(files, file.mtime(files), .published$questions_built %||% ""), collapse = ";")
   if (!is.null(.questions$table) && identical(.questions$stamp, stamp)) {
     return(.questions$table)
   }
-  rows <- lapply(files, function(f) {
-    x <- tryCatch(jsonlite::fromJSON(f, simplifyVector = FALSE), error = function(e) NULL)
-    if (is.null(x) || !length(x$variables)) {
-      return(NULL)
-    }
-    data.frame(
-      study = x$id, title = x$title %||% "", date = x$date %||% "", file = x$file %||% "",
-      variable = vapply(x$variables, function(v) v$name %||% "", ""),
-      label = vapply(x$variables, function(v) v$label %||% "", ""),
-      values = vapply(x$variables, function(v) v$values %||% "", ""),
-      stringsAsFactors = FALSE
-    )
-  })
-  table <- do.call(rbind, Filter(Negate(is.null), rows))
+  rows <- lapply(files, function(f) question_rows(tryCatch(jsonlite::fromJSON(f, simplifyVector = FALSE), error = function(e) NULL)))
+  local <- do.call(rbind, Filter(Negate(is.null), rows))
+  if (!is.null(published) && nrow(published)) {
+    published <- published[!published$study %in% local$study, , drop = FALSE]
+  }
+  table <- rbind(local, published)
   if (is.null(table)) table <- data.frame(study = character(), title = character(), date = character(), file = character(), variable = character(), label = character(), values = character())
   table$label_words <- word_text(paste(table$variable, table$label))
   table$value_words <- word_text(table$values)
@@ -90,6 +98,7 @@ matched_questions <- function(id, queries) {
 #' @param search_values Also search the labels of the answers.
 #' @param limit,offset Paging.
 #' @return The matching questions, newest first among equals.
+#' @noRd
 search_questions <- function(query = NULL, alternatives = NULL, studies = NULL, year_from = NULL, year_to = NULL,
                              search_values = FALSE, limit = 20, offset = 0) {
   limit <- clean_limit(limit, 200)
@@ -133,10 +142,13 @@ search_questions <- function(query = NULL, alternatives = NULL, studies = NULL, 
     "Labels come from the SPSS files and can be shorter than the wording in the questionnaire: read it with",
     "centra_read_document before quoting. Names and codes change between studies."
   )
-  out$index <- list(studies_indexed = length(unique(table$study)), studies_not_indexed = length(not_indexed))
+  out$index <- compact_list(list(
+    studies_indexed = length(unique(table$study)), studies_not_indexed = length(not_indexed),
+    published_index = .published$questions_built
+  ))
   if (length(not_indexed)) {
     out$index$not_indexed <- I(utils::head(not_indexed, 40))
-    out$index$note <- "These studies have microdata but have not been loaded yet, so their questions were not searched. Run centramcp::update_questions() in R once to index them all."
+    out$index$note <- "These studies have microdata but are not in the index yet, so their questions were not searched. Loading one with centra_list_variables adds it; centramcp::update_questions() in R adds them all."
   }
   out
 }

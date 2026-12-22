@@ -31,11 +31,11 @@ MONTHS <- c(
 MONTH_PATTERN <- paste(names(MONTHS), collapse = "|")
 
 SERIES <- c(
-  barometro = "Barómetro Andaluz",
+  barometro = "Bar\u00f3metro Andaluz",
   electorales = "Electorales",
-  identidad = "Identidad de Andalucía",
+  identidad = "Identidad de Andaluc\u00eda",
   tendencias = "Tendencias sociales",
-  otros = "Otros datos de investigación (Zenodo)"
+  otros = "Otros datos de investigaci\u00f3n (Zenodo)"
 )
 
 .catalogue <- new.env(parent = emptyenv())
@@ -211,7 +211,7 @@ study_block <- function(html) {
     return(html)
   }
   rest <- substring(html, start)
-  end <- regexpr("(?i)(Encuestas Anteriores|Todos los barómetros|Calendario de actividades)", rest, perl = TRUE)
+  end <- regexpr("(?i)(Encuestas Anteriores|Todos los bar\u00f3metros|Calendario de actividades)", rest, perl = TRUE)
   if (end > 0) substring(rest, 1, end) else rest
 }
 
@@ -528,10 +528,12 @@ join_sources <- function(web, zenodo) {
 #' every page is read again; otherwise only the pages of new studies.
 #'
 #' @param full Read every page again.
+#' @param base A catalogue whose pages need not be read again; by default the
+#'   one in the cache.
 #' @return The catalogue, invisibly.
 #' @export
-update_catalogue <- function(full = FALSE) {
-  old <- if (!full) tryCatch(read_catalogue_file(), error = function(e) NULL)
+update_catalogue <- function(full = FALSE, base = NULL) {
+  old <- if (!full) base %||% tryCatch(read_catalogue_file(), error = function(e) NULL)
   known <- list()
   for (p in old$web_pages %||% list()) known[[p$web_url]] <- p
   zenodo <- lapply(zenodo_records(), parse_zenodo)
@@ -572,19 +574,26 @@ catalogue_age <- function(x) {
   if (is.na(built)) Inf else as.numeric(difftime(Sys.time(), built, units = "secs"))
 }
 
-# The catalogue, refreshed when it is older than catalogue_refresh(). If the
-# sites cannot be reached, the last copy is used and says how old it is.
+# The catalogue, refreshed when it is older than catalogue_refresh(). The
+# first time it starts from the weekly published copy (or the one built with
+# the package) and reads only the pages of newer studies. If the sites cannot
+# be reached, the last copy is used and says how old it is.
 catalogue <- function() {
   if (!is.null(.catalogue$value) && as.numeric(difftime(Sys.time(), .catalogue$checked, units = "secs")) < catalogue_refresh()) {
     return(.catalogue$value)
   }
-  current <- read_catalogue_file() %||% seed_catalogue()
+  current <- read_catalogue_file()
+  if (is.null(current)) {
+    candidates <- Filter(Negate(is.null), list(published_catalogue(), seed_catalogue()))
+    # The newer of the two.
+    if (length(candidates)) current <- candidates[[which.min(vapply(candidates, catalogue_age, numeric(1)))]]
+  }
   if (!is.null(current) && catalogue_age(current) < catalogue_refresh()) {
     .catalogue$value <- current
     .catalogue$checked <- Sys.time()
     return(current)
   }
-  fresh <- tryCatch(update_catalogue(), error = function(e) e)
+  fresh <- tryCatch(update_catalogue(base = current), error = function(e) e)
   if (!inherits(fresh, "error")) {
     return(fresh)
   }
@@ -661,7 +670,7 @@ license_note <- function(record) {
 citation_text <- function(record) {
   year <- substr(record$fieldwork_start %||% record$published %||% "", 1, 4)
   doi <- if (!is.null(record$doi)) paste0(" https://doi.org/", record$doi) else if (!is.null(record$web_url)) paste0(" ", record$web_url) else ""
-  paste0("Fundación CENTRA (", year, "). ", record$title, ". Centro de Estudios Andaluces.", doi)
+  paste0("Fundaci\u00f3n CENTRA (", year, "). ", record$title, ". Centro de Estudios Andaluces.", doi)
 }
 
 # The date that places a study in time: the start of fieldwork, or the month in

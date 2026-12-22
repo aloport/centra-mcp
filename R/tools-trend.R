@@ -69,7 +69,7 @@ trend_tools <- function() {
       name = "centra_trend",
       description = paste(
         "Evolution of an answer or a mean over several centrA studies, from the file of each, each with its own weight,",
-        "design and confidence intervals: for example every Barómetro Andaluz since 2019 (series=\"barometro\"). Names and",
+        "design and confidence intervals: for example every Bar\u00f3metro Andaluz since 2019 (series=\"barometro\"). Names and",
         "codes can change between studies: find them with centra_search_questions first, and give the name of each study",
         "when they differ. The tool stops if a code means different things in two studies, and lists in comparability the",
         "changes of wording or categories. Studies without the variable are listed in waves_without_data. To test the",

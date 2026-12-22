@@ -17,7 +17,7 @@ ZENODO_COMMUNITIES <- c("fcentra", "fcentrabar")
 BAROMETER_LIST_PATH <- "barometro"
 SURVEY_CATEGORIES <- c(
   electorales = "Electorales",
-  "identidad-andaluza" = "Identidad de Andalucía",
+  "identidad-andaluza" = "Identidad de Andaluc\u00eda",
   "tendencias-sociales" = "Tendencias sociales"
 )
 
@@ -58,6 +58,12 @@ max_datasets <- function() max(1L, as.integer(setting("CENTRA_MCP_MAX_DATASETS",
 # The catalogue is checked for new studies once a day.
 catalogue_refresh <- function() setting("CENTRA_MCP_CATALOGUE_REFRESH", 86400)
 
+# The catalogue and the index of questions built weekly by the catalogue
+# workflow of the GitHub repository (see published.R); "none" turns them off.
+RELEASE_URL <- "https://github.com/aloport/centra-mcp/releases/download/catalogue/"
+catalogue_url <- function() setting("CENTRA_MCP_CATALOGUE_URL", paste0(RELEASE_URL, "catalogue.json.gz"))
+questions_url <- function() setting("CENTRA_MCP_QUESTIONS_URL", paste0(RELEASE_URL, "questions.json.gz"))
+
 # -------------------------------------------------------------------- helpers
 
 `%||%` <- function(a, b) if (is.null(a)) b else a
@@ -75,8 +81,8 @@ trim <- function(x) gsub("^\\s+|\\s+$", "", x, perl = TRUE)
 normalise_text_keep_length <- function(x) {
   chartr(
     paste0(
-      "àáâäèéêë",
-      "ìíîïòóôöùúûüçñ·’"
+      "\u00e0\u00e1\u00e2\u00e4\u00e8\u00e9\u00ea\u00eb",
+      "\u00ec\u00ed\u00ee\u00ef\u00f2\u00f3\u00f4\u00f6\u00f9\u00fa\u00fb\u00fc\u00e7\u00f1\u00b7\u2019"
     ),
     "aaaaeeeeiiiioooouuuucn.'", tolower(enc2utf8(as.character(x)))
   )

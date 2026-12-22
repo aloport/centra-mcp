@@ -17,8 +17,10 @@ DK_NA_PATTERN <- paste0(
   "no (lo|la)/(lo|la) conoce|prefiere no (contestar|responder|opinar))\\b"
 )
 
-# The question did not apply to the respondent: never an answer.
-STRUCTURAL_LABEL_PATTERN <- "^\\W*(no procede|np|no aplicable|pregunta no realizada|no se pregunta)\\b"
+# The question did not apply to the respondent: never an answer. Only the bare
+# label: the centrA counts "No procede, ya lo perdí" (the job) or "No procede
+# porque no tiene móvil" as answers in its tables, and so does the server.
+STRUCTURAL_LABEL_PATTERN <- "^\\W*(no procede|np|no aplicable|pregunta no realizada|no se pregunta)\\W*$"
 
 clean_answer_label <- function(label) {
   x <- gsub("(no leer)", " ", normalise_text(label), fixed = TRUE)
@@ -268,6 +270,7 @@ WAVE_INFO <- character()
 PANEL_ID_VARIABLES <- character()
 
 wave_variable <- function(ds) NULL
+wave_details <- function(ds, wvar, code, rows = NULL) list()
 
 # Kept for the code shared with cis-mcp, which pools many studies in one file.
 variable_coverage <- function(ds, var) NULL
@@ -277,7 +280,7 @@ check_merged_studies <- function(ds, kept, variables, filters) invisible(TRUE)
 
 VOTE_NOTICES <- c(
   direct = paste(
-    "Direct vote intention, as declared by respondents. It is not the centrA's vote estimate (\"Estimación de voto\"),",
+    "Direct vote intention, as declared by respondents. It is not the centrA's vote estimate (\"Estimaci\u00f3n de voto\"),",
     "which it publishes in the study's documents. Do not present these percentages as an estimate or forecast."
   ),
   closeness = paste(
@@ -334,8 +337,8 @@ source_note <- function(method, n = NULL) {
     sprintf("intervalos de confianza del %s%%", format(100 * method$confidence_level))
   }
   paste0(
-    "Fuente: Fundación Centro de Estudios Andaluces (centrA), ", study,
-    ". Cálculo propio a partir de los microdatos: ", paste(c(weight, n, ci), collapse = "; "),
+    "Fuente: Fundaci\u00f3n Centro de Estudios Andaluces (centrA), ", study,
+    ". C\u00e1lculo propio a partir de los microdatos: ", paste(c(weight, n, ci), collapse = "; "),
     ". No son cifras oficiales del centrA."
   )
 }
@@ -344,6 +347,6 @@ thousands <- function(x) formatC(x, format = "d", big.mark = ".", decimal.mark =
 
 # The base of each wave of a trend, as a range.
 wave_bases <- function(n) {
-  range <- if (min(n) == max(n)) thousands(min(n)) else paste0(thousands(min(n)), "–", thousands(max(n)))
+  range <- if (min(n) == max(n)) thousands(min(n)) else paste0(thousands(min(n)), "\u2013", thousands(max(n)))
   paste("n =", range, "por estudio")
 }

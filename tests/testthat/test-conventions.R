@@ -3,7 +3,10 @@ test_that("don't-know and no-answer labels are recognised, and parties are not",
   expect_true(all(dk(c("No sabe", "No contesta", "NS", "NC", "NS/NC", "No sabe/No contesta", "No la recuerda",
     "No lo conozco (No leer)", "Prefiere no opinar", "No  contesta", "(NO LEER) No sabe"))))
   expect_false(any(dk(c("Ninguno", "PP", "Nueva Canarias", "No hay suficientes viviendas públicas", "Otro partido"))))
-  expect_equal(centramcp:::missing_code_type(c("No procede, ya lo perdí (NO LEER)", "Sevilla")), c("structural", NA))
+  expect_equal(
+    centramcp:::missing_code_type(c("No procede", "NO PROCEDE (NO LEER)", "No procede, ya lo perdí (NO LEER)", "Sevilla")),
+    c("structural", "structural", NA, NA)
+  )
 })
 
 test_that("vote variables are told apart by their label", {
