@@ -60,8 +60,9 @@ question_table <- function() {
   }
   table <- rbind(local, published)
   if (is.null(table)) table <- data.frame(study = character(), title = character(), date = character(), file = character(), variable = character(), label = character(), values = character())
-  table$label_words <- word_text(paste(table$variable, table$label))
-  table$value_words <- word_text(table$values)
+  # paste() of nothing gives one empty string, so an empty index stays empty.
+  table$label_words <- if (nrow(table)) word_text(paste(table$variable, table$label)) else character()
+  table$value_words <- if (nrow(table)) word_text(table$values) else character()
   .questions$table <- table
   .questions$stamp <- stamp
   table

@@ -124,8 +124,9 @@ published_question_rows <- function() {
     return(.published$questions)
   }
   doc <- published_doc(key, QUESTIONS_EXPORT_FORMAT)
-  rows <- if (!is.null(doc)) lapply(doc$studies, question_rows)
-  rows <- do.call(rbind, Filter(Negate(is.null), rows))
+  # Without the published index (turned off, not yet published, offline) the
+  # local one is used alone.
+  rows <- if (!is.null(doc)) do.call(rbind, Filter(Negate(is.null), lapply(doc$studies, question_rows)))
   .published$questions <- rows
   .published$questions_url <- key
   .published$questions_at <- Sys.time()
