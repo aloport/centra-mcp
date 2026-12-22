@@ -5,7 +5,12 @@
 # downloads every file and adds them all, which takes a minute or two and is
 # what the installation instructions ask for.
 
-questions_dir <- function() file.path(cache_dir(), "questions")
+# Raise the version when the way questions are indexed changes: entries built
+# before are then ignored and built again, also in the cache of the weekly
+# workflow. 2: strata left out, Latin-1 texts restored.
+QUESTION_INDEX_VERSION <- 2L
+
+questions_dir <- function() file.path(cache_dir(), paste0("questions-v", QUESTION_INDEX_VERSION))
 
 .questions <- new.env(parent = emptyenv())
 

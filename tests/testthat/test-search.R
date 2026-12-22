@@ -2,7 +2,7 @@
 # are turned off and the cache is a temporary folder, so nothing goes online.
 local_offline_cache <- function(env = parent.frame()) {
   dir <- tempfile("centra-cache")
-  dir.create(file.path(dir, "questions"), recursive = TRUE)
+  dir.create(dir, recursive = TRUE)
   old <- Sys.getenv(c("CENTRA_MCP_CACHE_DIR", "CENTRA_MCP_CATALOGUE_URL", "CENTRA_MCP_QUESTIONS_URL"), unset = NA)
   Sys.setenv(CENTRA_MCP_CACHE_DIR = dir, CENTRA_MCP_CATALOGUE_URL = "none", CENTRA_MCP_QUESTIONS_URL = "none")
   ns <- asNamespace("centramcp")
