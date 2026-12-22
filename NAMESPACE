@@ -1,0 +1,16 @@
+# Written by hand: the package has no roxygen2 build step.
+
+export(as_centra_dataset)
+export(check)
+export(get_study)
+export(load_study)
+export(search_studies)
+export(serve)
+export(svy_compare)
+export(svy_crosstab)
+export(svy_frequencies)
+export(svy_mean)
+export(svy_multiple)
+export(svy_trend)
+export(update_catalogue)
+export(update_questions)

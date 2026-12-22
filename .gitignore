@@ -1,0 +1,14 @@
+# R
+.Rhistory
+.RData
+.Rproj.user/
+.Renviron
+*.tar.gz
+*.Rcheck/
+
+# centrA microdata never go in the repository
+*.sav
+*.zip
+data/
+
+.DS_Store

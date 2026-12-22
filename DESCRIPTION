@@ -1,0 +1,36 @@
+Package: centramcp
+Title: MCP Server for the Surveys of the Fundacion Centro de Estudios Andaluces
+Version: 0.1.0
+Authors@R: c(
+    person("Alberto", "López Ortega", email = "a.lopez.ortega@vu.nl", role = c("aut", "cre")),
+    person("Jordi", "Muñoz", role = "aut", comment = "Author of cis-mcp and ceo-mcp, from which the statistical core, the document reader and the tool design are taken")
+  )
+Description: A Model Context Protocol server for the surveys of the Fundacion
+    Publica Andaluza Centro de Estudios Andaluces (centrA, Junta de
+    Andalucia): the Barometro Andaluz and its electoral, identity and social
+    trends studies. It lets AI assistants search the studies, read their
+    documents, and compute weighted, design-based estimates from the
+    published microdata, which it takes from Zenodo and from the centrA
+    website. Adapted from cis-mcp by Jordi Muñoz.
+License: GPL-3
+Encoding: UTF-8
+Depends: R (>= 4.1)
+Imports:
+    digest,
+    ellmer (>= 0.3.0),
+    haven,
+    httr2 (>= 1.1.0),
+    jsonlite,
+    mcptools,
+    pdftools,
+    readxl,
+    survey,
+    stats,
+    tidyselect,
+    tools,
+    utils,
+    xml2
+Suggests:
+    testthat (>= 3.0.0),
+    withr
+Config/testthat/edition: 3

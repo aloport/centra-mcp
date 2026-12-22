@@ -1,0 +1,29 @@
+test_that("don't-know and no-answer labels are recognised, and parties are not", {
+  dk <- centramcp:::is_dk_na_label
+  expect_true(all(dk(c("No sabe", "No contesta", "NS", "NC", "NS/NC", "No sabe/No contesta", "No la recuerda",
+    "No lo conozco (No leer)", "Prefiere no opinar", "No  contesta", "(NO LEER) No sabe"))))
+  expect_false(any(dk(c("Ninguno", "PP", "Nueva Canarias", "No hay suficientes viviendas públicas", "Otro partido"))))
+  expect_equal(centramcp:::missing_code_type(c("No procede, ya lo perdí (NO LEER)", "Sevilla")), c("structural", NA))
+})
+
+test_that("vote variables are told apart by their label", {
+  ds <- fake_barometer()
+  expect_equal(centramcp:::vote_type(ds, "P2007"), "direct")
+  set_label <- function(label) {
+    attr(ds$meta$P2003, "label") <- label
+    centramcp:::vote_type(ds, "P2003")
+  }
+  expect_equal(set_label("¿Y podría decirme a qué partido o coalición votó en las últimas elecciones al Parlamento de Andalucía?"), "recall")
+  expect_equal(set_label("¿Podría decirme por qué partido siente usted más simpatía o lo considera más cercano a sus propias ideas?"), "closeness")
+  expect_equal(set_label("¿Y el próximo 17 de mayo en las elecciones andaluzas, a qué partido votará usted?"), "direct")
+  expect_null(set_label("¿Y en caso de que no votase al partido que me ha comentado, a qué otro partido votaría?"))
+  expect_null(set_label("[PP] ¿Y con qué probabilidad votaría usted a los siguientes partidos?"))
+})
+
+test_that("the weight and the strata are found", {
+  ds <- fake_barometer()
+  expect_equal(centramcp:::detect_weight(ds), "Peso")
+  expect_equal(ds$strata_from, c("C1", "C2"))
+  expect_true("ESTRATO_CENTRA" %in% ds$variables)
+  expect_error(centramcp:::analytic_var(ds, "ESTRATO_CENTRA", "a filter"), "BLOCKED")
+})
