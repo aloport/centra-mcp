@@ -144,9 +144,13 @@ search_questions <- function(query = NULL, alternatives = NULL, studies = NULL, 
     "Labels come from the SPSS files and can be shorter than the wording in the questionnaire: read it with",
     "centra_read_document before quoting. Names and codes change between studies."
   )
+  failed <- .published$error[[questions_url()]]
   out$index <- compact_list(list(
     studies_indexed = length(unique(table$study)), studies_not_indexed = length(not_indexed),
-    published_index = .published$questions_built
+    published_index = .published$questions_built,
+    published_index_error = if (is.null(.published$questions_built) && !is.null(failed)) {
+      paste("Could not use the published index of questions:", failed)
+    }
   ))
   if (length(not_indexed)) {
     out$index$not_indexed <- I(utils::head(not_indexed, 40))

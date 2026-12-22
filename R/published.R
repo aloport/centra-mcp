@@ -62,22 +62,22 @@ verified_download <- function(url) {
   sums_path <- paste0(path, ".sha256")
   fresh <- file.exists(sums_path) && as.numeric(difftime(Sys.time(), file.mtime(sums_path), units = "secs")) < catalogue_refresh()
   if (!fresh) {
-    tmp <- tempfile(tmpdir = published_dir())
-    on.exit(unlink(tmp), add = TRUE)
-    status <- http_download(paste0(url, ".sha256"), tmp)$status
+    tmp_sums <- tempfile(tmpdir = published_dir())
+    on.exit(unlink(tmp_sums), add = TRUE)
+    status <- http_download(paste0(url, ".sha256"), tmp_sums)$status
     if (status != 200) stop("HTTP ", status, " for the checksum", call. = FALSE)
-    file.copy(tmp, sums_path, overwrite = TRUE)
+    file.rename(tmp_sums, sums_path)
   }
   expected <- tolower(sub("[[:space:]].*$", "", readLines(sums_path, n = 1, warn = FALSE)))
   if (!grepl("^[0-9a-f]{64}$", expected)) stop("The checksum file is malformed.", call. = FALSE)
   matches <- function() file.exists(path) && identical(digest::digest(file = path, algo = "sha256"), expected)
   if (!matches()) {
     unlink(path)
-    tmp <- tempfile(tmpdir = published_dir())
-    on.exit(unlink(tmp), add = TRUE)
-    status <- http_download(url, tmp)$status
+    tmp_file <- tempfile(tmpdir = published_dir())
+    on.exit(unlink(tmp_file), add = TRUE)
+    status <- http_download(url, tmp_file)$status
     if (status != 200) stop("HTTP ", status, call. = FALSE)
-    file.copy(tmp, path, overwrite = TRUE)
+    file.rename(tmp_file, path)
     if (!matches()) {
       unlink(path)
       stop("The downloaded file does not match its checksum.", call. = FALSE)
