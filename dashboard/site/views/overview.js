@@ -100,7 +100,7 @@ export async function renderOverview(token) {
   host.replaceChildren(
     el("section", { class: "hero" },
       el("div", { class: "hero-text" },
-        el("p", { class: "eyebrow", text: "Panel independiente · Datos del Barómetro Andaluz (Fundación CENTRA)" }),
+        el("p", { class: "eyebrow", text: "Con los datos del Barómetro Andaluz (Fundación CENTRA)" }),
         el("h2", { class: "hero-title" }, "Lo que piensa Andalucía, ", el("span", { class: "accent", text: "oleada a oleada" })),
         el("p", { class: "lede", text: `La opinión de los andaluces desde 2019, en gráficos: ${bars_.length} Barómetros y ${fInt(d3.sum(meta.waves, (w) => w.n || 0))} entrevistas.` }),
         el("p", { class: "trust" }, el("strong", { text: "Cifras comprobadas" }), " con las tablas del CENTRA. ", el("a", { href: "#/metodo", text: "Cómo" }))),

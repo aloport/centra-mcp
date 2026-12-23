@@ -1,4 +1,4 @@
-// Atlas Andaluz de Opinión: the dashboard.
+// Pulso Andaluz: the dashboard.
 // Reads data/meta.json and, on demand, data/ind/<id>.json and data/explorer/<id>.json,
 // all built by dashboard/build.R from the CENTRA's microdata with centramcp, and
 // the static assets in assets/ (provinces, election dates).
