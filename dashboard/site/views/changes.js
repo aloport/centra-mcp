@@ -4,6 +4,11 @@
 import { d3, el, $, state, f1, f2, fInt, fSigned1, fSigned2, fMonthYear, waveMonth, arr, getJSON, waveIndex, waveName, download, setTitle } from "../lib/core.js";
 import { colourFor, paint } from "../lib/colours.js";
 import { waffle, reasonBars, noiseHistogram, forest, changeCards, isSig } from "../lib/explain.js";
+import { trendBoard } from "../lib/trends.js";
+import { moreInfo } from "../lib/ui.js";
+
+let TRENDS = null;
+const loadTrends = async () => (TRENDS = TRENDS || (await getJSON("data/tendencias.json").catch(() => null)));
 
 let ALL = null;
 const loadAll = async () => (ALL = ALL || (await getJSON("data/cambios.json")));
@@ -63,101 +68,99 @@ export function intervalRows(items, { compact = false, spans = null } = {}) {
   return list;
 }
 
-// The front page block: per comparison wave, the larger changes (3 points or
-// more, 0,25 on a 1-10 scale), one row per question, five at most.
-export function moversBlock(host) {
-  const ch = state.meta.changes;
-  if (!ch || !arr(ch.blocks).length) { host.remove(); return; }
-  const waves = waveIndex();
-  const lw = waves.get(ch.latest);
-  const parts = [];
-  const spans = spansOf(arr(ch.blocks).flatMap((b) => arr(b.items)));
-  for (const b of arr(ch.blocks)) {
-    const items = arr(b.items).filter((i) => Math.abs(i.diff) >= (isMean(i) ? 0.25 : 3));
-    const best = new Map();
-    for (const it of items) if (!best.has(it.indicator) || Math.abs(it.diff) > Math.abs(best.get(it.indicator).diff)) best.set(it.indicator, it);
-    const rows = [...best.values()];
-    if (!rows.length) continue;
-    const pw = waves.get(b.prev);
-    const limit = window.innerWidth < 640 ? 3 : 5;
-    const shown = rows.slice(0, limit);
-    const listHost = el("div");
-    listHost.append(intervalRows(shown, { compact: window.innerWidth < 640, spans }));
-    const more = rows.length > limit ? el("button", { type: "button", class: "linkish", text: `y ${rows.length - limit} más` }) : null;
-    if (more) more.addEventListener("click", () => { listHost.replaceChildren(intervalRows(rows, { spans })); more.remove(); });
-    parts.push(el("div", { class: "mover-block" },
-      el("h3", { text: `Frente a ${pw ? waveMonth(pw) : b.prev}` }),
-      b.context ? el("p", { class: "hint context", text: b.context }) : null,
-      listHost, more));
-  }
-  if (!parts.length) { host.remove(); return; }
+// The front page block: what rises and falls most over the last year.
+export async function moversBlock(host) {
+  const tr = await loadTrends();
+  const h = tr && arr(tr.horizons).find((x) => x.id === "medio");
+  if (!h || !arr(h.items).length) { host.remove(); return; }
+  const board = el("div");
   host.replaceChildren(
-    el("div", { class: "section-head" }, el("div", {},
-      el("h2", { text: `Qué se ha movido en ${waveMonth(lw)}` }),
-      el("p", { class: "sub", text: `Cambios de 3 puntos o más (0,25 en las notas de 1 a 10) mayores que la variación habitual entre oleadas, después de corregir por las ${fInt(ch.n_kept)} comparaciones (Benjamini-Hochberg, 5\u00a0%). Cada cifra se compara con la oleada anterior que hizo la misma pregunta, con la misma empresa de campo. El punto es el cambio; la línea fina, su intervalo del 95\u00a0% con esa variación habitual, y la gruesa, solo con el error de muestreo.` }))),
-    ...parts,
-    el("a", { class: "more", href: "#/cambios", text: ch.n_sig === 1 ? "Ver el cambio y todas las comparaciones" : `Ver los ${fInt(ch.n_sig)} cambios y todas las comparaciones` }));
+    el("div", { class: "section-head" }, el("div", {}, el("h2", { text: "Qué está cambiando" }),
+      el("p", { class: "sub", text: "Lo que más sube y más baja en el último año frente al anterior." }))),
+    board,
+    el("a", { class: "more", href: "#/cambios", text: "Ver todos los cambios, de la última oleada a la tendencia de fondo" }));
+  trendBoard(board, h, tr.latest, { limit: 3 });
 }
 
 export async function renderChanges(token) {
-  setTitle("Qué se ha movido");
+  setTitle("Qué está cambiando");
   const host = $("#changes");
   const ch = state.meta.changes;
-  if (!ch) { host.replaceChildren(el("p", { text: "No hay comparaciones." })); return; }
   const waves = waveIndex();
-  const lw = waves.get(ch.latest);
-  const all = await loadAll();
+  const [all, tr] = await Promise.all([ch ? loadAll() : null, loadTrends()]);
   if (token != null && token !== state.routeToken) return;
-  const comps = arr(all.comparisons);
+  const params = new URLSearchParams((location.hash.split("?")[1]) || "");
+  const horizons = tr ? arr(tr.horizons) : [];
+  const plazo = ["corto", ...horizons.map((h) => h.id)].includes(params.get("plazo")) ? params.get("plazo") : (horizons.find((h) => h.id === "medio") ? "medio" : "corto");
+  const lw = ch ? waves.get(ch.latest) : null;
+  const comps = all ? arr(all.comparisons) : [];
   const kept = comps.filter((c) => c.kept);
   const sig = kept.filter((c) => c.q_bh != null && c.q_bh < 0.05);
-  const notSig = kept.filter((c) => !(c.q_bh != null && c.q_bh < 0.05));
   const excluded = comps.filter((c) => !c.kept);
   const byReason = d3.group(excluded, (c) => c.reason);
+  const tabs = [
+    lw ? { id: "corto", label: "Última oleada", sub: `${waveMonth(lw)} frente a la anterior`, n: sig.length } : null,
+    ...horizons.map((h) => ({ id: h.id, label: h.id === "medio" ? "Último año" : h.label, sub: h.id === "medio" ? "frente al año anterior" : "tendencia de fondo", n: h.n_found || 0 })),
+  ].filter(Boolean);
+  const go = (id) => { location.hash = `#/cambios${id === "medio" ? "" : `?plazo=${id}`}`; };
+  const tabBar = el("div", { class: "tr-tabs", role: "tablist", "aria-label": "Plazo" }, tabs.map((t) => el("button", {
+    type: "button", role: "tab", "aria-selected": t.id === plazo ? "true" : "false", class: t.id === plazo ? "on" : "", onclick: () => go(t.id) },
+    el("span", { class: "t", text: t.label }), el("span", { class: "s", text: t.sub }), el("span", { class: "n", text: `${fInt(t.n)} ${t.n === 1 ? "cambio claro" : "cambios claros"}` }))));
+  const body = el("div", { class: "tr-body" });
   const csv = () => {
     const head = ["indicador", "titulo", "serie", "respuesta", "etiqueta", "oleada_anterior", "antes", "ahora", "cambio", "ic95_inf", "ic95_sup", "p", "q_bh", "p_holm", "comparada", "motivo_exclusion", "cifras_comprobadas"];
     const q = (x) => `"${String(x ?? "").replace(/"/g, '""')}"`;
     const lines = [head.join(",")];
     for (const c of comps) lines.push([c.indicator, q(c.title), c.series, c.key, q(c.label), c.prev, c.before, c.now, c.diff, c.lo, c.hi, c.p, c.q_bh ?? "", c.p_holm ?? "", c.kept ? "sí" : "no", q(c.reason || ""), c.checked ? "sí" : "no"].join(","));
-    download(`cambios_${ch.latest}.csv`, `﻿${lines.join("\n")}`, "text/csv;charset=utf-8");
+    download(`cambios_${ch.latest}.csv`, `\ufeff${lines.join("\n")}`, "text/csv;charset=utf-8");
   };
-  const noise = state.meta.noise;
-  const f = ch.noise || (noise && noise.factor);
-  const verdict = sig.length === 0 ? "Ningún cambio supera la prueba" : sig.length === 1 ? "Un cambio supera la prueba" : `${fInt(sig.length)} cambios superan la prueba`;
-  const cardsHost = el("div", { class: "chg-cards" });
-  const waffleHost = el("div"), reasonsHost = el("div"), noiseHost = el("div");
-  const forestShares = el("div"), forestMeans = el("div");
-  const shares = kept.filter((c) => !c.mean), means = kept.filter((c) => c.mean);
+  const tech = el("div");
   host.replaceChildren(
-    el("h2", { text: `Qué se ha movido en el Barómetro de ${waveMonth(lw)}` }),
-    el("p", { class: "lede-sm", text: `${verdict} de las ${fInt(kept.length)} cifras que se comparan con la oleada anterior que hizo la misma pregunta${ch.n_holm != null && sig.length > 0 ? ` (${ch.n_holm === sig.length ? (sig.length === 1 ? "también" : "todos también") : `${fInt(ch.n_holm)} también`} la corrección de Holm, más estricta)` : ""}. Solo con el error de muestreo ${(ch.n_sig_sampling ?? 0) === 1 ? "lo superaría 1" : `lo superarían ${fInt(ch.n_sig_sampling ?? 0)}`}: la prueba descuenta lo que las cifras suelen moverse de una oleada a otra.` }),
-    sig.length ? el("section", { class: "x-sec" }, el("h3", { text: sig.length === 1 ? "El cambio" : "Los cambios" }), cardsHost) : null,
-    el("section", { class: "x-sec" },
-      el("h3", { text: `Las ${fInt(comps.length)} comparaciones posibles` }),
-      el("p", { class: "sub", text: `Cada cuadro es una cifra del Barómetro de ${waveMonth(lw)} que tiene con qué compararse. Antes de mirar los datos se dejaron fuera ${fInt(excluded.length)}; las ${fInt(kept.length)} restantes se contrastan con la variación habitual y se corrigen por comparaciones múltiples (Benjamini-Hochberg, 5\u00a0%). Pasa el ratón por un cuadro para ver su cifra.` }),
-      waffleHost),
-    el("section", { class: "x-sec" },
-      el("h3", { text: `Por qué se dejaron fuera ${fInt(excluded.length)}` }),
-      reasonsHost),
-    noise ? el("section", { class: "x-sec" },
-      el("h3", { text: "Por qué la prueba es exigente" }),
-      el("p", { class: "sub", text: `Las cifras del Barómetro se mueven de una oleada a la siguiente mucho más de lo que explica el error de muestreo, también con la misma empresa de campo y la misma pregunta. Por eso el error típico de cada cambio se multiplica por ${f1(f)}, la dispersión que se observa.` }),
-      noiseHost) : null,
-    el("section", { class: "x-sec" },
+    el("h2", { text: "Qué está cambiando" }),
+    el("p", { class: "lede-sm", text: "Lo que sube y lo que baja en el Barómetro. Solo aparecen los cambios claros: los que van más allá de lo que las cifras se mueven por azar de una oleada a otra." }),
+    tabBar, body,
+    moreInfo("Cómo se detectan los cambios",
+      el("p", { text: "Última oleada: cada cifra se compara con la última oleada que hizo la misma pregunta, con la misma empresa de campo. Como las cifras del Barómetro se mueven bastante de una oleada a otra aunque nada cambie, el margen de cada comparación se multiplica por esa variación habitual, y se corrige por el número de comparaciones." }),
+      el("p", { text: "Último año: la media de las oleadas de los últimos doce meses frente a la de los doce anteriores, con el mismo margen." }),
+      el("p", { text: `Tendencia de fondo: si las oleadas posteriores tienden a dar cifras más altas (o más bajas) que las anteriores, con una prueba que no supone una línea recta y da poco peso a una oleada rara (Mann-Kendall); el tamaño es la pendiente mediana entre todas las parejas de oleadas. Solo cuentan las oleadas de ${tr ? tr.firm : "COTESA"}, la empresa de campo con más Barómetros, y las posteriores al último cambio de la pregunta.` }),
+      el("p", { text: `En los dos plazos largos se corrige por el número de series, y un cambio solo se muestra si además mueve al menos ${tr ? `${tr.min_change.pct} puntos un porcentaje, ${tr.min_change.saldo} un saldo o ${f1(tr.min_change.nota)} una nota` : "unos puntos"}.` })),
+    ch ? moreInfo(`Detalles técnicos de la última oleada (${fInt(comps.length)} comparaciones)`, tech) : null);
+
+  if (plazo === "corto") {
+    const cards = el("div", { class: "chg-cards" });
+    body.replaceChildren(sig.length ? cards : el("p", { class: "tr-empty", text: `Ninguna cifra cambia de forma clara en ${waveMonth(lw)} respecto a la oleada anterior.` }),
+      el("p", { class: "hint", text: `Se compararon ${fInt(kept.length)} cifras; ${sig.length === 1 ? "una cambia" : `${fInt(sig.length)} cambian`} de forma clara y las demás quedan dentro de lo habitual.` }));
+    if (sig.length) await changeCards(cards, sig, { link, latest: waveMonth(lw) });
+  } else {
+    trendBoard(body, horizons.find((h) => h.id === plazo), tr.latest);
+  }
+
+  if (ch) {
+    const waffleHost = el("div"), reasonsHost = el("div"), noiseHost = el("div"), forestShares = el("div"), forestMeans = el("div");
+    tech.append(
+      el("h3", { text: `Las ${fInt(comps.length)} comparaciones posibles con la oleada anterior` }), waffleHost,
+      el("h3", { text: `Por qué se dejaron fuera ${fInt(excluded.length)}` }), reasonsHost,
+      state.meta.noise ? el("h3", { text: "Cuánto se mueven las cifras de una oleada a otra" }) : null, noiseHost,
       el("h3", { text: `Las ${fInt(kept.length)} cifras comparadas` }),
-      el("p", { class: "sub", text: "El punto es el cambio; la línea fina, su intervalo del 95\u00a0% con la variación habitual entre oleadas, y la gruesa, solo con el error de muestreo. En color, los que superan la prueba. Pulsa una fila para ver su serie." }),
-      forestShares, forestMeans),
-    el("div", { class: "actions" }, el("button", { type: "button", onclick: csv, text: "Descargar todas las comparaciones (CSV)" })),
-    el("details", { class: "fold" }, el("summary", { text: `Las ${fInt(kept.length)} cifras comparadas, en lista` }),
-      el("ul", { class: "plain" }, kept.slice().sort((a, b) => a.title.localeCompare(b.title)).map((c) => el("li", {}, el("a", { href: link(c) }, `${c.title}: ${c.label}`), ` · ${isMean(c) ? f2(c.before) : f1(c.before)} → ${isMean(c) ? f2(c.now) : f1(c.now)} (${isMean(c) ? fSigned2(c.diff) : fSigned1(c.diff)})${isSig(c) ? " · supera la prueba" : ""}`)))),
-    el("details", { class: "fold" }, el("summary", { text: `Las ${fInt(excluded.length)} excluidas, por motivo` }),
-      [...byReason].sort((a, b) => b[1].length - a[1].length).map(([reason, list]) => el("div", { class: "reason" },
-        el("h4", { text: `${reason[0].toUpperCase()}${reason.slice(1)} (${fInt(list.length)})` }),
-        el("p", { class: "hint", text: [...new Set(list.map((c) => c.title))].join(" · ") })))));
-  waffle(waffleHost, comps, { link });
-  reasonBars(reasonsHost, excluded);
-  if (noise) noiseHistogram(noiseHost, noise);
-  forest(forestShares, shares, { link });
-  forest(forestMeans, means, { link, mean: true });
-  if (sig.length) await changeCards(cardsHost, sig, { link, latest: waveMonth(lw) });
+      el("p", { class: "hint", text: "El punto es el cambio; la línea fina, su margen con la variación habitual entre oleadas, y la gruesa, solo con el error de muestreo. En color, los que superan la prueba." }),
+      forestShares, forestMeans,
+      el("div", { class: "actions" }, el("button", { type: "button", onclick: csv, text: "Descargar todas las comparaciones (CSV)" })),
+      el("details", { class: "fold" }, el("summary", { text: `Las ${fInt(excluded.length)} excluidas, por motivo` }),
+        [...byReason].sort((a, b) => b[1].length - a[1].length).map(([reason, list]) => el("div", { class: "reason" },
+          el("h4", { text: `${reason[0].toUpperCase()}${reason.slice(1)} (${fInt(list.length)})` }),
+          el("p", { class: "hint", text: [...new Set(list.map((c) => c.title))].join(" · ") })))));
+    // Drawn when the box is opened, so that the charts know their width.
+    const box = tech.closest("details");
+    let drawn = false;
+    const drawTech = () => {
+      if (drawn || !box.open) return;
+      drawn = true;
+      waffle(waffleHost, comps, { link });
+      reasonBars(reasonsHost, excluded);
+      if (state.meta.noise) noiseHistogram(noiseHost, state.meta.noise);
+      forest(forestShares, kept.filter((c) => !c.mean), { link });
+      forest(forestMeans, kept.filter((c) => c.mean), { link, mean: true });
+    };
+    box.addEventListener("toggle", drawTech);
+  }
 }

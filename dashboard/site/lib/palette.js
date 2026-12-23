@@ -13,7 +13,7 @@ function entries() {
   }
   for (const e of m.explorer) out.push({ kind: "Pregunta repetida", title: e.title, sub: `${e.waves.length} oleadas`, href: `#/explorador/${e.id}`, text: `${e.title} ${e.wording || ""} ${(e.variables || []).join(" ")}` });
   for (const w of waveIndex().values()) out.push({ kind: "Oleada", title: w.series === "barometro" ? `Barómetro, ${w.label}` : w.label, sub: w.n ? `${w.n} entrevistas` : "", href: `#/oleadas`, text: `${w.label} ${w.id}` });
-  for (const [title, href] of [["Portada", "#/"], ["Indicadores", "#/indicadores"], ["Todas las preguntas repetidas", "#/explorador"], ["Qué se preguntó y cuándo", "#/cobertura"], ["Oleadas", "#/oleadas"], ["Método y fuentes", "#/metodo"]]) {
+  for (const [title, href] of [["Portada", "#/"], ["Indicadores", "#/indicadores"], ["Qué está cambiando", "#/cambios"], ["Todas las preguntas repetidas", "#/explorador"], ["Qué se preguntó y cuándo", "#/cobertura"], ["Oleadas", "#/oleadas"], ["Método y fuentes", "#/metodo"]]) {
     out.push({ kind: "Sección", title, sub: "", href, text: title });
   }
   return out.map((e) => ({ ...e, folded: fold(e.text) }));

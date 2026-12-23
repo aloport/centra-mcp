@@ -10,7 +10,7 @@
 
 suppressMessages(library(centramcp))
 ns <- asNamespace("centramcp")
-for (f in c("estimates.R", "indicators.R", "explorer.R", "changes.R")) source(file.path("dashboard", "R", f))
+for (f in c("estimates.R", "indicators.R", "explorer.R", "changes.R", "trends.R")) source(file.path("dashboard", "R", f))
 
 args <- commandArgs(trailingOnly = TRUE)
 final <- if (length(args)) args[1] else file.path("dashboard", "site", "data")
@@ -105,6 +105,17 @@ if (!is.null(moved)) {
     file.path(out, "cambios.json"), auto_unbox = TRUE, digits = NA, null = "null")
 }
 
+# --------------------------------------------- trends over one and five years
+
+# The indicators as meta.json will hold them, so that the trends read the same structure.
+ind_json <- jsonlite::fromJSON(jsonlite::toJSON(lapply(indicators, identity), auto_unbox = TRUE, null = "null", digits = NA), simplifyVector = FALSE)
+trends <- tryCatch(build_trends(file.path(out, "ind"), ind_json, waves, log, noise_factor = noise$factor), error = function(e) {
+  log(paste("trends failed:", conditionMessage(e)))
+  list(latest = NA, horizons = list())
+})
+jsonlite::write_json(trends, file.path(out, "tendencias.json"), auto_unbox = TRUE, digits = NA, null = "null")
+trends_summary <- lapply(trends$horizons, function(h) list(id = h$id, label = h$label, n_tested = h$n_tested, n_found = h$n_found %||% 0))
+
 breakdowns <- lapply(Filter(function(i) identical(i$family, "desgloses"), indicators), function(i) {
   list(id = i$id, title = i$title, groups = i$categories, caveats = i$caveats)
 })
@@ -133,7 +144,7 @@ meta <- list(
   ),
   waves = waves, families = families, breakdowns = breakdowns,
   indicators = Filter(function(i) !identical(i$family, "desgloses"), indicators),
-  explorer = explorer, coverage = coverage, checks = checks_total, changes = moved$summary, noise = noise, log = messages,
+  explorer = explorer, coverage = coverage, checks = checks_total, changes = moved$summary, noise = noise, trends = trends_summary, log = messages,
   # The commit of the code, only when it is known to contain this code: in
   # the workflow, or locally with a clean working tree.
   commit = substr(if (nzchar(Sys.getenv("GITHUB_SHA"))) Sys.getenv("GITHUB_SHA") else tryCatch({

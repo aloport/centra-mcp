@@ -5,7 +5,7 @@ import { paint, MAIN_PARTIES, NEUTRAL, colourFor } from "../lib/colours.js";
 import { lineChart } from "../lib/linechart.js";
 import { wordingBlock } from "../lib/wording.js";
 import { exportButtons } from "../lib/export.js";
-import { legend, tableAndCsv, sourceNote, eventsToggle, copyLinkButton, EXPORT_SOURCE } from "../lib/ui.js";
+import { legend, tableAndCsv, sourceNote, eventsToggle, copyLinkButton, EXPORT_SOURCE, moreInfo } from "../lib/ui.js";
 
 export function explorerList(current, query = "") {
   const q = fold(query.trim());
@@ -86,10 +86,9 @@ export async function renderExplorer(id, token) {
   panel.replaceChildren(...[
     el("p", { class: "eyebrow", text: "Pregunta repetida, agrupada automáticamente" }),
     (() => { const bt = batteryTitle(entry); return bt.item ? el("h2", {}, el("span", { class: "item-head", text: `${bt.item}. ` }), el("span", { class: "q-head", text: bt.question })) : el("h2", { text: data.title }); })(),
-    curated ? el("p", { class: "curated-link" }, "Esta pregunta tiene una versión armonizada, con las respuestas unificadas entre oleadas y comprobada con las tablas publicadas: ", el("a", { href: `#/indicadores/${curated.id}`, text: curated.title }), ".") : null,
+    curated ? el("p", { class: "curated-link" }, "Versión revisada y comprobada: ", el("a", { href: `#/indicadores/${curated.id}`, text: curated.title })) : null,
     el("p", { class: "sub", text: `${ordered.length} oleadas, de ${waves.get(ordered[0]).label} a ${waves.get(ordered[ordered.length - 1]).label}` }),
     newest && newest.wording ? el("p", { class: "question" }, el("span", { class: "tag", text: "Pregunta, en la última oleada" }), newest.wording) : null,
-    flagBase ? el("p", { class: "hint", text: flagBase }) : null,
     controls, saldoDef, chartHost, actions, tableHost, notes].filter(Boolean));
   let box = null;
   let shown;
@@ -123,11 +122,12 @@ export async function renderExplorer(id, token) {
   };
   draw();
   addActions();
-  notes.append(el("p", { class: "hint", text: "Esta pregunta se ha agrupado entre oleadas por su etiqueta y sus respuestas, que se alinean por su texto. Antes de leerla como una serie, compara la redacción de cada oleada." }));
+  const noteBox = [el("p", { text: "Esta pregunta se ha agrupado entre oleadas por su etiqueta y sus respuestas, que se alinean por su texto. Antes de leerla como una serie, compara la redacción de cada oleada." }),
+    flagBase ? el("p", { text: flagBase }) : null];
   const wording = {};
   for (const [w, e] of Object.entries(data.waves)) wording[w] = { variable: e.variable, text: e.wording || e.label, verbatim: !!e.wording };
-  const wb = wordingBlock(wording, waves, { open: true });
-  if (wb) notes.append(wb);
+  const wb = wordingBlock(wording, waves, { open: false });
+  notes.append(moreInfo("Cómo se preguntó en cada oleada y notas", ...noteBox, wb));
   notes.append(sourceNote(" Agrupación automática de preguntas."));
 }
 

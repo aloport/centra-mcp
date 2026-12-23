@@ -94,3 +94,10 @@ export function sourceText(identity = false, published = false) {
 export function sourceNote(extra = "", identity = false, published = false) {
   return el("p", { class: "source", text: `${sourceText(identity, published)}${extra}` });
 }
+
+// Explanations stay one click away: a closed box with a short summary line.
+export function moreInfo(summary, ...kids) {
+  const flat = kids.flat(Infinity).filter((k) => k != null && k !== false);
+  if (!flat.length) return null;
+  return el("details", { class: "more-info" }, el("summary", { text: summary }), el("div", { class: "more-body" }, ...flat));
+}

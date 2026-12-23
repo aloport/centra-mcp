@@ -2,6 +2,7 @@
 // on one timeline with the elections, and as a table with links.
 import { d3, el, $, state, fInt, fDay, waveIndex, setTitle } from "../lib/core.js";
 import { showTip, hideTip } from "../lib/tooltip.js";
+import { moreInfo } from "../lib/ui.js";
 
 const firmKey = (f) => String(f || "").toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "").replace(/[^a-z]+/g, "-");
 const WEIGHTING = (w) => {
@@ -77,9 +78,9 @@ export function renderWaves() {
   const firms = [...new Set(waves.filter((w) => w.series === "barometro").map((w) => w.firm).filter(Boolean))];
   host.replaceChildren(
     el("h2", { text: "Las oleadas" }),
-    el("p", { class: "sub", text: `${waves.filter((w) => w.series === "barometro").length} Barómetros y ${waves.filter((w) => w.series === "identidad").length} encuestas de Identidad de Andalucía, de ${fDay(waves[0].startDate || waves[0].date)} a ${fDay(waves[waves.length - 1].endDate || waves[waves.length - 1].date)}. Pulsa una oleada para ir a su fila de la tabla.` }),
+    el("p", { class: "sub", text: `${waves.filter((w) => w.series === "barometro").length} Barómetros y ${waves.filter((w) => w.series === "identidad").length} encuestas de Identidad de Andalucía, de ${fDay(waves[0].startDate || waves[0].date)} a ${fDay(waves[waves.length - 1].endDate || waves[waves.length - 1].date)}. Pulsa una oleada para ver su ficha.` }),
     chart,
     el("p", { class: "firm-legend" }, "Empresa de campo de cada Barómetro: ", firms.map((f) => el("span", { class: "firm-item" }, el("span", { class: `firm-sw firm-${firmKey(f)}` }), f))),
-    el("p", { class: "hint", text: "Las oleadas de Invest Group (junio de 2020 a marzo de 2021, marzo y junio de 2022, marzo de 2023 y marzo de 2025) y la de Dialoga (marzo de 2024) tienen otra composición de la muestra (por ejemplo, menos entrevistados con estudios universitarios) y sus cifras se apartan de las de las oleadas vecinas en muchas preguntas. «Qué se ha movido» solo compara oleadas de la misma empresa." }),
+    moreInfo("Por qué importa la empresa de campo", el("p", { text: "Las oleadas de Invest Group (junio de 2020 a marzo de 2021, marzo y junio de 2022, marzo de 2023 y marzo de 2025) y la de Dialoga (marzo de 2024) tienen otra composición de la muestra (por ejemplo, menos entrevistados con estudios universitarios) y sus cifras se apartan de las de las oleadas vecinas en muchas preguntas. «Qué está cambiando» solo compara oleadas de la misma empresa." })),
     el("div", { class: "tablewrap tall" }, table));
 }

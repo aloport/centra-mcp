@@ -11,7 +11,7 @@ import { latestDots } from "../lib/dots.js";
 import { leaderScatter } from "../lib/scatter.js";
 import { wordingBlock } from "../lib/wording.js";
 import { exportButtons } from "../lib/export.js";
-import { legend, tableAndCsv, sourceNote, sourceText, eventsToggle, copyLinkButton } from "../lib/ui.js";
+import { legend, tableAndCsv, sourceNote, sourceText, eventsToggle, copyLinkButton, moreInfo } from "../lib/ui.js";
 
 const STATUS = {
   reproducida: "coincide", documentada: "diferencia documentada", otra_base: "otra base", no_mostrada: "no se muestra", difiere: "difiere",
@@ -60,7 +60,7 @@ function saldoFormula(ind, cats) {
   const label = (k) => { const c = (cats || []).find((x) => x.key === k) || (ind.categories || []).find((x) => x.key === k); return c ? c.label.toLowerCase() : k; };
   const side = (keys) => keys.map(label).join(" + ");
   const pos = arr(ind.saldo.pos), neg = arr(ind.saldo.neg);
-  return `% que responde ${side(pos)}, menos % que responde ${side(neg)}`;
+  return `% ${side(pos)} \u2212 % ${side(neg)}`;
 }
 
 export async function renderIndicator(id, params, token) {
@@ -148,13 +148,15 @@ export async function renderIndicator(id, params, token) {
     el("p", { class: "eyebrow", text: ind.family_title }),
     el("h2", { text: ind.title }),
     el("p", { class: "sub" },
-      `${ind.unit || ""} · ${microWaves.length} oleadas${first && last ? `, de ${first.label} a ${last.label}` : ""}`,
-      comparable ? el("a", { class: "badge ok", href: "#comprobacion", onclick: (e) => { e.preventDefault(); const d = $("#comprobacion"); if (d) { d.open = true; d.scrollIntoView({ behavior: "smooth" }); } },
-        text: `${fInt(ck.reproducida)} de ${fInt(comparable)} cifras publicadas reproducidas` }) : null),
-    ind.question ? el("p", { class: "question" }, el("span", { class: "tag", text: "Pregunta, en la última oleada" }), ind.question) : null,
-    // An unstable middle option, flagged by the audit: said before the chart.
-    ind.middle && ind.middle.note ? el("div", { class: "warn-box", role: "note" }, el("strong", { text: "Opción intermedia inestable. " }), ind.middle.note,
-      ind.saldo ? [" ", el("a", { href: `#/indicadores/${ind.id}?medida=respuestas`, text: "Ver las respuestas una a una" }), "."] : null) : null);
+      `${microWaves.length} oleadas${first && last ? `, de ${first.label} a ${last.label}` : ""}`,
+      comparable ? el("a", { class: "badge ok", href: "#comprobacion", title: `${fInt(ck.reproducida)} de ${fInt(comparable)} cifras publicadas por el CENTRA coinciden`, onclick: (e) => { e.preventDefault(); const d = $("#comprobacion"); if (d) { const box = d.closest("details.more-info"); if (box) box.open = true; d.open = true; d.scrollIntoView({ behavior: "smooth" }); } },
+        text: `Comprobado con las tablas del CENTRA` }) : null),
+    // The question: one line, the whole text on a click.
+    ind.question ? el("details", { class: "question-line" }, el("summary", {}, el("span", { class: "tag", text: "Pregunta: " }), ind.question.length > 120 ? `${ind.question.slice(0, 117).replace(/\s+\S*$/, "")}…` : ind.question),
+      ind.question.length > 120 ? el("p", { text: ind.question }) : null) : null,
+    // An unstable middle option, flagged by the audit: said before the chart, in one line.
+    ind.middle && ind.middle.note ? el("details", { class: "warn-box" }, el("summary", { text: "Ojo: la respuesta intermedia cambia mucho de una oleada a otra." }), el("p", { text: ind.middle.note }),
+      ind.saldo ? el("p", {}, el("a", { href: `#/indicadores/${ind.id}?medida=respuestas`, text: "Ver las respuestas una a una" })) : null) : null);
 
   const controls = el("div", { class: "controls" });
   if (seriesPick) {
@@ -213,7 +215,7 @@ export async function renderIndicator(id, params, token) {
   let refreshActions = () => {};
   const latestHost = el("section", { class: "latest" });
   const notes = el("div", { class: "notes" });
-  const saldoDef = balance ? el("p", { class: "saldo-def" }, el("strong", { text: "Saldo: " }), saldoFormula(ind, cats), ". Va de \u2212100 (todos en el lado desfavorable) a +100 (todos en el favorable); las demás respuestas cuentan como 0.") : null;
+  const saldoDef = balance ? el("p", { class: "saldo-def", title: "Va de \u2212100 (todos en el lado desfavorable) a +100 (todos en el favorable); las demás respuestas cuentan como 0." }, el("strong", { text: "Saldo = " }), saldoFormula(ind, cats)) : null;
   panel.replaceChildren(head, controls, saldoDef, chartHost, actions, latestHost, notes);
   const unit = rating ? (showMean ? "Valoración media (1 a 10)" : "% que lo conoce") : multiple && measure === "menciones" ? "% de las menciones" : balance ? "Saldo, en puntos (de \u2212100 a +100)" : ind.unit;
   let box = null;
@@ -272,7 +274,7 @@ export async function renderIndicator(id, params, token) {
     const bk = perSeries ? focus : isMean ? "mean" : balance ? "*" : focus;
     if (items.length > 4) panels(holder, items, { unit, mean: showMean, signed: balance, breaks: arr(ind.breaks), breakKey: bk, reference: total, columns: breakdown === "desg_provincia" ? 4 : null });
     else if (items.length) box = lineChart(holder, { series: [total, ...items], unit, mean: showMean, signed: balance, breaks: arr(ind.breaks), breakKey: bk, title: `${ind.title}: ${label}`, subtitle: `${unit}, por ${b ? b.title.toLowerCase() : ""}. Intervalos de confianza del 95\u00a0%.`, exportName: `${ind.id}_${breakdown}` });
-    chartHost.append(el("p", { class: "hint", text: "La línea gris discontinua es el total de Andalucía. Puntos huecos: grupos con entre 50 y 99 entrevistas en esa oleada, de margen amplio. Se omiten los grupos con menos de 50 entrevistas y las respuestas «No sabe» y «No contesta» de la variable del desglose." }));
+    chartHost.append(moreInfo("Cómo leer este gráfico", el("p", { text: "La línea gris discontinua es el total de Andalucía. Puntos huecos: grupos con entre 50 y 99 entrevistas en esa oleada, de margen amplio. Se omiten los grupos con menos de 50 entrevistas y las respuestas «No sabe» y «No contesta» de la variable del desglose." })));
   }
 
   refreshActions = () => {
@@ -288,19 +290,22 @@ export async function renderIndicator(id, params, token) {
   const latestOptions = balance ? cats.map((c) => ({ ...c, points: [] })) : options;
   drawLatest(latestHost, { ind, data, options: latestOptions, measure, showMean, rating, ordinal: cats.some((c) => c.ordinal), perSeries, sMain });
 
+  const noteBox = el("div");
   if (arr(ind.breaks).length) {
-    notes.append(el("h3", { text: lineView ? "Cambios que afectan a la comparación (marcas numeradas del gráfico)" : "Cambios que afectan a la comparación" }),
+    noteBox.append(el("h3", { text: lineView ? "Cambios que afectan a la comparación (marcas numeradas del gráfico)" : "Cambios que afectan a la comparación" }),
       el("ol", { class: "breaks" }, arr(ind.breaks).map((b) => el("li", {}, el("strong", { text: waves.get(b.study) ? `${waves.get(b.study).label}: ` : "" }), b.note))));
   }
-  if (arr(ind.caveats).length) notes.append(el("h3", { text: "Para leerlo bien" }), el("ul", {}, arr(ind.caveats).map((c) => el("li", { text: c }))));
+  if (arr(ind.caveats).length) noteBox.append(el("h3", { text: "Para leerlo bien" }), el("ul", {}, arr(ind.caveats).map((c) => el("li", { text: c }))));
   if (arr(ind.not_asked).length) {
-    notes.append(el("p", { class: "hint", text: `No se preguntó en: ${arr(ind.not_asked).map((s) => (waves.get(s) || { label: s }).label).join(", ")}.` }));
+    noteBox.append(el("p", { class: "hint", text: `No se preguntó en: ${arr(ind.not_asked).map((s) => (waves.get(s) || { label: s }).label).join(", ")}.` }));
   }
   const multi = seriesKeys.length > 1;
   const wording = multi ? (data.wording || {})[perSeries ? focus || (options.find((o) => visible.has(o.key)) || options[0] || {}).key : sMain] || {} : data.wording || {};
   const wb = wordingBlock(wording, waves);
-  if (wb) notes.append(wb);
-  if (data.checks && data.checks.length) notes.append(checksBlock(ind, data, options));
+  if (wb) noteBox.append(wb);
+  if (data.checks && data.checks.length) noteBox.append(checksBlock(ind, data, options));
+  const nNotes = arr(ind.breaks).length + arr(ind.caveats).length;
+  notes.append(moreInfo(`Notas, cambios de la pregunta y comprobaciones${nNotes ? ` (${nNotes})` : ""}`, ...noteBox.childNodes));
   const related = arr(ind.related).map((r) => meta.indicators.find((i) => i.id === r)).filter(Boolean);
   if (related.length) notes.append(el("h3", { text: "Indicadores relacionados" }), el("p", { class: "related" }, related.map((r) => el("a", { href: `#/indicadores/${r.id}`, class: "chip-link", text: r.title }))));
   notes.append(sourceNote("", identity, hasPublished));
@@ -445,8 +450,8 @@ function drawLatest(host, { ind, data, options, measure, showMean, rating, ordin
   host.replaceChildren(
     el("h3", { text: lastId === [...waves.values()].filter((w) => w.series === lw.series && w.microdata !== false).pop().id ? `La última oleada: ${waveName(lw)}` : `La última vez que se preguntó: ${waveName(lw)}` }),
     el("p", { class: "hint", text: pw
-      ? `Punto relleno: ${lw.label}, con su intervalo de confianza del 95\u00a0%. Punto hueco: ${pw.label}, la oleada anterior en que se hizo la misma pregunta${pw.firm && lw.firm && pw.firm !== lw.firm ? ` (con otra empresa de campo: ${pw.firm})` : ""}. ${window.innerWidth < 560 ? "El cambio está en la información emergente de cada fila" : "El número de la derecha es el cambio; va en negrita cuando es mayor que la variación habitual entre oleadas (véase «Qué se ha movido»), sin corregir por comparaciones múltiples"}.`
-      : `${lw.label}, con su intervalo de confianza del 95\u00a0%.` }),
+      ? `Punto relleno: ${lw.label}; punto hueco: ${pw.label}${lw.firm && pw.firm && pw.firm !== lw.firm ? ` (otra empresa de campo: ${pw.firm})` : ""}. En negrita, los cambios claros.`
+      : `${lw.label}, con su margen de error.` }),
     holder);
   const suppressed = new Set(arr(ind.changes_suppress).filter((x) => x.study === lastId).map((x) => x.key || "*"));
   const quiet = !!ind.middle || suppressed.has("*") || (pw && lw && pw.firm && lw.firm && pw.firm !== lw.firm);
