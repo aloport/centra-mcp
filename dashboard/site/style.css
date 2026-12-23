@@ -1032,3 +1032,11 @@ footer.foot::before, .hero-latest::before { background: var(--flag); height: 8px
 .group-rows .gr-lab { font-size: 12px; fill: var(--ink-2); }
 .zone-strip .zs-dot.pueblo { stroke: var(--ord-pos-strong); stroke-width: 2; }
 .zone-key .sw.pueblo { background: var(--surface); box-sizing: border-box; }
+@media (max-width: 640px) {
+  .pf-picker { gap: 8px; }
+  .pf-choice { padding: 8px; }
+  .pf-opts { flex-wrap: nowrap; gap: 4px; }
+  .pf-opt { flex: 1 1 0; min-width: 0; padding: 4px 3px 5px; font-size: 11px; line-height: 1.15; text-align: center; }
+  .pf-opt .picto { height: 30px; width: auto; }
+  .pf-opt.all { min-height: 0; }
+}
