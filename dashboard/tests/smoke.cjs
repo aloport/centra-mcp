@@ -31,6 +31,9 @@ const chrome = process.env.CHROME_PATH || ["/usr/bin/google-chrome", "/usr/bin/c
   if (meta.checks && meta.checks.reproducida / Math.max(1, meta.checks.reproducida + meta.checks.documentada + meta.checks.difiere) < 0.95) problems.push("contract: fewer than 95% of the published figures reproduced");
   if (arr(meta.explorer).length < 100) problems.push(`contract: only ${arr(meta.explorer).length} explorer questions`);
   if (!meta.noise || !meta.noise.hist || arr(meta.noise.hist.counts).length !== 40) problems.push("contract: the noise histogram is missing");
+  const prov = await page.evaluate(async () => (await fetch("data/provincias.json")).json()).catch(() => null);
+  if (!prov || arr(prov.items).length < 5) problems.push("contract: fewer than 5 province contrasts");
+  if (indicators.filter((i) => i.form).length < 30) problems.push("contract: indicators without a form");
 
   const routes = ["#/", "#/indicadores", "#/explorador", "#/cobertura", "#/oleadas", "#/metodo", "#/no-existe", "#/indicadores/no_existe",
     ...indicators.map((i) => `#/indicadores/${i.id}`),
@@ -43,6 +46,10 @@ const chrome = process.env.CHROME_PATH || ["/usr/bin/google-chrome", "/usr/bin/c
     ...indicators.filter((i) => i.saldo).slice(0, 3).map((i) => `#/indicadores/${i.id}?medida=saldo&desglose=desg_provincia`),
     "#/indicadores/medios_informacion?medida=menciones", "#/indicadores/intencion_voto?vista=paneles",
     "#/indicadores/intencion_voto?desglose=desg_edad", "#/indicadores/ideologia_media?desglose=desg_ideologia",
+    "#/temas", "#/temas/partidos", "#/temas/lideres", "#/temas/identidad", "#/provincias", "#/provincias/jaen", "#/provincias/almeria",
+    "#/cambios", "#/cambios?plazo=largo", "#/cambios?plazo=corto",
+    ...indicators.filter((i) => i.form && ["intensidad", "valorada", "bipolar", "escala_numerica"].includes(i.form.type)).slice(0, 12).map((i) => `#/indicadores/${i.id}?forma=respuestas`),
+    "#/indicadores/religiosidad?desglose=desg_edad", "#/indicadores/gestion_moreno?forma=saldo&vista=mapa",
     ...arr(meta.explorer).slice(0, 10).map((e) => `#/explorador/${e.id}`)];
   for (const r of routes) {
     route = r;

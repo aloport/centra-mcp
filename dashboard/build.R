@@ -10,7 +10,7 @@
 
 suppressMessages(library(centramcp))
 ns <- asNamespace("centramcp")
-for (f in c("estimates.R", "indicators.R", "explorer.R", "changes.R", "trends.R")) source(file.path("dashboard", "R", f))
+for (f in c("estimates.R", "indicators.R", "explorer.R", "changes.R", "trends.R", "provinces.R")) source(file.path("dashboard", "R", f))
 
 args <- commandArgs(trailingOnly = TRUE)
 final <- if (length(args)) args[1] else file.path("dashboard", "site", "data")
@@ -74,6 +74,8 @@ log(sprintf("waves: %d Barómetros and %d identity surveys with microdata, %s in
 
 # How each wave is weighted: its file's weight, the reconstructed province
 # coefficients (December 2019), or none.
+# Waves whose sample has another composition (see the method page): drawn with caution.
+waves$muestra_distinta <- waves$series == "barometro" & waves$firm %in% c("Invest Group", "Dialoga")
 waves$weighting <- ifelse(waves$id %in% names(weight_maps(specs)), "reconstruida", ifelse(is.na(waves$weight), "ninguna", "fichero"))
 
 # ---------------------------------------------------------- curated indicators
@@ -113,8 +115,18 @@ trends <- tryCatch(build_trends(file.path(out, "ind"), ind_json, waves, log, noi
   log(paste("trends failed:", conditionMessage(e)))
   list(latest = NA, horizons = list())
 })
+resumen <- trends$resumen
+trends$resumen <- NULL
 jsonlite::write_json(trends, file.path(out, "tendencias.json"), auto_unbox = TRUE, digits = NA, null = "null")
+jsonlite::write_json(resumen %||% list(), file.path(out, "resumen.json"), auto_unbox = TRUE, digits = NA, null = "null")
 trends_summary <- lapply(trends$horizons, function(h) list(id = h$id, label = h$label, n_tested = h$n_tested, n_found = h$n_found %||% 0))
+
+# ------------------------------------------------ what sets the provinces apart
+provs <- tryCatch(build_provinces(file.path(out, "ind"), ind_json, waves, log), error = function(e) {
+  log(paste("provinces failed:", conditionMessage(e)))
+  list(latest = NA, items = list())
+})
+jsonlite::write_json(provs, file.path(out, "provincias.json"), auto_unbox = TRUE, digits = NA, null = "null")
 
 breakdowns <- lapply(Filter(function(i) identical(i$family, "desgloses"), indicators), function(i) {
   list(id = i$id, title = i$title, groups = i$categories, caveats = i$caveats)

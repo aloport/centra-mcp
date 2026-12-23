@@ -94,6 +94,24 @@ ORDINAL_SCALES <- list(
 SCALE_MIDDLE <- c("ni_buena_ni_mala", "regular", "ni_mejor_ni_peor", "igual", "ni_positiva_ni_negativa", "ni_bien_ni_mal", "ni_mucho_ni_poco", "probable", "tan_andaluz_como_espanol", "tan_provincia_como_andaluz")
 NON_ANSWERS <- c("otros", "ninguno", "blanco", "nulo", "no_votaria", "no_voto", "no_edad", "ns", "nc", "no_procede", "ns_nc")
 
+PARTY_KEYS <- c("pp", "psoe", "vox", "cs", "aa", "aa_coalicion", "podemos", "iu", "por_andalucia", "sumar", "salf", "pacma")
+
+# How an indicator is drawn by default: its type, the order of its answers from
+# one end of the scale to the other, its bands and the band that heads it.
+form_of <- function(ind) {
+  keys <- vapply(ind$categories %||% list(), `[[`, "", "key")
+  type <- if (identical(ind$kind, "rating")) "lideres" else if (identical(ind$kind, "mean")) "media" else
+    if (!is.null(ind$form_type)) ind$form_type else if (sum(keys %in% PARTY_KEYS) >= 3) "partidos" else
+    if (!is.null(ind$saldo)) (if (any(keys %in% c("solo_andaluz", "solo_provincia"))) "bipolar" else "valorada") else "nominal"
+  order <- unlist(ind$order)
+  if (is.null(order) && !is.null(ind$saldo)) {
+    middle <- keys[keys %in% SCALE_MIDDLE]
+    order <- c(rev(unlist(ind$saldo$neg)), middle, rev(unlist(ind$saldo$pos)))
+  }
+  bands <- lapply(ind$bands %||% list(), function(b) list(key = b$key, label = b$label, keys = I(unlist(b$keys))))
+  list(type = type, order = if (length(order)) I(order), bands = if (length(bands)) bands, headline = ind$headline)
+}
+
 # The favourable and unfavourable answers of an ordered scale, or NULL: the
 # balance (saldo) is the share of the first minus the share of the second.
 ordinal_split <- function(keys) {
@@ -153,6 +171,16 @@ estimate_wave <- function(ind, wave, ds, sample, groups, log) {
           vals$saldo <- round(c(sm$m, sm$lo, sm$hi), 2)
           raw$saldo <- c(sm$m, sm$se)
         }
+      }
+      # Answers grouped into bands (religiosity: "nada religiosa o atea"), each
+      # with its own interval, over the same base.
+      if (!is.null(n)) for (bd in ind$bands %||% list()) {
+        keys <- intersect(unlist(bd$keys), offered)
+        if (!length(keys)) next
+        s <- share(!is.na(key) & key %in% keys, base, sample)
+        if (is.null(s)) next
+        vals[[paste0("b_", bd$key)]] <- round(c(s$p, s$lo, s$hi), 2)
+        raw[[paste0("b_", bd$key)]] <- c(s$p, s$se)
       }
       if (is.null(n)) NULL else list(n = n, v = vals, raw = raw)
     } else if (ind$kind %in% c("mean", "rating")) {
@@ -515,7 +543,7 @@ build_indicators <- function(specs, waves, out, log) {
         related = I(unlist(ind$related) %||% character()), excluded = ind$excluded, base_rule = ind$base_rule,
         series_type = ind$series_type %||% spec$series_type %||% "barometro",
         saldo = if (!is.null(ind$saldo)) list(pos = I(ind$saldo$pos), neg = I(ind$saldo$neg)),
-        middle = ind$middle, changes_suppress = ind$changes_suppress,
+        middle = ind$middle, changes_suppress = ind$changes_suppress, form = form_of(ind), resumen = ind$resumen,
         breakdown = !identical(spec$id, "desgloses"),
         # Whether any wave has groups (the identity surveys have none).
         groups = any(vapply(res, function(se) any(vapply(se, function(e) length(e$by) > 0, logical(1))), logical(1)))

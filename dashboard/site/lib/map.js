@@ -17,15 +17,16 @@ export function classPalette(colour, signed) {
   return (c) => (signed ? (c > 0 ? cssVar("--ord-pos-strong") : c < 0 ? cssVar("--ord-neg-strong") : scale(0.5)) : c > 0 ? scale(1) : c < 0 ? scale(0.02) : scale(0.38));
 }
 
-export function provinceMap(host, { values, colour, mean = false, signed = false, domain, title = "", unit = "", waveLabel = "", exportName = "mapa", classes = false, selected = null, onPick = null }) {
+export function provinceMap(host, { values, colour, mean = false, signed = false, domain, title = "", unit = "", waveLabel = "", exportName = "mapa", classes = false, selected = null, onPick = null, compact = false }) {
   const geo = state.geo;
   if (!geo) {
     host.replaceChildren(el("p", { class: "hint", text: "No se ha podido cargar el mapa de provincias." }));
     return null;
   }
   const provinces = { type: "FeatureCollection", features: geo.features.filter((f) => f.properties.key !== "andalucia") };
-  const width = Math.max(300, Math.min(host.clientWidth || 720, 760));
-  const height = Math.round(width * 0.56) + (width < 520 ? 84 : 54);
+  // Compact maps (small multiples): the figures only, and a short scale.
+  const width = compact ? Math.max(200, Math.min(host.clientWidth || 300, 420)) : Math.max(300, Math.min(host.clientWidth || 720, 760));
+  const height = Math.round(width * 0.56) + (compact ? 34 : width < 520 ? 84 : 54);
   const projection = d3.geoConicConformal().parallels([36.5, 38.5]).rotate([4.6, 0]).fitExtent([[6, 8], [width - 6, height - 62]], provinces);
   const path = d3.geoPath(projection);
   const scale = signed ? divergingRamp() : ramp(colour);
@@ -50,7 +51,7 @@ export function provinceMap(host, { values, colour, mean = false, signed = false
     const v = val && val.v ? val.v[0] : null;
     const fill = v == null ? "url(#nodata)" : useClasses ? classFill(val.cls ?? 0) : scale(t(v));
     const name = f.properties.name || key;
-    const p = g.append("path").attr("d", path(f)).attr("fill", fill).attr("class", "prov").attr("tabindex", 0)
+    const p = g.append("path").attr("d", path(f)).attr("fill", fill).attr("class", "prov").attr("tabindex", compact ? -1 : 0)
       .attr("aria-label", v == null ? `${name}: sin datos` : `${name}: ${fmt(v)}`);
     const tipFor = (cx, cy) => {
       if (v == null) { showTip(cx, cy, name, waveLabel, [{ colour: "transparent", value: "—", label: "Sin datos" }]); return; }
@@ -80,12 +81,12 @@ export function provinceMap(host, { values, colour, mean = false, signed = false
     if (key === "granada") { cx -= 8; cy += 6; }
     if (key === "almeria") { cx += 8; cy += 12; }
     const tx = lab.append("text").attr("x", cx).attr("y", cy).attr("text-anchor", "middle");
-    tx.append("tspan").attr("class", "pname").attr("x", cx).attr("dy", "-0.2em").text(f.properties.name || key);
-    tx.append("tspan").attr("class", "pval").attr("x", cx).attr("dy", "1.15em").text(val && val.v ? fmt(val.v[0]) : "—");
+    tx.append("tspan").attr("class", `pname${compact ? " small" : ""}`).attr("x", cx).attr("dy", "-0.2em").text(f.properties.name || key);
+    tx.append("tspan").attr("class", "pval").attr("x", cx).attr("dy", "1.15em").text(val && val.v ? (compact && !mean && !signed ? f1(val.v[0]) : fmt(val.v[0])) : "—");
   }
 
   // Legend: the classes, or the scale fixed across waves.
-  const lw = Math.min(260, width - 40), lx = (width - lw) / 2, ly = height - (width < 520 && classes ? 74 : 40);
+  const lw = Math.min(compact ? 160 : 260, width - 40), lx = (width - lw) / 2, ly = height - (compact ? 30 : width < 520 && classes ? 74 : 40);
   const lg = svg.append("g").attr("class", "map-legend").attr("transform", `translate(${useClasses ? 8 : lx},${ly})`);
   if (useClasses) {
     const items = [[1, "Por encima del resto"], [0, "Sin diferencia clara"], [-1, "Por debajo del resto"]];
@@ -109,7 +110,7 @@ export function provinceMap(host, { values, colour, mean = false, signed = false
   lg.append("rect").attr("width", lw).attr("height", 10).attr("rx", 2).attr("fill", `url(#${gradId})`);
   lg.append("text").attr("x", 0).attr("y", 24).attr("text-anchor", "start").text(`${clampedLo ? "≤ " : ""}${fmt(domain[0])}`);
   lg.append("text").attr("x", lw).attr("y", 24).attr("text-anchor", "end").text(`${clampedHi ? "≥ " : ""}${fmt(domain[1])}`);
-  lg.append("text").attr("x", lw / 2).attr("y", 24).attr("text-anchor", "middle").attr("class", "legend-title").text(unit || "");
+  if (!compact) lg.append("text").attr("x", lw / 2).attr("y", 24).attr("text-anchor", "middle").attr("class", "legend-title").text(unit || "");
 
   const box = el("div", { class: "chart map" });
   box.append(svg.node());

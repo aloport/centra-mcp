@@ -2343,6 +2343,12 @@
           "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
           "key": "*"
         }
+      ],
+      "form_type": "bipolar",
+      "order": [
+        "izquierda",
+        "centro",
+        "derecha"
       ]
     },
     {
@@ -5364,6 +5370,61 @@
           "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
           "key": "punto_2"
         }
+      ],
+      "form_type": "escala_numerica",
+      "order": [
+        "punto_1",
+        "punto_2",
+        "punto_3",
+        "punto_4",
+        "punto_5",
+        "punto_6",
+        "punto_7",
+        "punto_8",
+        "punto_9",
+        "punto_10"
+      ],
+      "bands": [
+        {
+          "key": "izq",
+          "label": "1-2 (izquierda)",
+          "keys": [
+            "punto_1",
+            "punto_2"
+          ]
+        },
+        {
+          "key": "cizq",
+          "label": "3-4",
+          "keys": [
+            "punto_3",
+            "punto_4"
+          ]
+        },
+        {
+          "key": "centro",
+          "label": "5-6 (centro)",
+          "keys": [
+            "punto_5",
+            "punto_6"
+          ]
+        },
+        {
+          "key": "cdch",
+          "label": "7-8",
+          "keys": [
+            "punto_7",
+            "punto_8"
+          ]
+        },
+        {
+          "key": "dch",
+          "label": "9-10 (derecha)",
+          "keys": [
+            "punto_9",
+            "punto_10"
+          ]
+        }
       ]
     },
     {
@@ -6628,7 +6689,20 @@
           "solo_moderado"
         ],
         "note": "En marzo y junio de 2025 cambia el reparto, que luego se mantiene. Desde junio de 2025 «solo moderado» reúne entre el 10,5 % y el 13,2 % (entre el 6,9 % y el 8,9 % antes) y No sabe y No contesta suman entre el 1,1 % y el 4,6 % (entre el 5,5 % y el 18,2 % antes). «Moderado de izquierda» pasa de entre el 16,8 % y el 20,3 % en 2024 a entre el 13,6 % y el 15,9 % desde marzo de 2025."
-      }
+      },
+      "form_type": "bipolar",
+      "order": [
+        "muy_radical_izquierda",
+        "algo_radical_izquierda",
+        "centro_izquierda",
+        "moderado_izquierda",
+        "solo_moderado",
+        "solo_centro",
+        "moderado_derecha",
+        "centro_derecha",
+        "algo_radical_derecha",
+        "muy_radical_derecha"
+      ]
     },
     {
       "id": "religiosidad",
@@ -8193,7 +8267,54 @@
           "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
           "key": "*"
         }
-      ]
+      ],
+      "form_type": "intensidad",
+      "order": [
+        "atea",
+        "nada",
+        "poco",
+        "algo",
+        "religiosa",
+        "muy"
+      ],
+      "bands": [
+        {
+          "key": "nada_atea",
+          "label": "Nada religiosa o atea",
+          "keys": [
+            "nada",
+            "atea"
+          ]
+        },
+        {
+          "key": "poco",
+          "label": "Poco religiosa",
+          "keys": [
+            "poco"
+          ]
+        },
+        {
+          "key": "algo_religiosa",
+          "label": "Algo religiosa o religiosa",
+          "keys": [
+            "algo",
+            "religiosa"
+          ]
+        },
+        {
+          "key": "muy",
+          "label": "Muy religiosa",
+          "keys": [
+            "muy"
+          ]
+        }
+      ],
+      "headline": "nada_atea",
+      "resumen": {
+        "verdict": "no_clara",
+        "reviewed": "barometro-2025-03",
+        "text": "No se puede decir que suba ni que baje: las subidas y bajadas siguen a cuántos universitarios hay en cada muestra. No se pregunta desde marzo de 2025."
+      }
     }
   ]
 }

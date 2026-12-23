@@ -31,8 +31,9 @@
   --party-pp: #1e6fc7; --party-psoe: #d7262e; --party-por_andalucia: #7b3f98; --party-vox: #5daa2b;
   --party-aa: #00a08a; --party-aa_coalicion: #0b6b62; --party-cs: #ee7a22; --party-salf: #c42a6b;
   --party-podemos: #6a2c70; --party-sumar: #e0457b; --party-iu: #a51c30; --party-pacma: #7fa33a;
-  --slot-1: #257de0; --slot-2: #f47230; --slot-3: #00b894; --slot-4: #f2a600;
-  --slot-5: #ee7fac; --slot-6: #008a17; --slot-7: #6a4ce2; --slot-8: #ec4647;
+  /* Data slots: no greens (green is chrome, and Vox); validated 2026-12-23 on #ffffff and #f3f6f2, all >= 3:1. */
+  --slot-1: #2a6fcb; --slot-2: #c85a12; --slot-3: #7b52d6; --slot-4: #a07800;
+  --slot-5: #c03a7a; --slot-6: #178fae; --slot-7: #d23a3a; --slot-8: #8f3aa8;
   --neutral-1: #8c8a84; --neutral-2: #6f6c66; --neutral-3: #b5b1a8; --neutral-4: #a39f96;
   --ord-pos-strong: #1d5a91; --ord-pos: #4b97d1; --ord-mid: #6f6c66; --ord-neg: #e8913a; --ord-neg-strong: #a8530f;
 }
@@ -49,8 +50,8 @@
     --party-pp: #4d8fe0; --party-psoe: #e5484f; --party-por_andalucia: #a177c9; --party-vox: #5daf2e;
     --party-aa: #12a58d; --party-aa_coalicion: #5fc7b6; --party-cs: #e57a2c; --party-salf: #e05a8e;
     --party-podemos: #b06bb6; --party-sumar: #ec6d95; --party-iu: #d7535f; --party-pacma: #8fb84a;
-    --slot-1: #338ced; --slot-2: #e76624; --slot-3: #00a888; --slot-4: #d28e05;
-    --slot-5: #e24d8b; --slot-6: #0aac23; --slot-7: #9887ef; --slot-8: #eb6263;
+    --slot-1: #4f8fe6; --slot-2: #e5762e; --slot-3: #9c85f0; --slot-4: #b88a0a;
+    --slot-5: #e05a98; --slot-6: #1f9fbe; --slot-7: #ef5f5f; --slot-8: #b86ad0;
     --neutral-1: #8f8d88; --neutral-2: #a7a49d; --neutral-3: #6c6a65; --neutral-4: #7d7a74;
     --ord-pos-strong: #4c98de; --ord-pos: #25619f; --ord-mid: #a7a49d; --ord-neg: #a14f0c; --ord-neg-strong: #dc8530;
   }
@@ -67,8 +68,8 @@
   --party-pp: #4d8fe0; --party-psoe: #e5484f; --party-por_andalucia: #a177c9; --party-vox: #5daf2e;
   --party-aa: #12a58d; --party-aa_coalicion: #5fc7b6; --party-cs: #e57a2c; --party-salf: #e05a8e;
   --party-podemos: #b06bb6; --party-sumar: #ec6d95; --party-iu: #d7535f; --party-pacma: #8fb84a;
-  --slot-1: #338ced; --slot-2: #e76624; --slot-3: #00a888; --slot-4: #d28e05;
-  --slot-5: #e24d8b; --slot-6: #0aac23; --slot-7: #9887ef; --slot-8: #eb6263;
+  --slot-1: #4f8fe6; --slot-2: #e5762e; --slot-3: #9c85f0; --slot-4: #b88a0a;
+  --slot-5: #e05a98; --slot-6: #1f9fbe; --slot-7: #ef5f5f; --slot-8: #b86ad0;
   --neutral-1: #8f8d88; --neutral-2: #a7a49d; --neutral-3: #6c6a65; --neutral-4: #7d7a74;
   --ord-pos-strong: #4c98de; --ord-pos: #25619f; --ord-mid: #a7a49d; --ord-neg: #a14f0c; --ord-neg-strong: #dc8530;
 }
@@ -461,7 +462,7 @@ ul.plain li { padding: 3px 0; border-bottom: 1px solid var(--hair); }
 .firm-sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; background: var(--neutral-3); }
 .firm-sw.firm-cotesa, .chart.timeline .wave-mark.barometro.firm-cotesa { background: var(--ink); fill: var(--ink); }
 .firm-sw.firm-invest-group, .chart.timeline .wave-mark.barometro.firm-invest-group { background: var(--slot-2); fill: var(--slot-2); }
-.firm-sw.firm-dialoga, .chart.timeline .wave-mark.barometro.firm-dialoga { background: var(--slot-7); fill: var(--slot-7); }
+.firm-sw.firm-dialoga, .chart.timeline .wave-mark.barometro.firm-dialoga { background: var(--slot-3); fill: var(--slot-3); }
 /* The two 2019 firms share the grey: Asé-Psiké hollow, Nexo solid. */
 .firm-sw.firm-ase-psike { background: transparent; box-shadow: inset 0 0 0 2px var(--neutral-1); }
 .chart.timeline .wave-mark.barometro.firm-ase-psike { fill: var(--surface); stroke: var(--neutral-1); stroke-width: 2; }
@@ -630,7 +631,7 @@ footer.foot .foot-brand svg { width: 26px; height: 26px; }
 .chart.firm-edu .fe-dot { stroke: var(--surface); stroke-width: 1.5; fill: var(--neutral-1); }
 .chart.firm-edu .fe.firm-cotesa .fe-ci { stroke: var(--ink); } .chart.firm-edu .fe.firm-cotesa .fe-dot { fill: var(--ink); }
 .chart.firm-edu .fe.firm-invest-group .fe-ci { stroke: var(--slot-2); } .chart.firm-edu .fe.firm-invest-group .fe-dot { fill: var(--slot-2); }
-.chart.firm-edu .fe.firm-dialoga .fe-ci { stroke: var(--slot-7); } .chart.firm-edu .fe.firm-dialoga .fe-dot { fill: var(--slot-7); }
+.chart.firm-edu .fe.firm-dialoga .fe-ci { stroke: var(--slot-3); } .chart.firm-edu .fe.firm-dialoga .fe-dot { fill: var(--slot-3); }
 .waves-table td.n-cell { position: relative; min-width: 120px; }
 .waves-table .n-bar { position: absolute; left: 8px; top: 50%; height: 8px; margin-top: -4px; max-width: calc(100% - 64px); background: color-mix(in srgb, var(--azulejo) 28%, transparent); border-radius: 2px; }
 .waves-table .n-val { position: relative; }
@@ -779,6 +780,7 @@ body { font-size: 15.5px; }
   --arch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4.5 19V9.5a5.5 5.5 0 1 1 11 0V19' fill='none' stroke='%23007a3d' stroke-width='2.4'/%3E%3Cpath d='M2.5 10.5h4M13.5 10.5h4' stroke='%23b07d12' stroke-width='1.6'/%3E%3C/svg%3E");
 }
 :root[data-theme="dark"] {
+  --on-verde: #0b120e;
   --verde: #3fb871; --verde-deep: #57c785; --verde-soft: #13271b; --oro: #d9a63a;
   --page: #0b120e; --surface: #111a15; --hair: #22302a; --axis: #3d5046; --chip: #18241d; --hover: #16211b;
   --ink: #edf3ee; --ink-2: #a9b8ae; --ink-3: #7c8c82;
@@ -786,6 +788,7 @@ body { font-size: 15.5px; }
 }
 @media (prefers-color-scheme: dark) {
   :root:where(:not([data-theme="light"])) {
+    --on-verde: #0b120e;
     --verde: #3fb871; --verde-deep: #57c785; --verde-soft: #13271b; --oro: #d9a63a;
     --page: #0b120e; --surface: #111a15; --hair: #22302a; --axis: #3d5046; --chip: #18241d; --hover: #16211b;
     --ink: #edf3ee; --ink-2: #a9b8ae; --ink-3: #7c8c82;
@@ -817,7 +820,7 @@ footer.foot::before, .hero-latest::before { background: var(--flag); height: 8px
 .chart.prov-grid .pg-row.selected { fill: var(--verde-deep); }
 .chart.prov-grid .pg-current { stroke: var(--oro); }
 .waves-table .n-bar { background: color-mix(in srgb, var(--verde) 26%, transparent); }
-.side li a[aria-current="true"], .list li a[aria-current="true"], .seg button[aria-pressed="true"] { background: var(--verde-deep); color: #ffffff; }
+.side li a[aria-current="true"], .list li a[aria-current="true"], .seg button[aria-pressed="true"] { background: var(--verde-deep); color: var(--on-verde, #ffffff); }
 .side li a[aria-current="true"] .nw { color: #ffffff; }
 .control.check input { accent-color: var(--verde); }
 .badge.ok { color: var(--verde-deep); background: var(--verde-soft); }
@@ -830,3 +833,65 @@ footer.foot::before, .hero-latest::before { background: var(--flag); height: 8px
 .seg.wrap { flex-wrap: wrap; }
 .control.compare .seg button { padding: 6px 12px; }
 .group-dots-host { margin: 4px 0 8px; }
+
+/* Composition charts: stacked columns per wave and stacked bars. */
+.chart.composition, .chart.stack-bars { position: relative; }
+.chart.composition:focus-visible { outline: 2px solid var(--focus, var(--verde)); outline-offset: 4px; border-radius: 6px; }
+.chart.composition .comp-seg, .chart.stack-bars .comp-seg { stroke: var(--surface, var(--paper)); stroke-width: 1; }
+.chart.composition .comp-rest, .chart.stack-bars .comp-rest { stroke: var(--surface, var(--paper)); stroke-width: 1; opacity: 0.75; }
+.chart.composition .comp-col.flagged .comp-seg { opacity: 0.55; }
+.chart.composition .comp-col:hover .comp-seg, .chart.composition .comp-col:focus .comp-seg { opacity: 1; filter: brightness(1.06); }
+.chart.composition .comp-flag { fill: none; stroke: var(--ink-2); stroke-width: 1.4; }
+.chart.composition .comp-line { fill: none; stroke: var(--ink); stroke-width: 2.2; }
+.chart.composition .comp-line-halo { fill: none; stroke: var(--surface, var(--paper)); stroke-width: 5; stroke-linejoin: round; }
+.chart.composition .comp-line-band { fill: var(--ink); opacity: 0.12; }
+.chart.composition .comp-line-pt { fill: var(--ink); stroke: var(--surface, var(--paper)); stroke-width: 1.2; }
+.chart.composition .comp-break { stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 3 3; }
+.chart.composition .comp-break-dot { fill: var(--surface, var(--paper)); stroke: var(--ink-3); }
+.chart.composition .comp-break-n { font-size: 10px; font-weight: 700; fill: var(--ink-2); }
+.chart.composition .comp-label { font-size: 12px; fill: var(--ink-2); }
+.chart.composition .comp-label.line { font-weight: 700; fill: var(--ink); }
+.chart.composition .comp-label.rest { fill: var(--ink-3); }
+.chart.stack-bars .sb-label { font-size: 12px; fill: var(--ink-2); }
+.chart.stack-bars .sb-val { font-size: 11px; font-weight: 700; fill: #fff; pointer-events: none; paint-order: stroke; stroke: rgba(0,0,0,0.25); stroke-width: 2px; }
+.chart.stack-bars .zero { stroke: var(--ink); stroke-width: 1.2; }
+.comp-key { list-style: none; padding: 0; margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--ink-2); }
+.comp-key li { display: inline-flex; align-items: center; gap: 6px; }
+.comp-key .sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.comp-note { font-size: 13px; color: var(--ink-3); margin: 4px 0 0; }
+.comp-note .flag-sq { display: inline-block; width: 8px; height: 8px; border: 1.4px solid var(--ink-2); margin: 0 4px -1px 0; }
+
+/* "Lo esencial": the sentence and badge under the title. */
+.takeaway { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 6px 0 10px; font-size: 16px; line-height: 1.45; color: var(--ink); max-width: 62rem; }
+.takeaway .tk-label { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+.trend-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border-radius: 999px; font-size: 13px; font-weight: 700; border: 1.5px solid var(--ink-2); color: var(--ink); background: var(--surface); white-space: nowrap; }
+.trend-badge .g { font-size: 14px; line-height: 1; }
+.trend-badge.v-sube, .trend-badge.v-baja { border-color: var(--ink); background: var(--ink); color: var(--surface); }
+.trend-badge.v-no_clara, .trend-badge.v-sin_lectura { border-style: dashed; color: var(--ink-2); }
+.trend-badge.small { font-size: 11px; padding: 1px 7px; }
+.big-grid.fill { grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); }
+
+/* Provinces: small maps of what sets them apart. */
+.prov-picker { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 14px; }
+.prov-picker .chip-link[aria-current="page"], .map-chips .chip-link[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+.prov-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 14px; }
+.prov-card { display: flex; flex-direction: column; gap: 2px; background: var(--surface); border: 1px solid var(--hair); border-radius: 12px; padding: 12px 14px 10px; color: var(--ink); text-decoration: none; }
+.prov-card:hover, .prov-card:focus-visible { border-color: var(--ink-3); box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+.prov-card h3 { font-size: 16px; margin: 0; line-height: 1.25; }
+.prov-card .sub { font-size: 12.5px; color: var(--ink-3); margin: 0 0 4px; }
+.prov-card .chart.map .pval { font-size: 11px; }
+.prov-sentence { font-size: 13.5px; margin: 2px 0 0; color: var(--ink-2); }
+.prov-period { font-size: 12px; color: var(--ink-3); margin: 2px 0 0; }
+.map-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 6px; }
+.map-chips button.chip-link { border: 0; cursor: pointer; font: inherit; font-size: 13px; color: var(--ink); }
+.chart.map .pname.small { font-size: 9.5px; font-weight: 600; }
+
+/* Phones: each control row on one line that scrolls sideways, so the chart comes sooner. */
+@media (max-width: 640px) {
+  .controls { gap: 8px 12px; }
+  .controls .seg { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .controls .seg::-webkit-scrollbar { display: none; }
+  .controls .seg button { flex: 0 0 auto; white-space: nowrap; }
+  .ind-head .sub { font-size: 14px; }
+  .takeaway { font-size: 15px; }
+}

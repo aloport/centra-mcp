@@ -3,12 +3,14 @@
 import { el, $, state, arr, getJSON, setTitle, familiesByContinuity } from "../lib/core.js";
 import { bigCard, autoCfg } from "../lib/minicards.js";
 import { trendBoard } from "../lib/trends.js";
+import { THEME_ALIAS } from "../lib/themes-def.js";
 
 let TRENDS = null;
 const loadTrends = async () => (TRENDS = TRENDS || (await getJSON("data/tendencias.json").catch(() => null)));
 
 const grid = (items) => {
-  const host = el("div", { class: "big-grid" }, items.map(() => el("article", { class: "big-card loading" })));
+  // Few series fill the row: the cards stretch instead of leaving empty columns.
+  const host = el("div", { class: `big-grid${items.length < 4 ? " fill" : ""}` }, items.map(() => el("article", { class: "big-card loading" })));
   items.forEach((ind, k) => bigCard(host.children[k], autoCfg(ind)).then(() => host.children[k] && host.children[k].classList.remove("loading")).catch((e) => console.error(e)));
   return host;
 };
@@ -16,7 +18,7 @@ const grid = (items) => {
 export async function renderThemes(id, token) {
   const host = $("#themes");
   const groups = familiesByContinuity();
-  const g = groups.find((x) => x.f.id === id);
+  const g = groups.find((x) => x.f.id === (THEME_ALIAS[id] || id));
   if (!g) {
     setTitle("Temas");
     host.replaceChildren(

@@ -2,7 +2,9 @@
 // provinces, the last wave against the one before, how it was asked, and how
 // it was checked against the CENTRA's published tables.
 import { d3, el, $, state, f1, f2, fInt, fSigned1, arr, loadInd, loadBy, waveIndex, waveName, fieldwork, download, setTitle, stale, familiesByContinuity } from "../lib/core.js";
-import { paint, colourFor, MAIN_PARTIES, NEUTRAL } from "../lib/colours.js";
+import { paint, paintForm, formSpec, ramp, colourFor, MAIN_PARTIES, NEUTRAL } from "../lib/colours.js";
+import { columnsChart, stackBars } from "../lib/composition.js";
+import { loadResumen, takeawayBlock } from "../lib/takeaway.js";
 import { cssVar } from "../lib/core.js";
 import { lineChart, panels } from "../lib/linechart.js";
 import { provinceMap, PROVINCES, mapDomain } from "../lib/map.js";
@@ -74,7 +76,7 @@ export async function renderIndicator(id, params, token) {
   indicatorList(ind.id);
   setTitle(ind.title);
   const breakdownWanted = (params.get("desglose") && params.get("desglose") !== "total") || params.get("vista") === "mapa";
-  const data = breakdownWanted ? await loadBy(ind.id) : await loadInd(ind.id);
+  const [data] = await Promise.all([breakdownWanted ? loadBy(ind.id) : loadInd(ind.id), loadResumen()]);
   if (stale(token)) return;
   const panel = $("#ind-panel");
   const waves = waveIndex();
@@ -87,10 +89,23 @@ export async function renderIndicator(id, params, token) {
   // Graduated answers (muy buena ... muy mala, positiva ... negativa) are shown
   // as one line, their balance; "Respuestas" shows each answer.
   // A link to one answer (?ver= or ?cat=) opens the answers.
-  const balance = !!ind.saldo && params.get("medida") !== "respuestas" && (params.get("medida") === "saldo" || !(params.get("ver") || params.get("cat")));
+  // "Ver como": an ordered question opens as its composition (Reparto); its
+  // balance (Saldo) and each answer (Cada respuesta) are the other views.
+  const fs = formSpec(ind);
+  const mapView = layout === "mapa" && groupsOk;
+  const formas = fs ? (ind.saldo ? ["reparto", "saldo", "respuestas"] : ["reparto", "respuestas"]) : [];
+  let forma = params.get("forma") || (params.get("medida") === "saldo" ? "saldo" : params.get("medida") === "respuestas" ? "respuestas" : null);
+  if (!forma && (params.get("ver") || params.get("cat"))) forma = "respuestas";
+  if (!formas.includes(forma)) forma = formas[0] || null;
+  // With groups or on the map, the composition is read through its balance or its headline band.
+  const grouped = breakdown !== "total" || mapView;
+  const reparto = forma === "reparto" && !grouped && layout !== "paneles";
+  const headlineMode = forma === "reparto" && grouped && !ind.saldo && fs && fs.line;
+  const balance = formas.length ? !!ind.saldo && (forma === "saldo" || (forma === "reparto" && grouped))
+    : !!ind.saldo && params.get("medida") !== "respuestas" && (params.get("medida") === "saldo" || !(params.get("ver") || params.get("cat")));
   const measure = rating ? (params.get("medida") === "know" ? "know" : "mean") : multiple && params.get("medida") === "menciones" ? "menciones" : "valor";
   const showMean = isMean && measure !== "know";
-  const cats = isMean ? [] : paint(ind.categories || []);
+  const cats = isMean ? [] : paintForm(ind);
   const seriesKeys = (ind.series || []).map((s) => s.key);
   // Several series: one line each (ratings, and means such as the two
   // identity scales), or one at a time with a selector (the eight symbols).
@@ -115,6 +130,8 @@ export async function renderIndicator(id, params, token) {
       .filter((o) => o.points.length);
   } else if (isMean) {
     options = [{ key: "mean", label: ind.title, colour: colourFor("x", 0), points: pointsFrom(data.series[sMain], "mean", "mean", pub(sMain)) }];
+  } else if (headlineMode) {
+    options = [{ key: fs.line.key, label: fs.line.label, colour: cssVar("--ord-pos-strong"), points: pointsFrom(data.series[sMain], fs.line.key, "valor") }];
   } else if (balance) {
     options = [{ key: "saldo", label: "Saldo", colour: cssVar("--ord-pos-strong"), points: pointsFrom(data.series[sMain], "saldo", "valor") }];
   } else {
@@ -147,6 +164,7 @@ export async function renderIndicator(id, params, token) {
     unknown ? el("p", { class: "error", role: "alert", text: `No hay ningún indicador «${id}». Se muestra ${ind.title}.` }) : null,
     el("p", { class: "eyebrow", text: ind.family_title }),
     el("h2", { text: ind.title }),
+    takeawayBlock(ind, sMain),
     el("p", { class: "sub" },
       `${microWaves.length} oleadas${first && last ? `, de ${first.label} a ${last.label}` : ""}`,
       comparable ? el("a", { class: "badge ok", href: "#comprobacion", title: `${fInt(ck.reproducida)} de ${fInt(comparable)} cifras publicadas por el CENTRA coinciden`, onclick: (e) => { e.preventDefault(); const d = $("#comprobacion"); if (d) { const box = d.closest("details.more-info"); if (box) box.open = true; d.open = true; d.scrollIntoView({ behavior: "smooth" }); } },
@@ -192,7 +210,12 @@ export async function renderIndicator(id, params, token) {
       el("button", { type: "button", "data-focus": "medida-mean", "aria-pressed": measure === "mean" ? "true" : "false", onclick: () => go({ medida: null }), text: "Valoración media" }),
       el("button", { type: "button", "data-focus": "medida-know", "aria-pressed": measure === "know" ? "true" : "false", onclick: () => go({ medida: "know" }), text: "% que lo conoce" }))));
   }
-  if (ind.saldo) {
+  if (formas.length) {
+    const LABEL = { reparto: fs.type === "valorada" ? "Reparto y saldo" : "Reparto", saldo: "Saldo", respuestas: "Cada respuesta" };
+    controls.prepend(el("div", { class: "control" }, "Ver como", el("div", { class: "seg", role: "group", "aria-label": "Ver como" },
+      formas.map((f) => el("button", { type: "button", "data-focus": `forma-${f}`, "aria-pressed": forma === f ? "true" : "false",
+        onclick: () => go({ forma: f === formas[0] ? null : f, medida: null, cat: null, ver: f === "respuestas" ? params.get("ver") : null }), text: LABEL[f] })))));
+  } else if (ind.saldo) {
     controls.append(el("div", { class: "control" }, "Medida", el("div", { class: "seg", role: "group", "aria-label": "Medida" },
       el("button", { type: "button", "data-focus": "medida-saldo", "aria-pressed": balance ? "true" : "false", onclick: () => go({ medida: null, cat: null, ver: null }), text: "Saldo" }),
       el("button", { type: "button", "data-focus": "medida-respuestas", "aria-pressed": balance ? "false" : "true", onclick: () => go({ medida: "respuestas", cat: null }), text: "Respuestas" }))));
@@ -219,7 +242,7 @@ export async function renderIndicator(id, params, token) {
   let refreshActions = () => {};
   const latestHost = el("section", { class: "latest" });
   const notes = el("div", { class: "notes" });
-  const saldoDef = balance ? el("p", { class: "saldo-def", title: "Va de \u2212100 (todos en el lado desfavorable) a +100 (todos en el favorable); las demás respuestas cuentan como 0." }, el("strong", { text: "Saldo = " }), saldoFormula(ind, cats)) : null;
+  const saldoDef = (balance || (reparto && fs && fs.type === "valorada")) ? el("p", { class: "saldo-def", title: "Va de \u2212100 (todos en el lado desfavorable) a +100 (todos en el favorable); las demás respuestas cuentan como 0." }, el("strong", { text: "Saldo = " }), saldoFormula(ind, cats)) : null;
   panel.replaceChildren(head, controls, saldoDef, chartHost, actions, latestHost, notes);
   const unit = rating ? (showMean ? "Valoración media (1 a 10)" : "% que lo conoce") : multiple && measure === "menciones" ? "% de las menciones" : balance ? "Saldo, en puntos (de \u2212100 a +100)" : ind.unit;
   let box = null;
@@ -230,6 +253,33 @@ export async function renderIndicator(id, params, token) {
     shown = drawKnow(chartHost, { ind, data, options, params, go, setBox: (b) => { box = b; } });
   } else if (isMap) {
     shown = drawMap(chartHost, { ind, data, options, focus, measure, showMean, balance, unit, params, go, setBox: (b) => { box = b; } });
+  } else if (breakdown === "total" && reparto) {
+    // The composition: every answer of every wave, in the order of the scale.
+    const byWave = data.series[sMain] || {};
+    const at = (key) => new Map(Object.entries(byWave).filter(([w, e]) => waves.get(w) && e && e.v && e.v[key])
+      .map(([w, e]) => [w, { v: e.v[key][0], lo: e.v[key][1], hi: e.v[key][2], n: e.n }]));
+    const segs = fs.segs.map((sg) => ({ ...sg, at: at(sg.key) }));
+    let rest = null;
+    if (fs.rest) {
+      const mm = new Map();
+      for (const k of fs.rest.keys) for (const [w, x] of at(k)) mm.set(w, { v: ((mm.get(w) || {}).v || 0) + x.v });
+      rest = { key: "_rest", label: fs.rest.label, colour: fs.rest.colour, at: mm };
+    }
+    const line = fs.line ? { key: fs.line.key, label: fs.line.label, at: at(fs.line.key) } : null;
+    const flags = new Set(arr(state.meta.waves).filter((w) => w.muestra_distinta).map((w) => w.id));
+    const ids = [...new Set(segs.flatMap((sg) => [...sg.at.keys()]))].sort((a1, a2) => waves.get(a1).date - waves.get(a2).date);
+    const holder = el("div");
+    chartHost.replaceChildren(holder);
+    if (ids.length <= 6) {
+      stackBars(holder, { segs, diverging: fs.diverging, rest, rows: ids.slice().reverse().map((w) => ({ label: waves.get(w).label, at: new Map(segs.map((sg) => [sg.key, sg.at.get(w)]).filter(([, x]) => x)), rest: rest && rest.at.get(w) ? rest.at.get(w).v : 0 })) });
+      box = null;
+    } else {
+      box = columnsChart(holder, { segs, rest, diverging: fs.diverging, line, flags, breaks: arr(ind.breaks), title: ind.title, exportName: `${ind.id}_reparto` });
+      if (ids.some((w) => flags.has(w))) chartHost.append(el("p", { class: "comp-note" }, el("span", { class: "flag-sq", "aria-hidden": "true" }),
+        "Columnas más claras, con un cuadrado debajo: oleadas de otra empresa de campo cuya muestra tiene otra composición (más universitarios, por ejemplo). Compáralas con cuidado."));
+    }
+    shown = [...(line ? [{ key: fs.line.key, label: line.label, colour: cssVar("--ink"), points: [...line.at].map(([w, x]) => ({ wave: w, date: waves.get(w).date, v: x.v, lo: x.lo, hi: x.hi, n: x.n })) }] : []),
+      ...segs.map((sg) => ({ key: sg.key, label: sg.label, colour: sg.colour, points: [...sg.at].map(([w, x]) => ({ wave: w, date: waves.get(w).date, v: x.v, lo: x.lo, hi: x.hi, n: x.n })) }))];
   } else if (breakdown === "total") {
     const draw = () => {
       shown = layout === "paneles" ? options : options.filter((o) => visible.has(o.key) || options.length === 1);
@@ -257,17 +307,25 @@ export async function renderIndicator(id, params, token) {
     const groups = b ? b.groups : [];
     const sKey = perSeries ? focus : sMain;
     const key = rating ? measure : isMean ? "mean" : balance ? "saldo" : focus;
-    const many = groups.filter((gr) => !NEUTRAL.includes(gr.key)).length > 4;
     const answerColour = (options.find((o) => o.key === focus) || options[0] || {}).colour || colourFor("x", 0);
-    let slot = 0;
+    // Age, size of town, education and ideology have an order: their groups keep it, in one hue from light to dark.
+    const orderedBk = ["desg_edad", "desg_habitat", "desg_estudios", "desg_ideologia"].includes(breakdown);
     // Provinces in a 4 x 2 grid that follows the map: west to east, north then south.
     const GEO = ["huelva", "sevilla", "cordoba", "jaen", "cadiz", "malaga", "granada", "almeria"];
     const ordered = breakdown === "desg_provincia" ? groups.slice().sort((a, c) => GEO.indexOf(a.key) - GEO.indexOf(c.key)) : groups;
     const partyGroups = breakdown === "desg_partido";
-    const items = ordered.filter((gr) => !NEUTRAL.includes(gr.key) || (partyGroups && gr.key === "ninguno")).map((gr) => ({ key: gr.key, label: gr.label,
-      colour: partyGroups ? (gr.key === "ninguno" ? cssVar("--neutral-2") : colourFor(gr.key, slot++, "party")) : many ? answerColour : colourFor(`group-${gr.key}`, slot++),
+    // Aggregate groups (18-44, only one wave) stay out of the lines; colours are given after the filter.
+    const items = ordered.filter((gr) => !gr.aggregate && (!NEUTRAL.includes(gr.key) || (partyGroups && gr.key === "ninguno"))).map((gr) => ({ key: gr.key, label: gr.label,
       points: pointsFrom(Object.fromEntries(Object.entries(data.series[sKey] || {}).map(([w, e]) => [w, e.by && e.by[breakdown] && e.by[breakdown][gr.key]]).filter(([, e]) => e && e.n >= 50)), key, measure) }))
       .filter((it) => it.points.length >= 3);
+    const many = items.length > 4 && !partyGroups && !orderedBk;
+    const steps = ramp(cssVar("--ord-pos-strong"));
+    let slot = 0;
+    items.forEach((it, i) => {
+      it.colour = partyGroups ? (it.key === "ninguno" ? cssVar("--neutral-2") : colourFor(it.key, slot++, "party"))
+        : orderedBk ? steps(items.length === 1 ? 1 : 0.3 + (0.7 * i) / (items.length - 1))
+        : many ? answerColour : colourFor(`group-${it.key}`, slot++);
+    });
     for (const it of items) for (const pt of it.points) if (pt.n != null && pt.n < 100) pt.small = true;
     // The whole of Andalusia, as a reference line in every panel.
     const total = { key: "andalucia", label: "Andalucía", colour: "var(--ink-3)", ref: true, points: pointsFrom(data.series[sKey], key, measure) };
@@ -279,7 +337,7 @@ export async function renderIndicator(id, params, token) {
     if (lastW) {
       const fmtV = balance ? fSigned1 : showMean ? f2 : (v) => `${f1(v)}\u00a0%`;
       const rows = items.map((it) => { const pt = it.points.find((q) => q.wave === lastW.id); return pt ? { key: it.key, label: it.label, colour: it.colour, v: [pt.v, pt.lo ?? pt.v, pt.hi ?? pt.v], n: pt.n } : null; })
-        .filter(Boolean).sort((r1, r2) => r2.v[0] - r1.v[0]);
+        .filter(Boolean).sort((r1, r2) => (orderedBk ? 0 : r2.v[0] - r1.v[0]));
       const tp = total.points.find((q) => q.wave === lastW.id);
       const dotsHost = el("div", { class: "group-dots-host" });
       chartHost.append(el("h3", { class: "prov-head", text: `${label} en ${waveName(lastW).replace(/^Barómetro de /, "")}, por ${b ? b.title.toLowerCase() : ""}` }), dotsHost,
@@ -306,7 +364,8 @@ export async function renderIndicator(id, params, token) {
 
   // The last wave shows the answers even when the chart shows the balance.
   const latestOptions = balance ? cats.map((c) => ({ ...c, points: [] })) : options;
-  drawLatest(latestHost, { ind, data, options: latestOptions, measure, showMean, rating, ordinal: cats.some((c) => c.ordinal), perSeries, sMain });
+  if (fs && forma === "reparto" && breakdown === "total" && !mapView) drawLatestShare(latestHost, { ind, data, fs, sMain });
+  else drawLatest(latestHost, { ind, data, options: latestOptions, measure, showMean, rating, ordinal: cats.some((c) => c.ordinal), perSeries, sMain });
 
   const noteBox = el("div");
   if (arr(ind.breaks).length) {
@@ -429,6 +488,35 @@ function drawMap(host, { ind, data, options, focus, measure, showMean, balance, 
 }
 
 // The last wave of the indicator against the wave before.
+// For an ordered question: the last wave and the wave about a year before, as
+// two bars split in the same segments, so the shift between them reads at a glance.
+function drawLatestShare(host, { ind, data, fs, sMain }) {
+  const waves = waveIndex();
+  const byWave = data.series[sMain] || {};
+  const ids = Object.keys(byWave).filter((w) => waves.get(w) && byWave[w] && byWave[w].v).sort((a, b) => waves.get(a).date - waves.get(b).date);
+  if (!ids.length) { host.replaceChildren(); return; }
+  const lastId = ids[ids.length - 1];
+  const target = waves.get(lastId).date - 365 * 864e5;
+  const earlier = ids.slice(0, -1).filter((w) => waves.get(lastId).date - waves.get(w).date >= 240 * 864e5);
+  const prevId = earlier.length ? earlier.reduce((b, w) => (Math.abs(waves.get(w).date - target) < Math.abs(waves.get(b).date - target) ? w : b)) : null;
+  const row = (w) => {
+    const e = byWave[w];
+    const at = new Map(fs.segs.filter((sg) => e.v[sg.key]).map((sg) => [sg.key, { v: e.v[sg.key][0], lo: e.v[sg.key][1], hi: e.v[sg.key][2] }]));
+    const rest = fs.rest ? d3.sum(fs.rest.keys, (k) => (e.v[k] ? e.v[k][0] : 0)) : 0;
+    return { label: waves.get(w).label, at, rest, n: e.n };
+  };
+  const rows = [row(lastId), ...(prevId ? [row(prevId)] : [])];
+  const holder = el("div");
+  const lw = waves.get(lastId);
+  const isLast = lastId === [...waves.values()].filter((w) => w.series === lw.series && w.microdata !== false).pop().id;
+  host.replaceChildren(
+    el("h3", { text: isLast ? `La última oleada: ${waveName(lw)}` : `La última vez que se preguntó: ${waveName(lw)}` }),
+    el("p", { class: "hint", text: prevId ? `Arriba ${lw.label}; abajo ${waves.get(prevId).label}, para comparar con un año antes.` : `${lw.label}.` }),
+    holder,
+    el("ul", { class: "comp-key" }, [...fs.segs, ...(fs.rest ? [fs.rest] : [])].map((sg) => el("li", {}, el("span", { class: "sw", style: `background:${sg.colour}` }), sg.label))));
+  stackBars(holder, { rows, segs: fs.segs, diverging: fs.diverging, rest: fs.rest ? { key: "_rest", label: fs.rest.label, colour: fs.rest.colour } : null });
+}
+
 function drawLatest(host, { ind, data, options, measure, showMean, rating, ordinal, perSeries = rating, sMain = null }) {
   const waves = waveIndex();
   const lastId = [...arr(ind.waves)].filter((w) => waves.get(w)).sort((a, b) => waves.get(a).i - waves.get(b).i).pop();

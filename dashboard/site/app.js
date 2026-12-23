@@ -2,6 +2,7 @@
 // Reads data/meta.json and, on demand, data/ind/<id>.json and data/explorer/<id>.json,
 // all built by dashboard/build.R from the CENTRA's microdata with centramcp, and
 // the static assets in assets/ (provinces, election dates).
+import { applyThemes } from "./lib/themes-def.js";
 import { $, $$, el, state, arr, getJSON, loadAssets, fInt } from "./lib/core.js";
 import { hideTip } from "./lib/tooltip.js";
 import { setupPalette, openPalette } from "./lib/palette.js";
@@ -12,8 +13,9 @@ import { renderWaves } from "./views/waves.js";
 import { renderMethod } from "./views/method.js";
 import { renderChanges } from "./views/changes.js";
 import { renderThemes } from "./views/themes.js";
+import { renderProvinces } from "./views/provinces.js";
 
-const VIEWS = ["portada", "temas", "indicadores", "cambios", "explorador", "cobertura", "oleadas", "metodo"];
+const VIEWS = ["portada", "temas", "provincias", "indicadores", "cambios", "explorador", "cobertura", "oleadas", "metodo"];
 
 let lastPath = null;
 async function route() {
@@ -41,6 +43,7 @@ async function route() {
   try {
     if (view === "portada") await renderOverview(token);
     else if (view === "temas") await renderThemes(id, token);
+    else if (view === "provincias") await renderProvinces(id, token);
     else if (view === "indicadores") await renderIndicator(id, params, token);
     else if (view === "cambios") await renderChanges(token);
     else if (view === "explorador") await renderExplorer(id, token);
@@ -81,6 +84,7 @@ function setupTheme() {
 function normaliseMeta(m) {
   m.families = arr(m.families);
   for (const f of m.families) f.indicators = arr(f.indicators);
+  applyThemes(m);
   m.indicators = arr(m.indicators);
   const order = new Map(arr(m.waves).map((w, k) => [w.id, k]));
   for (const i of m.indicators) {

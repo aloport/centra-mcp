@@ -99,3 +99,54 @@ export function divergingRamp() {
   const mid = d3.interpolateLab(surface, d3.lab(cssVar("--ord-mid")))(0.18);
   return d3.interpolateRgbBasis([cssVar("--ord-neg-strong"), cssVar("--ord-neg"), mid, cssVar("--ord-pos"), cssVar("--ord-pos-strong")]);
 }
+
+// How an ordered question is drawn as a composition: its segments from the
+// low end of the scale to the high end, their colours, the answers left on
+// top as "no sabe o no contesta", and the line drawn over the columns.
+export function formSpec(ind) {
+  const f = ind.form || {};
+  const arr = (x) => (x == null ? [] : Array.isArray(x) ? x : [x]);
+  const cats = ind.categories || [];
+  const lab = (k) => ((cats.find((c) => c.key === k) || {}).label || k);
+  const restKeys = cats.map((c) => c.key).filter((k) => NEUTRAL.includes(k));
+  if (f.type === "valorada" && ind.saldo) {
+    const pos = arr(ind.saldo.pos).slice().reverse(), neg = arr(ind.saldo.neg);
+    const mid = arr(f.order).filter((k) => !pos.includes(k) && !neg.includes(k));
+    const tone = (list, i, strong, mild) => cssVar(list.length > 1 && i === 0 ? mild : strong);
+    const segs = [
+      ...neg.map((k, i) => ({ key: k, label: lab(k), colour: tone(neg, i, "--ord-neg-strong", "--ord-neg") })).reverse(),
+      ...mid.map((k) => ({ key: k, label: lab(k), colour: cssVar("--neutral-3") })),
+      ...pos.map((k, i) => ({ key: k, label: lab(k), colour: tone(pos, i, "--ord-pos-strong", "--ord-pos") })),
+    ];
+    return { type: "valorada", segs, diverging: { pos, neg, mid }, line: { key: "saldo", label: "Saldo" }, rest: null };
+  }
+  if (["intensidad", "bipolar", "escala_numerica"].includes(f.type)) {
+    const bands = arr(f.bands);
+    const items = bands.length ? bands.map((b) => ({ key: `b_${b.key}`, label: b.label })) : arr(f.order).map((k) => ({ key: k, label: lab(k) }));
+    const r = ramp(cssVar("--ord-pos-strong"));
+    const n = items.length;
+    const segs = items.map((it, i) => ({ ...it, colour: r(n === 1 ? 1 : 0.22 + (0.78 * i) / (n - 1)) }));
+    const hl = f.headline ? bands.find((b) => b.key === f.headline) : null;
+    return { type: f.type, segs, diverging: null, rest: restKeys.length ? { keys: restKeys, label: "No sabe o no contesta", colour: cssVar("--neutral-3") } : null,
+      line: hl ? { key: `b_${hl.key}`, label: hl.label } : null };
+  }
+  return null;
+}
+
+// The answers of an ordered question in the order of its scale, coloured from
+// light to dark; other questions as paint() gives them.
+export function paintForm(ind) {
+  const fs = formSpec(ind);
+  const order = ((ind.form || {}).order) || null;
+  if (!fs || fs.type === "valorada" || !order) return paint(ind.categories || []);
+  const keys = Array.isArray(order) ? order : [order];
+  const r = ramp(cssVar("--ord-pos-strong"));
+  const cats = ind.categories || [];
+  const inOrder = keys.map((k) => cats.find((c) => c.key === k)).filter(Boolean);
+  const rest = cats.filter((c) => !keys.includes(c.key));
+  const n = inOrder.length;
+  return [
+    ...inOrder.map((c, i) => ({ ...c, colour: r(n === 1 ? 1 : 0.22 + (0.78 * i) / (n - 1)), ordinal: true })),
+    ...rest.map((c, i) => ({ ...c, colour: cssVar(`--neutral-${(i % 4) + 1}`), ordinal: true })),
+  ];
+}

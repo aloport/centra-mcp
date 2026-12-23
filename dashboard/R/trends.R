@@ -49,6 +49,11 @@ trend_targets <- function(ind, series_keys) {
     ss <- if (length(ind$series)) ind$series else list(list(key = first, label = ind$title))
     return(lapply(ss, function(s) list(series = s$key, key = "mean", label = if (length(ss) > 1) s$label else ind$title, unit = "media")))
   }
+  form <- ind$form %||% list()
+  if (identical(form$type, "intensidad") && !is.null(form$headline)) {
+    hb <- Filter(function(b) identical(b$key, form$headline), form$bands %||% list())
+    if (length(hb)) return(list(list(series = first, key = paste0("b_", form$headline), label = hb[[1]]$label, unit = "pct")))
+  }
   if (!is.null(ind$saldo)) {
     return(list(list(series = first, key = "saldo", label = "Saldo", unit = "saldo")))
   }
@@ -68,6 +73,8 @@ build_trends <- function(ind_dir, indicators, waves, log, noise_factor = 4) {
     largo = list(from = min(firm_dates), label = paste("Desde", format(min(firm_dates), "%Y")))
   )
   cand <- list()
+  skipped <- list()
+  skip <- function(ind, tg, reason) skipped[[length(skipped) + 1]] <<- list(indicator = ind$id, series = tg$series, key = tg$key, label = tg$label, unit = tg$unit, verdict = "sin_lectura", reason = reason)
   for (ind in indicators) {
     fam <- ind$family %||% ""
     if (fam %in% c("desgloses", "partidos_recuerdo") || ind$id %in% DUPLICATE_INDICATORS || identical(ind$series_type, "identidad")) next
@@ -82,7 +89,7 @@ build_trends <- function(ind_dir, indicators, waves, log, noise_factor = 4) {
     middle <- unlist((ind$middle %||% list())$keys)
     for (tg in trend_targets(ind, series_keys)) {
       drop <- unlist(lapply(suppress, function(x) { k <- unlist(x$keys %||% list("*")); if ("*" %in% k || tg$key %in% k) x$study }))
-      if (identical(tg$unit, "pct") && (tg$key %in% middle || "*" %in% middle)) next
+      if (identical(tg$unit, "pct") && (tg$key %in% middle || "*" %in% middle)) { skip(ind, tg, "intermedia"); next }
       s <- d$series[[tg$series]]
       if (is.null(s)) next
       pts <- do.call(rbind, lapply(names(s), function(w) {
@@ -90,8 +97,10 @@ build_trends <- function(ind_dir, indicators, waves, log, noise_factor = 4) {
         if (!w %in% bar$id || w %in% drop || is.null(v) || is.null(v[[1]])) return(NULL)
         data.frame(wave = w, date = date_of[[w]], firm = firm_of[[w]], v = v[[1]], lo = v[[2]] %||% NA, hi = v[[3]] %||% NA, stringsAsFactors = FALSE)
       }))
-      if (is.null(pts) || nrow(pts) < 5) next
+      if (is.null(pts) || nrow(pts) < 5) { skip(ind, tg, "pocas_oleadas"); next }
       pts <- pts[order(pts$date), ]
+      # A question no longer asked: no reading of its present.
+      if (as.numeric(latest - max(pts$date)) > 365) { skip(ind, tg, "no_se_pregunta"); next }
       if (identical(tg$unit, "pct") && max(pts$v) < TREND_MIN_SHARE) next
       # The last change of question that affects this series starts it afresh.
       cut <- as.Date("1900-01-01")
@@ -137,6 +146,25 @@ build_trends <- function(ind_dir, indicators, waves, log, noise_factor = 4) {
       }
     }
   }
+  # Every series gets a verdict, so that a chart can say "estable" or "sin
+  # tendencia clara" as well as "sube" or "baja".
+  verdict_of <- function(x) {
+    min_change <- TREND_MIN_CHANGE[[x$unit]]
+    if (abs(x$change) < min_change) "estable" else if (x$q < 0.05) (if (x$change > 0) "sube" else "baja") else "no_clara"
+  }
+  for (h in names(horizons)) {
+    idx <- which(vapply(cand, function(x) identical(x$horizon, h), logical(1)))
+    if (!length(idx)) next
+    q <- stats::p.adjust(vapply(cand[idx], `[[`, 0, "p"), "BH")
+    for (k in seq_along(idx)) cand[[idx[k]]]$q <- q[k]
+  }
+  resumen <- list()
+  for (x in cand) {
+    e <- list(series = x$series, key = x$key, label = x$label, unit = x$unit, horizon = x$horizon, verdict = verdict_of(x),
+      change = round(x$change, 2), before = x$before, now = x$now, fit_from = x$fit_from, fit_to = x$fit_to, from = x$from, to = x$to, n = x$n, q = signif(x$q, 3))
+    resumen[[x$indicator]] <- c(resumen[[x$indicator]], list(e))
+  }
+  for (x in skipped) resumen[[x$indicator]] <- c(resumen[[x$indicator]], list(x[setdiff(names(x), "indicator")]))
   out <- lapply(names(horizons), function(h) {
     cs <- Filter(function(x) identical(x$horizon, h), cand)
     if (!length(cs)) return(list(id = h, label = horizons[[h]]$label, n_tested = 0, items = list()))
@@ -149,5 +177,5 @@ build_trends <- function(ind_dir, indicators, waves, log, noise_factor = 4) {
     list(id = h, label = horizons[[h]]$label, from = format(max(horizons[[h]]$from, min(firm_dates))), to = format(latest),
       n_tested = length(cs), n_found = length(keep), items = keep)
   })
-  list(latest = format(latest), firm = TREND_FIRM, min_change = as.list(TREND_MIN_CHANGE), horizons = out)
+  list(latest = format(latest), firm = TREND_FIRM, min_change = as.list(TREND_MIN_CHANGE), horizons = out, resumen = resumen)
 }

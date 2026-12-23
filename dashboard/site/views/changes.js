@@ -69,17 +69,19 @@ export function intervalRows(items, { compact = false, spans = null } = {}) {
 }
 
 // The front page block: what rises and falls most over the last year.
-export async function moversBlock(host) {
+// The home page shows the long run: what has risen or fallen steadily since the question is asked the same way.
+export async function moversBlock(host, { horizon = "largo", limit = 4 } = {}) {
   const tr = await loadTrends();
-  const h = tr && arr(tr.horizons).find((x) => x.id === "medio");
+  const h = tr && arr(tr.horizons).find((x) => x.id === horizon);
   if (!h || !arr(h.items).length) { host.remove(); return; }
   const board = el("div");
+  const since = h.from ? new Date(`${h.from}T12:00:00`).getFullYear() : null;
   host.replaceChildren(
-    el("div", { class: "section-head" }, el("div", {}, el("h2", { text: "Qué está cambiando" }),
-      el("p", { class: "sub", text: "Lo que más sube y más baja en el último año frente al anterior." }))),
+    el("div", { class: "section-head" }, el("div", {}, el("h2", { text: horizon === "largo" ? "La tendencia de fondo" : "Qué está cambiando" }),
+      el("p", { class: "sub", text: horizon === "largo" ? `Lo que sube o baja de forma sostenida${since ? ` desde ${since}` : ""}, sin contar los vaivenes de cada oleada.` : "Lo que más sube y más baja en el último año frente al anterior." }))),
     board,
-    el("a", { class: "more", href: "#/cambios", text: "Ver todos los cambios, de la última oleada a la tendencia de fondo" }));
-  trendBoard(board, h, tr.latest, { limit: 3 });
+    el("a", { class: "more", href: `#/cambios?plazo=${horizon}`, text: "Ver todas las tendencias" }));
+  trendBoard(board, h, tr.latest, { limit });
 }
 
 export async function renderChanges(token) {

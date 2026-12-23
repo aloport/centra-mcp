@@ -2316,7 +2316,47 @@
           "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
           "key": "*"
         }
-      ]
+      ],
+      "form_type": "intensidad",
+      "order": [
+        "nunca",
+        "menos_frecuente",
+        "diario_menos1h",
+        "diario_1a3h",
+        "diario_3h"
+      ],
+      "bands": [
+        {
+          "key": "nunca",
+          "label": "Nunca",
+          "keys": [
+            "nunca"
+          ]
+        },
+        {
+          "key": "menos",
+          "label": "No todos los días",
+          "keys": [
+            "menos_frecuente"
+          ]
+        },
+        {
+          "key": "diario",
+          "label": "A diario, menos de 3 horas",
+          "keys": [
+            "diario_menos1h",
+            "diario_1a3h"
+          ]
+        },
+        {
+          "key": "tres",
+          "label": "A diario, 3 horas o más",
+          "keys": [
+            "diario_3h"
+          ]
+        }
+      ],
+      "headline": "tres"
     },
     {
       "id": "hogar_fijo_internet",
