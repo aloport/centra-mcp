@@ -1,0 +1,3090 @@
+{
+  "id": "partidos_simpatia",
+  "family": "Simpatía de partido",
+  "title": "Partido por el que se siente más simpatía",
+  "description": "Porcentaje de entrevistados que dice sentir más simpatía por cada partido o considerarlo más cercano a sus ideas (pregunta espontánea).",
+  "indicators": [
+    {
+      "id": "simpatia_partido",
+      "title": "Partido más cercano",
+      "kind": "categorical",
+      "unit": "% de entrevistados",
+      "question": "¿Podría decirme por qué partido siente usted más simpatía o considera más cercano a sus propias ideas? (RESPUESTA ESPONTÁNEA)",
+      "categories": [
+        {
+          "key": "pp",
+          "label": "PP"
+        },
+        {
+          "key": "psoe",
+          "label": "PSOE"
+        },
+        {
+          "key": "vox",
+          "label": "Vox"
+        },
+        {
+          "key": "cs",
+          "label": "Ciudadanos"
+        },
+        {
+          "key": "aa_coalicion",
+          "label": "Adelante Andalucía (coalición 2018)"
+        },
+        {
+          "key": "aa",
+          "label": "Adelante Andalucía"
+        },
+        {
+          "key": "podemos",
+          "label": "Podemos"
+        },
+        {
+          "key": "iu",
+          "label": "IU"
+        },
+        {
+          "key": "por_andalucia",
+          "label": "Por Andalucía"
+        },
+        {
+          "key": "sumar",
+          "label": "Sumar"
+        },
+        {
+          "key": "salf",
+          "label": "Se Acabó La Fiesta"
+        },
+        {
+          "key": "pacma",
+          "label": "PACMA"
+        },
+        {
+          "key": "otros",
+          "label": "Otros partidos"
+        },
+        {
+          "key": "ninguno",
+          "label": "Ninguno"
+        },
+        {
+          "key": "ns",
+          "label": "No sabe"
+        },
+        {
+          "key": "nc",
+          "label": "No contesta"
+        }
+      ],
+      "series": [
+        {
+          "key": "main",
+          "label": "Partido más cercano",
+          "waves": [
+            {
+              "study": "barometro-2019-06",
+              "variable": "P2005",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "aa_coalicion",
+                "4": "cs",
+                "5": "vox",
+                "6": "otros",
+                "7": "ninguno",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": null,
+              "note": "El fichero y la tabla publicada etiquetan el código 7 como «Todos», pero el cuestionario lo define como «Ninguno (NO LEER)» y no hay ninguna otra categoría «Ninguno»: se trata como Ninguno (quienes lo eligen dicen sobre todo que no votarían, no saben o votarían nulo o en blanco). Adelante Andalucía es aquí la coalición de 2018 (Podemos, IU y otros). El fichero no tiene ponderación y la tabla publicada tampoco pondera, aunque la muestra no es proporcional por provincia."
+            },
+            {
+              "study": "barometro-2019-12",
+              "variable": "P2005R",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "aa_coalicion",
+                "4": "cs",
+                "5": "vox",
+                "8": "pacma",
+                "9": "otros",
+                "10": "otros",
+                "11": "otros",
+                "12": "ninguno",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": null,
+              "note": "Solo existe la variable recodificada (P2005R). Adelante Andalucía es aquí la coalición de 2018. La tabla publicada está ponderada por provincia (la ficha técnica lo indica y su total es 2.626 casos ponderados) y el fichero no trae la variable de ponderación: se aplican los coeficientes por provincia reconstruidos (véase «Método y fuentes»). «Otros partidos» suma: Más Pais [9] 0,3; AxSI [10] 0,2; Otros partidos [11] 0,4."
+            },
+            {
+              "study": "barometro-2020-06",
+              "variable": "P2005R",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "aa",
+                "4": "podemos",
+                "5": "cs",
+                "6": "vox",
+                "11": "iu",
+                "12": "pacma",
+                "13": "otros",
+                "14": "otros",
+                "15": "otros",
+                "16": "otros",
+                "17": "otros",
+                "18": "otros",
+                "97": "ninguno",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "Coefpond",
+              "note": "Solo existe la variable recodificada (P2005R). Ponderado con Coefpond, como la tabla publicada. Etiqueta de Adelante Andalucía en disputa: la coalición se estaba rompiendo y Podemos e IU ya se codifican aparte. «Otros partidos» suma: Los Verdes [13] 0,1; Más País [16] 0,1; Equo [17] 0,0; Otros [18] 0,6. Códigos sin ningún caso, también en «Otros partidos»: Partidos Izquierda [14]; Partidos derecha [15]."
+            },
+            {
+              "study": "barometro-2020-09",
+              "variable": "P2005",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "aa",
+                "4": "podemos",
+                "5": "cs",
+                "6": "vox",
+                "7": "otros",
+                "8": "ninguno",
+                "11": "iu",
+                "12": "pacma",
+                "13": "otros",
+                "14": "otros",
+                "15": "otros",
+                "16": "otros",
+                "17": "otros",
+                "18": "otros",
+                "19": "otros",
+                "20": "otros",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "Coefpond",
+              "note": "Etiqueta de Adelante Andalucía en disputa: la coalición se estaba rompiendo y Podemos e IU se codifican aparte. Códigos sin ningún caso, también en «Otros partidos»: Los Verdes [13]; Partidos de Izquierdas [14]; Partidos de Derechas [15]; Equo [17]; Cs+PP [18]; Más País [19]."
+            },
+            {
+              "study": "barometro-2020-12",
+              "variable": "P2005",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "aa",
+                "4": "podemos",
+                "5": "cs",
+                "6": "vox",
+                "7": "otros",
+                "8": "ninguno",
+                "9": "otros",
+                "10": "otros",
+                "11": "iu",
+                "12": "pacma",
+                "13": "otros",
+                "14": "otros",
+                "15": "otros",
+                "16": "otros",
+                "17": "otros",
+                "18": "otros",
+                "19": "otros",
+                "20": "otros",
+                "21": "otros",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "C_PESOS",
+              "note": "Etiqueta de Adelante Andalucía en disputa: la coalición se estaba rompiendo y Podemos e IU se codifican aparte. Códigos sin ningún caso, también en «Otros partidos»: Los Verdes [13]; Partidos Izquierda [14]; Partidos derecha [15]; Equo [17]; Ciudadanos+ PP [18]; MAS PAIS [19]; Quien lo haga bien [21]."
+            },
+            {
+              "study": "barometro-2021-03",
+              "variable": "P2005rec",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "aa",
+                "4": "podemos",
+                "5": "cs",
+                "6": "vox",
+                "7": "otros",
+                "8": "ninguno",
+                "9": "iu",
+                "10": "pacma",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "C_PESOS",
+              "note": "Solo existe la variable recodificada (P2005rec). Desde esta oleada Adelante Andalucía es el partido de Teresa Rodríguez (el fichero dice «Adelante Andalucía / Andalucía no se Rinde»)."
+            },
+            {
+              "study": "barometro-2021-06",
+              "variable": "P2005",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "aa",
+                "4": "podemos",
+                "5": "cs",
+                "6": "vox",
+                "7": "otros",
+                "8": "ninguno",
+                "9": "iu",
+                "10": "pacma",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "C_PESOS",
+              "note": "El cuestionario numera 7=IU, 8=PACMA, 9=Ninguno, 10=Otros, pero el fichero usa 7=Otros, 8=Ninguno, 9=IU, 10=PACMA; se sigue el fichero, que coincide con la tabla publicada."
+            },
+            {
+              "study": "barometro-2021-09",
+              "variable": "P2005",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "aa",
+                "4": "podemos",
+                "5": "cs",
+                "6": "vox",
+                "7": "iu",
+                "8": "pacma",
+                "11": "otros",
+                "12": "ninguno",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "Peso",
+              "note": "El cuestionario incluye Más País (9), pero el fichero no tiene ese código; el cuestionario numera 10=Otros y 11=Ninguno, el fichero 11=Otros y 12=Ninguno. Se sigue el fichero, que coincide con la tabla publicada."
+            },
+            {
+              "study": "barometro-2021-12",
+              "variable": "P2005",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "aa",
+                "4": "podemos",
+                "5": "cs",
+                "6": "vox",
+                "7": "iu",
+                "8": "pacma",
+                "9": "otros",
+                "10": "otros",
+                "11": "ninguno",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "PESO",
+              "note": "«Otros partidos» suma: Andaluces Levantaos [9] 0,8; Otros partidos [10] 1,0."
+            },
+            {
+              "study": "barometro-2022-03",
+              "variable": "P2005",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "aa",
+                "4": "podemos",
+                "5": "cs",
+                "6": "vox",
+                "7": "iu",
+                "8": "pacma",
+                "9": "otros",
+                "10": "otros",
+                "11": "ninguno",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "C_PESOS",
+              "note": "Última oleada con Podemos e IU como categorías propias. «Otros partidos» suma: Andaluces Levantaos [9] 0,1; Otros [10] 0,9."
+            },
+            {
+              "study": "barometro-2022-06",
+              "variable": "P2005",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "por_andalucia",
+                "5": "aa",
+                "6": "cs",
+                "7": "otros",
+                "8": "ninguno",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "C_PESOS",
+              "note": "Primera oleada con Por Andalucía; Podemos e IU dejan de codificarse aparte. PACMA no tiene código propio (queda en Otros partidos) hasta junio de 2024."
+            },
+            {
+              "study": "barometro-2022-09",
+              "variable": "P2005",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "por_andalucia",
+                "5": "aa",
+                "6": "cs",
+                "7": "otros",
+                "8": "ninguno",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "Peso"
+            },
+            {
+              "study": "barometro-2022-12",
+              "variable": "P2005",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "por_andalucia",
+                "5": "aa",
+                "6": "cs",
+                "7": "otros",
+                "8": "ninguno",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "PESO"
+            },
+            {
+              "study": "barometro-2023-03",
+              "variable": "P2005",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "por_andalucia",
+                "5": "aa",
+                "6": "cs",
+                "7": "otros",
+                "8": "ninguno",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "PESO"
+            },
+            {
+              "study": "barometro-2023-06",
+              "variable": "P2005",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "por_andalucia",
+                "5": "aa",
+                "6": "cs",
+                "7": "sumar",
+                "8": "otros",
+                "9": "ninguno",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "Peso",
+              "note": "Por Andalucía y Sumar se codifican por separado."
+            },
+            {
+              "study": "barometro-2023-09",
+              "variable": "P2005",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "por_andalucia",
+                "5": "aa",
+                "6": "cs",
+                "7": "otros",
+                "8": "ninguno",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "PESO",
+              "note": "El fichero etiqueta el código 4 «Por Andalucía/Sumar»; el cuestionario y la tabla publicada lo llaman «Sumar» (coalición de partidos de Sumar). Se muestra como Por Andalucía."
+            },
+            {
+              "study": "barometro-2023-12",
+              "variable": "P2005",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "sumar",
+                "5": "aa",
+                "6": "cs",
+                "7": "otros",
+                "8": "ninguno",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "PESO",
+              "note": "El fichero, el cuestionario y la tabla publicada llaman al código 4 «Sumar» (coalición de partidos de Sumar): es la misma categoría que antes y después aparece como «Por Andalucía/Sumar»."
+            },
+            {
+              "study": "barometro-2024-03",
+              "variable": "P2005",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "sumar",
+                "5": "aa",
+                "6": "cs",
+                "7": "otros",
+                "8": "ninguno",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "PESO",
+              "note": "El fichero, el cuestionario y la tabla publicada llaman al código 4 «Sumar» (coalición de partidos de Sumar): es la misma categoría que antes y después aparece como «Por Andalucía/Sumar»."
+            },
+            {
+              "study": "barometro-2024-06",
+              "variable": "P2005",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "por_andalucia",
+                "5": "aa",
+                "6": "cs",
+                "7": "pacma",
+                "8": "salf",
+                "9": "otros",
+                "10": "ninguno",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "PESO",
+              "note": "Vuelve la etiqueta «Por Andalucía/Sumar». Se Acabó La Fiesta y PACMA tienen código propio."
+            },
+            {
+              "study": "barometro-2024-09",
+              "variable": "P2005",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "por_andalucia",
+                "5": "aa",
+                "6": "cs",
+                "7": "pacma",
+                "8": "salf",
+                "9": "otros",
+                "10": "ninguno",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "PESO",
+              "note": "El cuestionario incluye Podemos (5) y numera los partidos de otra manera, pero el fichero no tiene código de Podemos; se sigue el fichero, que coincide con la tabla publicada."
+            },
+            {
+              "study": "barometro-2024-12",
+              "variable": "P2005",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "por_andalucia",
+                "5": "aa",
+                "6": "cs",
+                "7": "pacma",
+                "8": "salf",
+                "9": "otros",
+                "10": "ninguno",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "PESO",
+              "note": "El cuestionario incluye Podemos (5) y «Todos» (11), pero el fichero no tiene esos códigos; se sigue el fichero, que coincide con la tabla publicada."
+            },
+            {
+              "study": "barometro-2025-03",
+              "variable": "P2005",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "por_andalucia",
+                "5": "aa",
+                "6": "cs",
+                "7": "pacma",
+                "8": "salf",
+                "9": "otros",
+                "10": "ninguno",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "PESO",
+              "note": "El cuestionario incluye Podemos (5), pero el fichero no tiene código de Podemos; se sigue el fichero, que coincide con la tabla publicada."
+            },
+            {
+              "study": "barometro-2025-06",
+              "variable": "P2005",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "por_andalucia",
+                "5": "aa",
+                "6": "cs",
+                "7": "pacma",
+                "8": "salf",
+                "9": "otros",
+                "10": "ninguno",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": null,
+              "note": "El cuestionario incluye Podemos (5), pero el fichero no tiene código de Podemos; se sigue el fichero. El fichero no tiene ponderación y la tabla publicada coincide con las cifras sin ponderar."
+            },
+            {
+              "study": "barometro-2025-09",
+              "variable": "P2005",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "por_andalucia",
+                "5": "aa",
+                "6": "cs",
+                "7": "pacma",
+                "8": "salf",
+                "9": "otros",
+                "10": "ninguno",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "PESO",
+              "note": "El cuestionario incluye Podemos (5), pero el fichero no tiene código de Podemos; se sigue el fichero, que coincide con la tabla publicada."
+            },
+            {
+              "study": "barometro-2025-12",
+              "variable": "P2005",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "por_andalucia",
+                "5": "aa",
+                "6": "cs",
+                "7": "pacma",
+                "8": "salf",
+                "9": "otros",
+                "10": "ninguno",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "PESO",
+              "note": "El cuestionario incluye Podemos (5), pero el fichero no tiene código de Podemos; se sigue el fichero, que coincide con la tabla publicada."
+            },
+            {
+              "study": "barometro-2026-03",
+              "variable": "P2005",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "por_andalucia",
+                "5": "aa",
+                "6": "cs",
+                "7": "pacma",
+                "8": "salf",
+                "9": "otros",
+                "10": "ninguno",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "Peso",
+              "note": "La etiqueta vuelve a ser solo «Por Andalucía» (coalición de partidos de Por Andalucía)."
+            },
+            {
+              "study": "barometro-2026-06",
+              "variable": "P2005",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "por_andalucia",
+                "5": "aa",
+                "6": "cs",
+                "7": "salf",
+                "8": "otros",
+                "9": "ninguno",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "Peso",
+              "note": "PACMA no tiene código propio en esta oleada (queda en Otros partidos)."
+            },
+            {
+              "study": "barometro-2026-09",
+              "variable": "P2005",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "por_andalucia",
+                "5": "aa",
+                "6": "cs",
+                "7": "salf",
+                "8": "pacma",
+                "9": "otros",
+                "10": "ninguno",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "Peso",
+              "note": "PACMA vuelve a tener código propio."
+            }
+          ]
+        }
+      ],
+      "not_asked": [],
+      "breaks": [
+        {
+          "study": "barometro-2019-12",
+          "note": "PACMA tiene código propio desde esta oleada hasta marzo de 2022. En diciembre de 2019, junio de 2020 y marzo de 2021 el fichero solo trae la variable recodificada por el CENTRA.",
+          "affects": [
+            "pacma",
+            "otros"
+          ]
+        },
+        {
+          "study": "barometro-2020-06",
+          "note": "Podemos e IU se codifican aparte; la etiqueta «Adelante Andalucía» queda en disputa mientras se rompe la coalición de 2018 (junio, septiembre y diciembre de 2020).",
+          "affects": [
+            "*"
+          ]
+        },
+        {
+          "study": "barometro-2020-06",
+          "note": "Cambio de diseño: de unas 2.600 entrevistas mixtas (teléfono, internet y, en junio de 2019, presencial) a 3.600 entrevistas telefónicas (móviles y fijos). Las dos oleadas de 2019 no son estrictamente comparables con las siguientes.",
+          "affects": [
+            "*"
+          ]
+        },
+        {
+          "study": "barometro-2021-03",
+          "note": "Adelante Andalucía pasa a ser el partido de Teresa Rodríguez: no es comparable con la coalición de 2018.",
+          "affects": [
+            "aa",
+            "podemos",
+            "iu"
+          ]
+        },
+        {
+          "study": "barometro-2022-06",
+          "note": "Aparece Por Andalucía (IU, Podemos, Más País y otros); Podemos e IU dejan de codificarse aparte y PACMA pasa a Otros partidos.",
+          "affects": [
+            "podemos",
+            "iu",
+            "por_andalucia",
+            "pacma",
+            "otros"
+          ]
+        },
+        {
+          "study": "barometro-2023-06",
+          "note": "Sumar aparece como categoría propia, junto a Por Andalucía.",
+          "affects": [
+            "por_andalucia",
+            "sumar",
+            "otros"
+          ]
+        },
+        {
+          "study": "barometro-2023-09",
+          "note": "Una sola categoría «Por Andalucía/Sumar» en el fichero (el cuestionario y la tabla publicada la llaman «Sumar»).",
+          "affects": [
+            "por_andalucia",
+            "sumar"
+          ]
+        },
+        {
+          "study": "barometro-2023-12",
+          "note": "En diciembre de 2023 y marzo de 2024 esa categoría se llama solo «Sumar» (coalición de partidos de Sumar) y se muestra como Sumar; Por Andalucía no tiene código en esas dos oleadas.",
+          "affects": [
+            "por_andalucia",
+            "sumar"
+          ]
+        },
+        {
+          "study": "barometro-2024-06",
+          "note": "Vuelve «Por Andalucía/Sumar»; Se Acabó La Fiesta y PACMA tienen código propio.",
+          "affects": [
+            "por_andalucia",
+            "sumar",
+            "salf",
+            "pacma",
+            "otros"
+          ]
+        },
+        {
+          "study": "barometro-2024-09",
+          "note": "El cuestionario incluye Podemos hasta diciembre de 2025, pero el fichero y la tabla publicada no lo separan.",
+          "affects": [
+            "por_andalucia",
+            "otros"
+          ]
+        },
+        {
+          "study": "barometro-2026-03",
+          "note": "La etiqueta pasa a ser solo «Por Andalucía».",
+          "affects": [
+            "por_andalucia",
+            "otros"
+          ]
+        },
+        {
+          "study": "barometro-2026-06",
+          "note": "PACMA sin código propio en esta oleada (en Otros partidos); vuelve en septiembre de 2026.",
+          "affects": [
+            "pacma",
+            "otros"
+          ]
+        },
+        {
+          "study": "barometro-2019-12",
+          "note": "Cambian la empresa, el modo de entrevista y la ponderación entre las dos oleadas de 2019. Junio de 2019 combinó teléfono (51 %), internet (37 %) y entrevista presencial (13 %) y va sin ponderar; diciembre de 2019 combinó teléfono (49 %) e internet (51 %) y se pondera por provincia.",
+          "affects": [
+            "*"
+          ]
+        },
+        {
+          "study": "barometro-2024-06",
+          "note": "De junio de 2024 a diciembre de 2025 el cuestionario ofrece Podemos como opción propia; en junio de 2024 ofrece también Más País y «Todos», y en diciembre de 2024, «Todos». El fichero y la tabla publicada no separan esas respuestas y no consta en qué categoría quedan.",
+          "affects": [
+            "por_andalucia",
+            "otros"
+          ]
+        },
+        {
+          "study": "barometro-2026-06",
+          "note": "Desde junio de 2026 el cuestionario impreso no trae la lista de partidos de esta pregunta, solo un espacio para anotar la respuesta; el fichero la trae ya codificada. Hasta marzo de 2026 traía una lista de respuestas precodificadas, que no se leía al entrevistado.",
+          "affects": [
+            "otros",
+            "ninguno",
+            "ns",
+            "nc"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "study": "barometro-2019-06",
+          "variable": "P2005",
+          "category": "aa_coalicion",
+          "published": 10.4,
+          "computed": 10.44
+        },
+        {
+          "study": "barometro-2019-06",
+          "variable": "P2005",
+          "category": "cs",
+          "published": 10.8,
+          "computed": 10.78
+        },
+        {
+          "study": "barometro-2019-06",
+          "variable": "P2005",
+          "category": "nc",
+          "published": 3.6,
+          "computed": 3.58
+        },
+        {
+          "study": "barometro-2019-06",
+          "variable": "P2005",
+          "category": "ninguno",
+          "published": 10.7,
+          "computed": 10.67,
+          "note": "Fila publicada «Todos» (código 7 = Ninguno en el cuestionario)."
+        },
+        {
+          "study": "barometro-2019-06",
+          "variable": "P2005",
+          "category": "ns",
+          "published": 3.4,
+          "computed": 3.39
+        },
+        {
+          "study": "barometro-2019-06",
+          "variable": "P2005",
+          "category": "otros",
+          "published": 1.6,
+          "computed": 1.62
+        },
+        {
+          "study": "barometro-2019-06",
+          "variable": "P2005",
+          "category": "pp",
+          "published": 29,
+          "computed": 28.99
+        },
+        {
+          "study": "barometro-2019-06",
+          "variable": "P2005",
+          "category": "psoe",
+          "published": 24.9,
+          "computed": 24.87
+        },
+        {
+          "study": "barometro-2019-06",
+          "variable": "P2005",
+          "category": "vox",
+          "published": 5.7,
+          "computed": 5.66
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P2005R",
+          "category": "aa_coalicion",
+          "published": 13.6,
+          "computed": 13.17,
+          "note": "Con los coeficientes por provincia reconstruidos."
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P2005R",
+          "category": "cs",
+          "published": 9.2,
+          "computed": 9.1,
+          "note": "Con los coeficientes por provincia reconstruidos."
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P2005R",
+          "category": "nc",
+          "published": 3.1,
+          "computed": 2.97,
+          "note": "Con los coeficientes por provincia reconstruidos."
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P2005R",
+          "category": "ninguno",
+          "published": 15.5,
+          "computed": 15.53,
+          "note": null
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P2005R",
+          "category": "ns",
+          "published": 2.7,
+          "computed": 2.74,
+          "note": null
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P2005R",
+          "category": "otros",
+          "published": 1,
+          "computed": 0.91,
+          "note": "Suma de filas publicadas: Más País + AxSI + Otros partidos. Con los coeficientes por provincia reconstruidos."
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P2005R",
+          "category": "pacma",
+          "published": 0.8,
+          "computed": 0.72,
+          "note": "Con los coeficientes por provincia reconstruidos."
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P2005R",
+          "category": "pp",
+          "published": 18.5,
+          "computed": 18.8,
+          "note": "Con los coeficientes por provincia reconstruidos."
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P2005R",
+          "category": "psoe",
+          "published": 24.7,
+          "computed": 25.05,
+          "note": "Con los coeficientes por provincia reconstruidos."
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P2005R",
+          "category": "vox",
+          "published": 11,
+          "computed": 11,
+          "note": null
+        },
+        {
+          "study": "barometro-2020-06",
+          "variable": "P2005R",
+          "category": "aa",
+          "published": 2.3,
+          "computed": 2.29
+        },
+        {
+          "study": "barometro-2020-06",
+          "variable": "P2005R",
+          "category": "cs",
+          "published": 7.5,
+          "computed": 7.48
+        },
+        {
+          "study": "barometro-2020-06",
+          "variable": "P2005R",
+          "category": "iu",
+          "published": 0.4,
+          "computed": 0.4
+        },
+        {
+          "study": "barometro-2020-06",
+          "variable": "P2005R",
+          "category": "nc",
+          "published": 3,
+          "computed": 3.01
+        },
+        {
+          "study": "barometro-2020-06",
+          "variable": "P2005R",
+          "category": "ninguno",
+          "published": 17.7,
+          "computed": 17.68
+        },
+        {
+          "study": "barometro-2020-06",
+          "variable": "P2005R",
+          "category": "ns",
+          "published": 5.2,
+          "computed": 5.22
+        },
+        {
+          "study": "barometro-2020-06",
+          "variable": "P2005R",
+          "category": "otros",
+          "published": 0.8,
+          "computed": 0.77,
+          "note": "Suma de filas publicadas: Los Verdes + Más País + Equo + Otros."
+        },
+        {
+          "study": "barometro-2020-06",
+          "variable": "P2005R",
+          "category": "pacma",
+          "published": 0.5,
+          "computed": 0.51
+        },
+        {
+          "study": "barometro-2020-06",
+          "variable": "P2005R",
+          "category": "podemos",
+          "published": 7.7,
+          "computed": 7.72
+        },
+        {
+          "study": "barometro-2020-06",
+          "variable": "P2005R",
+          "category": "pp",
+          "published": 21,
+          "computed": 20.97
+        },
+        {
+          "study": "barometro-2020-06",
+          "variable": "P2005R",
+          "category": "psoe",
+          "published": 26.2,
+          "computed": 26.15
+        },
+        {
+          "study": "barometro-2020-06",
+          "variable": "P2005R",
+          "category": "vox",
+          "published": 7.8,
+          "computed": 7.82
+        },
+        {
+          "study": "barometro-2020-09",
+          "variable": "P2005",
+          "category": "aa",
+          "published": 1.6,
+          "computed": 1.65
+        },
+        {
+          "study": "barometro-2020-09",
+          "variable": "P2005",
+          "category": "cs",
+          "published": 9.1,
+          "computed": 9.11
+        },
+        {
+          "study": "barometro-2020-09",
+          "variable": "P2005",
+          "category": "iu",
+          "published": 1.2,
+          "computed": 1.18
+        },
+        {
+          "study": "barometro-2020-09",
+          "variable": "P2005",
+          "category": "nc",
+          "published": 4.4,
+          "computed": 4.43
+        },
+        {
+          "study": "barometro-2020-09",
+          "variable": "P2005",
+          "category": "ninguno",
+          "published": 15.6,
+          "computed": 15.58
+        },
+        {
+          "study": "barometro-2020-09",
+          "variable": "P2005",
+          "category": "ns",
+          "published": 5,
+          "computed": 4.97
+        },
+        {
+          "study": "barometro-2020-09",
+          "variable": "P2005",
+          "category": "otros",
+          "published": 1.7,
+          "computed": 1.7
+        },
+        {
+          "study": "barometro-2020-09",
+          "variable": "P2005",
+          "category": "pacma",
+          "published": 0.9,
+          "computed": 0.86
+        },
+        {
+          "study": "barometro-2020-09",
+          "variable": "P2005",
+          "category": "podemos",
+          "published": 6.5,
+          "computed": 6.51
+        },
+        {
+          "study": "barometro-2020-09",
+          "variable": "P2005",
+          "category": "pp",
+          "published": 20.6,
+          "computed": 20.64
+        },
+        {
+          "study": "barometro-2020-09",
+          "variable": "P2005",
+          "category": "psoe",
+          "published": 22.1,
+          "computed": 22.07
+        },
+        {
+          "study": "barometro-2020-09",
+          "variable": "P2005",
+          "category": "vox",
+          "published": 11.3,
+          "computed": 11.3
+        },
+        {
+          "study": "barometro-2020-12",
+          "variable": "P2005",
+          "category": "aa",
+          "published": 2.7,
+          "computed": 2.7
+        },
+        {
+          "study": "barometro-2020-12",
+          "variable": "P2005",
+          "category": "cs",
+          "published": 9.2,
+          "computed": 9.19
+        },
+        {
+          "study": "barometro-2020-12",
+          "variable": "P2005",
+          "category": "iu",
+          "published": 0.8,
+          "computed": 0.75
+        },
+        {
+          "study": "barometro-2020-12",
+          "variable": "P2005",
+          "category": "nc",
+          "published": 5.5,
+          "computed": 5.47
+        },
+        {
+          "study": "barometro-2020-12",
+          "variable": "P2005",
+          "category": "ninguno",
+          "published": 17.4,
+          "computed": 17.39
+        },
+        {
+          "study": "barometro-2020-12",
+          "variable": "P2005",
+          "category": "ns",
+          "published": 4.3,
+          "computed": 4.25
+        },
+        {
+          "study": "barometro-2020-12",
+          "variable": "P2005",
+          "category": "otros",
+          "published": 2.1,
+          "computed": 2.07
+        },
+        {
+          "study": "barometro-2020-12",
+          "variable": "P2005",
+          "category": "pacma",
+          "published": 0.6,
+          "computed": 0.57
+        },
+        {
+          "study": "barometro-2020-12",
+          "variable": "P2005",
+          "category": "podemos",
+          "published": 5.3,
+          "computed": 5.28
+        },
+        {
+          "study": "barometro-2020-12",
+          "variable": "P2005",
+          "category": "pp",
+          "published": 22.9,
+          "computed": 22.87
+        },
+        {
+          "study": "barometro-2020-12",
+          "variable": "P2005",
+          "category": "psoe",
+          "published": 18.8,
+          "computed": 18.8
+        },
+        {
+          "study": "barometro-2020-12",
+          "variable": "P2005",
+          "category": "vox",
+          "published": 10.6,
+          "computed": 10.65
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P2005rec",
+          "category": "aa",
+          "published": 2.2,
+          "computed": 2.17
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P2005rec",
+          "category": "cs",
+          "published": 5.9,
+          "computed": 5.91
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P2005rec",
+          "category": "iu",
+          "published": 1.9,
+          "computed": 1.87
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P2005rec",
+          "category": "nc",
+          "published": 5.4,
+          "computed": 5.39
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P2005rec",
+          "category": "ninguno",
+          "published": 12.1,
+          "computed": 12.13
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P2005rec",
+          "category": "ns",
+          "published": 7.4,
+          "computed": 7.4
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P2005rec",
+          "category": "otros",
+          "published": 1.2,
+          "computed": 1.23
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P2005rec",
+          "category": "pacma",
+          "published": 1.8,
+          "computed": 1.79
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P2005rec",
+          "category": "podemos",
+          "published": 6,
+          "computed": 6.04
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P2005rec",
+          "category": "pp",
+          "published": 24.3,
+          "computed": 24.26
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P2005rec",
+          "category": "psoe",
+          "published": 19.1,
+          "computed": 19.09
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P2005rec",
+          "category": "vox",
+          "published": 12.7,
+          "computed": 12.74
+        },
+        {
+          "study": "barometro-2021-06",
+          "variable": "P2005",
+          "category": "aa",
+          "published": 2.2,
+          "computed": 2.17
+        },
+        {
+          "study": "barometro-2021-06",
+          "variable": "P2005",
+          "category": "cs",
+          "published": 6.3,
+          "computed": 6.27
+        },
+        {
+          "study": "barometro-2021-06",
+          "variable": "P2005",
+          "category": "iu",
+          "published": 1.9,
+          "computed": 1.9
+        },
+        {
+          "study": "barometro-2021-06",
+          "variable": "P2005",
+          "category": "nc",
+          "published": 9.9,
+          "computed": 9.95
+        },
+        {
+          "study": "barometro-2021-06",
+          "variable": "P2005",
+          "category": "ninguno",
+          "published": 14.4,
+          "computed": 14.4
+        },
+        {
+          "study": "barometro-2021-06",
+          "variable": "P2005",
+          "category": "ns",
+          "published": 7.8,
+          "computed": 7.82
+        },
+        {
+          "study": "barometro-2021-06",
+          "variable": "P2005",
+          "category": "otros",
+          "published": 0.8,
+          "computed": 0.8
+        },
+        {
+          "study": "barometro-2021-06",
+          "variable": "P2005",
+          "category": "pacma",
+          "published": 0.5,
+          "computed": 0.47
+        },
+        {
+          "study": "barometro-2021-06",
+          "variable": "P2005",
+          "category": "podemos",
+          "published": 2.8,
+          "computed": 2.8
+        },
+        {
+          "study": "barometro-2021-06",
+          "variable": "P2005",
+          "category": "pp",
+          "published": 28.8,
+          "computed": 28.83
+        },
+        {
+          "study": "barometro-2021-06",
+          "variable": "P2005",
+          "category": "psoe",
+          "published": 19,
+          "computed": 18.97
+        },
+        {
+          "study": "barometro-2021-06",
+          "variable": "P2005",
+          "category": "vox",
+          "published": 5.6,
+          "computed": 5.62
+        },
+        {
+          "study": "barometro-2021-09",
+          "variable": "P2005",
+          "category": "aa",
+          "published": 1.6,
+          "computed": 1.63
+        },
+        {
+          "study": "barometro-2021-09",
+          "variable": "P2005",
+          "category": "cs",
+          "published": 8.5,
+          "computed": 8.46
+        },
+        {
+          "study": "barometro-2021-09",
+          "variable": "P2005",
+          "category": "iu",
+          "published": 1.6,
+          "computed": 1.66
+        },
+        {
+          "study": "barometro-2021-09",
+          "variable": "P2005",
+          "category": "nc",
+          "published": 5.9,
+          "computed": 5.85
+        },
+        {
+          "study": "barometro-2021-09",
+          "variable": "P2005",
+          "category": "ninguno",
+          "published": 21.2,
+          "computed": 21.15
+        },
+        {
+          "study": "barometro-2021-09",
+          "variable": "P2005",
+          "category": "ns",
+          "published": 4.4,
+          "computed": 4.36
+        },
+        {
+          "study": "barometro-2021-09",
+          "variable": "P2005",
+          "category": "otros",
+          "published": 0.9,
+          "computed": 0.87
+        },
+        {
+          "study": "barometro-2021-09",
+          "variable": "P2005",
+          "category": "pacma",
+          "published": 0.6,
+          "computed": 0.58
+        },
+        {
+          "study": "barometro-2021-09",
+          "variable": "P2005",
+          "category": "podemos",
+          "published": 3.7,
+          "computed": 3.71
+        },
+        {
+          "study": "barometro-2021-09",
+          "variable": "P2005",
+          "category": "pp",
+          "published": 29.4,
+          "computed": 29.44
+        },
+        {
+          "study": "barometro-2021-09",
+          "variable": "P2005",
+          "category": "psoe",
+          "published": 14.6,
+          "computed": 14.61
+        },
+        {
+          "study": "barometro-2021-09",
+          "variable": "P2005",
+          "category": "vox",
+          "published": 7.7,
+          "computed": 7.66
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "P2005",
+          "category": "aa",
+          "published": 1.9,
+          "computed": 1.92
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "P2005",
+          "category": "cs",
+          "published": 5.8,
+          "computed": 5.75
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "P2005",
+          "category": "iu",
+          "published": 2.2,
+          "computed": 2.2
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "P2005",
+          "category": "nc",
+          "published": 4.8,
+          "computed": 4.85
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "P2005",
+          "category": "ninguno",
+          "published": 21.7,
+          "computed": 21.66
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "P2005",
+          "category": "ns",
+          "published": 3.9,
+          "computed": 3.93
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "P2005",
+          "category": "otros",
+          "published": 1.8,
+          "computed": 1.79,
+          "note": "Suma de filas publicadas: Andaluces Levantaos + Otros partidos."
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "P2005",
+          "category": "pacma",
+          "published": 1.5,
+          "computed": 1.48
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "P2005",
+          "category": "podemos",
+          "published": 5.8,
+          "computed": 5.8
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "P2005",
+          "category": "pp",
+          "published": 23.9,
+          "computed": 23.87
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "P2005",
+          "category": "psoe",
+          "published": 18.6,
+          "computed": 18.64
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "P2005",
+          "category": "vox",
+          "published": 8.1,
+          "computed": 8.11
+        },
+        {
+          "study": "barometro-2022-03",
+          "variable": "P2005",
+          "category": "aa",
+          "published": 1.6,
+          "computed": 1.64
+        },
+        {
+          "study": "barometro-2022-03",
+          "variable": "P2005",
+          "category": "cs",
+          "published": 3.4,
+          "computed": 3.35
+        },
+        {
+          "study": "barometro-2022-03",
+          "variable": "P2005",
+          "category": "iu",
+          "published": 1.7,
+          "computed": 1.71
+        },
+        {
+          "study": "barometro-2022-03",
+          "variable": "P2005",
+          "category": "nc",
+          "published": 0.9,
+          "computed": 0.89
+        },
+        {
+          "study": "barometro-2022-03",
+          "variable": "P2005",
+          "category": "ninguno",
+          "published": 16.6,
+          "computed": 16.61
+        },
+        {
+          "study": "barometro-2022-03",
+          "variable": "P2005",
+          "category": "ns",
+          "published": 1.4,
+          "computed": 1.44
+        },
+        {
+          "study": "barometro-2022-03",
+          "variable": "P2005",
+          "category": "otros",
+          "published": 1,
+          "computed": 1,
+          "note": "Suma de filas publicadas: Andaluces Levantaos + Otros."
+        },
+        {
+          "study": "barometro-2022-03",
+          "variable": "P2005",
+          "category": "pacma",
+          "published": 2.2,
+          "computed": 2.15
+        },
+        {
+          "study": "barometro-2022-03",
+          "variable": "P2005",
+          "category": "podemos",
+          "published": 6.3,
+          "computed": 6.34
+        },
+        {
+          "study": "barometro-2022-03",
+          "variable": "P2005",
+          "category": "pp",
+          "published": 26.2,
+          "computed": 26.24
+        },
+        {
+          "study": "barometro-2022-03",
+          "variable": "P2005",
+          "category": "psoe",
+          "published": 23.1,
+          "computed": 23.14
+        },
+        {
+          "study": "barometro-2022-03",
+          "variable": "P2005",
+          "category": "vox",
+          "published": 15.5,
+          "computed": 15.48
+        },
+        {
+          "study": "barometro-2022-06",
+          "variable": "P2005",
+          "category": "aa",
+          "published": 2.5,
+          "computed": 2.46
+        },
+        {
+          "study": "barometro-2022-06",
+          "variable": "P2005",
+          "category": "cs",
+          "published": 3.9,
+          "computed": 3.92
+        },
+        {
+          "study": "barometro-2022-06",
+          "variable": "P2005",
+          "category": "nc",
+          "published": 2.3,
+          "computed": 2.25
+        },
+        {
+          "study": "barometro-2022-06",
+          "variable": "P2005",
+          "category": "ninguno",
+          "published": 11.6,
+          "computed": 11.6
+        },
+        {
+          "study": "barometro-2022-06",
+          "variable": "P2005",
+          "category": "ns",
+          "published": 1.4,
+          "computed": 1.41
+        },
+        {
+          "study": "barometro-2022-06",
+          "variable": "P2005",
+          "category": "otros",
+          "published": 2.8,
+          "computed": 2.83
+        },
+        {
+          "study": "barometro-2022-06",
+          "variable": "P2005",
+          "category": "por_andalucia",
+          "published": 6,
+          "computed": 5.96
+        },
+        {
+          "study": "barometro-2022-06",
+          "variable": "P2005",
+          "category": "pp",
+          "published": 36.4,
+          "computed": 36.35
+        },
+        {
+          "study": "barometro-2022-06",
+          "variable": "P2005",
+          "category": "psoe",
+          "published": 21.2,
+          "computed": 21.23
+        },
+        {
+          "study": "barometro-2022-06",
+          "variable": "P2005",
+          "category": "vox",
+          "published": 12,
+          "computed": 11.99
+        },
+        {
+          "study": "barometro-2022-09",
+          "variable": "P2005",
+          "category": "aa",
+          "published": 2.8,
+          "computed": 2.77
+        },
+        {
+          "study": "barometro-2022-09",
+          "variable": "P2005",
+          "category": "cs",
+          "published": 4.6,
+          "computed": 4.61
+        },
+        {
+          "study": "barometro-2022-09",
+          "variable": "P2005",
+          "category": "nc",
+          "published": 3.4,
+          "computed": 3.44
+        },
+        {
+          "study": "barometro-2022-09",
+          "variable": "P2005",
+          "category": "ninguno",
+          "published": 20.2,
+          "computed": 20.19
+        },
+        {
+          "study": "barometro-2022-09",
+          "variable": "P2005",
+          "category": "ns",
+          "published": 2,
+          "computed": 2
+        },
+        {
+          "study": "barometro-2022-09",
+          "variable": "P2005",
+          "category": "otros",
+          "published": 1.4,
+          "computed": 1.44
+        },
+        {
+          "study": "barometro-2022-09",
+          "variable": "P2005",
+          "category": "por_andalucia",
+          "published": 11.2,
+          "computed": 11.15
+        },
+        {
+          "study": "barometro-2022-09",
+          "variable": "P2005",
+          "category": "pp",
+          "published": 27.4,
+          "computed": 27.44
+        },
+        {
+          "study": "barometro-2022-09",
+          "variable": "P2005",
+          "category": "psoe",
+          "published": 18.6,
+          "computed": 18.6
+        },
+        {
+          "study": "barometro-2022-09",
+          "variable": "P2005",
+          "category": "vox",
+          "published": 8.3,
+          "computed": 8.35
+        },
+        {
+          "study": "barometro-2022-12",
+          "variable": "P2005",
+          "category": "aa",
+          "published": 4.2,
+          "computed": 4.23
+        },
+        {
+          "study": "barometro-2022-12",
+          "variable": "P2005",
+          "category": "cs",
+          "published": 5.9,
+          "computed": 5.9
+        },
+        {
+          "study": "barometro-2022-12",
+          "variable": "P2005",
+          "category": "nc",
+          "published": 2.6,
+          "computed": 2.64
+        },
+        {
+          "study": "barometro-2022-12",
+          "variable": "P2005",
+          "category": "ninguno",
+          "published": 23,
+          "computed": 22.98
+        },
+        {
+          "study": "barometro-2022-12",
+          "variable": "P2005",
+          "category": "ns",
+          "published": 1.3,
+          "computed": 1.3
+        },
+        {
+          "study": "barometro-2022-12",
+          "variable": "P2005",
+          "category": "otros",
+          "published": 2.3,
+          "computed": 2.28
+        },
+        {
+          "study": "barometro-2022-12",
+          "variable": "P2005",
+          "category": "por_andalucia",
+          "published": 10.2,
+          "computed": 10.23
+        },
+        {
+          "study": "barometro-2022-12",
+          "variable": "P2005",
+          "category": "pp",
+          "published": 24.1,
+          "computed": 24.15
+        },
+        {
+          "study": "barometro-2022-12",
+          "variable": "P2005",
+          "category": "psoe",
+          "published": 17.5,
+          "computed": 17.52
+        },
+        {
+          "study": "barometro-2022-12",
+          "variable": "P2005",
+          "category": "vox",
+          "published": 8.8,
+          "computed": 8.77
+        },
+        {
+          "study": "barometro-2023-03",
+          "variable": "P2005",
+          "category": "aa",
+          "published": 2.4,
+          "computed": 2.37
+        },
+        {
+          "study": "barometro-2023-03",
+          "variable": "P2005",
+          "category": "cs",
+          "published": 5.5,
+          "computed": 5.55
+        },
+        {
+          "study": "barometro-2023-03",
+          "variable": "P2005",
+          "category": "nc",
+          "published": 2.3,
+          "computed": 2.29
+        },
+        {
+          "study": "barometro-2023-03",
+          "variable": "P2005",
+          "category": "ninguno",
+          "published": 11.1,
+          "computed": 11.11
+        },
+        {
+          "study": "barometro-2023-03",
+          "variable": "P2005",
+          "category": "ns",
+          "published": 0.7,
+          "computed": 0.71
+        },
+        {
+          "study": "barometro-2023-03",
+          "variable": "P2005",
+          "category": "otros",
+          "published": 2.6,
+          "computed": 2.59
+        },
+        {
+          "study": "barometro-2023-03",
+          "variable": "P2005",
+          "category": "por_andalucia",
+          "published": 8.7,
+          "computed": 8.68
+        },
+        {
+          "study": "barometro-2023-03",
+          "variable": "P2005",
+          "category": "pp",
+          "published": 28.7,
+          "computed": 28.7
+        },
+        {
+          "study": "barometro-2023-03",
+          "variable": "P2005",
+          "category": "psoe",
+          "published": 27.3,
+          "computed": 27.34
+        },
+        {
+          "study": "barometro-2023-03",
+          "variable": "P2005",
+          "category": "vox",
+          "published": 10.7,
+          "computed": 10.67
+        },
+        {
+          "study": "barometro-2023-06",
+          "variable": "P2005",
+          "category": "aa",
+          "published": 2,
+          "computed": 2
+        },
+        {
+          "study": "barometro-2023-06",
+          "variable": "P2005",
+          "category": "cs",
+          "published": 3.8,
+          "computed": 3.77
+        },
+        {
+          "study": "barometro-2023-06",
+          "variable": "P2005",
+          "category": "nc",
+          "published": 2.6,
+          "computed": 2.65
+        },
+        {
+          "study": "barometro-2023-06",
+          "variable": "P2005",
+          "category": "ninguno",
+          "published": 16.3,
+          "computed": 16.26
+        },
+        {
+          "study": "barometro-2023-06",
+          "variable": "P2005",
+          "category": "ns",
+          "published": 1.6,
+          "computed": 1.58
+        },
+        {
+          "study": "barometro-2023-06",
+          "variable": "P2005",
+          "category": "otros",
+          "published": 2.1,
+          "computed": 2.09
+        },
+        {
+          "study": "barometro-2023-06",
+          "variable": "P2005",
+          "category": "por_andalucia",
+          "published": 6.2,
+          "computed": 6.18
+        },
+        {
+          "study": "barometro-2023-06",
+          "variable": "P2005",
+          "category": "pp",
+          "published": 28.4,
+          "computed": 28.37
+        },
+        {
+          "study": "barometro-2023-06",
+          "variable": "P2005",
+          "category": "psoe",
+          "published": 22.4,
+          "computed": 22.36
+        },
+        {
+          "study": "barometro-2023-06",
+          "variable": "P2005",
+          "category": "sumar",
+          "published": 6.1,
+          "computed": 6.07
+        },
+        {
+          "study": "barometro-2023-06",
+          "variable": "P2005",
+          "category": "vox",
+          "published": 8.7,
+          "computed": 8.68
+        },
+        {
+          "study": "barometro-2023-09",
+          "variable": "P2005",
+          "category": "aa",
+          "published": 2.5,
+          "computed": 2.54
+        },
+        {
+          "study": "barometro-2023-09",
+          "variable": "P2005",
+          "category": "cs",
+          "published": 1.9,
+          "computed": 1.88
+        },
+        {
+          "study": "barometro-2023-09",
+          "variable": "P2005",
+          "category": "nc",
+          "published": 4.1,
+          "computed": 4.12
+        },
+        {
+          "study": "barometro-2023-09",
+          "variable": "P2005",
+          "category": "ninguno",
+          "published": 16.6,
+          "computed": 16.56
+        },
+        {
+          "study": "barometro-2023-09",
+          "variable": "P2005",
+          "category": "ns",
+          "published": 2.8,
+          "computed": 2.76
+        },
+        {
+          "study": "barometro-2023-09",
+          "variable": "P2005",
+          "category": "otros",
+          "published": 2.1,
+          "computed": 2.06
+        },
+        {
+          "study": "barometro-2023-09",
+          "variable": "P2005",
+          "category": "por_andalucia",
+          "published": 13.8,
+          "computed": 13.84,
+          "note": "Fila publicada «Sumar*»."
+        },
+        {
+          "study": "barometro-2023-09",
+          "variable": "P2005",
+          "category": "pp",
+          "published": 28.6,
+          "computed": 28.57
+        },
+        {
+          "study": "barometro-2023-09",
+          "variable": "P2005",
+          "category": "psoe",
+          "published": 20.6,
+          "computed": 20.56
+        },
+        {
+          "study": "barometro-2023-09",
+          "variable": "P2005",
+          "category": "vox",
+          "published": 7.1,
+          "computed": 7.13
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "P2005",
+          "category": "aa",
+          "published": 1.8,
+          "computed": 1.81
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "P2005",
+          "category": "cs",
+          "published": 1.7,
+          "computed": 1.65
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "P2005",
+          "category": "nc",
+          "published": 3.6,
+          "computed": 3.57
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "P2005",
+          "category": "ninguno",
+          "published": 17.3,
+          "computed": 17.32
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "P2005",
+          "category": "ns",
+          "published": 3.8,
+          "computed": 3.75
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "P2005",
+          "category": "otros",
+          "published": 0.8,
+          "computed": 0.76
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "P2005",
+          "category": "pp",
+          "published": 33.3,
+          "computed": 33.32
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "P2005",
+          "category": "psoe",
+          "published": 17.7,
+          "computed": 17.67
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "P2005",
+          "category": "sumar",
+          "published": 10.3,
+          "computed": 10.32
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "P2005",
+          "category": "vox",
+          "published": 9.8,
+          "computed": 9.82
+        },
+        {
+          "study": "barometro-2024-03",
+          "variable": "P2005",
+          "category": "aa",
+          "published": 0.3,
+          "computed": 0.33
+        },
+        {
+          "study": "barometro-2024-03",
+          "variable": "P2005",
+          "category": "cs",
+          "published": 1.6,
+          "computed": 1.58
+        },
+        {
+          "study": "barometro-2024-03",
+          "variable": "P2005",
+          "category": "nc",
+          "published": 7.7,
+          "computed": 7.69
+        },
+        {
+          "study": "barometro-2024-03",
+          "variable": "P2005",
+          "category": "ninguno",
+          "published": 33,
+          "computed": 33.01
+        },
+        {
+          "study": "barometro-2024-03",
+          "variable": "P2005",
+          "category": "ns",
+          "published": 3,
+          "computed": 2.96
+        },
+        {
+          "study": "barometro-2024-03",
+          "variable": "P2005",
+          "category": "otros",
+          "published": 1.8,
+          "computed": 1.76
+        },
+        {
+          "study": "barometro-2024-03",
+          "variable": "P2005",
+          "category": "pp",
+          "published": 21.1,
+          "computed": 21.11
+        },
+        {
+          "study": "barometro-2024-03",
+          "variable": "P2005",
+          "category": "psoe",
+          "published": 15.1,
+          "computed": 15.06
+        },
+        {
+          "study": "barometro-2024-03",
+          "variable": "P2005",
+          "category": "sumar",
+          "published": 8,
+          "computed": 8.03
+        },
+        {
+          "study": "barometro-2024-03",
+          "variable": "P2005",
+          "category": "vox",
+          "published": 8.5,
+          "computed": 8.47
+        },
+        {
+          "study": "barometro-2024-06",
+          "variable": "P2005",
+          "category": "aa",
+          "published": 2,
+          "computed": 2.04
+        },
+        {
+          "study": "barometro-2024-06",
+          "variable": "P2005",
+          "category": "cs",
+          "published": 2.5,
+          "computed": 2.47
+        },
+        {
+          "study": "barometro-2024-06",
+          "variable": "P2005",
+          "category": "nc",
+          "published": 2,
+          "computed": 2.04
+        },
+        {
+          "study": "barometro-2024-06",
+          "variable": "P2005",
+          "category": "ninguno",
+          "published": 16.4,
+          "computed": 16.37
+        },
+        {
+          "study": "barometro-2024-06",
+          "variable": "P2005",
+          "category": "ns",
+          "published": 2.6,
+          "computed": 2.58
+        },
+        {
+          "study": "barometro-2024-06",
+          "variable": "P2005",
+          "category": "otros",
+          "published": 0.8,
+          "computed": 0.75
+        },
+        {
+          "study": "barometro-2024-06",
+          "variable": "P2005",
+          "category": "pacma",
+          "published": 2,
+          "computed": 1.98
+        },
+        {
+          "study": "barometro-2024-06",
+          "variable": "P2005",
+          "category": "por_andalucia",
+          "published": 11.1,
+          "computed": 11.12
+        },
+        {
+          "study": "barometro-2024-06",
+          "variable": "P2005",
+          "category": "pp",
+          "published": 28,
+          "computed": 28.01
+        },
+        {
+          "study": "barometro-2024-06",
+          "variable": "P2005",
+          "category": "psoe",
+          "published": 22.3,
+          "computed": 22.29
+        },
+        {
+          "study": "barometro-2024-06",
+          "variable": "P2005",
+          "category": "salf",
+          "published": 2.5,
+          "computed": 2.52
+        },
+        {
+          "study": "barometro-2024-06",
+          "variable": "P2005",
+          "category": "vox",
+          "published": 7.8,
+          "computed": 7.83
+        },
+        {
+          "study": "barometro-2024-09",
+          "variable": "P2005",
+          "category": "aa",
+          "published": 2.7,
+          "computed": 2.68
+        },
+        {
+          "study": "barometro-2024-09",
+          "variable": "P2005",
+          "category": "cs",
+          "published": 1.9,
+          "computed": 1.89
+        },
+        {
+          "study": "barometro-2024-09",
+          "variable": "P2005",
+          "category": "nc",
+          "published": 5.1,
+          "computed": 5.15
+        },
+        {
+          "study": "barometro-2024-09",
+          "variable": "P2005",
+          "category": "ninguno",
+          "published": 20.6,
+          "computed": 20.56
+        },
+        {
+          "study": "barometro-2024-09",
+          "variable": "P2005",
+          "category": "ns",
+          "published": 3.8,
+          "computed": 3.84
+        },
+        {
+          "study": "barometro-2024-09",
+          "variable": "P2005",
+          "category": "otros",
+          "published": 0.4,
+          "computed": 0.44
+        },
+        {
+          "study": "barometro-2024-09",
+          "variable": "P2005",
+          "category": "pacma",
+          "published": 0.7,
+          "computed": 0.71
+        },
+        {
+          "study": "barometro-2024-09",
+          "variable": "P2005",
+          "category": "por_andalucia",
+          "published": 9.2,
+          "computed": 9.2
+        },
+        {
+          "study": "barometro-2024-09",
+          "variable": "P2005",
+          "category": "pp",
+          "published": 26.3,
+          "computed": 26.32
+        },
+        {
+          "study": "barometro-2024-09",
+          "variable": "P2005",
+          "category": "psoe",
+          "published": 22.4,
+          "computed": 22.35
+        },
+        {
+          "study": "barometro-2024-09",
+          "variable": "P2005",
+          "category": "salf",
+          "published": 1.7,
+          "computed": 1.73
+        },
+        {
+          "study": "barometro-2024-09",
+          "variable": "P2005",
+          "category": "vox",
+          "published": 5.1,
+          "computed": 5.12
+        },
+        {
+          "study": "barometro-2024-12",
+          "variable": "P2005",
+          "category": "aa",
+          "published": 1.9,
+          "computed": 1.91
+        },
+        {
+          "study": "barometro-2024-12",
+          "variable": "P2005",
+          "category": "cs",
+          "published": 3,
+          "computed": 2.96
+        },
+        {
+          "study": "barometro-2024-12",
+          "variable": "P2005",
+          "category": "nc",
+          "published": 1.9,
+          "computed": 1.92
+        },
+        {
+          "study": "barometro-2024-12",
+          "variable": "P2005",
+          "category": "ninguno",
+          "published": 21,
+          "computed": 21.02
+        },
+        {
+          "study": "barometro-2024-12",
+          "variable": "P2005",
+          "category": "ns",
+          "published": 1.4,
+          "computed": 1.38
+        },
+        {
+          "study": "barometro-2024-12",
+          "variable": "P2005",
+          "category": "otros",
+          "published": 1.1,
+          "computed": 1.09
+        },
+        {
+          "study": "barometro-2024-12",
+          "variable": "P2005",
+          "category": "pacma",
+          "published": 1,
+          "computed": 1.04
+        },
+        {
+          "study": "barometro-2024-12",
+          "variable": "P2005",
+          "category": "por_andalucia",
+          "published": 10,
+          "computed": 9.99
+        },
+        {
+          "study": "barometro-2024-12",
+          "variable": "P2005",
+          "category": "pp",
+          "published": 26.5,
+          "computed": 26.45
+        },
+        {
+          "study": "barometro-2024-12",
+          "variable": "P2005",
+          "category": "psoe",
+          "published": 20.3,
+          "computed": 20.29
+        },
+        {
+          "study": "barometro-2024-12",
+          "variable": "P2005",
+          "category": "salf",
+          "published": 3.2,
+          "computed": 3.24
+        },
+        {
+          "study": "barometro-2024-12",
+          "variable": "P2005",
+          "category": "vox",
+          "published": 8.7,
+          "computed": 8.71
+        },
+        {
+          "study": "barometro-2025-03",
+          "variable": "P2005",
+          "category": "aa",
+          "published": 1.9,
+          "computed": 1.93
+        },
+        {
+          "study": "barometro-2025-03",
+          "variable": "P2005",
+          "category": "cs",
+          "published": 3.7,
+          "computed": 3.67
+        },
+        {
+          "study": "barometro-2025-03",
+          "variable": "P2005",
+          "category": "nc",
+          "published": 2.7,
+          "computed": 2.66
+        },
+        {
+          "study": "barometro-2025-03",
+          "variable": "P2005",
+          "category": "ninguno",
+          "published": 12.4,
+          "computed": 12.36
+        },
+        {
+          "study": "barometro-2025-03",
+          "variable": "P2005",
+          "category": "ns",
+          "published": 1.3,
+          "computed": 1.3
+        },
+        {
+          "study": "barometro-2025-03",
+          "variable": "P2005",
+          "category": "otros",
+          "published": 0.7,
+          "computed": 0.75
+        },
+        {
+          "study": "barometro-2025-03",
+          "variable": "P2005",
+          "category": "pacma",
+          "published": 1.7,
+          "computed": 1.74
+        },
+        {
+          "study": "barometro-2025-03",
+          "variable": "P2005",
+          "category": "por_andalucia",
+          "published": 8.9,
+          "computed": 8.91
+        },
+        {
+          "study": "barometro-2025-03",
+          "variable": "P2005",
+          "category": "pp",
+          "published": 30.8,
+          "computed": 30.82
+        },
+        {
+          "study": "barometro-2025-03",
+          "variable": "P2005",
+          "category": "psoe",
+          "published": 22.3,
+          "computed": 22.35
+        },
+        {
+          "study": "barometro-2025-03",
+          "variable": "P2005",
+          "category": "salf",
+          "published": 1.3,
+          "computed": 1.32
+        },
+        {
+          "study": "barometro-2025-03",
+          "variable": "P2005",
+          "category": "vox",
+          "published": 12.2,
+          "computed": 12.19
+        },
+        {
+          "study": "barometro-2025-06",
+          "variable": "P2005",
+          "category": "aa",
+          "published": 4.3,
+          "computed": 4.33
+        },
+        {
+          "study": "barometro-2025-06",
+          "variable": "P2005",
+          "category": "cs",
+          "published": 4.2,
+          "computed": 4.17
+        },
+        {
+          "study": "barometro-2025-06",
+          "variable": "P2005",
+          "category": "nc",
+          "published": 0.9,
+          "computed": 0.86
+        },
+        {
+          "study": "barometro-2025-06",
+          "variable": "P2005",
+          "category": "ninguno",
+          "published": 14,
+          "computed": 13.97
+        },
+        {
+          "study": "barometro-2025-06",
+          "variable": "P2005",
+          "category": "ns",
+          "published": 0.5,
+          "computed": 0.53
+        },
+        {
+          "study": "barometro-2025-06",
+          "variable": "P2005",
+          "category": "otros",
+          "published": 0.8,
+          "computed": 0.83
+        },
+        {
+          "study": "barometro-2025-06",
+          "variable": "P2005",
+          "category": "pacma",
+          "published": 2.9,
+          "computed": 2.92
+        },
+        {
+          "study": "barometro-2025-06",
+          "variable": "P2005",
+          "category": "por_andalucia",
+          "published": 14.9,
+          "computed": 14.94
+        },
+        {
+          "study": "barometro-2025-06",
+          "variable": "P2005",
+          "category": "pp",
+          "published": 25.4,
+          "computed": 25.44
+        },
+        {
+          "study": "barometro-2025-06",
+          "variable": "P2005",
+          "category": "psoe",
+          "published": 18.4,
+          "computed": 18.44
+        },
+        {
+          "study": "barometro-2025-06",
+          "variable": "P2005",
+          "category": "salf",
+          "published": 0.7,
+          "computed": 0.69
+        },
+        {
+          "study": "barometro-2025-06",
+          "variable": "P2005",
+          "category": "vox",
+          "published": 12.9,
+          "computed": 12.86
+        },
+        {
+          "study": "barometro-2025-09",
+          "variable": "P2005",
+          "category": "aa",
+          "published": 4.5,
+          "computed": 4.53
+        },
+        {
+          "study": "barometro-2025-09",
+          "variable": "P2005",
+          "category": "cs",
+          "published": 3.7,
+          "computed": 3.66
+        },
+        {
+          "study": "barometro-2025-09",
+          "variable": "P2005",
+          "category": "nc",
+          "published": 1.7,
+          "computed": 1.71
+        },
+        {
+          "study": "barometro-2025-09",
+          "variable": "P2005",
+          "category": "ninguno",
+          "published": 16.7,
+          "computed": 16.66
+        },
+        {
+          "study": "barometro-2025-09",
+          "variable": "P2005",
+          "category": "ns",
+          "published": 0.7,
+          "computed": 0.75
+        },
+        {
+          "study": "barometro-2025-09",
+          "variable": "P2005",
+          "category": "otros",
+          "published": 0.5,
+          "computed": 0.53
+        },
+        {
+          "study": "barometro-2025-09",
+          "variable": "P2005",
+          "category": "pacma",
+          "published": 1.2,
+          "computed": 1.22
+        },
+        {
+          "study": "barometro-2025-09",
+          "variable": "P2005",
+          "category": "por_andalucia",
+          "published": 10.5,
+          "computed": 10.49
+        },
+        {
+          "study": "barometro-2025-09",
+          "variable": "P2005",
+          "category": "pp",
+          "published": 26.5,
+          "computed": 26.55
+        },
+        {
+          "study": "barometro-2025-09",
+          "variable": "P2005",
+          "category": "psoe",
+          "published": 20.5,
+          "computed": 20.52
+        },
+        {
+          "study": "barometro-2025-09",
+          "variable": "P2005",
+          "category": "salf",
+          "published": 1.8,
+          "computed": 1.77
+        },
+        {
+          "study": "barometro-2025-09",
+          "variable": "P2005",
+          "category": "vox",
+          "published": 11.6,
+          "computed": 11.62
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "P2005",
+          "category": "aa",
+          "published": 4.5,
+          "computed": 4.46
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "P2005",
+          "category": "cs",
+          "published": 2.8,
+          "computed": 2.77
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "P2005",
+          "category": "nc",
+          "published": 2.9,
+          "computed": 2.9
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "P2005",
+          "category": "ninguno",
+          "published": 21.4,
+          "computed": 21.42
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "P2005",
+          "category": "ns",
+          "published": 0.5,
+          "computed": 0.45
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "P2005",
+          "category": "otros",
+          "published": 1,
+          "computed": 0.95
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "P2005",
+          "category": "pacma",
+          "published": 1.2,
+          "computed": 1.19
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "P2005",
+          "category": "por_andalucia",
+          "published": 11.7,
+          "computed": 11.74
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "P2005",
+          "category": "pp",
+          "published": 17.7,
+          "computed": 17.69
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "P2005",
+          "category": "psoe",
+          "published": 18.8,
+          "computed": 18.83
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "P2005",
+          "category": "salf",
+          "published": 2.5,
+          "computed": 2.53
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "P2005",
+          "category": "vox",
+          "published": 15.1,
+          "computed": 15.06
+        },
+        {
+          "study": "barometro-2026-03",
+          "variable": "P2005",
+          "category": "aa",
+          "published": 6.3,
+          "computed": 6.27
+        },
+        {
+          "study": "barometro-2026-03",
+          "variable": "P2005",
+          "category": "cs",
+          "published": 2.3,
+          "computed": 2.28
+        },
+        {
+          "study": "barometro-2026-03",
+          "variable": "P2005",
+          "category": "nc",
+          "published": 2,
+          "computed": 2
+        },
+        {
+          "study": "barometro-2026-03",
+          "variable": "P2005",
+          "category": "ninguno",
+          "published": 11.3,
+          "computed": 11.26
+        },
+        {
+          "study": "barometro-2026-03",
+          "variable": "P2005",
+          "category": "ns",
+          "published": 2.6,
+          "computed": 2.59
+        },
+        {
+          "study": "barometro-2026-03",
+          "variable": "P2005",
+          "category": "otros",
+          "published": 0.9,
+          "computed": 0.86
+        },
+        {
+          "study": "barometro-2026-03",
+          "variable": "P2005",
+          "category": "pacma",
+          "published": 1.3,
+          "computed": 1.34
+        },
+        {
+          "study": "barometro-2026-03",
+          "variable": "P2005",
+          "category": "por_andalucia",
+          "published": 12.9,
+          "computed": 12.95
+        },
+        {
+          "study": "barometro-2026-03",
+          "variable": "P2005",
+          "category": "pp",
+          "published": 25.1,
+          "computed": 25.08
+        },
+        {
+          "study": "barometro-2026-03",
+          "variable": "P2005",
+          "category": "psoe",
+          "published": 21.3,
+          "computed": 21.32
+        },
+        {
+          "study": "barometro-2026-03",
+          "variable": "P2005",
+          "category": "salf",
+          "published": 2,
+          "computed": 1.95
+        },
+        {
+          "study": "barometro-2026-03",
+          "variable": "P2005",
+          "category": "vox",
+          "published": 12.1,
+          "computed": 12.1
+        },
+        {
+          "study": "barometro-2026-06",
+          "variable": "P2005",
+          "category": "aa",
+          "published": 11.7,
+          "computed": 11.71
+        },
+        {
+          "study": "barometro-2026-06",
+          "variable": "P2005",
+          "category": "cs",
+          "published": 2.4,
+          "computed": 2.43
+        },
+        {
+          "study": "barometro-2026-06",
+          "variable": "P2005",
+          "category": "nc",
+          "published": 3.8,
+          "computed": 3.79
+        },
+        {
+          "study": "barometro-2026-06",
+          "variable": "P2005",
+          "category": "ninguno",
+          "published": 13.7,
+          "computed": 13.71
+        },
+        {
+          "study": "barometro-2026-06",
+          "variable": "P2005",
+          "category": "ns",
+          "published": 2.2,
+          "computed": 2.21
+        },
+        {
+          "study": "barometro-2026-06",
+          "variable": "P2005",
+          "category": "otros",
+          "published": 2,
+          "computed": 2.03
+        },
+        {
+          "study": "barometro-2026-06",
+          "variable": "P2005",
+          "category": "por_andalucia",
+          "published": 10.3,
+          "computed": 10.28
+        },
+        {
+          "study": "barometro-2026-06",
+          "variable": "P2005",
+          "category": "pp",
+          "published": 25.4,
+          "computed": 25.39
+        },
+        {
+          "study": "barometro-2026-06",
+          "variable": "P2005",
+          "category": "psoe",
+          "published": 16.3,
+          "computed": 16.32
+        },
+        {
+          "study": "barometro-2026-06",
+          "variable": "P2005",
+          "category": "salf",
+          "published": 1.7,
+          "computed": 1.67
+        },
+        {
+          "study": "barometro-2026-06",
+          "variable": "P2005",
+          "category": "vox",
+          "published": 10.5,
+          "computed": 10.46
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "P2005",
+          "category": "aa",
+          "published": 8.6,
+          "computed": 8.62
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "P2005",
+          "category": "cs",
+          "published": 2,
+          "computed": 2.04
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "P2005",
+          "category": "nc",
+          "published": 2.9,
+          "computed": 2.86
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "P2005",
+          "category": "ninguno",
+          "published": 12.9,
+          "computed": 12.88
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "P2005",
+          "category": "ns",
+          "published": 3.1,
+          "computed": 3.1
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "P2005",
+          "category": "otros",
+          "published": 0.5,
+          "computed": 0.48
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "P2005",
+          "category": "pacma",
+          "published": 1.1,
+          "computed": 1.12
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "P2005",
+          "category": "por_andalucia",
+          "published": 10.1,
+          "computed": 10.15
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "P2005",
+          "category": "pp",
+          "published": 25.4,
+          "computed": 25.39
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "P2005",
+          "category": "psoe",
+          "published": 18.7,
+          "computed": 18.71
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "P2005",
+          "category": "salf",
+          "published": 2.3,
+          "computed": 2.26
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "P2005",
+          "category": "vox",
+          "published": 12.4,
+          "computed": 12.38
+        }
+      ],
+      "caveats": [
+        "Es una pregunta espontánea: la lista de partidos con código propio cambia de una oleada a otra, y los que no lo tienen se suman en «Otros partidos».",
+        "«Adelante Andalucía» designa dos partidos distintos: la coalición de 2018 (Podemos, IU y otros) hasta 2019 y el partido de Teresa Rodríguez desde marzo de 2021; en 2020 la etiqueta está en disputa.",
+        "El espacio de Por Andalucía y Sumar cambia de nombre en el fichero: «Por Andalucía» (2022-2023), «Por Andalucía/Sumar» (septiembre de 2023 y de junio de 2024 a diciembre de 2025), «Sumar» (diciembre de 2023 y marzo de 2024) y de nuevo «Por Andalucía» desde marzo de 2026. Para seguir ese espacio en el tiempo hay que leer juntas las series de Por Andalucía y Sumar, salvo en junio de 2023, cuando se preguntan por separado.",
+        "En junio de 2019 el código 7 aparece como «Todos» en el fichero y en la tabla publicada; el cuestionario lo define como «Ninguno» y así se trata.",
+        "Junio y diciembre de 2019 no traen ponderación en el fichero aunque la muestra no es proporcional por provincia. Junio de 2019 va sin ponderar, como su tabla publicada, y sobrerrepresenta las provincias pequeñas; en diciembre de 2019 se aplican los coeficientes por provincia de su tabla publicada, reconstruidos. Junio de 2025 no tiene ponderación porque su muestra es proporcional.",
+        "La proporción que responde «Ninguno» cambia de una oleada a otra mucho más de lo que permite el error de muestreo: en 14 de los 27 pasos de una oleada a la siguiente, el cambio supera cuatro veces su error típico. Pasa del 23,0 % en diciembre de 2022 al 11,1 % en marzo de 2023, y del 17,3 % en diciembre de 2023 al 33,0 % en marzo de 2024 y al 16,4 % en junio de 2024. En siete de esos 14 pasos, entre ellos estos tres y el de marzo de 2026, el cambio va en el mismo sentido en todas las provincias, edades, tamaños de municipio y niveles de estudios. También cambia entre quienes dicen haber votado al mismo partido en 2022: entre los votantes del PP, responde «Ninguno» el 3,7 % en marzo de 2023 y el 22,1 % en marzo de 2024. «No sabe» y «No contesta» suman entre el 8,2 % y el 17,8 % de junio de 2020 a diciembre de 2021, y entre el 1,4 % y el 10,7 % desde marzo de 2022. Como los porcentajes se calculan sobre todos los entrevistados, cuando suben «Ninguno», «No sabe» y «No contesta», baja la suma de los partidos, y al revés.",
+        "La cifra andaluza del PP depende en algunas oleadas de submuestras provinciales que se apartan de sus valores habituales. En marzo de 2022, junio de 2022, marzo de 2023 y marzo de 2025, Almería da entre un 56 % y un 68 % de simpatía por el PP. Sin Almería, el PP andaluz baja 2,3 puntos en marzo de 2022, 2,5 en junio de 2022, 2,8 en marzo de 2023 y 3,4 en marzo de 2025, y su subida de marzo de 2022 desaparece (23,9 % en diciembre de 2021 y en marzo de 2022). En marzo de 2023 Huelva da también un 48,0 % al PP, frente al 21,9 % en diciembre de 2022 y el 26,1 % en junio de 2023; sin Almería ni Huelva, el PP pasa del 24,7 % en diciembre de 2022 al 24,3 % en marzo de 2023. En marzo de 2025 Málaga se aparta en sentido contrario: un 17,9 % de simpatía por el PP, frente al 27,1 % en diciembre de 2024 y el 24,6 % en junio de 2025. Sin Almería ni Málaga, el PP pasa del 25,9 % en diciembre de 2024 al 30,1 % en marzo de 2025.",
+        "Cuando hay ponderación (todas las oleadas salvo junio de 2019 y junio de 2025), corrige el peso de cada provincia. No corrige el recuerdo de voto ni el nivel de estudios de la muestra. Los cambios de simpatía de una oleada a otra suelen ir acompañados de cambios en el voto que los mismos entrevistados dicen haber dado en las autonómicas de 2022. En marzo de 2023 la simpatía por el PSOE sube 9,8 puntos y su recuerdo de voto, 9,2; en marzo de 2024 la simpatía por el PP baja 12,2 puntos y su recuerdo de voto, 8,9. Entre junio de 2022 y marzo de 2026, la correlación entre los cambios de una y otra pregunta es de 0,76 en el PP, 0,91 en el PSOE y 0,82 en Vox.",
+        "En septiembre de 2021 el desglose por ideología no separa a los partidos como en las demás oleadas. Entre quienes se sitúan a la izquierda (1 a 4), el 21,4 % se siente más cerca del PP y el 22,0 % del PSOE, frente al 2,5 % y el 47,4 % en junio de 2021 y el 1,6 % y el 37,0 % en diciembre de 2021. La autoubicación media de los simpatizantes del PP y la de los del PSOE se separan 0,6 puntos, frente a entre 1,8 y 3,1 en las demás oleadas, y pasa lo mismo con la intención y el recuerdo de voto de esa oleada. En diciembre de 2023 y junio de 2026 también se siente más cerca del PP una parte mayor de quienes se sitúan a la izquierda (12,3 % y 10,6 %), frente a entre el 1,2 % y el 7,0 % en las demás oleadas.",
+        "De junio de 2020 a marzo de 2021, «No contesta» se concentra en Huelva (entre el 11,8 % y el 27,6 %) y, desde septiembre de 2020, en Málaga (entre el 8,3 % y el 12,5 %); en las demás provincias no pasa del 4,4 %. Sin esas dos provincias, «No contesta» queda entre el 1,7 % y el 3,1 % en esas cuatro oleadas, frente a entre el 3,0 % y el 5,5 % en el conjunto de Andalucía.",
+        "Junio de 2022 y junio de 2026 se hicieron poco después de unas elecciones autonómicas: el trabajo de campo empezó seis días después de las del 19 de junio de 2022 y un mes después de las del 17 de mayo de 2026. En junio de 2022 el PP llega al 36,4 % (26,2 % en marzo y 27,4 % en septiembre de 2022). En junio de 2026 Adelante Andalucía llega al 11,7 % (6,3 % en marzo y 8,6 % en septiembre de 2026)."
+      ],
+      "changes_suppress": [
+        {
+          "study": "barometro-2024-03",
+          "reason": "Los cambios de marzo y junio de 2024 respecto a la oleada anterior no se señalan como significativos. En marzo de 2024 «Ninguno» sube al 33,0 % y «No contesta» al 7,7 %, y el PP baja al 21,1 %; los tres cambios se dan en todos los grupos de sexo, edad, provincia, tamaño de municipio y estudios. En esa oleada, el 21,2 % de quienes dicen a qué partido votarían responde «Ninguno» en esta pregunta, frente a entre el 2,3 % y el 9,4 % en las demás oleadas que preguntan la intención de voto. En junio de 2024 «Ninguno» vuelve al 16,4 % (17,3 % en diciembre de 2023) y «No contesta» al 2,0 % (3,6 %).",
+          "key": "*"
+        },
+        {
+          "study": "barometro-2024-06",
+          "reason": "Los cambios de marzo y junio de 2024 respecto a la oleada anterior no se señalan como significativos. En marzo de 2024 «Ninguno» sube al 33,0 % y «No contesta» al 7,7 %, y el PP baja al 21,1 %; los tres cambios se dan en todos los grupos de sexo, edad, provincia, tamaño de municipio y estudios. En esa oleada, el 21,2 % de quienes dicen a qué partido votarían responde «Ninguno» en esta pregunta, frente a entre el 2,3 % y el 9,4 % en las demás oleadas que preguntan la intención de voto. En junio de 2024 «Ninguno» vuelve al 16,4 % (17,3 % en diciembre de 2023) y «No contesta» al 2,0 % (3,6 %).",
+          "key": "*"
+        },
+        {
+          "study": "barometro-2023-03",
+          "reason": "Los cambios de marzo y junio de 2023 respecto a la oleada anterior no se señalan como significativos. En marzo de 2023 «Ninguno» baja del 23,0 % al 11,1 % y baja en todas las provincias; el PSOE sube del 17,5 % al 27,3 % y sube en siete de las ocho provincias. La misma muestra dice haber votado más al PSOE en 2022 (25,5 %, frente al 16,3 % en diciembre de 2022).",
+          "key": "*"
+        },
+        {
+          "study": "barometro-2023-06",
+          "reason": "Los cambios de marzo y junio de 2023 respecto a la oleada anterior no se señalan como significativos. En marzo de 2023 «Ninguno» baja del 23,0 % al 11,1 % y baja en todas las provincias; el PSOE sube del 17,5 % al 27,3 % y sube en siete de las ocho provincias. La misma muestra dice haber votado más al PSOE en 2022 (25,5 %, frente al 16,3 % en diciembre de 2022).",
+          "key": "*"
+        },
+        {
+          "study": "barometro-2022-03",
+          "reason": "El cambio del PP en marzo de 2022 no se señala como significativo: sin la submuestra de Almería, el PP andaluz queda en el 23,9 % en diciembre de 2021 y en marzo de 2022.",
+          "key": "pp"
+        },
+        {
+          "study": "barometro-2025-03",
+          "reason": "El cambio del PP en marzo de 2022 no se señala como significativo: sin la submuestra de Almería, el PP andaluz queda en el 23,9 % en diciembre de 2021 y en marzo de 2022.",
+          "key": "pp"
+        },
+        {
+          "study": "barometro-2025-06",
+          "reason": "El cambio del PP en marzo de 2022 no se señala como significativo: sin la submuestra de Almería, el PP andaluz queda en el 23,9 % en diciembre de 2021 y en marzo de 2022.",
+          "key": "pp"
+        },
+        {
+          "study": "barometro-2026-09",
+          "reason": "El cambio de «Otros partidos» en septiembre de 2026 no se señala como significativo: en junio de 2026 incluía a PACMA, que en septiembre vuelve a tener código propio.",
+          "key": "otros"
+        },
+        {
+          "study": "barometro-2022-03",
+          "reason": "En marzo de 2022, junio de 2022, marzo de 2023 y marzo de 2025 la muestra tiene otra composición y las provincias se separan mucho (véase «Método»). «Ningún partido» queda entre 4,3 y 9,3 puntos por debajo de las oleadas de alrededor y el PSOE entre 2,6 y 7,4 puntos por encima. Con el valor mediano de Almería en las demás oleadas, la simpatía por el PP en Andalucía sería entre 1,9 y 3,3 puntos menor. Con el de Málaga, la del PSOE sería 3,1 puntos menor en marzo de 2023 y 2,3 puntos menor en marzo de 2025. Los cambios de esas oleadas frente a la anterior y la siguiente comparan muestras de distinta composición y deben leerse con cautela.",
+          "key": "*"
+        },
+        {
+          "study": "barometro-2022-09",
+          "reason": "En marzo de 2022, junio de 2022, marzo de 2023 y marzo de 2025 la muestra tiene otra composición y las provincias se separan mucho (véase «Método»). «Ningún partido» queda entre 4,3 y 9,3 puntos por debajo de las oleadas de alrededor y el PSOE entre 2,6 y 7,4 puntos por encima. Con el valor mediano de Almería en las demás oleadas, la simpatía por el PP en Andalucía sería entre 1,9 y 3,3 puntos menor. Con el de Málaga, la del PSOE sería 3,1 puntos menor en marzo de 2023 y 2,3 puntos menor en marzo de 2025. Los cambios de esas oleadas frente a la anterior y la siguiente comparan muestras de distinta composición y deben leerse con cautela.",
+          "key": "*"
+        },
+        {
+          "study": "barometro-2023-03",
+          "reason": "En marzo de 2022, junio de 2022, marzo de 2023 y marzo de 2025 la muestra tiene otra composición y las provincias se separan mucho (véase «Método»). «Ningún partido» queda entre 4,3 y 9,3 puntos por debajo de las oleadas de alrededor y el PSOE entre 2,6 y 7,4 puntos por encima. Con el valor mediano de Almería en las demás oleadas, la simpatía por el PP en Andalucía sería entre 1,9 y 3,3 puntos menor. Con el de Málaga, la del PSOE sería 3,1 puntos menor en marzo de 2023 y 2,3 puntos menor en marzo de 2025. Los cambios de esas oleadas frente a la anterior y la siguiente comparan muestras de distinta composición y deben leerse con cautela.",
+          "key": "*"
+        },
+        {
+          "study": "barometro-2023-06",
+          "reason": "En marzo de 2022, junio de 2022, marzo de 2023 y marzo de 2025 la muestra tiene otra composición y las provincias se separan mucho (véase «Método»). «Ningún partido» queda entre 4,3 y 9,3 puntos por debajo de las oleadas de alrededor y el PSOE entre 2,6 y 7,4 puntos por encima. Con el valor mediano de Almería en las demás oleadas, la simpatía por el PP en Andalucía sería entre 1,9 y 3,3 puntos menor. Con el de Málaga, la del PSOE sería 3,1 puntos menor en marzo de 2023 y 2,3 puntos menor en marzo de 2025. Los cambios de esas oleadas frente a la anterior y la siguiente comparan muestras de distinta composición y deben leerse con cautela.",
+          "key": "*"
+        },
+        {
+          "study": "barometro-2025-03",
+          "reason": "En marzo de 2022, junio de 2022, marzo de 2023 y marzo de 2025 la muestra tiene otra composición y las provincias se separan mucho (véase «Método»). «Ningún partido» queda entre 4,3 y 9,3 puntos por debajo de las oleadas de alrededor y el PSOE entre 2,6 y 7,4 puntos por encima. Con el valor mediano de Almería en las demás oleadas, la simpatía por el PP en Andalucía sería entre 1,9 y 3,3 puntos menor. Con el de Málaga, la del PSOE sería 3,1 puntos menor en marzo de 2023 y 2,3 puntos menor en marzo de 2025. Los cambios de esas oleadas frente a la anterior y la siguiente comparan muestras de distinta composición y deben leerse con cautela.",
+          "key": "*"
+        },
+        {
+          "study": "barometro-2025-06",
+          "reason": "En marzo de 2022, junio de 2022, marzo de 2023 y marzo de 2025 la muestra tiene otra composición y las provincias se separan mucho (véase «Método»). «Ningún partido» queda entre 4,3 y 9,3 puntos por debajo de las oleadas de alrededor y el PSOE entre 2,6 y 7,4 puntos por encima. Con el valor mediano de Almería en las demás oleadas, la simpatía por el PP en Andalucía sería entre 1,9 y 3,3 puntos menor. Con el de Málaga, la del PSOE sería 3,1 puntos menor en marzo de 2023 y 2,3 puntos menor en marzo de 2025. Los cambios de esas oleadas frente a la anterior y la siguiente comparan muestras de distinta composición y deben leerse con cautela.",
+          "key": "*"
+        }
+      ]
+    }
+  ]
+}

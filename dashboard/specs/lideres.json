@@ -1,0 +1,3835 @@
+{
+  "id": "lideres",
+  "family": "Líderes políticos",
+  "title": "Conocimiento y valoración de líderes políticos andaluces",
+  "description": "Porcentaje que conoce a los principales líderes políticos andaluces y nota media (1 a 10) que les dan quienes los conocen.",
+  "indicators": [
+    {
+      "id": "valoracion_lideres",
+      "title": "Valoración de líderes políticos andaluces",
+      "kind": "rating",
+      "unit": "media (1-10)",
+      "question": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce, y en el caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+      "series": [
+        {
+          "key": "juanma_moreno",
+          "label": "Juanma Moreno",
+          "party": "pp",
+          "waves": [
+            {
+              "study": "barometro-2019-06",
+              "variable": "P2002.1",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": null,
+              "know_code": null,
+              "wording": "Le agradecería que me indicara qué valoración le merece su actuación política. Puntúe de 1 a 10, sabiendo que el 1 significa «muy mal» y el 10 «muy bien».",
+              "note": "Sin pregunta de conocimiento: se pidió valorar a todos los entrevistados. No sabe/No contesta no figuran en el fichero (aparecen como perdidos del sistema). Oleada sin ponderar."
+            },
+            {
+              "study": "barometro-2019-12",
+              "variable": "P2002_VALOR_1",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_1",
+              "know_code": 1,
+              "weight_map": {
+                "variable": "PC1",
+                "weights": {
+                  "1": 0.70827,
+                  "2": 1.1304,
+                  "3": 0.85208,
+                  "4": 0.95126,
+                  "5": 0.60915,
+                  "6": 0.77048,
+                  "7": 1.20943,
+                  "8": 1.39583
+                },
+                "note": "Coeficientes por provincia (1 Almería ... 8 Sevilla) reconstruidos como peso poblacional de la provincia (del Coefpond de junio de 2020) dividido por su peso en la muestra; reproducen las tablas publicadas."
+              },
+              "wording": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en el caso de respuesta afirmativa qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que el 1 significa que lo valora «muy mal» y el 10 que lo valora «muy bien».",
+              "note": "Las tablas publicadas están ponderadas por provincia, pero el fichero no trae el coeficiente: se reconstruye por provincia y así se reproducen exactamente. Sin ponderar, el conocimiento se desvía hasta 0,9 puntos y la media hasta 0,04."
+            },
+            {
+              "study": "barometro-2020-06",
+              "variable": "P2002_1",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002C01",
+              "know_code": 1,
+              "weight": "Coefpond",
+              "note": "Ponderado con Coefpond, el coeficiente de ponderación del fichero; así se reproducen las tablas publicadas. Sin ponderar, el conocimiento se desvía hasta 0,7 puntos y la media hasta 0,03."
+            },
+            {
+              "study": "barometro-2020-09",
+              "variable": "P2002_1",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002C01",
+              "know_code": 1,
+              "note": "El conocimiento viene codificado 0 = No conoce, 1 = Conoce."
+            },
+            {
+              "study": "barometro-2020-12",
+              "variable": "P2002a_1Val",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002a_1",
+              "know_code": 1,
+              "wording": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien»."
+            },
+            {
+              "study": "barometro-2021-03",
+              "variable": "P2002_1",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_1",
+              "know_code": 1,
+              "note": "La pregunta de conocimiento recoge No sabe/No contesta; la valoración no registra No sabe/No contesta."
+            },
+            {
+              "study": "barometro-2021-06",
+              "variable": "P2002_1",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                0,
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_1",
+              "know_code": 1,
+              "note": "El código 0 de la valoración es perdido declarado y se excluye."
+            },
+            {
+              "study": "barometro-2021-09",
+              "variable": "P2002_1",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_1",
+              "know_code": 1
+            },
+            {
+              "study": "barometro-2021-12",
+              "variable": "P2002_1",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_1",
+              "know_code": 1
+            },
+            {
+              "study": "barometro-2022-03",
+              "variable": "P2002_1",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_1",
+              "know_code": 1,
+              "note": "La pregunta de conocimiento recoge No sabe/No contesta; la valoración no registra No sabe/No contesta."
+            },
+            {
+              "study": "barometro-2022-12",
+              "variable": "P2002_VAL_1",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_1",
+              "know_code": 1
+            },
+            {
+              "study": "barometro-2023-03",
+              "variable": "P2002_VAL_1",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_1",
+              "know_code": 1
+            },
+            {
+              "study": "barometro-2023-09",
+              "variable": "P2002_VAL_1",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_1",
+              "know_code": 1
+            },
+            {
+              "study": "barometro-2023-12",
+              "variable": "P2002_VAL_1",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_1",
+              "know_code": 1
+            },
+            {
+              "study": "barometro-2024-06",
+              "variable": "P2002_VAL_1",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_1",
+              "know_code": 1
+            },
+            {
+              "study": "barometro-2024-09",
+              "variable": "P2002_VAL_1",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_1",
+              "know_code": 1
+            },
+            {
+              "study": "barometro-2024-12",
+              "variable": "P2002_VAL_1",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_1",
+              "know_code": 1
+            },
+            {
+              "study": "barometro-2025-03",
+              "variable": "P2002_VAL_1",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_1",
+              "know_code": 1
+            },
+            {
+              "study": "barometro-2025-09",
+              "variable": "P2002_VAL_1",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_1",
+              "know_code": 1,
+              "note": "El fichero no registra No sabe/No contesta ni en el conocimiento ni en la valoración."
+            },
+            {
+              "study": "barometro-2026-03",
+              "variable": "P2002A_P2002VAL1",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_P2002CONOC1",
+              "know_code": 1,
+              "wording": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce y, en caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+              "note": "El fichero no registra No sabe/No contesta ni en el conocimiento ni en la valoración."
+            },
+            {
+              "study": "barometro-2026-09",
+              "variable": "P2002A_P2002VAL1",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_1",
+              "know_code": 1,
+              "wording": "Le agradecería que me indicara, con respecto a cada uno de ellos, primero si los conoce, y en el caso de respuesta afirmativa, qué valoración le merece su actuación política. Puntúelos de 1 a 10, sabiendo que 1 significa que lo valora «Muy mal» y 10 que lo valora «Muy bien».",
+              "note": "Primera oleada con esta batería tras las elecciones andaluzas de mayo de 2026."
+            }
+          ]
+        },
+        {
+          "key": "susana_diaz",
+          "label": "Susana Díaz",
+          "party": "psoe",
+          "waves": [
+            {
+              "study": "barometro-2019-06",
+              "variable": "P2002.2",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": null,
+              "know_code": null,
+              "wording": "Le agradecería que me indicara qué valoración le merece su actuación política. Puntúe de 1 a 10, sabiendo que el 1 significa «muy mal» y el 10 «muy bien».",
+              "note": "Sin pregunta de conocimiento: se pidió valorar a todos los entrevistados. No sabe/No contesta no figuran en el fichero (aparecen como perdidos del sistema). Oleada sin ponderar."
+            },
+            {
+              "study": "barometro-2019-12",
+              "variable": "P2002_VALOR_2",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_2",
+              "know_code": 1,
+              "weight_map": {
+                "variable": "PC1",
+                "weights": {
+                  "1": 0.70827,
+                  "2": 1.1304,
+                  "3": 0.85208,
+                  "4": 0.95126,
+                  "5": 0.60915,
+                  "6": 0.77048,
+                  "7": 1.20943,
+                  "8": 1.39583
+                },
+                "note": "Coeficientes por provincia (1 Almería ... 8 Sevilla) reconstruidos como peso poblacional de la provincia (del Coefpond de junio de 2020) dividido por su peso en la muestra; reproducen las tablas publicadas."
+              },
+              "note": "Las tablas publicadas están ponderadas por provincia, pero el fichero no trae el coeficiente: se reconstruye por provincia y así se reproducen exactamente. Sin ponderar, el conocimiento se desvía hasta 0,9 puntos y la media hasta 0,04."
+            },
+            {
+              "study": "barometro-2020-06",
+              "variable": "P2002_2",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002C02",
+              "know_code": 1,
+              "weight": "Coefpond",
+              "note": "Ponderado con Coefpond, el coeficiente de ponderación del fichero; así se reproducen las tablas publicadas. Sin ponderar, el conocimiento se desvía hasta 0,7 puntos y la media hasta 0,03."
+            },
+            {
+              "study": "barometro-2020-09",
+              "variable": "P2002_2",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002C02",
+              "know_code": 1,
+              "note": "El conocimiento viene codificado 0 = No conoce, 1 = Conoce."
+            },
+            {
+              "study": "barometro-2020-12",
+              "variable": "P2002a_2Val",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002a_2",
+              "know_code": 1
+            },
+            {
+              "study": "barometro-2021-03",
+              "variable": "P2002_2",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_2",
+              "know_code": 1,
+              "note": "La pregunta de conocimiento recoge No sabe/No contesta; la valoración no registra No sabe/No contesta."
+            }
+          ]
+        },
+        {
+          "key": "juan_espadas",
+          "label": "Juan Espadas",
+          "party": "psoe",
+          "waves": [
+            {
+              "study": "barometro-2021-03",
+              "variable": "BVPCE104000",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "BVPCE100000",
+              "know_code": 1,
+              "note": "La pregunta de conocimiento recoge No sabe/No contesta; la valoración no registra No sabe/No contesta."
+            },
+            {
+              "study": "barometro-2021-06",
+              "variable": "BVPCE101000",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                0,
+                98,
+                99
+              ],
+              "know_variable": "BVPCE98000",
+              "know_code": 1,
+              "note": "El código 0 de la valoración es perdido declarado y se excluye."
+            },
+            {
+              "study": "barometro-2021-09",
+              "variable": "BVPCE101000",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "BVPCE98000",
+              "know_code": 1
+            },
+            {
+              "study": "barometro-2021-12",
+              "variable": "BVPCE101000",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "BVPCE98000",
+              "know_code": 1
+            },
+            {
+              "study": "barometro-2022-03",
+              "variable": "BVPCE101000",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "BVPCE97000_1",
+              "know_code": 1,
+              "note": "La pregunta de conocimiento recoge No sabe/No contesta; la valoración no registra No sabe/No contesta."
+            },
+            {
+              "study": "barometro-2022-12",
+              "variable": "P2002_VAL_2",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_2",
+              "know_code": 1
+            },
+            {
+              "study": "barometro-2023-03",
+              "variable": "P2002_VAL_2",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_2",
+              "know_code": 1
+            },
+            {
+              "study": "barometro-2023-09",
+              "variable": "P2002_VAL_2",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_2",
+              "know_code": 1
+            },
+            {
+              "study": "barometro-2023-12",
+              "variable": "P2002_VAL_2",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_2",
+              "know_code": 1
+            },
+            {
+              "study": "barometro-2024-06",
+              "variable": "P2002_VAL_2",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_2",
+              "know_code": 1
+            },
+            {
+              "study": "barometro-2024-09",
+              "variable": "P2002_VAL_2",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_2",
+              "know_code": 1
+            },
+            {
+              "study": "barometro-2024-12",
+              "variable": "P2002_VAL_2",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_2",
+              "know_code": 1
+            }
+          ]
+        },
+        {
+          "key": "maria_jesus_montero",
+          "label": "María Jesús Montero",
+          "party": "psoe",
+          "waves": [
+            {
+              "study": "barometro-2021-03",
+              "variable": "BVPCE102000",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "BVPCE98000",
+              "know_code": 1,
+              "note": "La pregunta de conocimiento recoge No sabe/No contesta; la valoración no registra No sabe/No contesta. En marzo de 2021 era ministra de Hacienda; vuelve a la batería en 2025 como líder del PSOE andaluz."
+            },
+            {
+              "study": "barometro-2025-03",
+              "variable": "P2002_VAL_9",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_9",
+              "know_code": 1
+            },
+            {
+              "study": "barometro-2025-09",
+              "variable": "P2002_VAL_9",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_9",
+              "know_code": 1,
+              "note": "El fichero no registra No sabe/No contesta ni en el conocimiento ni en la valoración."
+            },
+            {
+              "study": "barometro-2026-03",
+              "variable": "P2002A_P2002VAL9",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_P2002CONOC9",
+              "know_code": 1,
+              "note": "El fichero no registra No sabe/No contesta ni en el conocimiento ni en la valoración."
+            },
+            {
+              "study": "barometro-2026-09",
+              "variable": "P2002A_P2002VAL9",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_9",
+              "know_code": 1,
+              "note": "Primera oleada con esta batería tras las elecciones andaluzas de mayo de 2026."
+            }
+          ]
+        },
+        {
+          "key": "juan_marin",
+          "label": "Juan Marín",
+          "party": "cs",
+          "waves": [
+            {
+              "study": "barometro-2019-06",
+              "variable": "P2002.4",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": null,
+              "know_code": null,
+              "wording": "Le agradecería que me indicara qué valoración le merece su actuación política. Puntúe de 1 a 10, sabiendo que el 1 significa «muy mal» y el 10 «muy bien».",
+              "note": "Sin pregunta de conocimiento: se pidió valorar a todos los entrevistados. No sabe/No contesta no figuran en el fichero (aparecen como perdidos del sistema). Oleada sin ponderar."
+            },
+            {
+              "study": "barometro-2019-12",
+              "variable": "P2002_VALOR_3",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_3",
+              "know_code": 1,
+              "weight_map": {
+                "variable": "PC1",
+                "weights": {
+                  "1": 0.70827,
+                  "2": 1.1304,
+                  "3": 0.85208,
+                  "4": 0.95126,
+                  "5": 0.60915,
+                  "6": 0.77048,
+                  "7": 1.20943,
+                  "8": 1.39583
+                },
+                "note": "Coeficientes por provincia (1 Almería ... 8 Sevilla) reconstruidos como peso poblacional de la provincia (del Coefpond de junio de 2020) dividido por su peso en la muestra; reproducen las tablas publicadas."
+              },
+              "note": "Las tablas publicadas están ponderadas por provincia, pero el fichero no trae el coeficiente: se reconstruye por provincia y así se reproducen exactamente. Sin ponderar, el conocimiento se desvía hasta 0,9 puntos y la media hasta 0,04."
+            },
+            {
+              "study": "barometro-2020-06",
+              "variable": "P2002_3",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002C03",
+              "know_code": 1,
+              "weight": "Coefpond",
+              "note": "Ponderado con Coefpond, el coeficiente de ponderación del fichero; así se reproducen las tablas publicadas. Sin ponderar, el conocimiento se desvía hasta 0,7 puntos y la media hasta 0,03."
+            },
+            {
+              "study": "barometro-2020-09",
+              "variable": "P2002_3",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002C03",
+              "know_code": 1,
+              "note": "El conocimiento viene codificado 0 = No conoce, 1 = Conoce."
+            },
+            {
+              "study": "barometro-2020-12",
+              "variable": "P2002a_3Val",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002a_3",
+              "know_code": 1
+            },
+            {
+              "study": "barometro-2021-03",
+              "variable": "P2002_3",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_4",
+              "know_code": 1,
+              "note": "La pregunta de conocimiento recoge No sabe/No contesta; la valoración no registra No sabe/No contesta."
+            },
+            {
+              "study": "barometro-2021-06",
+              "variable": "P2002_3",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                0,
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_4",
+              "know_code": 1,
+              "note": "El código 0 de la valoración es perdido declarado y se excluye."
+            },
+            {
+              "study": "barometro-2021-09",
+              "variable": "P2002_3",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_4",
+              "know_code": 1
+            },
+            {
+              "study": "barometro-2021-12",
+              "variable": "P2002_3",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_4",
+              "know_code": 1
+            },
+            {
+              "study": "barometro-2022-03",
+              "variable": "P2002_3",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_4",
+              "know_code": 1,
+              "note": "La pregunta de conocimiento recoge No sabe/No contesta; la valoración no registra No sabe/No contesta."
+            }
+          ]
+        },
+        {
+          "key": "francisco_serrano",
+          "label": "Francisco Serrano",
+          "party": "vox",
+          "waves": [
+            {
+              "study": "barometro-2019-06",
+              "variable": "P2002.6",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": null,
+              "know_code": null,
+              "wording": "Le agradecería que me indicara qué valoración le merece su actuación política. Puntúe de 1 a 10, sabiendo que el 1 significa «muy mal» y el 10 «muy bien».",
+              "note": "Sin pregunta de conocimiento: se pidió valorar a todos los entrevistados. No sabe/No contesta no figuran en el fichero (aparecen como perdidos del sistema). Oleada sin ponderar."
+            },
+            {
+              "study": "barometro-2019-12",
+              "variable": "P2002_VALOR_5",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_5",
+              "know_code": 1,
+              "weight_map": {
+                "variable": "PC1",
+                "weights": {
+                  "1": 0.70827,
+                  "2": 1.1304,
+                  "3": 0.85208,
+                  "4": 0.95126,
+                  "5": 0.60915,
+                  "6": 0.77048,
+                  "7": 1.20943,
+                  "8": 1.39583
+                },
+                "note": "Coeficientes por provincia (1 Almería ... 8 Sevilla) reconstruidos como peso poblacional de la provincia (del Coefpond de junio de 2020) dividido por su peso en la muestra; reproducen las tablas publicadas."
+              },
+              "note": "Las tablas publicadas están ponderadas por provincia, pero el fichero no trae el coeficiente: se reconstruye por provincia y así se reproducen exactamente. Sin ponderar, el conocimiento se desvía hasta 0,9 puntos y la media hasta 0,04."
+            },
+            {
+              "study": "barometro-2020-06",
+              "variable": "P2002_5",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002C05",
+              "know_code": 1,
+              "weight": "Coefpond",
+              "note": "Ponderado con Coefpond, el coeficiente de ponderación del fichero; así se reproducen las tablas publicadas. Sin ponderar, el conocimiento se desvía hasta 0,7 puntos y la media hasta 0,03."
+            }
+          ]
+        },
+        {
+          "key": "alejandro_hernandez",
+          "label": "Alejandro Hernández",
+          "party": "vox",
+          "waves": [
+            {
+              "study": "barometro-2020-09",
+              "variable": "P2002_5",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002C05",
+              "know_code": 1,
+              "note": "El conocimiento viene codificado 0 = No conoce, 1 = Conoce."
+            },
+            {
+              "study": "barometro-2020-12",
+              "variable": "P2002a_5Val",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002a_5",
+              "know_code": 1
+            },
+            {
+              "study": "barometro-2021-03",
+              "variable": "P2002_5",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002A_5",
+              "know_code": 1,
+              "note": "La pregunta de conocimiento recoge No sabe/No contesta; la valoración no registra No sabe/No contesta."
+            }
+          ]
+        },
+        {
+          "key": "macarena_olona",
+          "label": "Macarena Olona",
+          "party": "vox",
+          "waves": [
+            {
+              "study": "barometro-2021-03",
+              "variable": "BVPCE101000",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "BVPCE97000",
+              "know_code": 1,
+              "note": "La pregunta de conocimiento recoge No sabe/No contesta; la valoración no registra No sabe/No contesta."
+            },
+            {
+              "study": "barometro-2021-12",
+              "variable": "BVPCE101000_1",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "BVPCE97000_1",
+              "know_code": 1
+            },
+            {
+              "study": "barometro-2022-03",
+              "variable": "BVPCE101000_1",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "BVPCE100001",
+              "know_code": 1,
+              "note": "La pregunta de conocimiento recoge No sabe/No contesta; la valoración no registra No sabe/No contesta."
+            }
+          ]
+        },
+        {
+          "key": "manuel_gavira",
+          "label": "Manuel Gavira",
+          "party": "vox",
+          "waves": [
+            {
+              "study": "barometro-2021-06",
+              "variable": "BVPCE99000",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                0,
+                98,
+                99
+              ],
+              "know_variable": "BVPCE97000",
+              "know_code": 1,
+              "note": "El código 0 de la valoración es perdido declarado y se excluye."
+            },
+            {
+              "study": "barometro-2021-09",
+              "variable": "BVPCE99000",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "BVPCE97000",
+              "know_code": 1
+            },
+            {
+              "study": "barometro-2021-12",
+              "variable": "BVPCE99000",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "BVPCE97000",
+              "know_code": 1
+            },
+            {
+              "study": "barometro-2022-03",
+              "variable": "BVPCE99000",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "BVPCE97000",
+              "know_code": 1,
+              "note": "La pregunta de conocimiento recoge No sabe/No contesta; la valoración no registra No sabe/No contesta."
+            },
+            {
+              "study": "barometro-2022-12",
+              "variable": "P2002_VAL_3",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_3",
+              "know_code": 1
+            },
+            {
+              "study": "barometro-2023-03",
+              "variable": "P2002_VAL_3",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_3",
+              "know_code": 1
+            },
+            {
+              "study": "barometro-2023-09",
+              "variable": "P2002_VAL_3",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_3",
+              "know_code": 1
+            },
+            {
+              "study": "barometro-2023-12",
+              "variable": "P2002_VAL_3",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_3",
+              "know_code": 1
+            },
+            {
+              "study": "barometro-2024-06",
+              "variable": "P2002_VAL_3",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_3",
+              "know_code": 1
+            },
+            {
+              "study": "barometro-2024-09",
+              "variable": "P2002_VAL_3",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_3",
+              "know_code": 1
+            },
+            {
+              "study": "barometro-2024-12",
+              "variable": "P2002_VAL_3",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_3",
+              "know_code": 1
+            },
+            {
+              "study": "barometro-2025-03",
+              "variable": "P2002_VAL_3",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_3",
+              "know_code": 1
+            },
+            {
+              "study": "barometro-2025-09",
+              "variable": "P2002_VAL_3",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_3",
+              "know_code": 1,
+              "note": "El fichero no registra No sabe/No contesta ni en el conocimiento ni en la valoración. 34 entrevistados que dicen no conocerlo tienen valoración; se mantienen, como en la tabla publicada."
+            },
+            {
+              "study": "barometro-2026-03",
+              "variable": "P2002A_P2002VAL3",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_P2002CONOC3",
+              "know_code": 1,
+              "note": "El fichero no registra No sabe/No contesta ni en el conocimiento ni en la valoración."
+            },
+            {
+              "study": "barometro-2026-09",
+              "variable": "P2002A_P2002VAL3",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_3",
+              "know_code": 1,
+              "note": "Primera oleada con esta batería tras las elecciones andaluzas de mayo de 2026."
+            }
+          ]
+        },
+        {
+          "key": "teresa_rodriguez",
+          "label": "Teresa Rodríguez",
+          "party": "aa",
+          "waves": [
+            {
+              "study": "barometro-2019-06",
+              "variable": "P2002.5",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": null,
+              "know_code": null,
+              "wording": "Le agradecería que me indicara qué valoración le merece su actuación política. Puntúe de 1 a 10, sabiendo que el 1 significa «muy mal» y el 10 «muy bien».",
+              "note": "Sin pregunta de conocimiento: se pidió valorar a todos los entrevistados. No sabe/No contesta no figuran en el fichero (aparecen como perdidos del sistema). Oleada sin ponderar. Teresa Rodríguez encabezaba entonces la coalición Adelante Andalucía de 2018 (Podemos, IU y otros).",
+              "party": "aa_coalicion"
+            },
+            {
+              "study": "barometro-2019-12",
+              "variable": "P2002_VALOR_4",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_4",
+              "know_code": 1,
+              "weight_map": {
+                "variable": "PC1",
+                "weights": {
+                  "1": 0.70827,
+                  "2": 1.1304,
+                  "3": 0.85208,
+                  "4": 0.95126,
+                  "5": 0.60915,
+                  "6": 0.77048,
+                  "7": 1.20943,
+                  "8": 1.39583
+                },
+                "note": "Coeficientes por provincia (1 Almería ... 8 Sevilla) reconstruidos como peso poblacional de la provincia (del Coefpond de junio de 2020) dividido por su peso en la muestra; reproducen las tablas publicadas."
+              },
+              "note": "Las tablas publicadas están ponderadas por provincia, pero el fichero no trae el coeficiente: se reconstruye por provincia y así se reproducen exactamente. Sin ponderar, el conocimiento se desvía hasta 0,9 puntos y la media hasta 0,04. Teresa Rodríguez encabezaba entonces la coalición Adelante Andalucía de 2018 (Podemos, IU y otros).",
+              "party": "aa_coalicion"
+            },
+            {
+              "study": "barometro-2020-06",
+              "variable": "P2002_4",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002C04",
+              "know_code": 1,
+              "weight": "Coefpond",
+              "note": "Ponderado con Coefpond, el coeficiente de ponderación del fichero; así se reproducen las tablas publicadas. Sin ponderar, el conocimiento se desvía hasta 0,7 puntos y la media hasta 0,03. Oleada de transición: la etiqueta Adelante Andalucía está en disputa entre la coalición de 2018 y el nuevo partido andalucista de Teresa Rodríguez."
+            },
+            {
+              "study": "barometro-2020-09",
+              "variable": "P2002_4",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002C04",
+              "know_code": 1,
+              "note": "El conocimiento viene codificado 0 = No conoce, 1 = Conoce. Oleada de transición: la etiqueta Adelante Andalucía está en disputa entre la coalición de 2018 y el nuevo partido andalucista de Teresa Rodríguez."
+            },
+            {
+              "study": "barometro-2020-12",
+              "variable": "P2002a_4Val",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002a_4",
+              "know_code": 1,
+              "note": "Oleada de transición: la etiqueta Adelante Andalucía está en disputa entre la coalición de 2018 y el nuevo partido andalucista de Teresa Rodríguez."
+            },
+            {
+              "study": "barometro-2021-03",
+              "variable": "P2002_4",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_5",
+              "know_code": 1,
+              "note": "La pregunta de conocimiento recoge No sabe/No contesta; la valoración no registra No sabe/No contesta. 60 entrevistados que no dijeron conocerla tienen valoración en el fichero; se mantienen, como en la tabla publicada."
+            },
+            {
+              "study": "barometro-2021-06",
+              "variable": "BVPCE10000",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                0,
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_5",
+              "know_code": 1,
+              "note": "El código 0 de la valoración es perdido declarado y se excluye."
+            },
+            {
+              "study": "barometro-2021-09",
+              "variable": "BVPCE10000",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_5",
+              "know_code": 1
+            },
+            {
+              "study": "barometro-2021-12",
+              "variable": "BVPCE10000",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_5",
+              "know_code": 1
+            },
+            {
+              "study": "barometro-2022-03",
+              "variable": "BVPCE10000",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_5",
+              "know_code": 1,
+              "note": "La pregunta de conocimiento recoge No sabe/No contesta; la valoración no registra No sabe/No contesta."
+            },
+            {
+              "study": "barometro-2022-12",
+              "variable": "P2002_VAL_5",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_5",
+              "know_code": 1
+            }
+          ]
+        },
+        {
+          "key": "jose_ignacio_garcia",
+          "label": "José Ignacio García",
+          "party": "aa",
+          "waves": [
+            {
+              "study": "barometro-2023-03",
+              "variable": "P2002_VAL_8",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_8",
+              "know_code": 1
+            },
+            {
+              "study": "barometro-2023-09",
+              "variable": "P2002_VAL_8",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_8",
+              "know_code": 1
+            },
+            {
+              "study": "barometro-2023-12",
+              "variable": "P2002_VAL_8",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_8",
+              "know_code": 1
+            },
+            {
+              "study": "barometro-2024-06",
+              "variable": "P2002_VAL_8",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_8",
+              "know_code": 1
+            },
+            {
+              "study": "barometro-2024-09",
+              "variable": "P2002_VAL_8",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_8",
+              "know_code": 1
+            },
+            {
+              "study": "barometro-2024-12",
+              "variable": "P2002_VAL_8",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_8",
+              "know_code": 1
+            },
+            {
+              "study": "barometro-2025-03",
+              "variable": "P2002_VAL_8",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_8",
+              "know_code": 1
+            },
+            {
+              "study": "barometro-2025-09",
+              "variable": "P2002_VAL_8",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_8",
+              "know_code": 1,
+              "note": "El fichero no registra No sabe/No contesta ni en el conocimiento ni en la valoración. 31 entrevistados que dicen no conocerlo tienen valoración; se mantienen, como en la tabla publicada."
+            },
+            {
+              "study": "barometro-2026-03",
+              "variable": "P2002A_P2002VAL8",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_P2002CONOC8",
+              "know_code": 1,
+              "note": "El fichero no registra No sabe/No contesta ni en el conocimiento ni en la valoración."
+            },
+            {
+              "study": "barometro-2026-09",
+              "variable": "P2002A_P2002VAL8",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_8",
+              "know_code": 1,
+              "note": "Primera oleada con esta batería tras las elecciones andaluzas de mayo de 2026."
+            }
+          ]
+        },
+        {
+          "key": "martina_velarde",
+          "label": "Martina Velarde",
+          "party": "podemos",
+          "waves": [
+            {
+              "study": "barometro-2020-12",
+              "variable": "P2002a_6Val",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002a_6",
+              "know_code": 1
+            },
+            {
+              "study": "barometro-2021-03",
+              "variable": "P2002_6",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002A_6",
+              "know_code": 1,
+              "note": "La pregunta de conocimiento recoge No sabe/No contesta; la valoración no registra No sabe/No contesta."
+            },
+            {
+              "study": "barometro-2021-06",
+              "variable": "P2002A_6VAL",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                0,
+                98,
+                99
+              ],
+              "know_variable": "P2002A_6",
+              "know_code": 1,
+              "note": "El código 0 de la valoración es perdido declarado y se excluye."
+            },
+            {
+              "study": "barometro-2021-09",
+              "variable": "P2002A_6VAL",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002A_6",
+              "know_code": 1
+            },
+            {
+              "study": "barometro-2021-12",
+              "variable": "P2002A_6VAL",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002A_6",
+              "know_code": 1
+            },
+            {
+              "study": "barometro-2022-03",
+              "variable": "P2002A_6VAL",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002A_6",
+              "know_code": 1,
+              "note": "La pregunta de conocimiento recoge No sabe/No contesta; la valoración no registra No sabe/No contesta."
+            }
+          ]
+        },
+        {
+          "key": "inmaculada_nieto",
+          "label": "Inmaculada Nieto",
+          "party": "por_andalucia",
+          "waves": [
+            {
+              "study": "barometro-2022-12",
+              "variable": "P2002_VAL_4",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_4",
+              "know_code": 1
+            },
+            {
+              "study": "barometro-2023-03",
+              "variable": "P2002_VAL_4",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_4",
+              "know_code": 1
+            },
+            {
+              "study": "barometro-2023-09",
+              "variable": "P2002_VAL_4",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_4",
+              "know_code": 1
+            },
+            {
+              "study": "barometro-2023-12",
+              "variable": "P2002_VAL_4",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_4",
+              "know_code": 1
+            },
+            {
+              "study": "barometro-2024-06",
+              "variable": "P2002_VAL_4",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_4",
+              "know_code": 1
+            },
+            {
+              "study": "barometro-2024-09",
+              "variable": "P2002_VAL_4",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_4",
+              "know_code": 1
+            },
+            {
+              "study": "barometro-2024-12",
+              "variable": "P2002_VAL_4",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_4",
+              "know_code": 1
+            },
+            {
+              "study": "barometro-2025-03",
+              "variable": "P2002_VAL_4",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_4",
+              "know_code": 1
+            },
+            {
+              "study": "barometro-2025-09",
+              "variable": "P2002_VAL_4",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_4",
+              "know_code": 1,
+              "note": "El fichero no registra No sabe/No contesta ni en el conocimiento ni en la valoración. 38 entrevistados que dicen no conocerla tienen valoración; se mantienen, como en la tabla publicada."
+            }
+          ]
+        },
+        {
+          "key": "antonio_maillo",
+          "label": "Antonio Maíllo",
+          "party": "por_andalucia",
+          "waves": [
+            {
+              "study": "barometro-2019-06",
+              "variable": "P2002.3",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": null,
+              "know_code": null,
+              "wording": "Le agradecería que me indicara qué valoración le merece su actuación política. Puntúe de 1 a 10, sabiendo que el 1 significa «muy mal» y el 10 «muy bien».",
+              "note": "Sin pregunta de conocimiento: se pidió valorar a todos los entrevistados. No sabe/No contesta no figuran en el fichero (aparecen como perdidos del sistema). Oleada sin ponderar. En junio de 2019 Antonio Maíllo era coordinador de IU Andalucía, integrada entonces en la coalición Adelante Andalucía de 2018.",
+              "party": "aa_coalicion"
+            },
+            {
+              "study": "barometro-2026-03",
+              "variable": "P2002A_P2002VAL12",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_P2002CONOC12",
+              "know_code": 1,
+              "note": "El fichero no registra No sabe/No contesta ni en el conocimiento ni en la valoración. Sustituye a Inmaculada Nieto como referente de Por Andalucía; IU, que él coordina a nivel federal, forma parte de esa coalición."
+            },
+            {
+              "study": "barometro-2026-09",
+              "variable": "P2002_VAL_12",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "know_variable": "P2002_CONOC_12",
+              "know_code": 1,
+              "note": "Primera oleada con esta batería tras las elecciones andaluzas de mayo de 2026. El filtro no se aplicó: 891 de los 2.680 que puntúan no dijeron conocerlo (un 33 % ponderado). La media publicada (4,52) los incluye; solo entre quienes lo conocen sería 4,53."
+            }
+          ]
+        }
+      ],
+      "not_asked": [
+        "barometro-2022-06",
+        "barometro-2022-09",
+        "barometro-2023-06",
+        "barometro-2024-03",
+        "barometro-2025-06",
+        "barometro-2025-12",
+        "barometro-2026-06"
+      ],
+      "breaks": [
+        {
+          "study": "barometro-2019-12",
+          "note": "Desde diciembre de 2019 se pregunta primero si se conoce al líder y solo puntúa quien lo conoce. En junio de 2019 puntuaron todos los entrevistados y no hay dato de conocimiento, así que esa media no es del todo comparable.",
+          "affects": [
+            "*"
+          ]
+        },
+        {
+          "study": "barometro-2020-06",
+          "note": "Junio, septiembre y diciembre de 2020: la etiqueta Adelante Andalucía de Teresa Rodríguez está en disputa entre la coalición de 2018 y su nuevo partido andalucista.",
+          "affects": [
+            "*"
+          ]
+        },
+        {
+          "study": "barometro-2020-06",
+          "note": "Cambio de diseño: de unas 2.600 entrevistas mixtas (junio de 2019: 51 % por teléfono, 37 % por internet y 13 % presenciales; diciembre de 2019: 49 % por teléfono y 51 % por internet) a 3.600 entrevistas telefónicas (móviles y fijos). Las oleadas de 2019 no son estrictamente comparables con las siguientes.",
+          "affects": [
+            "*"
+          ]
+        },
+        {
+          "study": "barometro-2021-03",
+          "note": "Desde marzo de 2021 Teresa Rodríguez figura como líder del nuevo partido andalucista Adelante Andalucía, no de la coalición de 2018 (Podemos, IU y otros).",
+          "affects": [
+            "teresa_rodriguez"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "study": "barometro-2019-06",
+          "variable": "P2002.1",
+          "category": "mean",
+          "published": 5.1953,
+          "computed": 5.1953
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P2002_VALOR_1",
+          "category": "mean",
+          "published": 5.44,
+          "computed": 5.4386,
+          "note": "Con la ponderación por provincia reconstruida; sin ponderar: 5,4568."
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P2002_CONOC_1",
+          "category": "conoce",
+          "published": 80.9,
+          "computed": 80.87,
+          "note": "Con la ponderación por provincia reconstruida; sin ponderar: 80,89."
+        },
+        {
+          "study": "barometro-2020-06",
+          "variable": "P2002_1",
+          "category": "mean",
+          "published": 5.5,
+          "computed": 5.504,
+          "note": "Con el peso Coefpond; sin ponderar: 5,5286."
+        },
+        {
+          "study": "barometro-2020-06",
+          "variable": "P2002C01",
+          "category": "conoce",
+          "published": 88.9,
+          "computed": 88.91,
+          "note": "Con el peso Coefpond; sin ponderar: 89,5."
+        },
+        {
+          "study": "barometro-2020-09",
+          "variable": "P2002_1",
+          "category": "mean",
+          "published": 5.18,
+          "computed": 5.1814
+        },
+        {
+          "study": "barometro-2020-09",
+          "variable": "P2002C01",
+          "category": "conoce",
+          "published": 86.5,
+          "computed": 86.53
+        },
+        {
+          "study": "barometro-2020-12",
+          "variable": "P2002a_1Val",
+          "category": "mean",
+          "published": 5.32,
+          "computed": 5.324
+        },
+        {
+          "study": "barometro-2020-12",
+          "variable": "P2002a_1",
+          "category": "conoce",
+          "published": 93.8,
+          "computed": 93.8
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P2002_1",
+          "category": "mean",
+          "published": 5.64,
+          "computed": 5.6372
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P2002_CONOC_1",
+          "category": "conoce",
+          "published": 91.5,
+          "computed": 91.5
+        },
+        {
+          "study": "barometro-2021-06",
+          "variable": "P2002_1",
+          "category": "mean",
+          "published": 6.93,
+          "computed": 6.9292
+        },
+        {
+          "study": "barometro-2021-06",
+          "variable": "P2002_CONOC_1",
+          "category": "conoce",
+          "published": 92.9,
+          "computed": 92.94
+        },
+        {
+          "study": "barometro-2021-09",
+          "variable": "P2002_1",
+          "category": "mean",
+          "published": 6.6,
+          "computed": 6.5959
+        },
+        {
+          "study": "barometro-2021-09",
+          "variable": "P2002_CONOC_1",
+          "category": "conoce",
+          "published": 95.9,
+          "computed": 95.86
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "P2002_1",
+          "category": "mean",
+          "published": 6.36,
+          "computed": 6.3563
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "P2002_CONOC_1",
+          "category": "conoce",
+          "published": 92.3,
+          "computed": 92.26
+        },
+        {
+          "study": "barometro-2022-03",
+          "variable": "P2002_1",
+          "category": "mean",
+          "published": 5.6,
+          "computed": 5.5953
+        },
+        {
+          "study": "barometro-2022-03",
+          "variable": "P2002_CONOC_1",
+          "category": "conoce",
+          "published": 89.9,
+          "computed": 89.9
+        },
+        {
+          "study": "barometro-2022-12",
+          "variable": "P2002_VAL_1",
+          "category": "mean",
+          "published": 5.95,
+          "computed": 5.9468
+        },
+        {
+          "study": "barometro-2022-12",
+          "variable": "P2002_CONOC_1",
+          "category": "conoce",
+          "published": 94.4,
+          "computed": 94.35
+        },
+        {
+          "study": "barometro-2023-03",
+          "variable": "P2002_VAL_1",
+          "category": "mean",
+          "published": 5.7,
+          "computed": 5.7048
+        },
+        {
+          "study": "barometro-2023-03",
+          "variable": "P2002_CONOC_1",
+          "category": "conoce",
+          "published": 87,
+          "computed": 87.01
+        },
+        {
+          "study": "barometro-2023-09",
+          "variable": "P2002_VAL_1",
+          "category": "mean",
+          "published": 5.96,
+          "computed": 5.9643
+        },
+        {
+          "study": "barometro-2023-09",
+          "variable": "P2002_CONOC_1",
+          "category": "conoce",
+          "published": 95.7,
+          "computed": 95.73
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "P2002_VAL_1",
+          "category": "mean",
+          "published": 6.34,
+          "computed": 6.3355
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "P2002_CONOC_1",
+          "category": "conoce",
+          "published": 97.8,
+          "computed": 97.79
+        },
+        {
+          "study": "barometro-2024-06",
+          "variable": "P2002_VAL_1",
+          "category": "mean",
+          "published": 5.76,
+          "computed": 5.7604
+        },
+        {
+          "study": "barometro-2024-06",
+          "variable": "P2002_CONOC_1",
+          "category": "conoce",
+          "published": 94.2,
+          "computed": 94.24
+        },
+        {
+          "study": "barometro-2024-09",
+          "variable": "P2002_VAL_1",
+          "category": "mean",
+          "published": 5.45,
+          "computed": 5.4514
+        },
+        {
+          "study": "barometro-2024-09",
+          "variable": "P2002_CONOC_1",
+          "category": "conoce",
+          "published": 97.2,
+          "computed": 97.18
+        },
+        {
+          "study": "barometro-2024-12",
+          "variable": "P2002_VAL_1",
+          "category": "mean",
+          "published": 5.58,
+          "computed": 5.5835
+        },
+        {
+          "study": "barometro-2024-12",
+          "variable": "P2002_CONOC_1",
+          "category": "conoce",
+          "published": 96.3,
+          "computed": 96.3
+        },
+        {
+          "study": "barometro-2025-03",
+          "variable": "P2002_VAL_1",
+          "category": "mean",
+          "published": 5.51,
+          "computed": 5.5052
+        },
+        {
+          "study": "barometro-2025-03",
+          "variable": "P2002_CONOC_1",
+          "category": "conoce",
+          "published": 87.4,
+          "computed": 87.39
+        },
+        {
+          "study": "barometro-2025-09",
+          "variable": "P2002_VAL_1",
+          "category": "mean",
+          "published": 5.02,
+          "computed": 5.0158
+        },
+        {
+          "study": "barometro-2025-09",
+          "variable": "P2002_CONOC_1",
+          "category": "conoce",
+          "published": 95.8,
+          "computed": 95.82
+        },
+        {
+          "study": "barometro-2026-03",
+          "variable": "P2002A_P2002VAL1",
+          "category": "mean",
+          "published": 5.46,
+          "computed": 5.4588
+        },
+        {
+          "study": "barometro-2026-03",
+          "variable": "P2002_P2002CONOC1",
+          "category": "conoce",
+          "published": 94.9,
+          "computed": 94.85
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "P2002A_P2002VAL1",
+          "category": "mean",
+          "published": 5.55,
+          "computed": 5.5512
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "P2002_CONOC_1",
+          "category": "conoce",
+          "published": 93.3,
+          "computed": 93.31
+        },
+        {
+          "study": "barometro-2019-06",
+          "variable": "P2002.2",
+          "category": "mean",
+          "published": 4.7433,
+          "computed": 4.7433
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P2002_VALOR_2",
+          "category": "mean",
+          "published": 3.98,
+          "computed": 3.9766,
+          "note": "Con la ponderación por provincia reconstruida; sin ponderar: 3,9822."
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P2002_CONOC_2",
+          "category": "conoce",
+          "published": 92.2,
+          "computed": 92.15,
+          "note": "Con la ponderación por provincia reconstruida; sin ponderar: 92,12."
+        },
+        {
+          "study": "barometro-2020-06",
+          "variable": "P2002_2",
+          "category": "mean",
+          "published": 4.1,
+          "computed": 4.1018,
+          "note": "Con el peso Coefpond; sin ponderar: 4,1052."
+        },
+        {
+          "study": "barometro-2020-06",
+          "variable": "P2002C02",
+          "category": "conoce",
+          "published": 92.8,
+          "computed": 92.81,
+          "note": "Con el peso Coefpond; sin ponderar: 92,81."
+        },
+        {
+          "study": "barometro-2020-09",
+          "variable": "P2002_2",
+          "category": "mean",
+          "published": 4.02,
+          "computed": 4.0207
+        },
+        {
+          "study": "barometro-2020-09",
+          "variable": "P2002C02",
+          "category": "conoce",
+          "published": 90,
+          "computed": 89.97
+        },
+        {
+          "study": "barometro-2020-12",
+          "variable": "P2002a_2Val",
+          "category": "mean",
+          "published": 3.98,
+          "computed": 3.9777
+        },
+        {
+          "study": "barometro-2020-12",
+          "variable": "P2002a_2",
+          "category": "conoce",
+          "published": 94,
+          "computed": 94.01
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P2002_2",
+          "category": "mean",
+          "published": 3.48,
+          "computed": 3.4812
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P2002_CONOC_2",
+          "category": "conoce",
+          "published": 92.3,
+          "computed": 92.32
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "BVPCE104000",
+          "category": "mean",
+          "published": 4.76,
+          "computed": 4.758
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "BVPCE100000",
+          "category": "conoce",
+          "published": 33.5,
+          "computed": 33.46
+        },
+        {
+          "study": "barometro-2021-06",
+          "variable": "BVPCE101000",
+          "category": "mean",
+          "published": 5.39,
+          "computed": 5.393
+        },
+        {
+          "study": "barometro-2021-06",
+          "variable": "BVPCE98000",
+          "category": "conoce",
+          "published": 68.2,
+          "computed": 68.18
+        },
+        {
+          "study": "barometro-2021-09",
+          "variable": "BVPCE101000",
+          "category": "mean",
+          "published": 5.08,
+          "computed": 5.075
+        },
+        {
+          "study": "barometro-2021-09",
+          "variable": "BVPCE98000",
+          "category": "conoce",
+          "published": 67.6,
+          "computed": 67.63
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "BVPCE101000",
+          "category": "mean",
+          "published": 4.58,
+          "computed": 4.5766
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "BVPCE98000",
+          "category": "conoce",
+          "published": 61.9,
+          "computed": 61.9
+        },
+        {
+          "study": "barometro-2022-03",
+          "variable": "BVPCE101000",
+          "category": "mean",
+          "published": 4.49,
+          "computed": 4.4863
+        },
+        {
+          "study": "barometro-2022-03",
+          "variable": "BVPCE97000_1",
+          "category": "conoce",
+          "published": 53.8,
+          "computed": 53.83
+        },
+        {
+          "study": "barometro-2022-12",
+          "variable": "P2002_VAL_2",
+          "category": "mean",
+          "published": 4.34,
+          "computed": 4.3406
+        },
+        {
+          "study": "barometro-2022-12",
+          "variable": "P2002_CONOC_2",
+          "category": "conoce",
+          "published": 66.8,
+          "computed": 66.83
+        },
+        {
+          "study": "barometro-2023-03",
+          "variable": "P2002_VAL_2",
+          "category": "mean",
+          "published": 4.52,
+          "computed": 4.5191
+        },
+        {
+          "study": "barometro-2023-03",
+          "variable": "P2002_CONOC_2",
+          "category": "conoce",
+          "published": 61.9,
+          "computed": 61.89
+        },
+        {
+          "study": "barometro-2023-09",
+          "variable": "P2002_VAL_2",
+          "category": "mean",
+          "published": 4.44,
+          "computed": 4.4351
+        },
+        {
+          "study": "barometro-2023-09",
+          "variable": "P2002_CONOC_2",
+          "category": "conoce",
+          "published": 66.9,
+          "computed": 66.89
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "P2002_VAL_2",
+          "category": "mean",
+          "published": 4.24,
+          "computed": 4.2431
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "P2002_CONOC_2",
+          "category": "conoce",
+          "published": 71.2,
+          "computed": 71.23
+        },
+        {
+          "study": "barometro-2024-06",
+          "variable": "P2002_VAL_2",
+          "category": "mean",
+          "published": 4.02,
+          "computed": 4.0197
+        },
+        {
+          "study": "barometro-2024-06",
+          "variable": "P2002_CONOC_2",
+          "category": "conoce",
+          "published": 68.6,
+          "computed": 68.61
+        },
+        {
+          "study": "barometro-2024-09",
+          "variable": "P2002_VAL_2",
+          "category": "mean",
+          "published": 4.12,
+          "computed": 4.1206
+        },
+        {
+          "study": "barometro-2024-09",
+          "variable": "P2002_CONOC_2",
+          "category": "conoce",
+          "published": 77,
+          "computed": 77.02
+        },
+        {
+          "study": "barometro-2024-12",
+          "variable": "P2002_VAL_2",
+          "category": "mean",
+          "published": 3.95,
+          "computed": 3.9506
+        },
+        {
+          "study": "barometro-2024-12",
+          "variable": "P2002_CONOC_2",
+          "category": "conoce",
+          "published": 74.2,
+          "computed": 74.16
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "BVPCE102000",
+          "category": "mean",
+          "published": 4.02,
+          "computed": 4.0245
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "BVPCE98000",
+          "category": "conoce",
+          "published": 36.6,
+          "computed": 36.64
+        },
+        {
+          "study": "barometro-2025-03",
+          "variable": "P2002_VAL_9",
+          "category": "mean",
+          "published": 3.85,
+          "computed": 3.8476
+        },
+        {
+          "study": "barometro-2025-03",
+          "variable": "P2002_CONOC_9",
+          "category": "conoce",
+          "published": 76.1,
+          "computed": 76.11
+        },
+        {
+          "study": "barometro-2025-09",
+          "variable": "P2002_VAL_9",
+          "category": "mean",
+          "published": 3.74,
+          "computed": 3.7355
+        },
+        {
+          "study": "barometro-2025-09",
+          "variable": "P2002_CONOC_9",
+          "category": "conoce",
+          "published": 93.1,
+          "computed": 93.12
+        },
+        {
+          "study": "barometro-2026-03",
+          "variable": "P2002A_P2002VAL9",
+          "category": "mean",
+          "published": 3.74,
+          "computed": 3.7365
+        },
+        {
+          "study": "barometro-2026-03",
+          "variable": "P2002_P2002CONOC9",
+          "category": "conoce",
+          "published": 88.9,
+          "computed": 88.94
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "P2002A_P2002VAL9",
+          "category": "mean",
+          "published": 3.2,
+          "computed": 3.1986
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "P2002_CONOC_9",
+          "category": "conoce",
+          "published": 88.9,
+          "computed": 88.87
+        },
+        {
+          "study": "barometro-2019-06",
+          "variable": "P2002.4",
+          "category": "mean",
+          "published": 4.9023,
+          "computed": 4.9023
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P2002_VALOR_3",
+          "category": "mean",
+          "published": 4.76,
+          "computed": 4.7568,
+          "note": "Con la ponderación por provincia reconstruida; sin ponderar: 4,7675."
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P2002_CONOC_3",
+          "category": "conoce",
+          "published": 60.9,
+          "computed": 60.86,
+          "note": "Con la ponderación por provincia reconstruida; sin ponderar: 60,6."
+        },
+        {
+          "study": "barometro-2020-06",
+          "variable": "P2002_3",
+          "category": "mean",
+          "published": 4.79,
+          "computed": 4.7868,
+          "note": "Con el peso Coefpond; sin ponderar: 4,8103."
+        },
+        {
+          "study": "barometro-2020-06",
+          "variable": "P2002C03",
+          "category": "conoce",
+          "published": 64.5,
+          "computed": 64.52,
+          "note": "Con el peso Coefpond; sin ponderar: 65,19."
+        },
+        {
+          "study": "barometro-2020-09",
+          "variable": "P2002_3",
+          "category": "mean",
+          "published": 4.72,
+          "computed": 4.7199
+        },
+        {
+          "study": "barometro-2020-09",
+          "variable": "P2002C03",
+          "category": "conoce",
+          "published": 63.6,
+          "computed": 63.62
+        },
+        {
+          "study": "barometro-2020-12",
+          "variable": "P2002a_3Val",
+          "category": "mean",
+          "published": 4.73,
+          "computed": 4.7275
+        },
+        {
+          "study": "barometro-2020-12",
+          "variable": "P2002a_3",
+          "category": "conoce",
+          "published": 67.1,
+          "computed": 67.08
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P2002_3",
+          "category": "mean",
+          "published": 4.9,
+          "computed": 4.8985
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P2002_CONOC_4",
+          "category": "conoce",
+          "published": 67.8,
+          "computed": 67.77
+        },
+        {
+          "study": "barometro-2021-06",
+          "variable": "P2002_3",
+          "category": "mean",
+          "published": 5.64,
+          "computed": 5.6359
+        },
+        {
+          "study": "barometro-2021-06",
+          "variable": "P2002_CONOC_4",
+          "category": "conoce",
+          "published": 72.8,
+          "computed": 72.83
+        },
+        {
+          "study": "barometro-2021-09",
+          "variable": "P2002_3",
+          "category": "mean",
+          "published": 5.44,
+          "computed": 5.4467
+        },
+        {
+          "study": "barometro-2021-09",
+          "variable": "P2002_CONOC_4",
+          "category": "conoce",
+          "published": 75,
+          "computed": 75.04
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "P2002_3",
+          "category": "mean",
+          "published": 5.34,
+          "computed": 5.3389
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "P2002_CONOC_4",
+          "category": "conoce",
+          "published": 74.2,
+          "computed": 74.19
+        },
+        {
+          "study": "barometro-2022-03",
+          "variable": "P2002_3",
+          "category": "mean",
+          "published": 4.92,
+          "computed": 4.9216
+        },
+        {
+          "study": "barometro-2022-03",
+          "variable": "P2002_CONOC_4",
+          "category": "conoce",
+          "published": 64.4,
+          "computed": 64.4
+        },
+        {
+          "study": "barometro-2019-06",
+          "variable": "P2002.6",
+          "category": "mean",
+          "published": 4.5522,
+          "computed": 4.5522
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P2002_VALOR_5",
+          "category": "mean",
+          "published": 3.9,
+          "computed": 3.9002,
+          "note": "Con la ponderación por provincia reconstruida; sin ponderar: 3,9086."
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P2002_CONOC_5",
+          "category": "conoce",
+          "published": 39.3,
+          "computed": 39.35,
+          "note": "Con la ponderación por provincia reconstruida; sin ponderar: 38,79."
+        },
+        {
+          "study": "barometro-2020-06",
+          "variable": "P2002_5",
+          "category": "mean",
+          "published": 3.92,
+          "computed": 3.9155,
+          "note": "Con el peso Coefpond; sin ponderar: 3,9349."
+        },
+        {
+          "study": "barometro-2020-06",
+          "variable": "P2002C05",
+          "category": "conoce",
+          "published": 38.3,
+          "computed": 38.25,
+          "note": "Con el peso Coefpond; sin ponderar: 38,67."
+        },
+        {
+          "study": "barometro-2020-09",
+          "variable": "P2002_5",
+          "category": "mean",
+          "published": 4.23,
+          "computed": 4.2341
+        },
+        {
+          "study": "barometro-2020-09",
+          "variable": "P2002C05",
+          "category": "conoce",
+          "published": 32.9,
+          "computed": 32.95
+        },
+        {
+          "study": "barometro-2020-12",
+          "variable": "P2002a_5Val",
+          "category": "mean",
+          "published": 4,
+          "computed": 3.9964
+        },
+        {
+          "study": "barometro-2020-12",
+          "variable": "P2002a_5",
+          "category": "conoce",
+          "published": 28.1,
+          "computed": 28.06
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P2002_5",
+          "category": "mean",
+          "published": 4.04,
+          "computed": 4.0372
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P2002A_5",
+          "category": "conoce",
+          "published": 29.3,
+          "computed": 29.32
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "BVPCE101000",
+          "category": "mean",
+          "published": 4.51,
+          "computed": 4.5052
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "BVPCE97000",
+          "category": "conoce",
+          "published": 27.2,
+          "computed": 27.18
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "BVPCE101000_1",
+          "category": "mean",
+          "published": 4.56,
+          "computed": 4.5638
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "BVPCE97000_1",
+          "category": "conoce",
+          "published": 43,
+          "computed": 43.04
+        },
+        {
+          "study": "barometro-2022-03",
+          "variable": "BVPCE101000_1",
+          "category": "mean",
+          "published": 4.92,
+          "computed": 4.9174
+        },
+        {
+          "study": "barometro-2022-03",
+          "variable": "BVPCE100001",
+          "category": "conoce",
+          "published": 34.9,
+          "computed": 34.87
+        },
+        {
+          "study": "barometro-2021-06",
+          "variable": "BVPCE99000",
+          "category": "mean",
+          "published": 4.95,
+          "computed": 4.9484
+        },
+        {
+          "study": "barometro-2021-06",
+          "variable": "BVPCE97000",
+          "category": "conoce",
+          "published": 15.4,
+          "computed": 15.37
+        },
+        {
+          "study": "barometro-2021-09",
+          "variable": "BVPCE99000",
+          "category": "mean",
+          "published": 4.57,
+          "computed": 4.5741
+        },
+        {
+          "study": "barometro-2021-09",
+          "variable": "BVPCE97000",
+          "category": "conoce",
+          "published": 16.4,
+          "computed": 16.4
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "BVPCE99000",
+          "category": "mean",
+          "published": 4.12,
+          "computed": 4.1194
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "BVPCE97000",
+          "category": "conoce",
+          "published": 20.3,
+          "computed": 20.3
+        },
+        {
+          "study": "barometro-2022-03",
+          "variable": "BVPCE99000",
+          "category": "mean",
+          "published": 4.59,
+          "computed": 4.5935
+        },
+        {
+          "study": "barometro-2022-03",
+          "variable": "BVPCE97000",
+          "category": "conoce",
+          "published": 20.1,
+          "computed": 20.11
+        },
+        {
+          "study": "barometro-2022-12",
+          "variable": "P2002_VAL_3",
+          "category": "mean",
+          "published": 4.54,
+          "computed": 4.5422
+        },
+        {
+          "study": "barometro-2022-12",
+          "variable": "P2002_CONOC_3",
+          "category": "conoce",
+          "published": 18.5,
+          "computed": 18.52
+        },
+        {
+          "study": "barometro-2023-03",
+          "variable": "P2002_VAL_3",
+          "category": "mean",
+          "published": 4.69,
+          "computed": 4.6874
+        },
+        {
+          "study": "barometro-2023-03",
+          "variable": "P2002_CONOC_3",
+          "category": "conoce",
+          "published": 29.4,
+          "computed": 29.41
+        },
+        {
+          "study": "barometro-2023-09",
+          "variable": "P2002_VAL_3",
+          "category": "mean",
+          "published": 4.41,
+          "computed": 4.4138
+        },
+        {
+          "study": "barometro-2023-09",
+          "variable": "P2002_CONOC_3",
+          "category": "conoce",
+          "published": 21.6,
+          "computed": 21.59
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "P2002_VAL_3",
+          "category": "mean",
+          "published": 4.36,
+          "computed": 4.3574
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "P2002_CONOC_3",
+          "category": "conoce",
+          "published": 18.9,
+          "computed": 18.86
+        },
+        {
+          "study": "barometro-2024-06",
+          "variable": "P2002_VAL_3",
+          "category": "mean",
+          "published": 4.02,
+          "computed": 4.0158
+        },
+        {
+          "study": "barometro-2024-06",
+          "variable": "P2002_CONOC_3",
+          "category": "conoce",
+          "published": 19.8,
+          "computed": 19.77
+        },
+        {
+          "study": "barometro-2024-09",
+          "variable": "P2002_VAL_3",
+          "category": "mean",
+          "published": 3.72,
+          "computed": 3.7238
+        },
+        {
+          "study": "barometro-2024-09",
+          "variable": "P2002_CONOC_3",
+          "category": "conoce",
+          "published": 20.6,
+          "computed": 20.63
+        },
+        {
+          "study": "barometro-2024-12",
+          "variable": "P2002_VAL_3",
+          "category": "mean",
+          "published": 3.8,
+          "computed": 3.7971
+        },
+        {
+          "study": "barometro-2024-12",
+          "variable": "P2002_CONOC_3",
+          "category": "conoce",
+          "published": 20.6,
+          "computed": 20.61
+        },
+        {
+          "study": "barometro-2025-03",
+          "variable": "P2002_VAL_3",
+          "category": "mean",
+          "published": 4.42,
+          "computed": 4.4153
+        },
+        {
+          "study": "barometro-2025-03",
+          "variable": "P2002_CONOC_3",
+          "category": "conoce",
+          "published": 29.3,
+          "computed": 29.3
+        },
+        {
+          "study": "barometro-2025-09",
+          "variable": "P2002_VAL_3",
+          "category": "mean",
+          "published": 4.4,
+          "computed": 4.4044
+        },
+        {
+          "study": "barometro-2025-09",
+          "variable": "P2002_CONOC_3",
+          "category": "conoce",
+          "published": 26.6,
+          "computed": 26.6
+        },
+        {
+          "study": "barometro-2026-03",
+          "variable": "P2002A_P2002VAL3",
+          "category": "mean",
+          "published": 4.08,
+          "computed": 4.0826
+        },
+        {
+          "study": "barometro-2026-03",
+          "variable": "P2002_P2002CONOC3",
+          "category": "conoce",
+          "published": 21.7,
+          "computed": 21.75
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "P2002A_P2002VAL3",
+          "category": "mean",
+          "published": 4.06,
+          "computed": 4.0592
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "P2002_CONOC_3",
+          "category": "conoce",
+          "published": 56,
+          "computed": 56.03
+        },
+        {
+          "study": "barometro-2019-06",
+          "variable": "P2002.5",
+          "category": "mean",
+          "published": 4.3537,
+          "computed": 4.3537
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P2002_VALOR_4",
+          "category": "mean",
+          "published": 4.55,
+          "computed": 4.5474,
+          "note": "Con la ponderación por provincia reconstruida; sin ponderar: 4,5074."
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P2002_CONOC_4",
+          "category": "conoce",
+          "published": 64.6,
+          "computed": 64.59,
+          "note": "Con la ponderación por provincia reconstruida; sin ponderar: 63,72."
+        },
+        {
+          "study": "barometro-2020-06",
+          "variable": "P2002_4",
+          "category": "mean",
+          "published": 4.12,
+          "computed": 4.1228,
+          "note": "Con el peso Coefpond; sin ponderar: 4,1214."
+        },
+        {
+          "study": "barometro-2020-06",
+          "variable": "P2002C04",
+          "category": "conoce",
+          "published": 61.5,
+          "computed": 61.46,
+          "note": "Con el peso Coefpond; sin ponderar: 61,64."
+        },
+        {
+          "study": "barometro-2020-09",
+          "variable": "P2002_4",
+          "category": "mean",
+          "published": 3.69,
+          "computed": 3.6868
+        },
+        {
+          "study": "barometro-2020-09",
+          "variable": "P2002C04",
+          "category": "conoce",
+          "published": 59.6,
+          "computed": 59.57
+        },
+        {
+          "study": "barometro-2020-12",
+          "variable": "P2002a_4Val",
+          "category": "mean",
+          "published": 3.71,
+          "computed": 3.709
+        },
+        {
+          "study": "barometro-2020-12",
+          "variable": "P2002a_4",
+          "category": "conoce",
+          "published": 58.8,
+          "computed": 58.82
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P2002_4",
+          "category": "mean",
+          "published": 3.58,
+          "computed": 3.5784
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P2002_CONOC_5",
+          "category": "conoce",
+          "published": 56.6,
+          "computed": 56.62
+        },
+        {
+          "study": "barometro-2021-06",
+          "variable": "BVPCE10000",
+          "category": "mean",
+          "published": 5.09,
+          "computed": 5.0886
+        },
+        {
+          "study": "barometro-2021-06",
+          "variable": "P2002_CONOC_5",
+          "category": "conoce",
+          "published": 66.1,
+          "computed": 66.15
+        },
+        {
+          "study": "barometro-2021-09",
+          "variable": "BVPCE10000",
+          "category": "mean",
+          "published": 4.79,
+          "computed": 4.793
+        },
+        {
+          "study": "barometro-2021-09",
+          "variable": "P2002_CONOC_5",
+          "category": "conoce",
+          "published": 69.3,
+          "computed": 69.27
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "BVPCE10000",
+          "category": "mean",
+          "published": 4.14,
+          "computed": 4.1397
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "P2002_CONOC_5",
+          "category": "conoce",
+          "published": 69.9,
+          "computed": 69.91
+        },
+        {
+          "study": "barometro-2022-03",
+          "variable": "BVPCE10000",
+          "category": "mean",
+          "published": 3.89,
+          "computed": 3.886
+        },
+        {
+          "study": "barometro-2022-03",
+          "variable": "P2002_CONOC_5",
+          "category": "conoce",
+          "published": 49.8,
+          "computed": 49.77
+        },
+        {
+          "study": "barometro-2022-12",
+          "variable": "P2002_VAL_5",
+          "category": "mean",
+          "published": 4.5,
+          "computed": 4.4992
+        },
+        {
+          "study": "barometro-2022-12",
+          "variable": "P2002_CONOC_5",
+          "category": "conoce",
+          "published": 67.7,
+          "computed": 67.68
+        },
+        {
+          "study": "barometro-2023-03",
+          "variable": "P2002_VAL_8",
+          "category": "mean",
+          "published": 4.7,
+          "computed": 4.7001
+        },
+        {
+          "study": "barometro-2023-03",
+          "variable": "P2002_CONOC_8",
+          "category": "conoce",
+          "published": 21.3,
+          "computed": 21.33
+        },
+        {
+          "study": "barometro-2023-09",
+          "variable": "P2002_VAL_8",
+          "category": "mean",
+          "published": 4.66,
+          "computed": 4.6562
+        },
+        {
+          "study": "barometro-2023-09",
+          "variable": "P2002_CONOC_8",
+          "category": "conoce",
+          "published": 16.8,
+          "computed": 16.83
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "P2002_VAL_8",
+          "category": "mean",
+          "published": 4.83,
+          "computed": 4.832
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "P2002_CONOC_8",
+          "category": "conoce",
+          "published": 13.6,
+          "computed": 13.61
+        },
+        {
+          "study": "barometro-2024-06",
+          "variable": "P2002_VAL_8",
+          "category": "mean",
+          "published": 4.73,
+          "computed": 4.7317
+        },
+        {
+          "study": "barometro-2024-06",
+          "variable": "P2002_CONOC_8",
+          "category": "conoce",
+          "published": 14.1,
+          "computed": 14.07
+        },
+        {
+          "study": "barometro-2024-09",
+          "variable": "P2002_VAL_8",
+          "category": "mean",
+          "published": 4.64,
+          "computed": 4.6351
+        },
+        {
+          "study": "barometro-2024-09",
+          "variable": "P2002_CONOC_8",
+          "category": "conoce",
+          "published": 13.1,
+          "computed": 13.12
+        },
+        {
+          "study": "barometro-2024-12",
+          "variable": "P2002_VAL_8",
+          "category": "mean",
+          "published": 4.55,
+          "computed": 4.5533
+        },
+        {
+          "study": "barometro-2024-12",
+          "variable": "P2002_CONOC_8",
+          "category": "conoce",
+          "published": 13.1,
+          "computed": 13.12
+        },
+        {
+          "study": "barometro-2025-03",
+          "variable": "P2002_VAL_8",
+          "category": "mean",
+          "published": 4.59,
+          "computed": 4.5859
+        },
+        {
+          "study": "barometro-2025-03",
+          "variable": "P2002_CONOC_8",
+          "category": "conoce",
+          "published": 16,
+          "computed": 16
+        },
+        {
+          "study": "barometro-2025-09",
+          "variable": "P2002_VAL_8",
+          "category": "mean",
+          "published": 5.3,
+          "computed": 5.3017
+        },
+        {
+          "study": "barometro-2025-09",
+          "variable": "P2002_CONOC_8",
+          "category": "conoce",
+          "published": 15.7,
+          "computed": 15.66
+        },
+        {
+          "study": "barometro-2026-03",
+          "variable": "P2002A_P2002VAL8",
+          "category": "mean",
+          "published": 5.56,
+          "computed": 5.5576
+        },
+        {
+          "study": "barometro-2026-03",
+          "variable": "P2002_P2002CONOC8",
+          "category": "conoce",
+          "published": 15.4,
+          "computed": 15.38
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "P2002A_P2002VAL8",
+          "category": "mean",
+          "published": 5.72,
+          "computed": 5.7242
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "P2002_CONOC_8",
+          "category": "conoce",
+          "published": 39.4,
+          "computed": 39.38
+        },
+        {
+          "study": "barometro-2020-12",
+          "variable": "P2002a_6Val",
+          "category": "mean",
+          "published": 3.96,
+          "computed": 3.9602
+        },
+        {
+          "study": "barometro-2020-12",
+          "variable": "P2002a_6",
+          "category": "conoce",
+          "published": 16.4,
+          "computed": 16.37
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P2002_6",
+          "category": "mean",
+          "published": 4.1,
+          "computed": 4.0989
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P2002A_6",
+          "category": "conoce",
+          "published": 18.1,
+          "computed": 18.1
+        },
+        {
+          "study": "barometro-2021-06",
+          "variable": "P2002A_6VAL",
+          "category": "mean",
+          "published": 5.15,
+          "computed": 5.1513
+        },
+        {
+          "study": "barometro-2021-06",
+          "variable": "P2002A_6",
+          "category": "conoce",
+          "published": 8.4,
+          "computed": 8.41
+        },
+        {
+          "study": "barometro-2021-09",
+          "variable": "P2002A_6VAL",
+          "category": "mean",
+          "published": 4.13,
+          "computed": 4.1325
+        },
+        {
+          "study": "barometro-2021-09",
+          "variable": "P2002A_6",
+          "category": "conoce",
+          "published": 9.6,
+          "computed": 9.6
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "P2002A_6VAL",
+          "category": "mean",
+          "published": 4.38,
+          "computed": 4.3846
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "P2002A_6",
+          "category": "conoce",
+          "published": 12.8,
+          "computed": 12.84
+        },
+        {
+          "study": "barometro-2022-03",
+          "variable": "P2002A_6VAL",
+          "category": "mean",
+          "published": 4.27,
+          "computed": 4.2727
+        },
+        {
+          "study": "barometro-2022-03",
+          "variable": "P2002A_6",
+          "category": "conoce",
+          "published": 17.6,
+          "computed": 17.64
+        },
+        {
+          "study": "barometro-2022-12",
+          "variable": "P2002_VAL_4",
+          "category": "mean",
+          "published": 4.8,
+          "computed": 4.7959
+        },
+        {
+          "study": "barometro-2022-12",
+          "variable": "P2002_CONOC_4",
+          "category": "conoce",
+          "published": 31.6,
+          "computed": 31.55
+        },
+        {
+          "study": "barometro-2023-03",
+          "variable": "P2002_VAL_4",
+          "category": "mean",
+          "published": 4.47,
+          "computed": 4.4731
+        },
+        {
+          "study": "barometro-2023-03",
+          "variable": "P2002_CONOC_4",
+          "category": "conoce",
+          "published": 27.3,
+          "computed": 27.31
+        },
+        {
+          "study": "barometro-2023-09",
+          "variable": "P2002_VAL_4",
+          "category": "mean",
+          "published": 4.8,
+          "computed": 4.8002
+        },
+        {
+          "study": "barometro-2023-09",
+          "variable": "P2002_CONOC_4",
+          "category": "conoce",
+          "published": 32.7,
+          "computed": 32.72
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "P2002_VAL_4",
+          "category": "mean",
+          "published": 4.78,
+          "computed": 4.7768
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "P2002_CONOC_4",
+          "category": "conoce",
+          "published": 26.6,
+          "computed": 26.58
+        },
+        {
+          "study": "barometro-2024-06",
+          "variable": "P2002_VAL_4",
+          "category": "mean",
+          "published": 4.74,
+          "computed": 4.7385
+        },
+        {
+          "study": "barometro-2024-06",
+          "variable": "P2002_CONOC_4",
+          "category": "conoce",
+          "published": 30.1,
+          "computed": 30.06
+        },
+        {
+          "study": "barometro-2024-09",
+          "variable": "P2002_VAL_4",
+          "category": "mean",
+          "published": 4.62,
+          "computed": 4.6199
+        },
+        {
+          "study": "barometro-2024-09",
+          "variable": "P2002_CONOC_4",
+          "category": "conoce",
+          "published": 27.8,
+          "computed": 27.85
+        },
+        {
+          "study": "barometro-2024-12",
+          "variable": "P2002_VAL_4",
+          "category": "mean",
+          "published": 4.57,
+          "computed": 4.5744
+        },
+        {
+          "study": "barometro-2024-12",
+          "variable": "P2002_CONOC_4",
+          "category": "conoce",
+          "published": 30.2,
+          "computed": 30.25
+        },
+        {
+          "study": "barometro-2025-03",
+          "variable": "P2002_VAL_4",
+          "category": "mean",
+          "published": 4.5,
+          "computed": 4.5005
+        },
+        {
+          "study": "barometro-2025-03",
+          "variable": "P2002_CONOC_4",
+          "category": "conoce",
+          "published": 21.6,
+          "computed": 21.6
+        },
+        {
+          "study": "barometro-2025-09",
+          "variable": "P2002_VAL_4",
+          "category": "mean",
+          "published": 4.99,
+          "computed": 4.9938
+        },
+        {
+          "study": "barometro-2025-09",
+          "variable": "P2002_CONOC_4",
+          "category": "conoce",
+          "published": 30.7,
+          "computed": 30.68
+        },
+        {
+          "study": "barometro-2019-06",
+          "variable": "P2002.3",
+          "category": "mean",
+          "published": 4.2853,
+          "computed": 4.2853
+        },
+        {
+          "study": "barometro-2026-03",
+          "variable": "P2002A_P2002VAL12",
+          "category": "mean",
+          "published": 4.83,
+          "computed": 4.829
+        },
+        {
+          "study": "barometro-2026-03",
+          "variable": "P2002_P2002CONOC12",
+          "category": "conoce",
+          "published": 56,
+          "computed": 56.05
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "P2002_VAL_12",
+          "category": "mean",
+          "published": 4.52,
+          "computed": 4.5245,
+          "note": "Incluye a quienes puntúan sin decir que lo conocen, igual que la tabla publicada."
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "P2002_CONOC_12",
+          "category": "conoce",
+          "published": 50.6,
+          "computed": 50.61
+        },
+        {
+          "study": "barometro-2019-06",
+          "variable": "P2002.3",
+          "category": "punto_5",
+          "published": 33.1,
+          "computed": 33.13,
+          "note": "Porcentaje válido (sobre quienes puntúan de 1 a 10); Antonio Maíllo."
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P2002_VALOR_2",
+          "category": "punto_1",
+          "published": 24.2,
+          "computed": 24.2,
+          "note": "Porcentaje válido (sobre quienes puntúan de 1 a 10); Susana Díaz, con la ponderación por provincia reconstruida."
+        },
+        {
+          "study": "barometro-2020-06",
+          "variable": "P2002_4",
+          "category": "punto_1",
+          "published": 19.1,
+          "computed": 19.1,
+          "note": "Porcentaje válido (sobre quienes puntúan de 1 a 10); Teresa Rodríguez, con el peso Coefpond."
+        },
+        {
+          "study": "barometro-2021-06",
+          "variable": "BVPCE99000",
+          "category": "punto_1",
+          "published": 13.5,
+          "computed": 13.48,
+          "note": "Porcentaje válido (sobre quienes puntúan de 1 a 10); Manuel Gavira."
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "BVPCE101000_1",
+          "category": "punto_1",
+          "published": 27.0,
+          "computed": 26.98,
+          "note": "Porcentaje válido (sobre quienes puntúan de 1 a 10); Macarena Olona."
+        },
+        {
+          "study": "barometro-2022-12",
+          "variable": "P2002_VAL_4",
+          "category": "punto_5",
+          "published": 24.2,
+          "computed": 24.18,
+          "note": "Porcentaje válido (sobre quienes puntúan de 1 a 10); Inmaculada Nieto."
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "P2002_VAL_2",
+          "category": "punto_1",
+          "published": 16.7,
+          "computed": 16.72,
+          "note": "Porcentaje válido (sobre quienes puntúan de 1 a 10); Juan Espadas."
+        },
+        {
+          "study": "barometro-2025-09",
+          "variable": "P2002_VAL_3",
+          "category": "punto_1",
+          "published": 16.4,
+          "computed": 16.39,
+          "note": "Porcentaje válido (sobre quienes puntúan de 1 a 10); Manuel Gavira."
+        },
+        {
+          "study": "barometro-2026-03",
+          "variable": "P2002A_P2002VAL12",
+          "category": "punto_1",
+          "published": 13.3,
+          "computed": 13.26,
+          "note": "Porcentaje válido (sobre quienes puntúan de 1 a 10); Antonio Maíllo."
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "P2002A_P2002VAL8",
+          "category": "punto_4",
+          "published": 12.0,
+          "computed": 12.03,
+          "note": "Porcentaje válido (sobre quienes puntúan de 1 a 10); José Ignacio García."
+        }
+      ],
+      "caveats": [
+        "La nota media se calcula solo entre quienes conocen al líder y lo puntúan, sin No sabe/No contesta y con el peso de cada oleada, como en las tablas del CENTRA.",
+        "El conocimiento es el porcentaje de entrevistados que dicen conocer al líder. No sabe/No contesta solo se registran en algunas oleadas (marzo de 2021, 2022, 2023 y 2025, y septiembre de 2026), lo que rebaja ligeramente el porcentaje de quienes lo conocen.",
+        "En los líderes poco conocidos la media descansa en pocos entrevistados: Martina Velarde en 2021 (300-650 casos) o José Ignacio García entre 2023 y 2025 (450-770 casos).",
+        "La serie sigue a la persona, no al partido: cada partido cambia de referente (PSOE: Díaz, Espadas, Montero; Vox: Serrano, Hernández, Olona, Gavira; Adelante Andalucía: Rodríguez, García; Por Andalucía: Nieto, Maíllo).",
+        "En junio de 2019 no se preguntó el conocimiento y puntuaron todos los entrevistados; esa media se acerca más al 5 que las posteriores.",
+        "Las dos oleadas de 2019 tienen otro diseño muestral (unas 2.600 entrevistas por teléfono, internet y, en junio, presenciales); desde junio de 2020 son 3.600 entrevistas telefónicas, así que las medias de 2019 no son estrictamente comparables con las posteriores.",
+        "Diciembre de 2019: el fichero no trae el coeficiente de ponderación por provincia con el que se publicaron las tablas; se reconstruye por provincia y así se reproducen las cifras publicadas (sin ponderar, el conocimiento se desviaría hasta 0,9 puntos).",
+        "Junio de 2020: se pondera con Coefpond, el coeficiente del fichero; sin ponderar, el conocimiento se desviaría hasta 0,7 puntos de lo publicado.",
+        "Quedan fuera las personas que solo aparecen en una o dos oleadas: Felipe Sicilia (marzo de 2021), Esperanza Gómez (diciembre de 2021 y marzo de 2022) y Juan Antonio Delgado (marzo de 2026). Tampoco se incluye la valoración de consejeros del Gobierno andaluz (junio y diciembre de 2019, diciembre de 2020 y junio de 2021).",
+        "No se preguntó en junio y septiembre de 2022, junio de 2023, marzo de 2024, junio y diciembre de 2025 ni junio de 2026.",
+        "Junio y septiembre de 2021: las notas a los líderes guardan mucha menos relación que en las demás oleadas con las otras respuestas de cada entrevistado. La correlación entre la nota a Juanma Moreno y la valoración de su gestión en la misma encuesta es de 0,26 y 0,23; en las demás oleadas que hacen las dos preguntas va de 0,57 a 0,86. Quienes simpatizan con el PSOE le ponen un 6,56 y un 6,34; en el resto de oleadas desde diciembre de 2019, entre 3,54 y 5,41. En junio de 2021 sube la media de los cinco líderes que ya se preguntaban en marzo, entre 0,64 y 1,51 puntos, y en septiembre baja la de los seis. En junio de 2021 el 73,3 % de los entrevistados de 18 a 29 años dice conocer a Juan Marín, frente al 72,8 % del total; en las demás oleadas, salvo septiembre de 2021, ese grupo lo conoce entre 10,9 y 21,5 puntos menos que el total. Las medias coinciden con las de las tablas publicadas. Las cifras de esas dos oleadas no son comparables con las del resto de la serie.",
+        "Marzo de 2022, marzo de 2023 y marzo de 2025: el conocimiento de los líderes más conocidos cae y vuelve a subir en la oleada siguiente, sobre todo por Sevilla y Málaga. En esas dos provincias conoce a Juanma Moreno el 84,0 %, el 78,6 % y el 79,1 %; en las oleadas anterior y siguiente, entre el 92,3 % y el 96,6 %. En las otras seis provincias, entre el 93,1 % y el 94,2 %. A María Jesús Montero la conoce en marzo de 2025 el 66,1 % en Sevilla y Málaga y el 83,7 % en el resto. En Huelva sube el de los líderes menos conocidos: en marzo de 2023 dice conocer a Manuel Gavira el 59,8 %; en las demás oleadas anteriores a septiembre de 2026, salvo marzo de 2025 (49,9 %), no pasa del 27,4 %. En septiembre de 2020 ocurre algo parecido: conoce a Moreno el 77,8 % en Sevilla y el 77,4 % en Huelva, frente a entre el 95,0 % y el 98,2 % en Almería, Córdoba, Granada y Jaén. Estos cambios se concentran en unas pocas provincias y se deshacen en la oleada siguiente. En marzo de 2022 baja además el conocimiento de Teresa Rodríguez en las ocho provincias, del 69,9 % al 49,8 %, y en diciembre de 2022 vuelve al 67,7 %.",
+        "El conocimiento es el porcentaje de entrevistados que dicen conocer al líder. No sabe y No contesta solo se registran en marzo de 2021, 2022, 2023 y 2025 y en septiembre de 2026, y se cuentan como que no lo conocen. En marzo de 2021 suman entre el 3,2 % (Susana Díaz) y el 13,8 % (Martina Velarde) según el líder; en las otras oleadas citadas, como mucho el 4,4 %.",
+        "Medias de marzo de 2022, marzo de 2023 y marzo de 2025: en esas oleadas, entre el 56 % y el 67 % de la submuestra de Almería simpatiza con el PP; en las demás oleadas con esta batería, entre el 20 % y el 43 % (véase el desglose por provincia). Allí Juanma Moreno saca un 7,12, un 7,46 y un 6,71; en el resto de oleadas, entre 4,98 y 6,93. Sin Almería, su media en esas oleadas sería entre 0,13 y 0,16 puntos más baja. La de María Jesús Montero en marzo de 2025 sería 0,13 más alta, y la de Juan Espadas en marzo de 2023, 0,17 más alta. Sin Almería, Moreno baja de 5,57 a 5,37 entre diciembre de 2024 y marzo de 2025, y Montero de 3,98 a 3,70 entre marzo y septiembre de 2025. Con Almería, ninguno de esos dos cambios supera el margen de error.",
+        "Junio de 2024: un 11,0 % de quienes simpatizan con el PP pone a Juanma Moreno entre 1 y 3. En las demás oleadas desde diciembre de 2019 no pasa del 3,9 %, salvo en septiembre de 2021 (6,6 %). Esos entrevistados se sitúan en la escala ideológica como los simpatizantes del PP que le ponen entre 7 y 10 (6,52 y 6,54 de media). La correlación entre la nota a Moreno y la autoubicación ideológica es de 0,31; en las demás oleadas, salvo junio y septiembre de 2021, va de 0,41 a 0,57. Las notas a los demás líderes de esa oleada no muestran este rasgo. Los desgloses de Moreno por ideología de junio de 2024 deben leerse con cautela.",
+        "Desde marzo de 2022 el cuestionario pide preguntar por los líderes en orden aleatorio. Hasta diciembre de 2021 no incluye esa indicación y presenta la lista con Juanma Moreno en primer lugar.",
+        "Septiembre de 2026 es la primera medición tras las elecciones andaluzas del 17 de mayo de 2026: el conocimiento de Manuel Gavira y de José Ignacio García sube con fuerza."
+      ],
+      "changes_suppress": [
+        {
+          "study": "barometro-2021-06",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "juanma_moreno"
+        },
+        {
+          "study": "barometro-2021-06",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "juan_espadas"
+        },
+        {
+          "study": "barometro-2021-06",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "juan_marin"
+        },
+        {
+          "study": "barometro-2021-06",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "manuel_gavira"
+        },
+        {
+          "study": "barometro-2021-06",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "teresa_rodriguez"
+        },
+        {
+          "study": "barometro-2021-06",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "martina_velarde"
+        },
+        {
+          "study": "barometro-2021-09",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "juanma_moreno"
+        },
+        {
+          "study": "barometro-2021-09",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "juan_espadas"
+        },
+        {
+          "study": "barometro-2021-09",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "juan_marin"
+        },
+        {
+          "study": "barometro-2021-09",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "manuel_gavira"
+        },
+        {
+          "study": "barometro-2021-09",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "teresa_rodriguez"
+        },
+        {
+          "study": "barometro-2021-09",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "martina_velarde"
+        },
+        {
+          "study": "barometro-2021-12",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "juanma_moreno"
+        },
+        {
+          "study": "barometro-2021-12",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "juan_espadas"
+        },
+        {
+          "study": "barometro-2021-12",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "juan_marin"
+        },
+        {
+          "study": "barometro-2021-12",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "manuel_gavira"
+        },
+        {
+          "study": "barometro-2021-12",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "teresa_rodriguez"
+        },
+        {
+          "study": "barometro-2021-12",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "martina_velarde"
+        },
+        {
+          "study": "barometro-2020-09",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "know"
+        },
+        {
+          "study": "barometro-2020-12",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "know"
+        },
+        {
+          "study": "barometro-2022-03",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "know"
+        },
+        {
+          "study": "barometro-2022-12",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "know"
+        },
+        {
+          "study": "barometro-2023-03",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "know"
+        },
+        {
+          "study": "barometro-2023-09",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "know"
+        },
+        {
+          "study": "barometro-2025-03",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "know"
+        },
+        {
+          "study": "barometro-2025-09",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "know"
+        },
+        {
+          "study": "barometro-2026-03",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "antonio_maillo"
+        },
+        {
+          "study": "barometro-2025-03",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "maria_jesus_montero"
+        },
+        {
+          "study": "barometro-2022-03",
+          "reason": "En marzo de 2022, marzo de 2023 y marzo de 2025 dicen conocer a Juanma Moreno el 89,9 %, el 87,0 % y el 87,4 %, frente a entre el 92,3 % y el 97,8 % en las demás oleadas desde junio de 2021. Esas oleadas tienen una muestra de otra composición (véase «Método»): los cambios en el conocimiento de los líderes frente a la oleada anterior y la siguiente deben leerse con cautela.",
+          "key": "know"
+        },
+        {
+          "study": "barometro-2022-12",
+          "reason": "En marzo de 2022, marzo de 2023 y marzo de 2025 dicen conocer a Juanma Moreno el 89,9 %, el 87,0 % y el 87,4 %, frente a entre el 92,3 % y el 97,8 % en las demás oleadas desde junio de 2021. Esas oleadas tienen una muestra de otra composición (véase «Método»): los cambios en el conocimiento de los líderes frente a la oleada anterior y la siguiente deben leerse con cautela.",
+          "key": "know"
+        },
+        {
+          "study": "barometro-2023-03",
+          "reason": "En marzo de 2022, marzo de 2023 y marzo de 2025 dicen conocer a Juanma Moreno el 89,9 %, el 87,0 % y el 87,4 %, frente a entre el 92,3 % y el 97,8 % en las demás oleadas desde junio de 2021. Esas oleadas tienen una muestra de otra composición (véase «Método»): los cambios en el conocimiento de los líderes frente a la oleada anterior y la siguiente deben leerse con cautela.",
+          "key": "know"
+        },
+        {
+          "study": "barometro-2023-09",
+          "reason": "En marzo de 2022, marzo de 2023 y marzo de 2025 dicen conocer a Juanma Moreno el 89,9 %, el 87,0 % y el 87,4 %, frente a entre el 92,3 % y el 97,8 % en las demás oleadas desde junio de 2021. Esas oleadas tienen una muestra de otra composición (véase «Método»): los cambios en el conocimiento de los líderes frente a la oleada anterior y la siguiente deben leerse con cautela.",
+          "key": "know"
+        },
+        {
+          "study": "barometro-2025-03",
+          "reason": "En marzo de 2022, marzo de 2023 y marzo de 2025 dicen conocer a Juanma Moreno el 89,9 %, el 87,0 % y el 87,4 %, frente a entre el 92,3 % y el 97,8 % en las demás oleadas desde junio de 2021. Esas oleadas tienen una muestra de otra composición (véase «Método»): los cambios en el conocimiento de los líderes frente a la oleada anterior y la siguiente deben leerse con cautela.",
+          "key": "know"
+        },
+        {
+          "study": "barometro-2025-09",
+          "reason": "En marzo de 2022, marzo de 2023 y marzo de 2025 dicen conocer a Juanma Moreno el 89,9 %, el 87,0 % y el 87,4 %, frente a entre el 92,3 % y el 97,8 % en las demás oleadas desde junio de 2021. Esas oleadas tienen una muestra de otra composición (véase «Método»): los cambios en el conocimiento de los líderes frente a la oleada anterior y la siguiente deben leerse con cautela.",
+          "key": "know"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+# Build the data of the dashboard of the Barómetro Andaluz.
+#
+# Usage, from the root of the repository:
+#   Rscript dashboard/build.R [output folder, default dashboard/site/data]
+#
+# Writes meta.json (the waves, the indicators, the explorer and the coverage of
+# questions), one file per curated indicator in ind/ and one per group of
+# repeated questions in explorer/. Uses the microdata through centramcp, so the
+# first run downloads them (about a minute); later runs read the cache.
+
+suppressMessages(library(centramcp))
+ns <- asNamespace("centramcp")
+for (f in c("estimates.R", "indicators.R", "explorer.R", "changes.R")) source(file.path("dashboard", "R", f))
+
+args <- commandArgs(trailingOnly = TRUE)
+final <- if (length(args)) args[1] else file.path("dashboard", "site", "data")
+# Built in a folder beside the final one and swapped in at the end, so that a
+# site being served never shows half a build.
+out <- paste0(sub("/+$", "", final), ".building")
+unlink(out, recursive = TRUE)
+for (d in c("ind", "explorer")) dir.create(file.path(out, d), recursive = TRUE, showWarnings = FALSE)
+messages <- character()
+log <- function(x) {
+  messages <<- c(messages, x)
+  message(x)
+}
+
+# ------------------------------------------------------------------- the waves
+
+MONTHS_ES <- c("ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic")
+studies <- ns$studies()
+# The Barómetro, and the yearly Identidad de Andalucía survey for the identity indicators.
+in_dashboard <- function(s) isTRUE(s$has_microdata) && (identical(s$series, "barometro") || grepl("^identidad-de-andalucia-[0-9]{4}$", s$id))
+chosen <- Filter(in_dashboard, studies)
+chosen <- chosen[order(vapply(chosen, function(s) s$fieldwork_start %||% s$id, ""))]
+waves <- do.call(rbind, lapply(chosen, function(s) {
+  barometer <- identical(s$series, "barometro")
+  start <- s$fieldwork_start %||% NA
+  label <- if (barometer) {
+    ym <- sub("^barometro-", "", s$id)
+    paste(MONTHS_ES[as.integer(substr(ym, 6, 7))], substr(ym, 1, 4))
+  } else {
+    paste("Identidad", substr(start, 1, 4))
+  }
+  firm <- s$fieldwork_firm %||% ""
+  firm <- if (grepl("invest", firm, ignore.case = TRUE)) "Invest Group" else if (grepl("cotesa", firm, ignore.case = TRUE)) "COTESA" else
+    if (grepl("dialoga", firm, ignore.case = TRUE)) "Dialoga" else if (grepl("nexo", firm, ignore.case = TRUE)) "Nexo" else
+    if (grepl("ps[ií]k|as[eé]", firm, ignore.case = TRUE)) "Asé-Psiké" else trimws(sub("\\s+para la Fundaci.*$", "", firm))
+  data.frame(
+    id = s$id, series = if (barometer) "barometro" else "identidad", label = label, firm = firm,
+    start = start, end = s$fieldwork_end %||% NA, doi = s$doi %||% NA,
+    report_doi = s$report_doi %||% NA, url = s$web_url %||% NA, stringsAsFactors = FALSE
+  )
+}))
+waves$n <- NA_integer_
+waves$weight <- NA_character_
+for (i in seq_len(nrow(waves))) {
+  ds <- tryCatch(load_study(waves$id[i]), error = function(e) NULL)
+  if (is.null(ds)) {
+    log(sprintf("%s: microdata could not be loaded", waves$id[i]))
+    next
+  }
+  waves$n[i] <- ds$n_rows
+  waves$weight[i] <- ns$detect_weight(ds) %||% NA
+}
+# Waves whose microdata cannot be read are left out, except those that some
+# indicator shows from the CENTRA's published tables (Identidad 2023).
+specs <- read_specs()
+published_only <- unique(unlist(lapply(specs, function(s) lapply(s$indicators, function(i) vapply(i$published_only %||% list(), function(p) p$study, "")))))
+waves$microdata <- !is.na(waves$n)
+waves <- waves[waves$microdata | waves$id %in% published_only, ]
+log(sprintf("waves: %d Barómetros and %d identity surveys with microdata, %s interviews", sum(waves$series == "barometro" & waves$microdata),
+  sum(waves$series == "identidad" & waves$microdata), format(sum(waves$n, na.rm = TRUE), big.mark = ".", decimal.mark = ",")))
+
+# How each wave is weighted: its file's weight, the reconstructed province
+# coefficients (December 2019), or none.
+waves$weighting <- ifelse(waves$id %in% names(weight_maps(specs)), "reconstruida", ifelse(is.na(waves$weight), "ninguna", "fichero"))
+
+# ---------------------------------------------------------- curated indicators
+
+indicators <- build_indicators(specs, waves, out, log)
+checks <- attr(indicators, "checks")
+checks_total <- NULL
+if (!is.null(checks)) {
+  checks$status <- vapply(seq_len(nrow(checks)), function(i) check_status(checks[i, ]), "")
+  checks$diferencia <- round(checks$builder - checks$published, 3)
+  # The full table of checks, for anyone to download from the method page.
+  utils::write.csv(data.frame(
+    indicador = checks$indicator, serie = checks$series, oleada = checks$study, categoria = checks$category, base = checks$basis,
+    publicada = checks$published, panel = round(checks$builder, 3), diferencia = checks$diferencia, estado = checks$status
+  ), file.path(out, "checks.csv"), row.names = FALSE, na = "")
+  checks_total <- as.list(table(factor(checks$status, levels = c("reproducida", "documentada", "otra_base", "no_mostrada", "difiere"))))
+  checks_total$n <- nrow(checks)
+  log(sprintf("checks: %d recomputed; %d reproduced within 0.1 of the published table, %d documented differences, %d on another basis, %d of figures the panel does not show, %d differ",
+    nrow(checks), checks_total$reproducida, checks_total$documentada, checks_total$otra_base, checks_total$no_mostrada, checks_total$difiere))
+}
+
+# ------------------------------------------------- what moved since the last wave
+
+events <- jsonlite::fromJSON(file.path("dashboard", "site", "assets", "events.json"), simplifyVector = FALSE)$events
+noise <- wave_noise(attr(indicators, "changes"), indicators, waves, log)
+moved <- build_changes(attr(indicators, "changes"), indicators, waves, checks, events, log, noise = noise)
+if (!is.null(moved)) {
+  jsonlite::write_json(list(latest = moved$summary$latest, method = moved$summary$method, comparisons = moved$all),
+    file.path(out, "cambios.json"), auto_unbox = TRUE, digits = NA, null = "null")
+}
+
+breakdowns <- lapply(Filter(function(i) identical(i$family, "desgloses"), indicators), function(i) {
+  list(id = i$id, title = i$title, groups = i$categories, caveats = i$caveats)
+})
+FAMILY_ORDER <- c("partidos_simpatia", "partidos_intencion", "partidos_recuerdo", "lideres", "politica", "economia", "problemas", "ideologia", "identidad", "medios")
+specs <- specs[order(match(vapply(specs, `[[`, "", "id"), FAMILY_ORDER), na.last = TRUE)]
+families <- lapply(Filter(function(s) !identical(s$id, "desgloses"), specs), function(s) {
+  list(id = s$id, title = s$family, description = s$description, indicators = I(vapply(s$indicators, `[[`, "", "id")))
+})
+
+# --------------------------------------------------------------------- explorer
+
+explorer <- build_explorer(ns$question_table(), waves[waves$series == "barometro" & waves$microdata, ], out, log,
+  weight_maps = weight_maps(specs), curated = attr(indicators, "curated"))
+
+# ----------------------------------------------------------------- the coverage
+
+barometer_ids <- waves$id[waves$series == "barometro" & waves$microdata]
+coverage <- lapply(explorer, function(e) list(id = e$id, title = e$title, waves = I(as.integer(barometer_ids %in% e$waves))))
+coverage <- coverage[order(-vapply(coverage, function(x) sum(x$waves), 0))]
+
+meta <- list(
+  built_at = format(Sys.time(), "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"),
+  source = paste(
+    "Fundación Centro de Estudios Andaluces (CENTRA), Barómetro Andaluz. Cálculo propio a partir de los microdatos",
+    "publicados (Zenodo, CC BY-NC-ND 4.0) con centramcp; no son cifras oficiales del CENTRA."
+  ),
+  waves = waves, families = families, breakdowns = breakdowns,
+  indicators = Filter(function(i) !identical(i$family, "desgloses"), indicators),
+  explorer = explorer, coverage = coverage, checks = checks_total, changes = moved$summary, noise = noise, log = messages,
+  # The commit of the code, only when it is known to contain this code: in
+  # the workflow, or locally with a clean working tree.
+  commit = substr(if (nzchar(Sys.getenv("GITHUB_SHA"))) Sys.getenv("GITHUB_SHA") else tryCatch({
+    dirty <- system2("git", c("status", "--porcelain", "--", "dashboard", "R"), stdout = TRUE, stderr = FALSE)
+    if (length(dirty)) "" else system2("git", c("rev-parse", "HEAD"), stdout = TRUE, stderr = FALSE)[1]
+  }, error = function(e) ""), 1, 7)
+)
+jsonlite::write_json(meta, file.path(out, "meta.json"), auto_unbox = TRUE, digits = NA, null = "null", na = "null")
+old <- paste0(sub("/+$", "", final), ".old")
+unlink(old, recursive = TRUE)
+if (dir.exists(final)) invisible(file.rename(final, old))
+if (!file.rename(out, final)) stop("Could not move the new data into ", final)
+unlink(old, recursive = TRUE)
+log(sprintf("written to %s", final))

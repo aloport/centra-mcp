@@ -10,6 +10,18 @@ This is an independent project. It is not affiliated with or endorsed by the CEN
 
 It is adapted from [cis-mcp](https://github.com/jordi-munoz/cis-mcp) by Jordi Muñoz, which gives it its statistical core, its reading of documents and the design of its tools. There is a [user guide in Spanish](docs/guia-de-uso.md), with examples of questions, how to read the results and solutions to common problems.
 
+## Dashboard
+
+[**Barómetro Andaluz en series**](https://aloport.github.io/centra-mcp/) is a public dashboard made with this package. It follows 55 indicators across the 28 Barómetros since June 2019 and the yearly Identidad de Andalucía surveys, harmonised wave by wave, with:
+
+- 95% confidence intervals, and the change from the previous wave with its own interval;
+- breakdowns by sex, age, province, size of municipality, education and ideology;
+- maps of the eight provinces, which can be played wave by wave;
+- the verbatim wording of every question in every wave, with the words that changed marked;
+- the elections and the COVID-19 state of alarm on every series.
+
+Every indicator is checked against the CENTRA's published frequency tables: some 3,500 figures, nearly all reproduced within a tenth of a point. The dashboard also covers every question asked in three or more Barómetros. A [workflow](.github/workflows/dashboard.yml) rebuilds it every week from [`dashboard/build.R`](dashboard/build.R). It publishes estimates, never the microdata.
+
 ## Installation
 
 You need R 4.1 or later. In R:
@@ -78,6 +90,8 @@ The CENTRA has no catalogue API. The server joins two sources:
 A page and a Zenodo record are the same study when the page cites the record's DOI or, for the Barómetro, when they have the same year and month. The pages link to their files through an address that answers with the page itself; the server uses the address where the website really keeps them (and, if that fails, the website's own download link), and checks that every download starts as its format does, because the website answers some missing files with its home page.
 
 A [GitHub workflow](.github/workflows/catalogue.yml) rebuilds the catalogue of studies and the index of questions every week and publishes them in the [`catalogue` release](https://github.com/aloport/centra-mcp/releases/tag/catalogue). The server downloads them on first use, checks their SHA-256 checksums, and then reads only the pages of newer studies, about five seconds once a day. It needs no registration and sends no information about you. Requests are sent as `centra-mcp`, one per second on average.
+
+The wording of the questions comes from the questionnaires. [`inst/extdata/wording`](inst/extdata/wording) has a file for each study with microdata. For every variable it gives the verbatim question, the item of a battery and the answers as printed. Each text was checked word for word against the CENTRA's documents, and each match of variable to question was checked by a second reader. A note says when the codes of the file differ from the printed ones.
 
 The data on Zenodo are licensed CC BY-NC-ND 4.0: cite the CENTRA, no commercial use, and no distribution of modified versions of the data.
 

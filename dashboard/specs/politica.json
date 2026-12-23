@@ -1,0 +1,6122 @@
+{
+  "id": "politica",
+  "family": "Política",
+  "title": "Percepción de la situación política y valoración de los gobiernos",
+  "description": "Cómo valoran los andaluces la situación política de Andalucía y de España y la gestión de la Junta, de su presidente y del Gobierno de España.",
+  "indicators": [
+    {
+      "id": "politica_andalucia_actual",
+      "title": "Situación política actual de Andalucía",
+      "kind": "categorical",
+      "unit": "% de entrevistados",
+      "question": "Volvamos ahora a hablar de política. ¿Cómo calificaría usted la situación política actual de Andalucía: muy buena, buena, mala o muy mala?",
+      "categories": [
+        {
+          "key": "muy_buena",
+          "label": "Muy buena"
+        },
+        {
+          "key": "buena",
+          "label": "Buena"
+        },
+        {
+          "key": "ni_buena_ni_mala",
+          "label": "Ni buena ni mala"
+        },
+        {
+          "key": "mala",
+          "label": "Mala"
+        },
+        {
+          "key": "muy_mala",
+          "label": "Muy mala"
+        },
+        {
+          "key": "ns",
+          "label": "No sabe"
+        },
+        {
+          "key": "nc",
+          "label": "No contesta"
+        }
+      ],
+      "series": [
+        {
+          "key": "main",
+          "label": "Situación política de Andalucía",
+          "waves": [
+            {
+              "study": "barometro-2019-06",
+              "variable": "P1014",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "ni_buena_ni_mala",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2019-12",
+              "variable": "P1014",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "ni_buena_ni_mala",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              },
+              "note": "El fichero no incluye variable de ponderación y las tablas publicadas están ponderadas por provincia: se aplican los coeficientes por provincia reconstruidos (véase «Método y fuentes»)."
+            },
+            {
+              "study": "barometro-2021-03",
+              "variable": "P1014",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "ni_buena_ni_mala",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2021-12",
+              "variable": "P1014",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "ni_buena_ni_mala",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2022-06",
+              "variable": "P1014",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "ni_buena_ni_mala",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2023-06",
+              "variable": "P1014",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "ni_buena_ni_mala",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2023-09",
+              "variable": "P1014",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "ni_buena_ni_mala",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2023-12",
+              "variable": "P1014",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "ni_buena_ni_mala",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              },
+              "wording": "Volvamos ahora a hablar de política, ¿cómo calificaría usted la situación actual de Andalucía: muy buena, buena, mala o muy mala?",
+              "note": "El cuestionario y la tabla publicada dicen «situación actual de Andalucía», sin «política»; la etiqueta del fichero sí la incluye."
+            },
+            {
+              "study": "barometro-2024-03",
+              "variable": "P1014",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "ni_buena_ni_mala",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              },
+              "note": "El cuestionario dice «situación actual de Andalucía», sin «política»; la tabla publicada y el fichero dicen «situación política actual».",
+              "wording": "Volvamos ahora a hablar de política, ¿cómo calificaría usted la situación actual de Andalucía: muy buena, buena, mala o muy mala?"
+            },
+            {
+              "study": "barometro-2024-06",
+              "variable": "P1014",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "ni_buena_ni_mala",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2024-09",
+              "variable": "P1014",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "ni_buena_ni_mala",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2024-12",
+              "variable": "P1014",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "ni_buena_ni_mala",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2025-03",
+              "variable": "P1014",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "ni_buena_ni_mala",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2025-06",
+              "variable": "P1014",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "ni_buena_ni_mala",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2025-09",
+              "variable": "P1014",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "ni_buena_ni_mala",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2025-12",
+              "variable": "P1014",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "ni_buena_ni_mala",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              }
+            }
+          ]
+        }
+      ],
+      "not_asked": [
+        "barometro-2020-06",
+        "barometro-2020-09",
+        "barometro-2020-12",
+        "barometro-2021-06",
+        "barometro-2021-09",
+        "barometro-2022-03",
+        "barometro-2022-09",
+        "barometro-2022-12",
+        "barometro-2023-03",
+        "barometro-2026-03",
+        "barometro-2026-06",
+        "barometro-2026-09"
+      ],
+      "breaks": [
+        {
+          "study": "barometro-2020-06",
+          "note": "Cambio de diseño: de unas 2.600 entrevistas mixtas (teléfono, internet y, en junio de 2019, presencial) a 3.600 entrevistas telefónicas (móviles y fijos). Las dos oleadas de 2019 no son estrictamente comparables con las siguientes.",
+          "affects": [
+            "*"
+          ]
+        },
+        {
+          "study": "barometro-2023-12",
+          "note": "En diciembre de 2023 el cuestionario y la tabla publicada preguntan por la «situación actual de Andalucía», sin «política»; en marzo de 2024 el cuestionario también la omite, aunque la tabla publicada la mantiene. Desde junio de 2024 vuelve el enunciado habitual.",
+          "affects": [
+            "*"
+          ]
+        },
+        {
+          "study": "barometro-2019-12",
+          "note": "Cambio en la forma de entrevistar entre las dos oleadas de 2019: junio combinó teléfono (51 %), internet (37 %) y entrevista presencial (13 %), y diciembre, teléfono (49 %) e internet (51 %), con otra empresa de campo. En diciembre de 2019 quienes respondieron por internet califican la situación de muy mala en un 25,5 %, frente al 14,5 % de quienes respondieron por teléfono, y de buena en un 12,3 %, frente al 26,5 %.",
+          "affects": [
+            "*"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "study": "barometro-2019-06",
+          "variable": "P1014",
+          "category": "muy_buena",
+          "published": 1.8,
+          "computed": 1.81
+        },
+        {
+          "study": "barometro-2019-06",
+          "variable": "P1014",
+          "category": "buena",
+          "published": 28.9,
+          "computed": 28.88
+        },
+        {
+          "study": "barometro-2019-06",
+          "variable": "P1014",
+          "category": "ni_buena_ni_mala",
+          "published": 32.5,
+          "computed": 32.54
+        },
+        {
+          "study": "barometro-2019-06",
+          "variable": "P1014",
+          "category": "mala",
+          "published": 26.5,
+          "computed": 26.53
+        },
+        {
+          "study": "barometro-2019-06",
+          "variable": "P1014",
+          "category": "muy_mala",
+          "published": 4.2,
+          "computed": 4.16
+        },
+        {
+          "study": "barometro-2019-06",
+          "variable": "P1014",
+          "category": "ns",
+          "published": 5.8,
+          "computed": 5.78
+        },
+        {
+          "study": "barometro-2019-06",
+          "variable": "P1014",
+          "category": "nc",
+          "published": 0.3,
+          "computed": 0.31
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P1014",
+          "category": "muy_buena",
+          "published": 1.1,
+          "computed": 1.03
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P1014",
+          "category": "buena",
+          "published": 18.9,
+          "computed": 19.34
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P1014",
+          "category": "ni_buena_ni_mala",
+          "published": 18.3,
+          "computed": 18.58
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P1014",
+          "category": "mala",
+          "published": 34.1,
+          "computed": 33.57
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P1014",
+          "category": "muy_mala",
+          "published": 20.4,
+          "computed": 20.1
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P1014",
+          "category": "ns",
+          "published": 6.4,
+          "computed": 6.7
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P1014",
+          "category": "nc",
+          "published": 0.7,
+          "computed": 0.69
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "P1014",
+          "category": "buena",
+          "published": 35.5,
+          "computed": 35.54
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "P1014",
+          "category": "ni_buena_ni_mala",
+          "published": 23.2,
+          "computed": 23.16
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "P1014",
+          "category": "mala",
+          "published": 25.5,
+          "computed": 25.54
+        },
+        {
+          "study": "barometro-2023-06",
+          "variable": "P1014",
+          "category": "muy_buena",
+          "published": 4.7,
+          "computed": 4.68
+        },
+        {
+          "study": "barometro-2023-06",
+          "variable": "P1014",
+          "category": "buena",
+          "published": 33.9,
+          "computed": 33.94
+        },
+        {
+          "study": "barometro-2023-06",
+          "variable": "P1014",
+          "category": "ni_buena_ni_mala",
+          "published": 25.3,
+          "computed": 25.28
+        },
+        {
+          "study": "barometro-2023-06",
+          "variable": "P1014",
+          "category": "mala",
+          "published": 26.2,
+          "computed": 26.24
+        },
+        {
+          "study": "barometro-2023-06",
+          "variable": "P1014",
+          "category": "muy_mala",
+          "published": 9,
+          "computed": 8.97
+        },
+        {
+          "study": "barometro-2023-06",
+          "variable": "P1014",
+          "category": "ns",
+          "published": 0.7,
+          "computed": 0.73
+        },
+        {
+          "study": "barometro-2023-06",
+          "variable": "P1014",
+          "category": "nc",
+          "published": 0.2,
+          "computed": 0.17
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "P1014",
+          "category": "buena",
+          "published": 44.1,
+          "computed": 44.12
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "P1014",
+          "category": "ni_buena_ni_mala",
+          "published": 11.5,
+          "computed": 11.46
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "P1014",
+          "category": "mala",
+          "published": 26.1,
+          "computed": 26.11
+        },
+        {
+          "study": "barometro-2024-06",
+          "variable": "P1014",
+          "category": "buena",
+          "published": 36.6,
+          "computed": 36.62
+        },
+        {
+          "study": "barometro-2024-06",
+          "variable": "P1014",
+          "category": "ni_buena_ni_mala",
+          "published": 7.5,
+          "computed": 7.45
+        },
+        {
+          "study": "barometro-2024-06",
+          "variable": "P1014",
+          "category": "mala",
+          "published": 34.5,
+          "computed": 34.45
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "P1014",
+          "category": "muy_buena",
+          "published": 5.2,
+          "computed": 5.24
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "P1014",
+          "category": "buena",
+          "published": 23.4,
+          "computed": 23.36
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "P1014",
+          "category": "ni_buena_ni_mala",
+          "published": 6.7,
+          "computed": 6.69
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "P1014",
+          "category": "mala",
+          "published": 38.2,
+          "computed": 38.17
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "P1014",
+          "category": "muy_mala",
+          "published": 26.4,
+          "computed": 26.42
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "P1014",
+          "category": "ns",
+          "published": 0,
+          "computed": 0
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "P1014",
+          "category": "nc",
+          "published": 0.1,
+          "computed": 0.12
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P1014",
+          "category": "muy_buena",
+          "published": 4.3,
+          "computed": 4.29
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P1014",
+          "category": "buena",
+          "published": 24.8,
+          "computed": 24.8
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P1014",
+          "category": "ni_buena_ni_mala",
+          "published": 22.6,
+          "computed": 22.58
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P1014",
+          "category": "mala",
+          "published": 31.1,
+          "computed": 31.11
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P1014",
+          "category": "muy_mala",
+          "published": 13.5,
+          "computed": 13.54
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P1014",
+          "category": "ns",
+          "published": 3.1,
+          "computed": 3.06
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P1014",
+          "category": "nc",
+          "published": 0.6,
+          "computed": 0.61
+        },
+        {
+          "study": "barometro-2024-09",
+          "variable": "P1014",
+          "category": "muy_buena",
+          "published": 2.6,
+          "computed": 2.59
+        },
+        {
+          "study": "barometro-2024-09",
+          "variable": "P1014",
+          "category": "buena",
+          "published": 31.2,
+          "computed": 31.18
+        },
+        {
+          "study": "barometro-2024-09",
+          "variable": "P1014",
+          "category": "ni_buena_ni_mala",
+          "published": 16.4,
+          "computed": 16.45
+        },
+        {
+          "study": "barometro-2024-09",
+          "variable": "P1014",
+          "category": "mala",
+          "published": 31.5,
+          "computed": 31.5
+        },
+        {
+          "study": "barometro-2024-09",
+          "variable": "P1014",
+          "category": "muy_mala",
+          "published": 14.9,
+          "computed": 14.94
+        },
+        {
+          "study": "barometro-2024-09",
+          "variable": "P1014",
+          "category": "ns",
+          "published": 2.4,
+          "computed": 2.44
+        },
+        {
+          "study": "barometro-2024-09",
+          "variable": "P1014",
+          "category": "nc",
+          "published": 0.9,
+          "computed": 0.9
+        },
+        {
+          "study": "barometro-2025-06",
+          "variable": "P1014",
+          "category": "muy_buena",
+          "published": 8.7,
+          "computed": 8.67
+        },
+        {
+          "study": "barometro-2025-06",
+          "variable": "P1014",
+          "category": "buena",
+          "published": 24.2,
+          "computed": 24.19
+        },
+        {
+          "study": "barometro-2025-06",
+          "variable": "P1014",
+          "category": "ni_buena_ni_mala",
+          "published": 14.2,
+          "computed": 14.17
+        },
+        {
+          "study": "barometro-2025-06",
+          "variable": "P1014",
+          "category": "mala",
+          "published": 32.5,
+          "computed": 32.47
+        },
+        {
+          "study": "barometro-2025-06",
+          "variable": "P1014",
+          "category": "muy_mala",
+          "published": 20,
+          "computed": 20
+        },
+        {
+          "study": "barometro-2025-06",
+          "variable": "P1014",
+          "category": "ns",
+          "published": 0.3,
+          "computed": 0.31
+        },
+        {
+          "study": "barometro-2025-06",
+          "variable": "P1014",
+          "category": "nc",
+          "published": 0.2,
+          "computed": 0.19
+        }
+      ],
+      "caveats": [
+        "La respuesta «Ni buena ni mala» no se lee al entrevistado y su peso salta mucho entre oleadas (del 7 % al 33 %); para seguir la tendencia conviene mirar sobre todo el saldo entre respuestas buenas y malas.",
+        "En diciembre de 2023 la pregunta se formuló como «situación actual de Andalucía», sin la palabra «política», aunque iba precedida de «Volvamos ahora a hablar de política»; el cuestionario de marzo de 2024 también la omite.",
+        "No se preguntó en 2020, en buena parte de 2021 y 2022 ni en 2026: la serie tiene huecos.",
+        "En diciembre de 2023 las respuestas apenas se relacionan con la ideología ni con la valoración de Juanma Moreno. Un 44,0 % de quienes se sitúan en la izquierda califica la situación de buena o muy buena, frente a entre el 6,8 % y el 30,3 % en las demás oleadas. Entre quienes valoran mal la gestión de Moreno, la califica así un 31,9 %, frente a entre el 0,8 % y el 4,3 % en las demás oleadas desde 2021 con ambas preguntas. Lo mismo ocurre en esa oleada con las otras preguntas sobre la situación política andaluza, que no cambiaron de enunciado. En marzo de 2024, con el mismo enunciado sin «política», la califica de buena o muy buena un 13,7 % de quienes se sitúan en la izquierda.",
+        "En marzo de 2024 «No sabe» y «No contesta» suben en casi todas las preguntas del barómetro. Aquí suman un 7,4 %, frente al 2,2 % de diciembre de 2023 y el 1,7 % de junio de 2024, y el resto de respuestas pierde ese peso.",
+        "En marzo de 2021 y marzo de 2025 la respuesta «Ni buena ni mala» va de una provincia a otra más que en las demás oleadas, también sin contar Almería: del 11,9 % al 32,0 % y del 7,3 % al 24,8 %, respectivamente (del 17,1 % al 32,0 % y del 8,1 % al 24,8 % sin Almería). En las demás oleadas la distancia entre provincias va de 3 a 15 puntos, y de 2 a 12 sin contar Almería. En marzo de 2021 Almería da además un 24,6 % de «muy buena», frente al 4,3 % del conjunto. Las cifras provinciales de esas dos oleadas no son comparables con las de otras."
+      ],
+      "middle": {
+        "keys": [
+          "buena",
+          "mala",
+          "muy_buena",
+          "muy_mala",
+          "ni_buena_ni_mala"
+        ],
+        "note": null
+      }
+    },
+    {
+      "id": "politica_andalucia_pasado",
+      "title": "Situación política de Andalucía frente a hace un año",
+      "kind": "categorical",
+      "unit": "% de entrevistados",
+      "question": "¿Diría usted que la situación política actual de Andalucía es mejor, igual o peor que la de hace un año?",
+      "categories": [
+        {
+          "key": "mejor",
+          "label": "Mejor"
+        },
+        {
+          "key": "igual",
+          "label": "Igual"
+        },
+        {
+          "key": "peor",
+          "label": "Peor"
+        },
+        {
+          "key": "ns",
+          "label": "No sabe"
+        },
+        {
+          "key": "nc",
+          "label": "No contesta"
+        }
+      ],
+      "series": [
+        {
+          "key": "main",
+          "label": "Comparada con hace un año",
+          "waves": [
+            {
+              "study": "barometro-2019-06",
+              "variable": "P1015",
+              "map": {
+                "1": "mejor",
+                "2": "igual",
+                "3": "peor",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2019-12",
+              "variable": "P1015",
+              "map": {
+                "1": "mejor",
+                "2": "igual",
+                "3": "peor",
+                "98": "ns",
+                "99": "nc"
+              },
+              "note": "El fichero no incluye variable de ponderación y las tablas publicadas están ponderadas por provincia: se aplican los coeficientes por provincia reconstruidos (véase «Método y fuentes»)."
+            },
+            {
+              "study": "barometro-2021-03",
+              "variable": "P1015",
+              "map": {
+                "1": "mejor",
+                "2": "igual",
+                "3": "peor",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2021-12",
+              "variable": "P1015",
+              "map": {
+                "1": "mejor",
+                "2": "igual",
+                "3": "peor",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2022-06",
+              "variable": "P1015",
+              "map": {
+                "1": "mejor",
+                "2": "igual",
+                "3": "peor",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2023-06",
+              "variable": "P1015",
+              "map": {
+                "1": "mejor",
+                "2": "igual",
+                "3": "peor",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2023-09",
+              "variable": "P1015",
+              "map": {
+                "1": "mejor",
+                "2": "igual",
+                "3": "peor",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2023-12",
+              "variable": "P1015",
+              "map": {
+                "1": "mejor",
+                "2": "igual",
+                "3": "peor",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2024-03",
+              "variable": "P1015",
+              "map": {
+                "1": "mejor",
+                "2": "igual",
+                "3": "peor",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2024-06",
+              "variable": "P1015",
+              "map": {
+                "1": "mejor",
+                "2": "igual",
+                "3": "peor",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2024-09",
+              "variable": "P1015",
+              "map": {
+                "1": "mejor",
+                "2": "igual",
+                "3": "peor",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2024-12",
+              "variable": "P1015",
+              "map": {
+                "1": "mejor",
+                "2": "igual",
+                "3": "peor",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2025-03",
+              "variable": "P1015",
+              "map": {
+                "1": "mejor",
+                "2": "igual",
+                "3": "peor",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2025-06",
+              "variable": "P1015",
+              "map": {
+                "1": "mejor",
+                "2": "igual",
+                "3": "peor",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2025-09",
+              "variable": "P1015",
+              "map": {
+                "1": "mejor",
+                "2": "igual",
+                "3": "peor",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2025-12",
+              "variable": "P1015",
+              "map": {
+                "1": "mejor",
+                "2": "igual",
+                "3": "peor",
+                "98": "ns",
+                "99": "nc"
+              }
+            }
+          ]
+        }
+      ],
+      "not_asked": [
+        "barometro-2020-06",
+        "barometro-2020-09",
+        "barometro-2020-12",
+        "barometro-2021-06",
+        "barometro-2021-09",
+        "barometro-2022-03",
+        "barometro-2022-09",
+        "barometro-2022-12",
+        "barometro-2023-03",
+        "barometro-2026-03",
+        "barometro-2026-06",
+        "barometro-2026-09"
+      ],
+      "breaks": [
+        {
+          "study": "barometro-2020-06",
+          "note": "Cambio de diseño: de unas 2.600 entrevistas mixtas (teléfono, internet y, en junio de 2019, presencial) a 3.600 entrevistas telefónicas (móviles y fijos). Las dos oleadas de 2019 no son estrictamente comparables con las siguientes.",
+          "affects": [
+            "*"
+          ]
+        },
+        {
+          "study": "barometro-2019-12",
+          "note": "Cambio en la forma de entrevistar entre las dos oleadas de 2019: junio combinó teléfono (51 %), internet (37 %) y entrevista presencial (13 %), y diciembre, teléfono (49 %) e internet (51 %), con otra empresa de campo. En diciembre de 2019 un 44,0 % de quienes respondieron por internet dice que la situación es peor que hace un año, frente al 25,1 % de quienes respondieron por teléfono.",
+          "affects": [
+            "*"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "study": "barometro-2019-06",
+          "variable": "P1015",
+          "category": "mejor",
+          "published": 20.6,
+          "computed": 20.64
+        },
+        {
+          "study": "barometro-2019-06",
+          "variable": "P1015",
+          "category": "igual",
+          "published": 56.5,
+          "computed": 56.49
+        },
+        {
+          "study": "barometro-2019-06",
+          "variable": "P1015",
+          "category": "peor",
+          "published": 14.3,
+          "computed": 14.32
+        },
+        {
+          "study": "barometro-2019-06",
+          "variable": "P1015",
+          "category": "ns",
+          "published": 6.9,
+          "computed": 6.93
+        },
+        {
+          "study": "barometro-2019-06",
+          "variable": "P1015",
+          "category": "nc",
+          "published": 1.6,
+          "computed": 1.62
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P1015",
+          "category": "mejor",
+          "published": 19.4,
+          "computed": 19.72
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P1015",
+          "category": "igual",
+          "published": 38.2,
+          "computed": 38.48
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P1015",
+          "category": "peor",
+          "published": 35.2,
+          "computed": 34.41
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P1015",
+          "category": "ns",
+          "published": 6.4,
+          "computed": 6.7
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P1015",
+          "category": "nc",
+          "published": 0.8,
+          "computed": 0.69
+        },
+        {
+          "study": "barometro-2022-06",
+          "variable": "P1015",
+          "category": "mejor",
+          "published": 21.1,
+          "computed": 21.09
+        },
+        {
+          "study": "barometro-2022-06",
+          "variable": "P1015",
+          "category": "igual",
+          "published": 54.7,
+          "computed": 54.74
+        },
+        {
+          "study": "barometro-2022-06",
+          "variable": "P1015",
+          "category": "peor",
+          "published": 22.9,
+          "computed": 22.86
+        },
+        {
+          "study": "barometro-2022-06",
+          "variable": "P1015",
+          "category": "ns",
+          "published": 1.2,
+          "computed": 1.17
+        },
+        {
+          "study": "barometro-2022-06",
+          "variable": "P1015",
+          "category": "nc",
+          "published": 0.1,
+          "computed": 0.14
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "P1015",
+          "category": "mejor",
+          "published": 19.3,
+          "computed": 19.25
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "P1015",
+          "category": "igual",
+          "published": 60.7,
+          "computed": 60.72
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "P1015",
+          "category": "peor",
+          "published": 17.9,
+          "computed": 17.94
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "P1015",
+          "category": "ns",
+          "published": 1.9,
+          "computed": 1.94
+        },
+        {
+          "study": "barometro-2025-03",
+          "variable": "P1015",
+          "category": "mejor",
+          "published": 11.9,
+          "computed": 11.92
+        },
+        {
+          "study": "barometro-2025-03",
+          "variable": "P1015",
+          "category": "igual",
+          "published": 63.3,
+          "computed": 63.31
+        },
+        {
+          "study": "barometro-2025-03",
+          "variable": "P1015",
+          "category": "peor",
+          "published": 22.8,
+          "computed": 22.82
+        },
+        {
+          "study": "barometro-2025-03",
+          "variable": "P1015",
+          "category": "ns",
+          "published": 1.7,
+          "computed": 1.74
+        },
+        {
+          "study": "barometro-2025-03",
+          "variable": "P1015",
+          "category": "nc",
+          "published": 0.2,
+          "computed": 0.21
+        },
+        {
+          "study": "barometro-2025-09",
+          "variable": "P1015",
+          "category": "mejor",
+          "published": 15,
+          "computed": 15.01
+        },
+        {
+          "study": "barometro-2025-09",
+          "variable": "P1015",
+          "category": "igual",
+          "published": 56.5,
+          "computed": 56.52
+        },
+        {
+          "study": "barometro-2025-09",
+          "variable": "P1015",
+          "category": "peor",
+          "published": 25.4,
+          "computed": 25.45
+        },
+        {
+          "study": "barometro-2025-09",
+          "variable": "P1015",
+          "category": "ns",
+          "published": 2.9,
+          "computed": 2.92
+        },
+        {
+          "study": "barometro-2025-09",
+          "variable": "P1015",
+          "category": "nc",
+          "published": 0.1,
+          "computed": 0.1
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "P1015",
+          "category": "mejor",
+          "published": 6.7,
+          "computed": 6.72
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "P1015",
+          "category": "igual",
+          "published": 54.7,
+          "computed": 54.66
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "P1015",
+          "category": "peor",
+          "published": 38.1,
+          "computed": 38.15
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "P1015",
+          "category": "ns",
+          "published": 0.4,
+          "computed": 0.39
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "P1015",
+          "category": "nc",
+          "published": 0.1,
+          "computed": 0.08
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P1015",
+          "category": "mejor",
+          "published": 13.9,
+          "computed": 13.89
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P1015",
+          "category": "igual",
+          "published": 48.7,
+          "computed": 48.68
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P1015",
+          "category": "peor",
+          "published": 33.4,
+          "computed": 33.37
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P1015",
+          "category": "ns",
+          "published": 3.4,
+          "computed": 3.38
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P1015",
+          "category": "nc",
+          "published": 0.7,
+          "computed": 0.67
+        },
+        {
+          "study": "barometro-2024-06",
+          "variable": "P1015",
+          "category": "mejor",
+          "published": 13.9,
+          "computed": 13.86
+        },
+        {
+          "study": "barometro-2024-06",
+          "variable": "P1015",
+          "category": "igual",
+          "published": 58.8,
+          "computed": 58.81
+        },
+        {
+          "study": "barometro-2024-06",
+          "variable": "P1015",
+          "category": "peor",
+          "published": 25.4,
+          "computed": 25.43
+        },
+        {
+          "study": "barometro-2024-06",
+          "variable": "P1015",
+          "category": "ns",
+          "published": 1.7,
+          "computed": 1.69
+        },
+        {
+          "study": "barometro-2024-06",
+          "variable": "P1015",
+          "category": "nc",
+          "published": 0.2,
+          "computed": 0.21
+        },
+        {
+          "study": "barometro-2024-09",
+          "variable": "P1015",
+          "category": "mejor",
+          "published": 10.2,
+          "computed": 10.2
+        },
+        {
+          "study": "barometro-2024-09",
+          "variable": "P1015",
+          "category": "igual",
+          "published": 61.8,
+          "computed": 61.77
+        },
+        {
+          "study": "barometro-2024-09",
+          "variable": "P1015",
+          "category": "peor",
+          "published": 25.3,
+          "computed": 25.32
+        },
+        {
+          "study": "barometro-2024-09",
+          "variable": "P1015",
+          "category": "ns",
+          "published": 2.1,
+          "computed": 2.07
+        },
+        {
+          "study": "barometro-2024-09",
+          "variable": "P1015",
+          "category": "nc",
+          "published": 0.6,
+          "computed": 0.64
+        }
+      ],
+      "caveats": [
+        "La comparación es siempre con «hace un año», no con la oleada anterior: oleadas cercanas comparten buena parte del periodo de referencia.",
+        "En diciembre de 2023 las respuestas apenas se relacionan con la valoración de la gestión de Juanma Moreno: entre quienes la valoran mal, un 12,0 % dice que la situación política es mejor que hace un año, frente a entre el 0,1 % y el 4,2 % en las demás oleadas desde 2021 con ambas preguntas. Lo mismo ocurre en esa oleada con las otras preguntas sobre la situación política andaluza. Los desgloses de diciembre de 2023 no son comparables con los de otras oleadas.",
+        "En junio de 2022 y marzo de 2025 la respuesta «Igual» va de una provincia a otra mucho más que en las demás oleadas: del 26,4 % de Almería al 79,0 % de Huelva (del 46,8 % de Cádiz al 79,0 % de Huelva sin contar Almería) y del 45,2 % de Jaén al 82,8 % de Huelva. En las demás oleadas la distancia entre provincias va de 5 a 15 puntos, salvo en junio de 2019 (26 puntos), marzo de 2021 (28 puntos, 16 sin contar Almería) y septiembre de 2024 (20 puntos). En marzo de 2021 Almería da además un 35,6 % de «mejor», frente al 13,9 % del conjunto. Las cifras provinciales de junio de 2022 y marzo de 2025 no son comparables con las de otras oleadas.",
+        "En marzo de 2024 «No sabe» y «No contesta» suben en casi todas las preguntas del barómetro. Aquí suman un 5,4 %, frente al 2,1 % de diciembre de 2023 y el 1,9 % de junio de 2024, y el resto de respuestas pierde ese peso."
+      ]
+    },
+    {
+      "id": "politica_andalucia_futuro",
+      "title": "Situación política de Andalucía dentro de un año",
+      "kind": "categorical",
+      "unit": "% de entrevistados",
+      "question": "Dentro de un año, ¿cree usted que la situación política de Andalucía mejorará, se quedará igual o empeorará?",
+      "categories": [
+        {
+          "key": "mejorara",
+          "label": "Mejorará"
+        },
+        {
+          "key": "igual",
+          "label": "Seguirá igual"
+        },
+        {
+          "key": "empeorara",
+          "label": "Empeorará"
+        },
+        {
+          "key": "ns",
+          "label": "No sabe"
+        },
+        {
+          "key": "nc",
+          "label": "No contesta"
+        }
+      ],
+      "series": [
+        {
+          "key": "main",
+          "label": "Expectativa a un año",
+          "waves": [
+            {
+              "study": "barometro-2019-06",
+              "variable": "P1016",
+              "map": {
+                "1": "mejorara",
+                "2": "igual",
+                "3": "empeorara",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2019-12",
+              "variable": "P1016",
+              "map": {
+                "1": "mejorara",
+                "2": "igual",
+                "3": "empeorara",
+                "98": "ns",
+                "99": "nc"
+              },
+              "note": "El fichero no incluye variable de ponderación y las tablas publicadas están ponderadas por provincia: se aplican los coeficientes por provincia reconstruidos (véase «Método y fuentes»)."
+            },
+            {
+              "study": "barometro-2021-03",
+              "variable": "P1016",
+              "map": {
+                "1": "mejorara",
+                "2": "igual",
+                "3": "empeorara",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2021-12",
+              "variable": "P1016",
+              "map": {
+                "1": "mejorara",
+                "2": "igual",
+                "3": "empeorara",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2022-06",
+              "variable": "P1016",
+              "map": {
+                "1": "mejorara",
+                "2": "igual",
+                "3": "empeorara",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2023-06",
+              "variable": "P1016",
+              "map": {
+                "1": "mejorara",
+                "2": "igual",
+                "3": "empeorara",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2023-09",
+              "variable": "P1016",
+              "map": {
+                "1": "mejorara",
+                "2": "igual",
+                "3": "empeorara",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2023-12",
+              "variable": "P1016",
+              "map": {
+                "1": "mejorara",
+                "2": "igual",
+                "3": "empeorara",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2024-03",
+              "variable": "P1016",
+              "map": {
+                "1": "mejorara",
+                "2": "igual",
+                "3": "empeorara",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2024-06",
+              "variable": "P1016",
+              "map": {
+                "1": "mejorara",
+                "2": "igual",
+                "3": "empeorara",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2024-09",
+              "variable": "P1016",
+              "map": {
+                "1": "mejorara",
+                "2": "igual",
+                "3": "empeorara",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2024-12",
+              "variable": "P1016",
+              "map": {
+                "1": "mejorara",
+                "2": "igual",
+                "3": "empeorara",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2025-03",
+              "variable": "P1016",
+              "map": {
+                "1": "mejorara",
+                "2": "igual",
+                "3": "empeorara",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2025-06",
+              "variable": "P1016",
+              "map": {
+                "1": "mejorara",
+                "2": "igual",
+                "3": "empeorara",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2025-09",
+              "variable": "P1016",
+              "map": {
+                "1": "mejorara",
+                "2": "igual",
+                "3": "empeorara",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2025-12",
+              "variable": "P1016",
+              "map": {
+                "1": "mejorara",
+                "2": "igual",
+                "3": "empeorara",
+                "98": "ns",
+                "99": "nc"
+              }
+            }
+          ]
+        }
+      ],
+      "not_asked": [
+        "barometro-2020-06",
+        "barometro-2020-09",
+        "barometro-2020-12",
+        "barometro-2021-06",
+        "barometro-2021-09",
+        "barometro-2022-03",
+        "barometro-2022-09",
+        "barometro-2022-12",
+        "barometro-2023-03",
+        "barometro-2026-03",
+        "barometro-2026-06",
+        "barometro-2026-09"
+      ],
+      "breaks": [
+        {
+          "study": "barometro-2020-06",
+          "note": "Cambio de diseño: de unas 2.600 entrevistas mixtas (teléfono, internet y, en junio de 2019, presencial) a 3.600 entrevistas telefónicas (móviles y fijos). Las dos oleadas de 2019 no son estrictamente comparables con las siguientes.",
+          "affects": [
+            "*"
+          ]
+        },
+        {
+          "study": "barometro-2019-12",
+          "note": "Cambio en la forma de entrevistar entre las dos oleadas de 2019: junio combinó teléfono (51 %), internet (37 %) y entrevista presencial (13 %), y diciembre, teléfono (49 %) e internet (51 %), con otra empresa de campo. En diciembre de 2019 un 14,2 % de quienes respondieron por internet cree que la situación mejorará, frente al 32,8 % de quienes respondieron por teléfono, y un 38,1 % cree que empeorará, frente al 21,5 %.",
+          "affects": [
+            "*"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "study": "barometro-2019-06",
+          "variable": "P1016",
+          "category": "mejorara",
+          "published": 28.8,
+          "computed": 28.84
+        },
+        {
+          "study": "barometro-2019-06",
+          "variable": "P1016",
+          "category": "igual",
+          "published": 41.5,
+          "computed": 41.47
+        },
+        {
+          "study": "barometro-2019-06",
+          "variable": "P1016",
+          "category": "empeorara",
+          "published": 16.6,
+          "computed": 16.63
+        },
+        {
+          "study": "barometro-2019-06",
+          "variable": "P1016",
+          "category": "ns",
+          "published": 11.2,
+          "computed": 11.24
+        },
+        {
+          "study": "barometro-2019-06",
+          "variable": "P1016",
+          "category": "nc",
+          "published": 1.8,
+          "computed": 1.81
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P1016",
+          "category": "mejorara",
+          "published": 22.8,
+          "computed": 22.84
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P1016",
+          "category": "igual",
+          "published": 31.9,
+          "computed": 32.05
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P1016",
+          "category": "empeorara",
+          "published": 30.4,
+          "computed": 29.92
+        },
+        {
+          "study": "barometro-2022-06",
+          "variable": "P1016",
+          "category": "mejorara",
+          "published": 32.4,
+          "computed": 32.38
+        },
+        {
+          "study": "barometro-2022-06",
+          "variable": "P1016",
+          "category": "igual",
+          "published": 42.3,
+          "computed": 42.31
+        },
+        {
+          "study": "barometro-2022-06",
+          "variable": "P1016",
+          "category": "empeorara",
+          "published": 23,
+          "computed": 23
+        },
+        {
+          "study": "barometro-2022-06",
+          "variable": "P1016",
+          "category": "ns",
+          "published": 2.2,
+          "computed": 2.19
+        },
+        {
+          "study": "barometro-2022-06",
+          "variable": "P1016",
+          "category": "nc",
+          "published": 0.1,
+          "computed": 0.12
+        },
+        {
+          "study": "barometro-2023-09",
+          "variable": "P1016",
+          "category": "mejorara",
+          "published": 25,
+          "computed": 25.05
+        },
+        {
+          "study": "barometro-2023-09",
+          "variable": "P1016",
+          "category": "igual",
+          "published": 50.1,
+          "computed": 50.11
+        },
+        {
+          "study": "barometro-2023-09",
+          "variable": "P1016",
+          "category": "empeorara",
+          "published": 22.8,
+          "computed": 22.84
+        },
+        {
+          "study": "barometro-2023-09",
+          "variable": "P1016",
+          "category": "ns",
+          "published": 1.8,
+          "computed": 1.81
+        },
+        {
+          "study": "barometro-2023-09",
+          "variable": "P1016",
+          "category": "nc",
+          "published": 0.2,
+          "computed": 0.19
+        },
+        {
+          "study": "barometro-2025-06",
+          "variable": "P1016",
+          "category": "mejorara",
+          "published": 15,
+          "computed": 14.97
+        },
+        {
+          "study": "barometro-2025-06",
+          "variable": "P1016",
+          "category": "igual",
+          "published": 54.7,
+          "computed": 54.72
+        },
+        {
+          "study": "barometro-2025-06",
+          "variable": "P1016",
+          "category": "empeorara",
+          "published": 29.1,
+          "computed": 29.11
+        },
+        {
+          "study": "barometro-2025-06",
+          "variable": "P1016",
+          "category": "ns",
+          "published": 1.2,
+          "computed": 1.17
+        },
+        {
+          "study": "barometro-2025-06",
+          "variable": "P1016",
+          "category": "nc",
+          "published": 0,
+          "computed": 0.03
+        },
+        {
+          "study": "barometro-2025-09",
+          "variable": "P1016",
+          "category": "mejorara",
+          "published": 14.4,
+          "computed": 14.38
+        },
+        {
+          "study": "barometro-2025-09",
+          "variable": "P1016",
+          "category": "igual",
+          "published": 58.2,
+          "computed": 58.18
+        },
+        {
+          "study": "barometro-2025-09",
+          "variable": "P1016",
+          "category": "empeorara",
+          "published": 25.5,
+          "computed": 25.46
+        },
+        {
+          "study": "barometro-2025-09",
+          "variable": "P1016",
+          "category": "ns",
+          "published": 1.9,
+          "computed": 1.85
+        },
+        {
+          "study": "barometro-2025-09",
+          "variable": "P1016",
+          "category": "nc",
+          "published": 0.1,
+          "computed": 0.12
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P1016",
+          "category": "mejorara",
+          "published": 23.3,
+          "computed": 23.26
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P1016",
+          "category": "igual",
+          "published": 46.4,
+          "computed": 46.41
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P1016",
+          "category": "empeorara",
+          "published": 23.9,
+          "computed": 23.86
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P1016",
+          "category": "ns",
+          "published": 5.8,
+          "computed": 5.78
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "P1016",
+          "category": "mejorara",
+          "published": 29.4,
+          "computed": 29.36
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "P1016",
+          "category": "igual",
+          "published": 44.9,
+          "computed": 44.86
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "P1016",
+          "category": "empeorara",
+          "published": 13.4,
+          "computed": 13.42
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "P1016",
+          "category": "ns",
+          "published": 11.3,
+          "computed": 11.29
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "P1016",
+          "category": "nc",
+          "published": 1.1,
+          "computed": 1.07
+        },
+        {
+          "study": "barometro-2024-09",
+          "variable": "P1016",
+          "category": "mejorara",
+          "published": 16.4,
+          "computed": 16.38
+        },
+        {
+          "study": "barometro-2024-09",
+          "variable": "P1016",
+          "category": "igual",
+          "published": 47.6,
+          "computed": 47.63
+        },
+        {
+          "study": "barometro-2024-09",
+          "variable": "P1016",
+          "category": "empeorara",
+          "published": 28.3,
+          "computed": 28.34
+        },
+        {
+          "study": "barometro-2024-09",
+          "variable": "P1016",
+          "category": "ns",
+          "published": 7.2,
+          "computed": 7.16
+        },
+        {
+          "study": "barometro-2024-09",
+          "variable": "P1016",
+          "category": "nc",
+          "published": 0.5,
+          "computed": 0.49
+        },
+        {
+          "study": "barometro-2024-12",
+          "variable": "P1016",
+          "category": "mejorara",
+          "published": 19.4,
+          "computed": 19.44
+        },
+        {
+          "study": "barometro-2024-12",
+          "variable": "P1016",
+          "category": "igual",
+          "published": 51.2,
+          "computed": 51.17
+        },
+        {
+          "study": "barometro-2024-12",
+          "variable": "P1016",
+          "category": "empeorara",
+          "published": 24.3,
+          "computed": 24.31
+        },
+        {
+          "study": "barometro-2024-12",
+          "variable": "P1016",
+          "category": "ns",
+          "published": 4.8,
+          "computed": 4.82
+        },
+        {
+          "study": "barometro-2024-12",
+          "variable": "P1016",
+          "category": "nc",
+          "published": 0.3,
+          "computed": 0.26
+        }
+      ],
+      "caveats": [
+        "La proporción de «No sabe» cae con el tiempo (del 11-15 % en 2019 a entre el 1 % y el 3 % en 2025), lo que también mueve el resto de categorías.",
+        "En diciembre de 2023 las respuestas apenas se relacionan con la valoración de la gestión de Juanma Moreno: entre quienes la valoran mal, un 17,7 % cree que la situación política mejorará, frente a entre el 2,8 % y el 11,0 % en las demás oleadas desde 2021 con ambas preguntas. Lo mismo ocurre en esa oleada con las otras preguntas sobre la situación política andaluza. Los desgloses de diciembre de 2023 no son comparables con los de otras oleadas.",
+        "En junio de 2022 la respuesta «Se quedará igual» va del 21,7 % de Almería al 67,5 % de Huelva, y en marzo de 2025 del 37,5 % de Cádiz al 71,1 % de Huelva; en las demás oleadas la distancia entre provincias va de 7 a 18 puntos. Las cifras provinciales de esas dos oleadas no son comparables con las de otras.",
+        "«No sabe» y «No contesta» suman un 12,4 % en diciembre de 2021, un 9,9 % en marzo de 2024 y un 7,7 % en septiembre de 2024, frente a entre el 2,3 % y el 6,5 % en las oleadas inmediatamente anteriores y posteriores. En marzo de 2024 suben en casi todas las preguntas del barómetro."
+      ]
+    },
+    {
+      "id": "politica_andaluza_rumbo",
+      "title": "La situación política andaluza, ¿positiva o negativa para el futuro de Andalucía?",
+      "kind": "categorical",
+      "unit": "% de entrevistados",
+      "question": "¿Y cree usted que la situación política andaluza es positiva o negativa para el futuro de Andalucía?",
+      "categories": [
+        {
+          "key": "positiva",
+          "label": "Positiva"
+        },
+        {
+          "key": "ni_positiva_ni_negativa",
+          "label": "Ni positiva ni negativa"
+        },
+        {
+          "key": "negativa",
+          "label": "Negativa"
+        },
+        {
+          "key": "ns",
+          "label": "No sabe"
+        },
+        {
+          "key": "nc",
+          "label": "No contesta"
+        }
+      ],
+      "series": [
+        {
+          "key": "main",
+          "label": "Situación política andaluza",
+          "waves": [
+            {
+              "study": "barometro-2021-03",
+              "variable": "BS58000",
+              "map": {
+                "1": "positiva",
+                "2": "ni_positiva_ni_negativa",
+                "3": "negativa",
+                "98": "ns",
+                "99": "nc"
+              },
+              "wording": "¿Y cree usted que el rumbo de la situación política andaluza es positivo o negativo para el futuro de Andalucía?"
+            },
+            {
+              "study": "barometro-2022-12",
+              "variable": "BS58000",
+              "map": {
+                "1": "positiva",
+                "2": "ni_positiva_ni_negativa",
+                "3": "negativa",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2023-09",
+              "variable": "BS58000",
+              "map": {
+                "1": "positiva",
+                "2": "ni_positiva_ni_negativa",
+                "3": "negativa",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2023-12",
+              "variable": "BS58000",
+              "map": {
+                "1": "positiva",
+                "2": "ni_positiva_ni_negativa",
+                "3": "negativa",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2024-03",
+              "variable": "BS58000",
+              "map": {
+                "1": "ni_positiva_ni_negativa",
+                "2": "positiva",
+                "3": "negativa",
+                "98": "ns",
+                "99": "nc"
+              },
+              "note": "En el fichero (y en la tabla publicada) los códigos van en otro orden: 1 = Ni positiva ni negativa, 2 = Positiva, 3 = Negativa; el cuestionario numera 1 = Positiva. El mapa sigue al fichero."
+            },
+            {
+              "study": "barometro-2024-09",
+              "variable": "BS58000",
+              "map": {
+                "1": "positiva",
+                "2": "ni_positiva_ni_negativa",
+                "3": "negativa",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2024-12",
+              "variable": "BS58000",
+              "map": {
+                "1": "positiva",
+                "2": "ni_positiva_ni_negativa",
+                "3": "negativa",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2025-03",
+              "variable": "BS58000",
+              "map": {
+                "1": "positiva",
+                "2": "ni_positiva_ni_negativa",
+                "3": "negativa",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2025-06",
+              "variable": "BS58000",
+              "map": {
+                "1": "positiva",
+                "2": "ni_positiva_ni_negativa",
+                "3": "negativa",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2025-09",
+              "variable": "BS58000",
+              "map": {
+                "1": "positiva",
+                "2": "ni_positiva_ni_negativa",
+                "3": "negativa",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2025-12",
+              "variable": "BS58000",
+              "map": {
+                "1": "positiva",
+                "2": "ni_positiva_ni_negativa",
+                "3": "negativa",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2026-09",
+              "variable": "BS58000",
+              "map": {
+                "1": "positiva",
+                "2": "ni_positiva_ni_negativa",
+                "3": "negativa",
+                "98": "ns",
+                "99": "nc"
+              }
+            }
+          ]
+        }
+      ],
+      "not_asked": [
+        "barometro-2019-06",
+        "barometro-2019-12",
+        "barometro-2020-06",
+        "barometro-2020-09",
+        "barometro-2020-12",
+        "barometro-2021-06",
+        "barometro-2021-09",
+        "barometro-2021-12",
+        "barometro-2022-03",
+        "barometro-2022-06",
+        "barometro-2022-09",
+        "barometro-2023-03",
+        "barometro-2023-06",
+        "barometro-2024-06",
+        "barometro-2026-03",
+        "barometro-2026-06"
+      ],
+      "breaks": [
+        {
+          "study": "barometro-2022-12",
+          "note": "Desde diciembre de 2022 la pregunta valora «la situación política andaluza»; en marzo de 2021 hablaba del «rumbo» de esa situación.",
+          "affects": [
+            "*"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "study": "barometro-2021-03",
+          "variable": "BS58000",
+          "category": "positiva",
+          "published": 33.7,
+          "computed": 33.72
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "BS58000",
+          "category": "ni_positiva_ni_negativa",
+          "published": 21,
+          "computed": 20.96
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "BS58000",
+          "category": "negativa",
+          "published": 38.6,
+          "computed": 38.57
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "BS58000",
+          "category": "ns",
+          "published": 5.8,
+          "computed": 5.85
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "BS58000",
+          "category": "nc",
+          "published": 0.9,
+          "computed": 0.9
+        },
+        {
+          "study": "barometro-2022-12",
+          "variable": "BS58000",
+          "category": "positiva",
+          "published": 38,
+          "computed": 38.01
+        },
+        {
+          "study": "barometro-2022-12",
+          "variable": "BS58000",
+          "category": "ni_positiva_ni_negativa",
+          "published": 26.6,
+          "computed": 26.56
+        },
+        {
+          "study": "barometro-2022-12",
+          "variable": "BS58000",
+          "category": "negativa",
+          "published": 33.8,
+          "computed": 33.85
+        },
+        {
+          "study": "barometro-2022-12",
+          "variable": "BS58000",
+          "category": "ns",
+          "published": 1.5,
+          "computed": 1.47
+        },
+        {
+          "study": "barometro-2022-12",
+          "variable": "BS58000",
+          "category": "nc",
+          "published": 0.1,
+          "computed": 0.12
+        },
+        {
+          "study": "barometro-2023-09",
+          "variable": "BS58000",
+          "category": "positiva",
+          "published": 41.2,
+          "computed": 41.24
+        },
+        {
+          "study": "barometro-2023-09",
+          "variable": "BS58000",
+          "category": "ni_positiva_ni_negativa",
+          "published": 23,
+          "computed": 22.97
+        },
+        {
+          "study": "barometro-2023-09",
+          "variable": "BS58000",
+          "category": "negativa",
+          "published": 34.2,
+          "computed": 34.19
+        },
+        {
+          "study": "barometro-2023-09",
+          "variable": "BS58000",
+          "category": "ns",
+          "published": 1.4,
+          "computed": 1.38
+        },
+        {
+          "study": "barometro-2023-09",
+          "variable": "BS58000",
+          "category": "nc",
+          "published": 0.2,
+          "computed": 0.22
+        },
+        {
+          "study": "barometro-2024-03",
+          "variable": "BS58000",
+          "category": "positiva",
+          "published": 38.8,
+          "computed": 38.75
+        },
+        {
+          "study": "barometro-2024-03",
+          "variable": "BS58000",
+          "category": "ni_positiva_ni_negativa",
+          "published": 10.9,
+          "computed": 10.85
+        },
+        {
+          "study": "barometro-2024-03",
+          "variable": "BS58000",
+          "category": "negativa",
+          "published": 38.5,
+          "computed": 38.53
+        },
+        {
+          "study": "barometro-2024-03",
+          "variable": "BS58000",
+          "category": "ns",
+          "published": 9.4,
+          "computed": 9.36
+        },
+        {
+          "study": "barometro-2024-03",
+          "variable": "BS58000",
+          "category": "nc",
+          "published": 2.5,
+          "computed": 2.5
+        },
+        {
+          "study": "barometro-2024-09",
+          "variable": "BS58000",
+          "category": "positiva",
+          "published": 37.1,
+          "computed": 37.09
+        },
+        {
+          "study": "barometro-2024-09",
+          "variable": "BS58000",
+          "category": "ni_positiva_ni_negativa",
+          "published": 10.8,
+          "computed": 10.85
+        },
+        {
+          "study": "barometro-2024-09",
+          "variable": "BS58000",
+          "category": "negativa",
+          "published": 46.9,
+          "computed": 46.92
+        },
+        {
+          "study": "barometro-2024-09",
+          "variable": "BS58000",
+          "category": "ns",
+          "published": 4.5,
+          "computed": 4.47
+        },
+        {
+          "study": "barometro-2024-09",
+          "variable": "BS58000",
+          "category": "nc",
+          "published": 0.7,
+          "computed": 0.67
+        },
+        {
+          "study": "barometro-2025-06",
+          "variable": "BS58000",
+          "category": "positiva",
+          "published": 27.8,
+          "computed": 27.81
+        },
+        {
+          "study": "barometro-2025-06",
+          "variable": "BS58000",
+          "category": "ni_positiva_ni_negativa",
+          "published": 29.2,
+          "computed": 29.22
+        },
+        {
+          "study": "barometro-2025-06",
+          "variable": "BS58000",
+          "category": "negativa",
+          "published": 42.2,
+          "computed": 42.22
+        },
+        {
+          "study": "barometro-2025-06",
+          "variable": "BS58000",
+          "category": "ns",
+          "published": 0.7,
+          "computed": 0.72
+        },
+        {
+          "study": "barometro-2025-06",
+          "variable": "BS58000",
+          "category": "nc",
+          "published": 0,
+          "computed": 0.03
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "BS58000",
+          "category": "positiva",
+          "published": 33,
+          "computed": 32.96
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "BS58000",
+          "category": "ni_positiva_ni_negativa",
+          "published": 3.3,
+          "computed": 3.28
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "BS58000",
+          "category": "negativa",
+          "published": 62.7,
+          "computed": 62.75
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "BS58000",
+          "category": "ns",
+          "published": 0.8,
+          "computed": 0.76
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "BS58000",
+          "category": "nc",
+          "published": 0.3,
+          "computed": 0.26
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "BS58000",
+          "category": "positiva",
+          "published": 51.9,
+          "computed": 51.88
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "BS58000",
+          "category": "ni_positiva_ni_negativa",
+          "published": 6.5,
+          "computed": 6.53
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "BS58000",
+          "category": "negativa",
+          "published": 36,
+          "computed": 36.02
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "BS58000",
+          "category": "ns",
+          "published": 5.2,
+          "computed": 5.23
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "BS58000",
+          "category": "nc",
+          "published": 0.3,
+          "computed": 0.32
+        },
+        {
+          "study": "barometro-2024-12",
+          "variable": "BS58000",
+          "category": "positiva",
+          "published": 37.9,
+          "computed": 37.89
+        },
+        {
+          "study": "barometro-2024-12",
+          "variable": "BS58000",
+          "category": "ni_positiva_ni_negativa",
+          "published": 3.9,
+          "computed": 3.9
+        },
+        {
+          "study": "barometro-2024-12",
+          "variable": "BS58000",
+          "category": "negativa",
+          "published": 55.1,
+          "computed": 55.06
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "BS58000",
+          "category": "positiva",
+          "published": 38.2,
+          "computed": 38.16
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "BS58000",
+          "category": "ni_positiva_ni_negativa",
+          "published": 24,
+          "computed": 24.04
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "BS58000",
+          "category": "negativa",
+          "published": 36.3,
+          "computed": 36.28
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "BS58000",
+          "category": "ns",
+          "published": 1.4,
+          "computed": 1.39
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "BS58000",
+          "category": "nc",
+          "published": 0.1,
+          "computed": 0.13
+        }
+      ],
+      "caveats": [
+        "La opción intermedia oscila entre el 3 % y el 29 % según la oleada, con valores muy bajos en las oleadas de diciembre de 2023, 2024 y 2025; para comparar en el tiempo conviene mirar sobre todo el saldo entre respuestas positivas y negativas.",
+        "Marzo de 2024: el fichero ordena los códigos de otra forma (1 = Ni positiva ni negativa, 2 = Positiva); la tabla publicada coincide con el fichero, no con la numeración del cuestionario.",
+        "Se pregunta desde marzo de 2021; no hay datos de 2019 y 2020.",
+        "En diciembre de 2023 las respuestas apenas se relacionan con la ideología ni con la valoración de Juanma Moreno. Un 46,5 % de quienes se sitúan en la izquierda ve positiva la situación política andaluza, frente a entre el 7,7 % y el 22,7 % en las demás oleadas. También la ve positiva un 34,7 % de quienes valoran mal la gestión de Moreno, frente a entre el 1,8 % y el 5,7 % en las demás oleadas con ambas preguntas, salvo diciembre de 2024 (14,1 %). Ese 51,9 % de respuestas positivas, el máximo de la serie, no debe compararse con el de otras oleadas.",
+        "En diciembre de 2024 las respuestas se relacionan menos que en otras oleadas con la ideología y con la valoración de Juanma Moreno. Un 40,0 % de quienes se sitúan en la derecha ve negativa la situación política andaluza, frente a entre el 13,6 % y el 32,1 % en las demás oleadas, y un 14,1 % de quienes valoran mal la gestión de Moreno la ve positiva, frente a entre el 1,8 % y el 5,7 % en las oleadas con ambas preguntas salvo diciembre de 2023. En esa oleada también se aparta del resto la pregunta encadenada sobre la situación española para Andalucía.",
+        "En marzo de 2025, septiembre de 2023 y marzo de 2021 la opción intermedia va de una provincia a otra mucho más de lo que permite el error de muestreo: del 9,7 % de Almería al 42,5 % de Málaga, del 8,7 % al 30,9 % y del 12,5 % al 31,3 % (en los dos casos de Almería a Málaga), respectivamente. En las demás oleadas la distancia entre provincias va de 3 a 13 puntos. Las cifras provinciales de esas oleadas no son comparables con las de otras.",
+        "En marzo de 2024 «No sabe» y «No contesta» suben en casi todas las preguntas del barómetro. Aquí suman un 11,9 %, frente al 5,6 % de diciembre de 2023 y el 5,1 % de septiembre de 2024, y el resto de respuestas pierde ese peso."
+      ],
+      "middle": {
+        "keys": [
+          "negativa",
+          "ni_positiva_ni_negativa",
+          "positiva"
+        ],
+        "note": null
+      }
+    },
+    {
+      "id": "politica_espanola_rumbo",
+      "title": "La situación política española, ¿positiva o negativa para el futuro de España?",
+      "kind": "categorical",
+      "unit": "% de entrevistados",
+      "question": "¿Y cree usted que la situación política española es positiva o negativa para el futuro de España?",
+      "categories": [
+        {
+          "key": "positiva",
+          "label": "Positiva"
+        },
+        {
+          "key": "ni_positiva_ni_negativa",
+          "label": "Ni positiva ni negativa"
+        },
+        {
+          "key": "negativa",
+          "label": "Negativa"
+        },
+        {
+          "key": "ns",
+          "label": "No sabe"
+        },
+        {
+          "key": "nc",
+          "label": "No contesta"
+        }
+      ],
+      "series": [
+        {
+          "key": "main",
+          "label": "Situación política española",
+          "waves": [
+            {
+              "study": "barometro-2023-09",
+              "variable": "BS58000B",
+              "map": {
+                "1": "positiva",
+                "2": "ni_positiva_ni_negativa",
+                "3": "negativa",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2023-12",
+              "variable": "BS58000B",
+              "map": {
+                "1": "positiva",
+                "2": "ni_positiva_ni_negativa",
+                "3": "negativa",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2024-03",
+              "variable": "BS58000b",
+              "map": {
+                "1": "ni_positiva_ni_negativa",
+                "2": "positiva",
+                "3": "negativa",
+                "98": "ns",
+                "99": "nc"
+              },
+              "note": "En el fichero (y en la tabla publicada) los códigos van en otro orden: 1 = Ni positiva ni negativa, 2 = Positiva, 3 = Negativa; el cuestionario numera 1 = Positiva. El mapa sigue al fichero."
+            },
+            {
+              "study": "barometro-2024-09",
+              "variable": "BS58000B",
+              "map": {
+                "1": "positiva",
+                "2": "ni_positiva_ni_negativa",
+                "3": "negativa",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2024-12",
+              "variable": "BS58000B",
+              "map": {
+                "1": "positiva",
+                "2": "ni_positiva_ni_negativa",
+                "3": "negativa",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2025-03",
+              "variable": "BS58000B",
+              "map": {
+                "1": "positiva",
+                "2": "ni_positiva_ni_negativa",
+                "3": "negativa",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2025-06",
+              "variable": "BS58000B",
+              "map": {
+                "1": "positiva",
+                "2": "ni_positiva_ni_negativa",
+                "3": "negativa",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2025-09",
+              "variable": "BS58000B",
+              "map": {
+                "1": "positiva",
+                "2": "ni_positiva_ni_negativa",
+                "3": "negativa",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2025-12",
+              "variable": "BS58000B",
+              "map": {
+                "1": "positiva",
+                "2": "ni_positiva_ni_negativa",
+                "3": "negativa",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2026-09",
+              "variable": "BS58000B",
+              "map": {
+                "1": "positiva",
+                "2": "ni_positiva_ni_negativa",
+                "3": "negativa",
+                "98": "ns",
+                "99": "nc"
+              }
+            }
+          ]
+        }
+      ],
+      "not_asked": [
+        "barometro-2019-06",
+        "barometro-2019-12",
+        "barometro-2020-06",
+        "barometro-2020-09",
+        "barometro-2020-12",
+        "barometro-2021-03",
+        "barometro-2021-06",
+        "barometro-2021-09",
+        "barometro-2021-12",
+        "barometro-2022-03",
+        "barometro-2022-06",
+        "barometro-2022-09",
+        "barometro-2022-12",
+        "barometro-2023-03",
+        "barometro-2023-06",
+        "barometro-2024-06",
+        "barometro-2026-03",
+        "barometro-2026-06"
+      ],
+      "breaks": [],
+      "checks": [
+        {
+          "study": "barometro-2023-09",
+          "variable": "BS58000B",
+          "category": "positiva",
+          "published": 14,
+          "computed": 13.97
+        },
+        {
+          "study": "barometro-2023-09",
+          "variable": "BS58000B",
+          "category": "ni_positiva_ni_negativa",
+          "published": 19.3,
+          "computed": 19.26
+        },
+        {
+          "study": "barometro-2023-09",
+          "variable": "BS58000B",
+          "category": "negativa",
+          "published": 65.3,
+          "computed": 65.3
+        },
+        {
+          "study": "barometro-2023-09",
+          "variable": "BS58000B",
+          "category": "ns",
+          "published": 1.2,
+          "computed": 1.25
+        },
+        {
+          "study": "barometro-2023-09",
+          "variable": "BS58000B",
+          "category": "nc",
+          "published": 0.2,
+          "computed": 0.22
+        },
+        {
+          "study": "barometro-2024-03",
+          "variable": "BS58000b",
+          "category": "positiva",
+          "published": 12.3,
+          "computed": 12.34
+        },
+        {
+          "study": "barometro-2024-03",
+          "variable": "BS58000b",
+          "category": "ni_positiva_ni_negativa",
+          "published": 5.3,
+          "computed": 5.28
+        },
+        {
+          "study": "barometro-2024-03",
+          "variable": "BS58000b",
+          "category": "negativa",
+          "published": 73.8,
+          "computed": 73.76
+        },
+        {
+          "study": "barometro-2024-03",
+          "variable": "BS58000b",
+          "category": "ns",
+          "published": 6.7,
+          "computed": 6.67
+        },
+        {
+          "study": "barometro-2024-03",
+          "variable": "BS58000b",
+          "category": "nc",
+          "published": 2,
+          "computed": 1.95
+        },
+        {
+          "study": "barometro-2024-09",
+          "variable": "BS58000B",
+          "category": "positiva",
+          "published": 19.2,
+          "computed": 19.24
+        },
+        {
+          "study": "barometro-2024-09",
+          "variable": "BS58000B",
+          "category": "ni_positiva_ni_negativa",
+          "published": 7.2,
+          "computed": 7.2
+        },
+        {
+          "study": "barometro-2024-09",
+          "variable": "BS58000B",
+          "category": "negativa",
+          "published": 69,
+          "computed": 68.97
+        },
+        {
+          "study": "barometro-2024-09",
+          "variable": "BS58000B",
+          "category": "ns",
+          "published": 3.8,
+          "computed": 3.84
+        },
+        {
+          "study": "barometro-2024-09",
+          "variable": "BS58000B",
+          "category": "nc",
+          "published": 0.8,
+          "computed": 0.75
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "BS58000B",
+          "category": "positiva",
+          "published": 16.9,
+          "computed": 16.9
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "BS58000B",
+          "category": "ni_positiva_ni_negativa",
+          "published": 1.8,
+          "computed": 1.8
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "BS58000B",
+          "category": "negativa",
+          "published": 80.9,
+          "computed": 80.85
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "BS58000B",
+          "category": "ns",
+          "published": 0.1,
+          "computed": 0.14
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "BS58000B",
+          "category": "positiva",
+          "published": 13.6,
+          "computed": 13.56
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "BS58000B",
+          "category": "ni_positiva_ni_negativa",
+          "published": 25.4,
+          "computed": 25.36
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "BS58000B",
+          "category": "negativa",
+          "published": 60.5,
+          "computed": 60.45
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "BS58000B",
+          "category": "ns",
+          "published": 0.6,
+          "computed": 0.63
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "BS58000B",
+          "category": "nc",
+          "published": 0,
+          "computed": 0
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "BS58000B",
+          "category": "positiva",
+          "published": 19.3,
+          "computed": 19.29
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "BS58000B",
+          "category": "ni_positiva_ni_negativa",
+          "published": 3.5,
+          "computed": 3.51
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "BS58000B",
+          "category": "negativa",
+          "published": 73.9,
+          "computed": 73.93
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "BS58000B",
+          "category": "ns",
+          "published": 3.1,
+          "computed": 3.07
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "BS58000B",
+          "category": "nc",
+          "published": 0.2,
+          "computed": 0.2
+        },
+        {
+          "study": "barometro-2025-03",
+          "variable": "BS58000B",
+          "category": "positiva",
+          "published": 17.5,
+          "computed": 17.48
+        },
+        {
+          "study": "barometro-2025-03",
+          "variable": "BS58000B",
+          "category": "ni_positiva_ni_negativa",
+          "published": 21.1,
+          "computed": 21.08
+        },
+        {
+          "study": "barometro-2025-03",
+          "variable": "BS58000B",
+          "category": "negativa",
+          "published": 59.2,
+          "computed": 59.23
+        },
+        {
+          "study": "barometro-2025-03",
+          "variable": "BS58000B",
+          "category": "ns",
+          "published": 2,
+          "computed": 2.01
+        },
+        {
+          "study": "barometro-2025-03",
+          "variable": "BS58000B",
+          "category": "nc",
+          "published": 0.2,
+          "computed": 0.2
+        }
+      ],
+      "caveats": [
+        "La opción intermedia oscila entre el 2 % y el 25 % según la oleada, con valores muy bajos en las oleadas de diciembre de 2023, 2024 y 2025; para comparar en el tiempo conviene mirar sobre todo el saldo entre respuestas positivas y negativas.",
+        "Marzo de 2024: el fichero ordena los códigos de otra forma (1 = Ni positiva ni negativa, 2 = Positiva); la tabla publicada coincide con el fichero, no con la numeración del cuestionario.",
+        "Se pregunta desde septiembre de 2023; no hay datos anteriores.",
+        "Como «negativa» reúne a la mayoría, cuando la opción intermedia sube o baja es sobre todo «negativa» la que se mueve en sentido contrario, y el saldo entre respuestas positivas y negativas se mueve con ella. De septiembre a diciembre de 2025 la opción intermedia baja 11,7 puntos y el saldo empeora 7,8 puntos; de diciembre de 2025 a septiembre de 2026 sube 23,6 puntos y el saldo mejora 17,1 puntos. En ambos casos, entre quienes eligen «positiva» o «negativa», la parte que elige «positiva» apenas cambia (del 17,0 % al 17,3 % y de ahí al 18,3 %).",
+        "En diciembre de 2023 las respuestas se relacionan menos que en otras oleadas con la ideología y con la valoración de Juanma Moreno: un 11,1 % de quienes se sitúan en la derecha ve positiva la situación política española, frente a entre el 2,6 % y el 9,0 % en las demás oleadas, y la ve positiva un 15,5 % de quienes valoran bien la gestión de Moreno, frente a entre el 5,0 % y el 8,5 % en las demás oleadas con ambas preguntas. En esa oleada las preguntas sobre la situación política andaluza muestran la misma pauta.",
+        "En marzo de 2025 la opción intermedia va del 9,1 % de Cádiz al 39,6 % de Málaga, y en septiembre de 2023 del 10,3 % de Almería al 25,3 % de Málaga; en las demás oleadas la distancia entre provincias va de 3 a 9 puntos. Las cifras provinciales de esas oleadas no son comparables con las de otras.",
+        "En marzo de 2024 «No sabe» y «No contesta» suben en casi todas las preguntas del barómetro. Aquí suman un 8,6 %, frente al 3,3 % de diciembre de 2023 y el 4,6 % de septiembre de 2024, y el resto de respuestas pierde ese peso."
+      ],
+      "middle": {
+        "keys": [
+          "*",
+          "negativa",
+          "ni_positiva_ni_negativa",
+          "positiva"
+        ],
+        "note": "Como «negativa» reúne a la mayoría, cuando la opción intermedia sube o baja es sobre todo «negativa» la que se mueve en sentido contrario, y el saldo entre respuestas positivas y negativas se mueve con ella. De septiembre a diciembre de 2025 la opción intermedia baja 11,7 puntos y el saldo empeora 7,8 puntos; de diciembre de 2025 a septiembre de 2026 sube 23,6 puntos y el saldo mejora 17,1 puntos. En ambos casos, entre quienes eligen «positiva» o «negativa», la parte que elige «positiva» apenas cambia (del 17,0 % al 17,3 % y de ahí al 18,3 %)."
+      }
+    },
+    {
+      "id": "politica_espanola_rumbo_andalucia",
+      "title": "La situación política española, ¿positiva o negativa para el futuro de Andalucía?",
+      "kind": "categorical",
+      "unit": "% de entrevistados",
+      "question": "¿Y cree usted que la situación política española es positiva o negativa para el futuro de España? ¿Y para el futuro de Andalucía?",
+      "categories": [
+        {
+          "key": "positiva",
+          "label": "Positiva"
+        },
+        {
+          "key": "ni_positiva_ni_negativa",
+          "label": "Ni positiva ni negativa"
+        },
+        {
+          "key": "negativa",
+          "label": "Negativa"
+        },
+        {
+          "key": "ns",
+          "label": "No sabe"
+        },
+        {
+          "key": "nc",
+          "label": "No contesta"
+        }
+      ],
+      "series": [
+        {
+          "key": "main",
+          "label": "Situación política española, para Andalucía",
+          "waves": [
+            {
+              "study": "barometro-2021-03",
+              "variable": "BS58000a",
+              "map": {
+                "1": "positiva",
+                "2": "ni_positiva_ni_negativa",
+                "3": "negativa",
+                "98": "ns",
+                "99": "nc"
+              },
+              "wording": "¿Y cree usted que el rumbo de la situación política española es positivo o negativo para el futuro de Andalucía?"
+            },
+            {
+              "study": "barometro-2023-12",
+              "variable": "BS58000C",
+              "map": {
+                "1": "positiva",
+                "2": "ni_positiva_ni_negativa",
+                "3": "negativa",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2024-03",
+              "variable": "BS58000c",
+              "map": {
+                "1": "ni_positiva_ni_negativa",
+                "2": "positiva",
+                "3": "negativa",
+                "98": "ns",
+                "99": "nc"
+              },
+              "note": "En el fichero (y en la tabla publicada) los códigos van en otro orden: 1 = Ni positiva ni negativa, 2 = Positiva, 3 = Negativa; el cuestionario numera 1 = Positiva. El mapa sigue al fichero."
+            },
+            {
+              "study": "barometro-2024-09",
+              "variable": "BS58000C",
+              "map": {
+                "1": "positiva",
+                "2": "ni_positiva_ni_negativa",
+                "3": "negativa",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2024-12",
+              "variable": "BS58000C",
+              "map": {
+                "1": "positiva",
+                "2": "ni_positiva_ni_negativa",
+                "3": "negativa",
+                "98": "ns",
+                "99": "nc"
+              },
+              "note": "Dato anómalo, aunque coincide con la tabla publicada: un 37,3 % de respuestas positivas, frente a entre el 8 % y el 17 % en las demás oleadas. En esta oleada las respuestas se comportan como las de la pregunta sobre la situación política andaluza (van de la mano de la valoración de la situación política de Andalucía y apenas de la valoración de la situación española), al revés que en el resto de oleadas."
+            },
+            {
+              "study": "barometro-2025-06",
+              "variable": "BS58000C",
+              "map": {
+                "1": "positiva",
+                "2": "ni_positiva_ni_negativa",
+                "3": "negativa",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2025-09",
+              "variable": "BS58000C",
+              "map": {
+                "1": "positiva",
+                "2": "ni_positiva_ni_negativa",
+                "3": "negativa",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2025-12",
+              "variable": "BS58000C",
+              "map": {
+                "1": "positiva",
+                "2": "ni_positiva_ni_negativa",
+                "3": "negativa",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2026-09",
+              "variable": "BS58000C",
+              "map": {
+                "1": "positiva",
+                "2": "ni_positiva_ni_negativa",
+                "3": "negativa",
+                "98": "ns",
+                "99": "nc"
+              }
+            }
+          ]
+        }
+      ],
+      "not_asked": [
+        "barometro-2019-06",
+        "barometro-2019-12",
+        "barometro-2020-06",
+        "barometro-2020-09",
+        "barometro-2020-12",
+        "barometro-2021-06",
+        "barometro-2021-09",
+        "barometro-2021-12",
+        "barometro-2022-03",
+        "barometro-2022-06",
+        "barometro-2022-09",
+        "barometro-2022-12",
+        "barometro-2023-03",
+        "barometro-2023-06",
+        "barometro-2023-09",
+        "barometro-2024-06",
+        "barometro-2025-03",
+        "barometro-2026-03",
+        "barometro-2026-06"
+      ],
+      "breaks": [
+        {
+          "study": "barometro-2023-12",
+          "note": "Desde diciembre de 2023 es una pregunta encadenada («¿Y para el futuro de Andalucía?») tras la valoración de la situación política española para el futuro de España; en marzo de 2021 era una pregunta independiente sobre el «rumbo» de la situación política española.",
+          "affects": [
+            "*"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "study": "barometro-2021-03",
+          "variable": "BS58000a",
+          "category": "positiva",
+          "published": 12.1,
+          "computed": 12.12
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "BS58000a",
+          "category": "ni_positiva_ni_negativa",
+          "published": 20,
+          "computed": 20.04
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "BS58000a",
+          "category": "negativa",
+          "published": 62,
+          "computed": 61.97
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "BS58000a",
+          "category": "ns",
+          "published": 5.1,
+          "computed": 5.06
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "BS58000a",
+          "category": "nc",
+          "published": 0.8,
+          "computed": 0.81
+        },
+        {
+          "study": "barometro-2024-03",
+          "variable": "BS58000c",
+          "category": "positiva",
+          "published": 14.8,
+          "computed": 14.82
+        },
+        {
+          "study": "barometro-2024-03",
+          "variable": "BS58000c",
+          "category": "ni_positiva_ni_negativa",
+          "published": 8.7,
+          "computed": 8.65
+        },
+        {
+          "study": "barometro-2024-03",
+          "variable": "BS58000c",
+          "category": "negativa",
+          "published": 66.1,
+          "computed": 66.13
+        },
+        {
+          "study": "barometro-2024-03",
+          "variable": "BS58000c",
+          "category": "ns",
+          "published": 8.1,
+          "computed": 8.13
+        },
+        {
+          "study": "barometro-2024-03",
+          "variable": "BS58000c",
+          "category": "nc",
+          "published": 2.3,
+          "computed": 2.28
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "BS58000C",
+          "category": "positiva",
+          "published": 16.6,
+          "computed": 16.63
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "BS58000C",
+          "category": "ni_positiva_ni_negativa",
+          "published": 1.9,
+          "computed": 1.93
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "BS58000C",
+          "category": "negativa",
+          "published": 81,
+          "computed": 80.96
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "BS58000C",
+          "category": "ns",
+          "published": 0.1,
+          "computed": 0.08
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "BS58000C",
+          "category": "nc",
+          "published": 0.4,
+          "computed": 0.39
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "BS58000C",
+          "category": "positiva",
+          "published": 16.2,
+          "computed": 16.15
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "BS58000C",
+          "category": "ni_positiva_ni_negativa",
+          "published": 23,
+          "computed": 23.02
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "BS58000C",
+          "category": "negativa",
+          "published": 59.6,
+          "computed": 59.64
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "BS58000C",
+          "category": "ns",
+          "published": 1,
+          "computed": 1.04
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "BS58000C",
+          "category": "nc",
+          "published": 0.2,
+          "computed": 0.15
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "BS58000C",
+          "category": "positiva",
+          "published": 17.3,
+          "computed": 17.32
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "BS58000C",
+          "category": "ni_positiva_ni_negativa",
+          "published": 5.6,
+          "computed": 5.64
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "BS58000C",
+          "category": "negativa",
+          "published": 72.2,
+          "computed": 72.16
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "BS58000C",
+          "category": "ns",
+          "published": 4.7,
+          "computed": 4.7
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "BS58000C",
+          "category": "nc",
+          "published": 0.2,
+          "computed": 0.19
+        },
+        {
+          "study": "barometro-2024-12",
+          "variable": "BS58000C",
+          "category": "positiva",
+          "published": 37.3,
+          "computed": 37.3
+        },
+        {
+          "study": "barometro-2024-12",
+          "variable": "BS58000C",
+          "category": "ni_positiva_ni_negativa",
+          "published": 4.1,
+          "computed": 4.08
+        },
+        {
+          "study": "barometro-2024-12",
+          "variable": "BS58000C",
+          "category": "negativa",
+          "published": 55.4,
+          "computed": 55.38
+        },
+        {
+          "study": "barometro-2025-06",
+          "variable": "BS58000C",
+          "category": "positiva",
+          "published": 7.8,
+          "computed": 7.81
+        },
+        {
+          "study": "barometro-2025-06",
+          "variable": "BS58000C",
+          "category": "ni_positiva_ni_negativa",
+          "published": 19.8,
+          "computed": 19.83
+        },
+        {
+          "study": "barometro-2025-06",
+          "variable": "BS58000C",
+          "category": "negativa",
+          "published": 71.4,
+          "computed": 71.41
+        },
+        {
+          "study": "barometro-2025-06",
+          "variable": "BS58000C",
+          "category": "ns",
+          "published": 0.9,
+          "computed": 0.86
+        },
+        {
+          "study": "barometro-2025-06",
+          "variable": "BS58000C",
+          "category": "nc",
+          "published": 0.1,
+          "computed": 0.08
+        }
+      ],
+      "caveats": [
+        "La opción intermedia oscila entre el 2 % y el 23 % según la oleada, con valores muy bajos en las oleadas de diciembre de 2023, 2024 y 2025; para comparar en el tiempo conviene mirar sobre todo el saldo entre respuestas positivas y negativas.",
+        "Marzo de 2024: el fichero ordena los códigos de otra forma (1 = Ni positiva ni negativa, 2 = Positiva); la tabla publicada coincide con el fichero, no con la numeración del cuestionario.",
+        "La variable cambia de nombre: BS58000a en marzo de 2021 y BS58000C (o BS58000c) desde diciembre de 2023.",
+        "Diciembre de 2024 es un dato anómalo: un 37 % de respuestas positivas, frente al 8-17 % del resto de oleadas, con respuestas que se comportan como las de la pregunta sobre la política andaluza. Coincide con la tabla publicada por el CENTRA, pero no conviene leerlo como un cambio de opinión.",
+        "Como «negativa» reúne a la mayoría, cuando la opción intermedia sube o baja es sobre todo «negativa» la que se mueve en sentido contrario, y el saldo se mueve con ella. De septiembre a diciembre de 2025 la opción intermedia baja 13,1 puntos y el saldo empeora 8,3 puntos; de diciembre de 2025 a septiembre de 2026 sube 21,1 puntos y el saldo mejora 20,8 puntos. Entre quienes eligen «positiva» o «negativa», la parte que elige «positiva» pasa del 15,9 % al 17,0 % y luego al 21,3 %.",
+        "En marzo de 2024 «No sabe» y «No contesta» suben en casi todas las preguntas del barómetro. Aquí suman un 10,4 %, frente al 4,9 % de diciembre de 2023 y el 6,3 % de septiembre de 2024, y el resto de respuestas pierde ese peso."
+      ],
+      "middle": {
+        "keys": [
+          "*",
+          "negativa",
+          "ni_positiva_ni_negativa",
+          "positiva"
+        ],
+        "note": "Como «negativa» reúne a la mayoría, cuando la opción intermedia sube o baja es sobre todo «negativa» la que se mueve en sentido contrario, y el saldo se mueve con ella. De septiembre a diciembre de 2025 la opción intermedia baja 13,1 puntos y el saldo empeora 8,3 puntos; de diciembre de 2025 a septiembre de 2026 sube 21,1 puntos y el saldo mejora 20,8 puntos. Entre quienes eligen «positiva» o «negativa», la parte que elige «positiva» pasa del 15,9 % al 17,0 % y luego al 21,3 %."
+      }
+    },
+    {
+      "id": "gestion_junta",
+      "title": "Valoración de la gestión del Gobierno de la Junta de Andalucía",
+      "kind": "categorical",
+      "unit": "% de entrevistados",
+      "question": "En términos generales, ¿cómo calificaría usted la gestión que está realizando el Gobierno del PP y Vox en la Junta de Andalucía: muy buena, buena, mala o muy mala?",
+      "categories": [
+        {
+          "key": "muy_buena",
+          "label": "Muy buena"
+        },
+        {
+          "key": "buena",
+          "label": "Buena"
+        },
+        {
+          "key": "regular",
+          "label": "Regular / ni buena ni mala"
+        },
+        {
+          "key": "mala",
+          "label": "Mala"
+        },
+        {
+          "key": "muy_mala",
+          "label": "Muy mala"
+        },
+        {
+          "key": "ns",
+          "label": "No sabe"
+        },
+        {
+          "key": "nc",
+          "label": "No contesta"
+        }
+      ],
+      "series": [
+        {
+          "key": "main",
+          "label": "Gobierno de la Junta",
+          "waves": [
+            {
+              "study": "barometro-2019-06",
+              "variable": "P1017",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "regular",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              },
+              "wording": "En términos generales, ¿cómo calificaría usted la gestión que ha realizado en estos últimos seis meses el Gobierno de PP y Ciudadanos en la Junta de Andalucía: muy buena, buena, mala o muy mala?"
+            },
+            {
+              "study": "barometro-2019-12",
+              "variable": "P1017",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "regular",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              },
+              "wording": "En términos generales, ¿cómo calificaría usted la gestión que ha realizado en estos últimos 10 meses el Gobierno de PP y Ciudadanos en la Junta de Andalucía: muy buena, buena, mala o muy mala?",
+              "note": "El fichero no incluye variable de ponderación y las tablas publicadas están ponderadas por provincia: se aplican los coeficientes por provincia reconstruidos (véase «Método y fuentes»)."
+            },
+            {
+              "study": "barometro-2020-06",
+              "variable": "P1017",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "regular",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "Coefpond",
+              "wording": "En términos generales, ¿cómo calificaría usted la gestión que ha realizado en este último año el Gobierno del PP y Ciudadanos en la Junta de Andalucía: muy buena, buena, mala o muy mala?",
+              "note": "Ponderado con Coefpond, la variable de ponderación del fichero, como las tablas publicadas."
+            },
+            {
+              "study": "barometro-2020-09",
+              "variable": "P1017",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "regular",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              },
+              "wording": "En términos generales, ¿cómo calificaría usted la gestión que está realizando el Gobierno de PP y Ciudadanos en la Junta de Andalucía: muy buena, buena, mala o muy mala?"
+            },
+            {
+              "study": "barometro-2020-12",
+              "variable": "P1017",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "regular",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              },
+              "wording": "En términos generales, ¿cómo calificaría usted la gestión que está realizando el Gobierno del PP y Ciudadanos en la Junta de Andalucía: muy buena, buena, mala o muy mala?"
+            },
+            {
+              "study": "barometro-2021-03",
+              "variable": "P1017",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "regular",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              },
+              "wording": "En términos generales, ¿cómo calificaría usted la gestión que ha realizado en estos últimos seis meses el Gobierno del PP y Ciudadanos en la Junta de Andalucía: muy buena, buena, regular, mala o muy mala?"
+            },
+            {
+              "study": "barometro-2021-06",
+              "variable": "P1017_1",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "regular",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              },
+              "wording": "En términos generales, ¿cómo calificaría usted la gestión que ha realizado en estos últimos seis meses el Gobierno del PP y Ciudadanos en la Junta de Andalucía: muy buena, buena, mala o muy mala?",
+              "note": "En esta oleada P1017 es otra pregunta (cómo irá la economía andaluza frente a la de España); la gestión de la Junta está en P1017_1."
+            },
+            {
+              "study": "barometro-2021-09",
+              "variable": "P1017_1",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "regular",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              },
+              "wording": "En términos generales, ¿cómo calificaría usted la gestión que ha realizado en estos últimos seis meses el Gobierno del PP y Ciudadanos en la Junta de Andalucía: muy buena, buena, mala o muy mala?",
+              "note": "La variable se llama P1017_1 en esta oleada."
+            },
+            {
+              "study": "barometro-2021-12",
+              "variable": "P1017",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "regular",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              },
+              "wording": "En términos generales, ¿cómo calificaría usted la gestión que ha realizado en estos últimos seis meses el Gobierno del PP y Ciudadanos en la Junta de Andalucía: muy buena, buena, regular, mala o muy mala?"
+            },
+            {
+              "study": "barometro-2022-03",
+              "variable": "P1017",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "regular",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              },
+              "wording": "En términos generales, ¿cómo calificaría usted la gestión que ha realizado en estos últimos seis meses el Gobierno del PP y Ciudadanos en la Junta de Andalucía: muy buena, buena, regular, mala o muy mala?",
+              "note": "El cuestionario dice «estos últimos seis meses»; la tabla publicada y la etiqueta del fichero, «este último año»."
+            },
+            {
+              "study": "barometro-2025-12",
+              "variable": "P1017",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "regular",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              },
+              "wording": "En términos generales, ¿cómo calificaría usted la gestión que ha realizado en estos tres últimos años el Gobierno del Partido Popular en Andalucía?"
+            },
+            {
+              "study": "barometro-2026-09",
+              "variable": "P1017",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "regular",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              }
+            }
+          ]
+        }
+      ],
+      "not_asked": [
+        "barometro-2022-06",
+        "barometro-2022-09",
+        "barometro-2022-12",
+        "barometro-2023-03",
+        "barometro-2023-06",
+        "barometro-2023-09",
+        "barometro-2023-12",
+        "barometro-2024-03",
+        "barometro-2024-06",
+        "barometro-2024-09",
+        "barometro-2024-12",
+        "barometro-2025-03",
+        "barometro-2025-06",
+        "barometro-2025-09",
+        "barometro-2026-03",
+        "barometro-2026-06"
+      ],
+      "breaks": [
+        {
+          "study": "barometro-2020-06",
+          "note": "Cambio de diseño: de unas 2.600 entrevistas mixtas (teléfono, internet y, en junio de 2019, presencial) a 3.600 entrevistas telefónicas (móviles y fijos). Las dos oleadas de 2019 no son estrictamente comparables con las siguientes.",
+          "affects": [
+            "*"
+          ]
+        },
+        {
+          "study": "barometro-2025-12",
+          "note": "Tras más de tres años sin preguntarse, la pregunta vuelve referida al «Gobierno del Partido Popular» y a la gestión de «los tres últimos años»; hasta marzo de 2022 se valoraba al Gobierno de PP y Ciudadanos.",
+          "affects": [
+            "*"
+          ]
+        },
+        {
+          "study": "barometro-2026-09",
+          "note": "La pregunta pasa a valorar la gestión «que está realizando el Gobierno del PP y Vox en la Junta de Andalucía».",
+          "affects": [
+            "*"
+          ]
+        },
+        {
+          "study": "barometro-2019-12",
+          "note": "Cambio en la forma de entrevistar entre las dos oleadas de 2019: junio combinó teléfono (51 %), internet (37 %) y entrevista presencial (13 %), y diciembre, teléfono (49 %) e internet (51 %), con otra empresa de campo. En diciembre de 2019 quienes respondieron por internet califican la gestión de muy mala en un 21,8 %, frente al 10,7 % de quienes respondieron por teléfono, y de buena en un 17,7 %, frente al 34,4 %.",
+          "affects": [
+            "*"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "study": "barometro-2019-06",
+          "variable": "P1017",
+          "category": "muy_buena",
+          "published": 5.5,
+          "computed": 5.47
+        },
+        {
+          "study": "barometro-2019-06",
+          "variable": "P1017",
+          "category": "buena",
+          "published": 30.1,
+          "computed": 30.07
+        },
+        {
+          "study": "barometro-2019-06",
+          "variable": "P1017",
+          "category": "regular",
+          "published": 38.3,
+          "computed": 38.27
+        },
+        {
+          "study": "barometro-2019-06",
+          "variable": "P1017",
+          "category": "mala",
+          "published": 11.5,
+          "computed": 11.51
+        },
+        {
+          "study": "barometro-2019-06",
+          "variable": "P1017",
+          "category": "muy_mala",
+          "published": 4,
+          "computed": 3.97
+        },
+        {
+          "study": "barometro-2019-06",
+          "variable": "P1017",
+          "category": "ns",
+          "published": 6.4,
+          "computed": 6.43
+        },
+        {
+          "study": "barometro-2019-06",
+          "variable": "P1017",
+          "category": "nc",
+          "published": 4.3,
+          "computed": 4.27
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P1017",
+          "category": "muy_buena",
+          "published": 5.1,
+          "computed": 4.95
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P1017",
+          "category": "buena",
+          "published": 25.5,
+          "computed": 25.96
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P1017",
+          "category": "regular",
+          "published": 18.3,
+          "computed": 18.12
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P1017",
+          "category": "mala",
+          "published": 22.5,
+          "computed": 22.23
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P1017",
+          "category": "muy_mala",
+          "published": 16.6,
+          "computed": 16.52
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P1017",
+          "category": "ns",
+          "published": 10.6,
+          "computed": 10.89
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P1017",
+          "category": "nc",
+          "published": 1.4,
+          "computed": 1.33
+        },
+        {
+          "study": "barometro-2020-06",
+          "variable": "P1017",
+          "category": "muy_buena",
+          "published": 7.6,
+          "computed": 7.56
+        },
+        {
+          "study": "barometro-2020-06",
+          "variable": "P1017",
+          "category": "buena",
+          "published": 32.8,
+          "computed": 32.79
+        },
+        {
+          "study": "barometro-2020-06",
+          "variable": "P1017",
+          "category": "regular",
+          "published": 17.7,
+          "computed": 17.71
+        },
+        {
+          "study": "barometro-2020-06",
+          "variable": "P1017",
+          "category": "mala",
+          "published": 26.7,
+          "computed": 26.71
+        },
+        {
+          "study": "barometro-2020-06",
+          "variable": "P1017",
+          "category": "muy_mala",
+          "published": 9.6,
+          "computed": 9.6
+        },
+        {
+          "study": "barometro-2020-06",
+          "variable": "P1017",
+          "category": "ns",
+          "published": 5,
+          "computed": 5
+        },
+        {
+          "study": "barometro-2020-06",
+          "variable": "P1017",
+          "category": "nc",
+          "published": 0.6,
+          "computed": 0.62
+        },
+        {
+          "study": "barometro-2020-09",
+          "variable": "P1017",
+          "category": "muy_buena",
+          "published": 3.1,
+          "computed": 3.05
+        },
+        {
+          "study": "barometro-2020-09",
+          "variable": "P1017",
+          "category": "buena",
+          "published": 28.8,
+          "computed": 28.82
+        },
+        {
+          "study": "barometro-2020-09",
+          "variable": "P1017",
+          "category": "regular",
+          "published": 19.6,
+          "computed": 19.57
+        },
+        {
+          "study": "barometro-2020-09",
+          "variable": "P1017",
+          "category": "mala",
+          "published": 30.2,
+          "computed": 30.18
+        },
+        {
+          "study": "barometro-2020-09",
+          "variable": "P1017",
+          "category": "muy_mala",
+          "published": 13.6,
+          "computed": 13.61
+        },
+        {
+          "study": "barometro-2020-09",
+          "variable": "P1017",
+          "category": "ns",
+          "published": 4.3,
+          "computed": 4.26
+        },
+        {
+          "study": "barometro-2020-09",
+          "variable": "P1017",
+          "category": "nc",
+          "published": 0.5,
+          "computed": 0.5
+        },
+        {
+          "study": "barometro-2021-06",
+          "variable": "P1017_1",
+          "category": "muy_buena",
+          "published": 13.3,
+          "computed": 13.35
+        },
+        {
+          "study": "barometro-2021-06",
+          "variable": "P1017_1",
+          "category": "buena",
+          "published": 42.2,
+          "computed": 42.24
+        },
+        {
+          "study": "barometro-2021-06",
+          "variable": "P1017_1",
+          "category": "regular",
+          "published": 14.4,
+          "computed": 14.42
+        },
+        {
+          "study": "barometro-2021-06",
+          "variable": "P1017_1",
+          "category": "mala",
+          "published": 13,
+          "computed": 13.05
+        },
+        {
+          "study": "barometro-2021-06",
+          "variable": "P1017_1",
+          "category": "muy_mala",
+          "published": 4.4,
+          "computed": 4.44
+        },
+        {
+          "study": "barometro-2021-06",
+          "variable": "P1017_1",
+          "category": "ns",
+          "published": 8.7,
+          "computed": 8.75
+        },
+        {
+          "study": "barometro-2021-06",
+          "variable": "P1017_1",
+          "category": "nc",
+          "published": 3.8,
+          "computed": 3.75
+        },
+        {
+          "study": "barometro-2021-09",
+          "variable": "P1017_1",
+          "category": "muy_buena",
+          "published": 12.2,
+          "computed": 12.22
+        },
+        {
+          "study": "barometro-2021-09",
+          "variable": "P1017_1",
+          "category": "buena",
+          "published": 51,
+          "computed": 51.01
+        },
+        {
+          "study": "barometro-2021-09",
+          "variable": "P1017_1",
+          "category": "regular",
+          "published": 8.8,
+          "computed": 8.77
+        },
+        {
+          "study": "barometro-2021-09",
+          "variable": "P1017_1",
+          "category": "mala",
+          "published": 18.9,
+          "computed": 18.91
+        },
+        {
+          "study": "barometro-2021-09",
+          "variable": "P1017_1",
+          "category": "muy_mala",
+          "published": 4.4,
+          "computed": 4.4
+        },
+        {
+          "study": "barometro-2021-09",
+          "variable": "P1017_1",
+          "category": "ns",
+          "published": 3.5,
+          "computed": 3.47
+        },
+        {
+          "study": "barometro-2021-09",
+          "variable": "P1017_1",
+          "category": "nc",
+          "published": 1.2,
+          "computed": 1.22
+        },
+        {
+          "study": "barometro-2022-03",
+          "variable": "P1017",
+          "category": "muy_buena",
+          "published": 8.1,
+          "computed": 8.13
+        },
+        {
+          "study": "barometro-2022-03",
+          "variable": "P1017",
+          "category": "buena",
+          "published": 34.1,
+          "computed": 34.1
+        },
+        {
+          "study": "barometro-2022-03",
+          "variable": "P1017",
+          "category": "regular",
+          "published": 17.6,
+          "computed": 17.58
+        },
+        {
+          "study": "barometro-2022-03",
+          "variable": "P1017",
+          "category": "mala",
+          "published": 27,
+          "computed": 27.01
+        },
+        {
+          "study": "barometro-2022-03",
+          "variable": "P1017",
+          "category": "muy_mala",
+          "published": 11.9,
+          "computed": 11.89
+        },
+        {
+          "study": "barometro-2022-03",
+          "variable": "P1017",
+          "category": "ns",
+          "published": 1.1,
+          "computed": 1.06
+        },
+        {
+          "study": "barometro-2022-03",
+          "variable": "P1017",
+          "category": "nc",
+          "published": 0.2,
+          "computed": 0.23
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "P1017",
+          "category": "muy_buena",
+          "published": 6.7,
+          "computed": 6.66
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "P1017",
+          "category": "buena",
+          "published": 33.2,
+          "computed": 33.22
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "P1017",
+          "category": "regular",
+          "published": 2.9,
+          "computed": 2.87
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "P1017",
+          "category": "mala",
+          "published": 30.4,
+          "computed": 30.42
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "P1017",
+          "category": "muy_mala",
+          "published": 26.4,
+          "computed": 26.41
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "P1017",
+          "category": "ns",
+          "published": 0.3,
+          "computed": 0.29
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "P1017",
+          "category": "nc",
+          "published": 0.1,
+          "computed": 0.14
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "P1017",
+          "category": "muy_buena",
+          "published": 15.3,
+          "computed": 15.28
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "P1017",
+          "category": "buena",
+          "published": 29.8,
+          "computed": 29.8
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "P1017",
+          "category": "regular",
+          "published": 18.3,
+          "computed": 18.3
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "P1017",
+          "category": "mala",
+          "published": 19.7,
+          "computed": 19.73
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "P1017",
+          "category": "muy_mala",
+          "published": 16.5,
+          "computed": 16.46
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "P1017",
+          "category": "ns",
+          "published": 0.2,
+          "computed": 0.25
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "P1017",
+          "category": "nc",
+          "published": 0.2,
+          "computed": 0.18
+        },
+        {
+          "study": "barometro-2020-12",
+          "variable": "P1017",
+          "category": "muy_buena",
+          "published": 4.4,
+          "computed": 4.44
+        },
+        {
+          "study": "barometro-2020-12",
+          "variable": "P1017",
+          "category": "buena",
+          "published": 29.9,
+          "computed": 29.94
+        },
+        {
+          "study": "barometro-2020-12",
+          "variable": "P1017",
+          "category": "regular",
+          "published": 23.3,
+          "computed": 23.26
+        },
+        {
+          "study": "barometro-2020-12",
+          "variable": "P1017",
+          "category": "mala",
+          "published": 24.9,
+          "computed": 24.88
+        },
+        {
+          "study": "barometro-2020-12",
+          "variable": "P1017",
+          "category": "muy_mala",
+          "published": 12.9,
+          "computed": 12.89
+        },
+        {
+          "study": "barometro-2020-12",
+          "variable": "P1017",
+          "category": "ns",
+          "published": 3.8,
+          "computed": 3.78
+        },
+        {
+          "study": "barometro-2020-12",
+          "variable": "P1017",
+          "category": "nc",
+          "published": 0.8,
+          "computed": 0.81
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P1017",
+          "category": "muy_buena",
+          "published": 6.5,
+          "computed": 6.5
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P1017",
+          "category": "buena",
+          "published": 29.9,
+          "computed": 29.88
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P1017",
+          "category": "regular",
+          "published": 17.7,
+          "computed": 17.71
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P1017",
+          "category": "mala",
+          "published": 31.1,
+          "computed": 31.05
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P1017",
+          "category": "muy_mala",
+          "published": 10.5,
+          "computed": 10.54
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P1017",
+          "category": "ns",
+          "published": 3.4,
+          "computed": 3.4
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P1017",
+          "category": "nc",
+          "published": 0.9,
+          "computed": 0.91
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "P1017",
+          "category": "muy_buena",
+          "published": 8.8,
+          "computed": 8.83
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "P1017",
+          "category": "buena",
+          "published": 39.2,
+          "computed": 39.22
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "P1017",
+          "category": "regular",
+          "published": 18.3,
+          "computed": 18.25
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "P1017",
+          "category": "mala",
+          "published": 19,
+          "computed": 19.03
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "P1017",
+          "category": "muy_mala",
+          "published": 6.5,
+          "computed": 6.49
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "P1017",
+          "category": "ns",
+          "published": 5.8,
+          "computed": 5.83
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "P1017",
+          "category": "nc",
+          "published": 2.3,
+          "computed": 2.35
+        }
+      ],
+      "caveats": [
+        "La pregunta nombra al gobierno de cada momento (PP y Ciudadanos hasta 2022, Partido Popular en diciembre de 2025, PP y Vox en septiembre de 2026) y el periodo valorado cambia: seis meses, diez meses, un año, tres años o la gestión en curso.",
+        "No se preguntó entre junio de 2022 y septiembre de 2025.",
+        "La respuesta intermedia figura como «Regular» o como «Ni buena ni mala» según la oleada, casi siempre sin leerse al entrevistado; en marzo y diciembre de 2021 y en marzo de 2022 la palabra «regular» aparece en el enunciado del cuestionario. Su peso varía entre el 3 % y el 38 %.",
+        "Junio y septiembre de 2021: la variable es P1017_1; en junio de 2021 P1017 recoge otra pregunta (economía andaluza frente a la española).",
+        "Junio de 2020: los porcentajes publicados están ponderados con Coefpond.",
+        "En septiembre de 2021 las valoraciones de la Junta y de Juanma Moreno apenas se relacionan entre sí ni con la ideología, al contrario que en el resto de oleadas. Un 62,6 % da a la Junta y a Moreno una valoración del mismo sentido (buena, intermedia o mala), frente a entre el 72,6 % y el 94,2 % en las demás oleadas. Un 55,8 % de quienes se sitúan en la izquierda valora bien la gestión de la Junta, frente a entre el 10,0 % y el 33,5 % en las demás oleadas. Las cifras de esa oleada, con el máximo de «buena» de la serie (51,0 %), no son comparables con las de otras.",
+        "En marzo de 2021 y marzo de 2022 la respuesta intermedia va de una provincia a otra mucho más de lo que permite el error de muestreo: del 9,9 % de Almería al 27,2 % de Huelva y del 5,8 % de Almería al 26,0 % de Huelva, respectivamente. En las demás oleadas desde 2020 la distancia va de 3 a 13 puntos. Almería da además un 20,0 % de «muy buena» en diciembre de 2020 y un 29,9 % en marzo de 2021, frente al 4,4 % y el 6,5 % del conjunto."
+      ],
+      "middle": {
+        "keys": [
+          "buena",
+          "mala",
+          "muy_buena",
+          "muy_mala",
+          "regular"
+        ],
+        "note": null
+      }
+    },
+    {
+      "id": "gestion_moreno",
+      "title": "Valoración de la gestión de Juanma Moreno como presidente de la Junta",
+      "kind": "categorical",
+      "unit": "% de entrevistados",
+      "question": "¿Y cómo calificaría usted la gestión realizada por Juanma Moreno como presidente de la Junta de Andalucía: muy buena, buena, mala o muy mala?",
+      "categories": [
+        {
+          "key": "muy_buena",
+          "label": "Muy buena"
+        },
+        {
+          "key": "buena",
+          "label": "Buena"
+        },
+        {
+          "key": "regular",
+          "label": "Regular / ni buena ni mala"
+        },
+        {
+          "key": "mala",
+          "label": "Mala"
+        },
+        {
+          "key": "muy_mala",
+          "label": "Muy mala"
+        },
+        {
+          "key": "ns",
+          "label": "No sabe"
+        },
+        {
+          "key": "nc",
+          "label": "No contesta"
+        }
+      ],
+      "series": [
+        {
+          "key": "main",
+          "label": "Juanma Moreno",
+          "waves": [
+            {
+              "study": "barometro-2019-06",
+              "variable": "P1018",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "regular",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2019-12",
+              "variable": "P1018",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "regular",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              },
+              "note": "El fichero no incluye variable de ponderación y las tablas publicadas están ponderadas por provincia: se aplican los coeficientes por provincia reconstruidos (véase «Método y fuentes»)."
+            },
+            {
+              "study": "barometro-2020-06",
+              "variable": "P1018",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "regular",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "Coefpond",
+              "note": "Ponderado con Coefpond, la variable de ponderación del fichero, como las tablas publicadas."
+            },
+            {
+              "study": "barometro-2020-09",
+              "variable": "P1018",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "regular",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2020-12",
+              "variable": "P1018",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "regular",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2021-03",
+              "variable": "P1018",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "regular",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2021-06",
+              "variable": "P1018",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "regular",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2021-09",
+              "variable": "P1018",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "regular",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2021-12",
+              "variable": "P1018",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "regular",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2022-03",
+              "variable": "P1018",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "regular",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2022-09",
+              "variable": "P1018",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "regular",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2022-12",
+              "variable": "P1018",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "regular",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2023-03",
+              "variable": "P1018",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "regular",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2023-09",
+              "variable": "P1018",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "regular",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              },
+              "note": "Solo 2.846 de las 3.600 entrevistas tienen respuesta registrada (754 valores perdidos por el sistema, sin filtro en el cuestionario); la tabla publicada usa esa misma base. Los perdidos no se reparten por igual: van del 13-14 % de las entrevistas en Córdoba, Málaga y Sevilla al 37 % en Almería."
+            },
+            {
+              "study": "barometro-2023-12",
+              "variable": "P1018",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "regular",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2024-12",
+              "variable": "P1018",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "regular",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2025-09",
+              "variable": "P1018",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "regular",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2025-12",
+              "variable": "P1018",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "regular",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2026-03",
+              "variable": "P1018",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "regular",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              }
+            },
+            {
+              "study": "barometro-2026-09",
+              "variable": "P1018",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "regular",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              }
+            }
+          ]
+        }
+      ],
+      "not_asked": [
+        "barometro-2022-06",
+        "barometro-2023-06",
+        "barometro-2024-03",
+        "barometro-2024-06",
+        "barometro-2024-09",
+        "barometro-2025-03",
+        "barometro-2025-06",
+        "barometro-2026-06"
+      ],
+      "breaks": [
+        {
+          "study": "barometro-2020-06",
+          "note": "Cambio de diseño: de unas 2.600 entrevistas mixtas (teléfono, internet y, en junio de 2019, presencial) a 3.600 entrevistas telefónicas (móviles y fijos). Las dos oleadas de 2019 no son estrictamente comparables con las siguientes.",
+          "affects": [
+            "*"
+          ]
+        },
+        {
+          "study": "barometro-2019-12",
+          "note": "Cambio en la forma de entrevistar entre las dos oleadas de 2019: junio combinó teléfono (51 %), internet (37 %) y entrevista presencial (13 %), y diciembre, teléfono (49 %) e internet (51 %), con otra empresa de campo. En diciembre de 2019 quienes respondieron por internet califican la gestión de Juanma Moreno de muy mala en un 21,4 %, frente al 7,5 % de quienes respondieron por teléfono, y de buena en un 17,6 %, frente al 36,5 %.",
+          "affects": [
+            "*"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "study": "barometro-2019-06",
+          "variable": "P1018",
+          "category": "muy_buena",
+          "published": 6.1,
+          "computed": 6.12
+        },
+        {
+          "study": "barometro-2019-06",
+          "variable": "P1018",
+          "category": "buena",
+          "published": 29,
+          "computed": 29.03
+        },
+        {
+          "study": "barometro-2019-06",
+          "variable": "P1018",
+          "category": "regular",
+          "published": 38.8,
+          "computed": 38.81
+        },
+        {
+          "study": "barometro-2019-06",
+          "variable": "P1018",
+          "category": "mala",
+          "published": 10.9,
+          "computed": 10.9
+        },
+        {
+          "study": "barometro-2019-06",
+          "variable": "P1018",
+          "category": "muy_mala",
+          "published": 3,
+          "computed": 2.96
+        },
+        {
+          "study": "barometro-2019-06",
+          "variable": "P1018",
+          "category": "ns",
+          "published": 8.3,
+          "computed": 8.28
+        },
+        {
+          "study": "barometro-2019-06",
+          "variable": "P1018",
+          "category": "nc",
+          "published": 3.9,
+          "computed": 3.89
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P1018",
+          "category": "muy_buena",
+          "published": 4.8,
+          "computed": 4.76
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P1018",
+          "category": "buena",
+          "published": 26.4,
+          "computed": 26.84
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P1018",
+          "category": "regular",
+          "published": 17,
+          "computed": 16.71
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P1018",
+          "category": "mala",
+          "published": 21.6,
+          "computed": 21.32
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P1018",
+          "category": "muy_mala",
+          "published": 15,
+          "computed": 14.66
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P1018",
+          "category": "ns",
+          "published": 13.4,
+          "computed": 14.01
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P1018",
+          "category": "nc",
+          "published": 1.8,
+          "computed": 1.71
+        },
+        {
+          "study": "barometro-2020-06",
+          "variable": "P1018",
+          "category": "muy_buena",
+          "published": 7.7,
+          "computed": 7.65
+        },
+        {
+          "study": "barometro-2020-06",
+          "variable": "P1018",
+          "category": "buena",
+          "published": 34.4,
+          "computed": 34.43
+        },
+        {
+          "study": "barometro-2020-06",
+          "variable": "P1018",
+          "category": "regular",
+          "published": 16.9,
+          "computed": 16.92
+        },
+        {
+          "study": "barometro-2020-06",
+          "variable": "P1018",
+          "category": "mala",
+          "published": 27.3,
+          "computed": 27.27
+        },
+        {
+          "study": "barometro-2020-06",
+          "variable": "P1018",
+          "category": "muy_mala",
+          "published": 7.5,
+          "computed": 7.5
+        },
+        {
+          "study": "barometro-2020-06",
+          "variable": "P1018",
+          "category": "ns",
+          "published": 5.5,
+          "computed": 5.45
+        },
+        {
+          "study": "barometro-2020-06",
+          "variable": "P1018",
+          "category": "nc",
+          "published": 0.8,
+          "computed": 0.77
+        },
+        {
+          "study": "barometro-2021-09",
+          "variable": "P1018",
+          "category": "muy_buena",
+          "published": 16.6,
+          "computed": 16.56
+        },
+        {
+          "study": "barometro-2021-09",
+          "variable": "P1018",
+          "category": "buena",
+          "published": 51,
+          "computed": 50.98
+        },
+        {
+          "study": "barometro-2021-09",
+          "variable": "P1018",
+          "category": "regular",
+          "published": 7.1,
+          "computed": 7.07
+        },
+        {
+          "study": "barometro-2021-09",
+          "variable": "P1018",
+          "category": "mala",
+          "published": 17.5,
+          "computed": 17.52
+        },
+        {
+          "study": "barometro-2021-09",
+          "variable": "P1018",
+          "category": "muy_mala",
+          "published": 4.1,
+          "computed": 4.13
+        },
+        {
+          "study": "barometro-2021-09",
+          "variable": "P1018",
+          "category": "ns",
+          "published": 2.6,
+          "computed": 2.62
+        },
+        {
+          "study": "barometro-2021-09",
+          "variable": "P1018",
+          "category": "nc",
+          "published": 1.1,
+          "computed": 1.12
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "P1018",
+          "category": "muy_buena",
+          "published": 10.3,
+          "computed": 10.25
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "P1018",
+          "category": "buena",
+          "published": 48,
+          "computed": 47.99
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "P1018",
+          "category": "regular",
+          "published": 20.1,
+          "computed": 20.13
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "P1018",
+          "category": "mala",
+          "published": 13.9,
+          "computed": 13.93
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "P1018",
+          "category": "muy_mala",
+          "published": 3.7,
+          "computed": 3.73
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "P1018",
+          "category": "ns",
+          "published": 1.8,
+          "computed": 1.81
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "P1018",
+          "category": "nc",
+          "published": 2.2,
+          "computed": 2.16
+        },
+        {
+          "study": "barometro-2022-12",
+          "variable": "P1018",
+          "category": "muy_buena",
+          "published": 13,
+          "computed": 13.04
+        },
+        {
+          "study": "barometro-2022-12",
+          "variable": "P1018",
+          "category": "buena",
+          "published": 39.9,
+          "computed": 39.91
+        },
+        {
+          "study": "barometro-2022-12",
+          "variable": "P1018",
+          "category": "regular",
+          "published": 23.3,
+          "computed": 23.29
+        },
+        {
+          "study": "barometro-2022-12",
+          "variable": "P1018",
+          "category": "mala",
+          "published": 13.1,
+          "computed": 13.15
+        },
+        {
+          "study": "barometro-2022-12",
+          "variable": "P1018",
+          "category": "muy_mala",
+          "published": 9.4,
+          "computed": 9.4
+        },
+        {
+          "study": "barometro-2022-12",
+          "variable": "P1018",
+          "category": "ns",
+          "published": 0.8,
+          "computed": 0.82
+        },
+        {
+          "study": "barometro-2022-12",
+          "variable": "P1018",
+          "category": "nc",
+          "published": 0.4,
+          "computed": 0.4
+        },
+        {
+          "study": "barometro-2023-09",
+          "variable": "P1018",
+          "category": "muy_buena",
+          "published": 13.8,
+          "computed": 13.77
+        },
+        {
+          "study": "barometro-2023-09",
+          "variable": "P1018",
+          "category": "buena",
+          "published": 39.6,
+          "computed": 39.65
+        },
+        {
+          "study": "barometro-2023-09",
+          "variable": "P1018",
+          "category": "regular",
+          "published": 20.7,
+          "computed": 20.74
+        },
+        {
+          "study": "barometro-2023-09",
+          "variable": "P1018",
+          "category": "mala",
+          "published": 14.2,
+          "computed": 14.2
+        },
+        {
+          "study": "barometro-2023-09",
+          "variable": "P1018",
+          "category": "muy_mala",
+          "published": 11,
+          "computed": 10.98
+        },
+        {
+          "study": "barometro-2023-09",
+          "variable": "P1018",
+          "category": "ns",
+          "published": 0.5,
+          "computed": 0.52
+        },
+        {
+          "study": "barometro-2023-09",
+          "variable": "P1018",
+          "category": "nc",
+          "published": 0.1,
+          "computed": 0.15
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "P1018",
+          "category": "muy_buena",
+          "published": 15.4,
+          "computed": 15.44
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "P1018",
+          "category": "buena",
+          "published": 48.8,
+          "computed": 48.79
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "P1018",
+          "category": "regular",
+          "published": 7.8,
+          "computed": 7.76
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "P1018",
+          "category": "mala",
+          "published": 18.1,
+          "computed": 18.11
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "P1018",
+          "category": "muy_mala",
+          "published": 5.9,
+          "computed": 5.94
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "P1018",
+          "category": "ns",
+          "published": 2.9,
+          "computed": 2.91
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "P1018",
+          "category": "nc",
+          "published": 1.1,
+          "computed": 1.06
+        },
+        {
+          "study": "barometro-2024-12",
+          "variable": "P1018",
+          "category": "muy_buena",
+          "published": 8.8,
+          "computed": 8.81
+        },
+        {
+          "study": "barometro-2024-12",
+          "variable": "P1018",
+          "category": "buena",
+          "published": 49.7,
+          "computed": 49.7
+        },
+        {
+          "study": "barometro-2024-12",
+          "variable": "P1018",
+          "category": "regular",
+          "published": 16.9,
+          "computed": 16.92
+        },
+        {
+          "study": "barometro-2024-12",
+          "variable": "P1018",
+          "category": "mala",
+          "published": 19.2,
+          "computed": 19.18
+        },
+        {
+          "study": "barometro-2024-12",
+          "variable": "P1018",
+          "category": "muy_mala",
+          "published": 4.1,
+          "computed": 4.07
+        },
+        {
+          "study": "barometro-2024-12",
+          "variable": "P1018",
+          "category": "ns",
+          "published": 1,
+          "computed": 0.96
+        },
+        {
+          "study": "barometro-2024-12",
+          "variable": "P1018",
+          "category": "nc",
+          "published": 0.3,
+          "computed": 0.34
+        },
+        {
+          "study": "barometro-2025-09",
+          "variable": "P1018",
+          "category": "muy_buena",
+          "published": 9,
+          "computed": 9.04
+        },
+        {
+          "study": "barometro-2025-09",
+          "variable": "P1018",
+          "category": "buena",
+          "published": 40.2,
+          "computed": 40.24
+        },
+        {
+          "study": "barometro-2025-09",
+          "variable": "P1018",
+          "category": "regular",
+          "published": 6,
+          "computed": 5.96
+        },
+        {
+          "study": "barometro-2025-09",
+          "variable": "P1018",
+          "category": "mala",
+          "published": 26.1,
+          "computed": 26.1
+        },
+        {
+          "study": "barometro-2025-09",
+          "variable": "P1018",
+          "category": "muy_mala",
+          "published": 17.8,
+          "computed": 17.76
+        },
+        {
+          "study": "barometro-2025-09",
+          "variable": "P1018",
+          "category": "ns",
+          "published": 0.3,
+          "computed": 0.29
+        },
+        {
+          "study": "barometro-2025-09",
+          "variable": "P1018",
+          "category": "nc",
+          "published": 0.6,
+          "computed": 0.61
+        },
+        {
+          "study": "barometro-2026-03",
+          "variable": "P1018",
+          "category": "muy_buena",
+          "published": 16.9,
+          "computed": 16.9
+        },
+        {
+          "study": "barometro-2026-03",
+          "variable": "P1018",
+          "category": "buena",
+          "published": 28.8,
+          "computed": 28.8
+        },
+        {
+          "study": "barometro-2026-03",
+          "variable": "P1018",
+          "category": "regular",
+          "published": 12.9,
+          "computed": 12.94
+        },
+        {
+          "study": "barometro-2026-03",
+          "variable": "P1018",
+          "category": "mala",
+          "published": 22,
+          "computed": 22
+        },
+        {
+          "study": "barometro-2026-03",
+          "variable": "P1018",
+          "category": "muy_mala",
+          "published": 18.8,
+          "computed": 18.81
+        },
+        {
+          "study": "barometro-2026-03",
+          "variable": "P1018",
+          "category": "ns",
+          "published": 0.3,
+          "computed": 0.33
+        },
+        {
+          "study": "barometro-2026-03",
+          "variable": "P1018",
+          "category": "nc",
+          "published": 0.2,
+          "computed": 0.23
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "P1018",
+          "category": "muy_buena",
+          "published": 17.9,
+          "computed": 17.9
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "P1018",
+          "category": "buena",
+          "published": 29.1,
+          "computed": 29.13
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "P1018",
+          "category": "regular",
+          "published": 16.1,
+          "computed": 16.1
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "P1018",
+          "category": "mala",
+          "published": 19.7,
+          "computed": 19.71
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "P1018",
+          "category": "muy_mala",
+          "published": 16.2,
+          "computed": 16.18
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "P1018",
+          "category": "ns",
+          "published": 0.6,
+          "computed": 0.65
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "P1018",
+          "category": "nc",
+          "published": 0.3,
+          "computed": 0.33
+        },
+        {
+          "study": "barometro-2020-09",
+          "variable": "P1018",
+          "category": "muy_buena",
+          "published": 4.3,
+          "computed": 4.34
+        },
+        {
+          "study": "barometro-2020-09",
+          "variable": "P1018",
+          "category": "buena",
+          "published": 29.6,
+          "computed": 29.57
+        },
+        {
+          "study": "barometro-2020-09",
+          "variable": "P1018",
+          "category": "regular",
+          "published": 20.3,
+          "computed": 20.29
+        },
+        {
+          "study": "barometro-2020-09",
+          "variable": "P1018",
+          "category": "mala",
+          "published": 28.1,
+          "computed": 28.11
+        },
+        {
+          "study": "barometro-2020-09",
+          "variable": "P1018",
+          "category": "muy_mala",
+          "published": 12.1,
+          "computed": 12.11
+        },
+        {
+          "study": "barometro-2020-09",
+          "variable": "P1018",
+          "category": "ns",
+          "published": 4.9,
+          "computed": 4.9
+        },
+        {
+          "study": "barometro-2020-09",
+          "variable": "P1018",
+          "category": "nc",
+          "published": 0.7,
+          "computed": 0.68
+        },
+        {
+          "study": "barometro-2020-12",
+          "variable": "P1018",
+          "category": "muy_buena",
+          "published": 5,
+          "computed": 4.99
+        },
+        {
+          "study": "barometro-2020-12",
+          "variable": "P1018",
+          "category": "buena",
+          "published": 29.9,
+          "computed": 29.85
+        },
+        {
+          "study": "barometro-2020-12",
+          "variable": "P1018",
+          "category": "regular",
+          "published": 24.5,
+          "computed": 24.53
+        },
+        {
+          "study": "barometro-2020-12",
+          "variable": "P1018",
+          "category": "mala",
+          "published": 23.2,
+          "computed": 23.2
+        },
+        {
+          "study": "barometro-2020-12",
+          "variable": "P1018",
+          "category": "muy_mala",
+          "published": 13,
+          "computed": 13.01
+        },
+        {
+          "study": "barometro-2020-12",
+          "variable": "P1018",
+          "category": "ns",
+          "published": 3.5,
+          "computed": 3.54
+        },
+        {
+          "study": "barometro-2020-12",
+          "variable": "P1018",
+          "category": "nc",
+          "published": 0.9,
+          "computed": 0.89
+        },
+        {
+          "study": "barometro-2021-06",
+          "variable": "P1018",
+          "category": "muy_buena",
+          "published": 17.5,
+          "computed": 17.53
+        },
+        {
+          "study": "barometro-2021-06",
+          "variable": "P1018",
+          "category": "buena",
+          "published": 40.1,
+          "computed": 40.13
+        },
+        {
+          "study": "barometro-2021-06",
+          "variable": "P1018",
+          "category": "regular",
+          "published": 14.2,
+          "computed": 14.16
+        },
+        {
+          "study": "barometro-2021-06",
+          "variable": "P1018",
+          "category": "mala",
+          "published": 14.2,
+          "computed": 14.25
+        },
+        {
+          "study": "barometro-2021-06",
+          "variable": "P1018",
+          "category": "muy_mala",
+          "published": 2.9,
+          "computed": 2.91
+        },
+        {
+          "study": "barometro-2021-06",
+          "variable": "P1018",
+          "category": "ns",
+          "published": 7.6,
+          "computed": 7.59
+        },
+        {
+          "study": "barometro-2021-06",
+          "variable": "P1018",
+          "category": "nc",
+          "published": 3.4,
+          "computed": 3.43
+        },
+        {
+          "study": "barometro-2022-09",
+          "variable": "P1018",
+          "category": "muy_buena",
+          "published": 13,
+          "computed": 13.05
+        },
+        {
+          "study": "barometro-2022-09",
+          "variable": "P1018",
+          "category": "buena",
+          "published": 45.9,
+          "computed": 45.86
+        },
+        {
+          "study": "barometro-2022-09",
+          "variable": "P1018",
+          "category": "regular",
+          "published": 16.9,
+          "computed": 16.93
+        },
+        {
+          "study": "barometro-2022-09",
+          "variable": "P1018",
+          "category": "mala",
+          "published": 13.9,
+          "computed": 13.93
+        },
+        {
+          "study": "barometro-2022-09",
+          "variable": "P1018",
+          "category": "muy_mala",
+          "published": 5.9,
+          "computed": 5.89
+        },
+        {
+          "study": "barometro-2022-09",
+          "variable": "P1018",
+          "category": "ns",
+          "published": 3.5,
+          "computed": 3.47
+        },
+        {
+          "study": "barometro-2022-09",
+          "variable": "P1018",
+          "category": "nc",
+          "published": 0.9,
+          "computed": 0.87
+        },
+        {
+          "study": "barometro-2023-03",
+          "variable": "P1018",
+          "category": "muy_buena",
+          "published": 14.8,
+          "computed": 14.82
+        },
+        {
+          "study": "barometro-2023-03",
+          "variable": "P1018",
+          "category": "buena",
+          "published": 35,
+          "computed": 34.98
+        },
+        {
+          "study": "barometro-2023-03",
+          "variable": "P1018",
+          "category": "regular",
+          "published": 12.6,
+          "computed": 12.6
+        },
+        {
+          "study": "barometro-2023-03",
+          "variable": "P1018",
+          "category": "mala",
+          "published": 23.9,
+          "computed": 23.95
+        },
+        {
+          "study": "barometro-2023-03",
+          "variable": "P1018",
+          "category": "muy_mala",
+          "published": 11.9,
+          "computed": 11.95
+        },
+        {
+          "study": "barometro-2023-03",
+          "variable": "P1018",
+          "category": "ns",
+          "published": 1.4,
+          "computed": 1.37
+        },
+        {
+          "study": "barometro-2023-03",
+          "variable": "P1018",
+          "category": "nc",
+          "published": 0.3,
+          "computed": 0.33
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "P1018",
+          "category": "muy_buena",
+          "published": 7.1,
+          "computed": 7.11
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "P1018",
+          "category": "buena",
+          "published": 34.1,
+          "computed": 34.15
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "P1018",
+          "category": "regular",
+          "published": 2.6,
+          "computed": 2.59
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "P1018",
+          "category": "mala",
+          "published": 29.6,
+          "computed": 29.58
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "P1018",
+          "category": "muy_mala",
+          "published": 26.2,
+          "computed": 26.25
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "P1018",
+          "category": "ns",
+          "published": 0.2,
+          "computed": 0.17
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "P1018",
+          "category": "nc",
+          "published": 0.1,
+          "computed": 0.14
+        }
+      ],
+      "caveats": [
+        "La respuesta intermedia («Regular» o «Ni buena ni mala», según la oleada) no se lee al entrevistado y su peso oscila mucho (del 3 % al 39 %); para comparar en el tiempo conviene mirar el saldo entre valoraciones buenas y malas.",
+        "Septiembre de 2023: la base es de 2.846 entrevistas, no 3.600, por valores perdidos sin filtro en el cuestionario, mucho más frecuentes en Almería, Huelva y Granada que en Córdoba, Málaga y Sevilla.",
+        "Junio de 2020: los porcentajes publicados están ponderados con Coefpond.",
+        "Es una valoración de la gestión en cuatro grados; la puntuación de 1 a 10 de Juanma Moreno como líder es otra pregunta.",
+        "En septiembre de 2021 las valoraciones de Juanma Moreno y de la Junta apenas se relacionan entre sí ni con la ideología, al contrario que en el resto de oleadas. Un 62,6 % da a la Junta y a Moreno una valoración del mismo sentido (buena, intermedia o mala), frente a entre el 72,6 % y el 94,2 % en las demás oleadas con ambas preguntas. Un 58,2 % de quienes se sitúan en la izquierda valora bien la gestión de Moreno, frente a entre el 10,0 % y el 40,5 % en las demás oleadas. Las cifras de esa oleada, con el máximo de «buena» de la serie (51,0 %), no son comparables con las de otras.",
+        "Desde marzo de 2026 «muy buena» gana peso dentro de las valoraciones positivas: es el 37,0 % de ellas en marzo y el 38,1 % en septiembre de 2026, frente a entre el 12,8 % y el 30,4 % de 2019 a 2025. Ocurre a la vez en todos los grupos ideológicos, en la valoración del Gobierno de Pedro Sánchez y, en septiembre de 2026, en la de la Junta. El reparto entre «mala» y «muy mala» no cambia: «muy mala» es el 47,0 %, el 46,1 % y el 45,1 % de las valoraciones negativas en diciembre de 2025, marzo de 2026 y septiembre de 2026. Para comparar con oleadas anteriores conviene sumar «muy buena» y «buena».",
+        "Almería da un 18,6 % de «muy buena» en diciembre de 2020 y un 35,6 % en marzo de 2021, frente al 5,0 % y el 8,4 % del conjunto y a no más del 5,5 % y el 7,7 % en las demás provincias."
+      ],
+      "middle": {
+        "keys": [
+          "buena",
+          "mala",
+          "muy_buena",
+          "muy_mala",
+          "regular"
+        ],
+        "note": null
+      },
+      "changes_suppress": [
+        {
+          "study": "barometro-2022-03",
+          "reason": "En marzo de 2022 y marzo de 2023 la valoración «mala» de la gestión de Juanma Moreno queda 12,0 y 10,3 puntos por encima de las oleadas de alrededor; en Málaga llega al 32,3 % y al 36,6 % (entre el 10,8 % y el 28,3 % en las demás oleadas desde junio de 2021). Esas oleadas tienen una muestra de otra composición (véase «Método»): sus cambios frente a la oleada anterior y la siguiente deben leerse con cautela.",
+          "key": "*"
+        },
+        {
+          "study": "barometro-2022-09",
+          "reason": "En marzo de 2022 y marzo de 2023 la valoración «mala» de la gestión de Juanma Moreno queda 12,0 y 10,3 puntos por encima de las oleadas de alrededor; en Málaga llega al 32,3 % y al 36,6 % (entre el 10,8 % y el 28,3 % en las demás oleadas desde junio de 2021). Esas oleadas tienen una muestra de otra composición (véase «Método»): sus cambios frente a la oleada anterior y la siguiente deben leerse con cautela.",
+          "key": "*"
+        },
+        {
+          "study": "barometro-2023-03",
+          "reason": "En marzo de 2022 y marzo de 2023 la valoración «mala» de la gestión de Juanma Moreno queda 12,0 y 10,3 puntos por encima de las oleadas de alrededor; en Málaga llega al 32,3 % y al 36,6 % (entre el 10,8 % y el 28,3 % en las demás oleadas desde junio de 2021). Esas oleadas tienen una muestra de otra composición (véase «Método»): sus cambios frente a la oleada anterior y la siguiente deben leerse con cautela.",
+          "key": "*"
+        },
+        {
+          "study": "barometro-2023-09",
+          "reason": "En marzo de 2022 y marzo de 2023 la valoración «mala» de la gestión de Juanma Moreno queda 12,0 y 10,3 puntos por encima de las oleadas de alrededor; en Málaga llega al 32,3 % y al 36,6 % (entre el 10,8 % y el 28,3 % en las demás oleadas desde junio de 2021). Esas oleadas tienen una muestra de otra composición (véase «Método»): sus cambios frente a la oleada anterior y la siguiente deben leerse con cautela.",
+          "key": "*"
+        }
+      ]
+    },
+    {
+      "id": "gestion_sanchez",
+      "title": "Valoración de la gestión del Gobierno de Pedro Sánchez",
+      "kind": "categorical",
+      "unit": "% de entrevistados",
+      "question": "¿Y cómo calificaría la gestión de Pedro Sánchez al frente del Gobierno de España?",
+      "categories": [
+        {
+          "key": "muy_buena",
+          "label": "Muy buena"
+        },
+        {
+          "key": "buena",
+          "label": "Buena"
+        },
+        {
+          "key": "regular",
+          "label": "Regular / ni buena ni mala"
+        },
+        {
+          "key": "mala",
+          "label": "Mala"
+        },
+        {
+          "key": "muy_mala",
+          "label": "Muy mala"
+        },
+        {
+          "key": "ns",
+          "label": "No sabe"
+        },
+        {
+          "key": "nc",
+          "label": "No contesta"
+        }
+      ],
+      "series": [
+        {
+          "key": "main",
+          "label": "Gobierno de España",
+          "waves": [
+            {
+              "study": "barometro-2020-09",
+              "variable": "P200109",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "regular",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              },
+              "wording": "En términos generales, ¿cómo calificaría usted la gestión que está realizando el Gobierno de PSOE y Podemos en el Gobierno de España: muy buena, buena, mala o muy mala?"
+            },
+            {
+              "study": "barometro-2020-12",
+              "variable": "P200109",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "regular",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              },
+              "wording": "En términos generales, ¿cómo calificaría usted la gestión que está realizando el Gobierno del PSOE y Podemos en el Gobierno de España: muy buena, buena, mala o muy mala?",
+              "note": "En esta oleada P200110 es otra pregunta: la gestión de Pedro Sánchez como presidente del Gobierno."
+            },
+            {
+              "study": "barometro-2021-03",
+              "variable": "P200109",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "regular",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              },
+              "wording": "En términos generales, ¿cómo calificaría usted la gestión que está realizando el Gobierno del PSOE y Podemos en el Gobierno de España: muy buena, buena, mala o muy mala?",
+              "note": "En esta oleada P200110 es otra pregunta: la gestión de Pedro Sánchez como presidente del Gobierno."
+            },
+            {
+              "study": "barometro-2022-09",
+              "variable": "P200110",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "regular",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              },
+              "wording": "En términos generales, ¿cómo calificaría usted la gestión que está realizando el Gobierno de Pedro Sánchez: muy buena, buena, mala o muy mala?"
+            },
+            {
+              "study": "barometro-2023-03",
+              "variable": "P200110",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "regular",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              },
+              "wording": "En términos generales, ¿cómo calificaría usted la gestión que está realizando el Gobierno de Pedro Sánchez: muy buena, buena, mala o muy mala?"
+            },
+            {
+              "study": "barometro-2024-12",
+              "variable": "P200110",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "regular",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              },
+              "wording": "En términos generales, ¿cómo calificaría usted la gestión que está realizando el Gobierno de Pedro Sánchez: muy buena, buena, mala o muy mala?"
+            },
+            {
+              "study": "barometro-2025-09",
+              "variable": "P200110",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "regular",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              },
+              "wording": "En términos generales, ¿cómo calificaría usted la gestión que está realizando el Gobierno de Pedro Sánchez: muy buena, buena, mala o muy mala?"
+            },
+            {
+              "study": "barometro-2025-12",
+              "variable": "P200110",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "regular",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              },
+              "wording": "En términos generales, ¿cómo calificaría usted la gestión que está realizando el Gobierno de Pedro Sánchez: muy buena, buena, mala o muy mala?"
+            },
+            {
+              "study": "barometro-2026-03",
+              "variable": "P200110",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "regular",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              },
+              "wording": "En términos generales, ¿cómo calificaría usted la gestión que está realizando el Gobierno de Pedro Sánchez: muy buena, buena, mala o muy mala?"
+            },
+            {
+              "study": "barometro-2026-09",
+              "variable": "P200110",
+              "map": {
+                "1": "muy_buena",
+                "2": "buena",
+                "3": "regular",
+                "4": "mala",
+                "5": "muy_mala",
+                "98": "ns",
+                "99": "nc"
+              }
+            }
+          ]
+        }
+      ],
+      "not_asked": [
+        "barometro-2019-06",
+        "barometro-2019-12",
+        "barometro-2020-06",
+        "barometro-2021-06",
+        "barometro-2021-09",
+        "barometro-2021-12",
+        "barometro-2022-03",
+        "barometro-2022-06",
+        "barometro-2022-12",
+        "barometro-2023-06",
+        "barometro-2023-09",
+        "barometro-2023-12",
+        "barometro-2024-03",
+        "barometro-2024-06",
+        "barometro-2024-09",
+        "barometro-2025-03",
+        "barometro-2025-06",
+        "barometro-2026-06"
+      ],
+      "breaks": [
+        {
+          "study": "barometro-2022-09",
+          "note": "Desde septiembre de 2022 la pregunta habla del «Gobierno de Pedro Sánchez»; antes, del «Gobierno del PSOE y Podemos en el Gobierno de España». La variable pasa de P200109 a P200110.",
+          "affects": [
+            "*"
+          ]
+        },
+        {
+          "study": "barometro-2026-09",
+          "note": "En septiembre de 2026 la pregunta valora «la gestión de Pedro Sánchez al frente del Gobierno de España», con un enunciado personal parecido al de la pregunta sobre Sánchez como presidente de diciembre de 2020 y marzo de 2021, que dio resultados casi iguales a los de su Gobierno.",
+          "affects": [
+            "*"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "study": "barometro-2020-09",
+          "variable": "P200109",
+          "category": "muy_buena",
+          "published": 1.5,
+          "computed": 1.52
+        },
+        {
+          "study": "barometro-2020-09",
+          "variable": "P200109",
+          "category": "buena",
+          "published": 12.8,
+          "computed": 12.78
+        },
+        {
+          "study": "barometro-2020-09",
+          "variable": "P200109",
+          "category": "regular",
+          "published": 16.9,
+          "computed": 16.88
+        },
+        {
+          "study": "barometro-2020-09",
+          "variable": "P200109",
+          "category": "mala",
+          "published": 33.6,
+          "computed": 33.57
+        },
+        {
+          "study": "barometro-2020-09",
+          "variable": "P200109",
+          "category": "muy_mala",
+          "published": 32.6,
+          "computed": 32.63
+        },
+        {
+          "study": "barometro-2020-09",
+          "variable": "P200109",
+          "category": "ns",
+          "published": 2.3,
+          "computed": 2.33
+        },
+        {
+          "study": "barometro-2020-09",
+          "variable": "P200109",
+          "category": "nc",
+          "published": 0.3,
+          "computed": 0.29
+        },
+        {
+          "study": "barometro-2020-12",
+          "variable": "P200109",
+          "category": "muy_buena",
+          "published": 0.8,
+          "computed": 0.78
+        },
+        {
+          "study": "barometro-2020-12",
+          "variable": "P200109",
+          "category": "buena",
+          "published": 9.8,
+          "computed": 9.84
+        },
+        {
+          "study": "barometro-2020-12",
+          "variable": "P200109",
+          "category": "regular",
+          "published": 18.6,
+          "computed": 18.64
+        },
+        {
+          "study": "barometro-2020-12",
+          "variable": "P200109",
+          "category": "mala",
+          "published": 30.1,
+          "computed": 30.08
+        },
+        {
+          "study": "barometro-2020-12",
+          "variable": "P200109",
+          "category": "muy_mala",
+          "published": 37.6,
+          "computed": 37.62
+        },
+        {
+          "study": "barometro-2020-12",
+          "variable": "P200109",
+          "category": "ns",
+          "published": 2,
+          "computed": 1.96
+        },
+        {
+          "study": "barometro-2020-12",
+          "variable": "P200109",
+          "category": "nc",
+          "published": 1.1,
+          "computed": 1.08
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P200109",
+          "category": "muy_buena",
+          "published": 1.3,
+          "computed": 1.32
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P200109",
+          "category": "buena",
+          "published": 13,
+          "computed": 13.04
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P200109",
+          "category": "regular",
+          "published": 14.5,
+          "computed": 14.54
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P200109",
+          "category": "mala",
+          "published": 33.3,
+          "computed": 33.26
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P200109",
+          "category": "muy_mala",
+          "published": 35.7,
+          "computed": 35.66
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P200109",
+          "category": "ns",
+          "published": 1.8,
+          "computed": 1.78
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P200109",
+          "category": "nc",
+          "published": 0.4,
+          "computed": 0.41
+        },
+        {
+          "study": "barometro-2022-09",
+          "variable": "P200110",
+          "category": "muy_buena",
+          "published": 2.5,
+          "computed": 2.45
+        },
+        {
+          "study": "barometro-2022-09",
+          "variable": "P200110",
+          "category": "buena",
+          "published": 22.3,
+          "computed": 22.31
+        },
+        {
+          "study": "barometro-2022-09",
+          "variable": "P200110",
+          "category": "regular",
+          "published": 15.1,
+          "computed": 15.15
+        },
+        {
+          "study": "barometro-2022-09",
+          "variable": "P200110",
+          "category": "mala",
+          "published": 27.7,
+          "computed": 27.67
+        },
+        {
+          "study": "barometro-2022-09",
+          "variable": "P200110",
+          "category": "muy_mala",
+          "published": 30,
+          "computed": 29.99
+        },
+        {
+          "study": "barometro-2022-09",
+          "variable": "P200110",
+          "category": "ns",
+          "published": 1.7,
+          "computed": 1.68
+        },
+        {
+          "study": "barometro-2022-09",
+          "variable": "P200110",
+          "category": "nc",
+          "published": 0.7,
+          "computed": 0.74
+        },
+        {
+          "study": "barometro-2023-03",
+          "variable": "P200110",
+          "category": "muy_buena",
+          "published": 4.1,
+          "computed": 4.06
+        },
+        {
+          "study": "barometro-2023-03",
+          "variable": "P200110",
+          "category": "buena",
+          "published": 20.4,
+          "computed": 20.41
+        },
+        {
+          "study": "barometro-2023-03",
+          "variable": "P200110",
+          "category": "regular",
+          "published": 12.9,
+          "computed": 12.94
+        },
+        {
+          "study": "barometro-2023-03",
+          "variable": "P200110",
+          "category": "mala",
+          "published": 26.1,
+          "computed": 26.08
+        },
+        {
+          "study": "barometro-2023-03",
+          "variable": "P200110",
+          "category": "muy_mala",
+          "published": 35.4,
+          "computed": 35.39
+        },
+        {
+          "study": "barometro-2023-03",
+          "variable": "P200110",
+          "category": "ns",
+          "published": 0.7,
+          "computed": 0.69
+        },
+        {
+          "study": "barometro-2023-03",
+          "variable": "P200110",
+          "category": "nc",
+          "published": 0.4,
+          "computed": 0.43
+        },
+        {
+          "study": "barometro-2024-12",
+          "variable": "P200110",
+          "category": "muy_buena",
+          "published": 3.3,
+          "computed": 3.34
+        },
+        {
+          "study": "barometro-2024-12",
+          "variable": "P200110",
+          "category": "buena",
+          "published": 21,
+          "computed": 20.99
+        },
+        {
+          "study": "barometro-2024-12",
+          "variable": "P200110",
+          "category": "regular",
+          "published": 3.7,
+          "computed": 3.66
+        },
+        {
+          "study": "barometro-2024-12",
+          "variable": "P200110",
+          "category": "mala",
+          "published": 18.8,
+          "computed": 18.83
+        },
+        {
+          "study": "barometro-2024-12",
+          "variable": "P200110",
+          "category": "muy_mala",
+          "published": 52.3,
+          "computed": 52.33
+        },
+        {
+          "study": "barometro-2024-12",
+          "variable": "P200110",
+          "category": "ns",
+          "published": 0.4,
+          "computed": 0.37
+        },
+        {
+          "study": "barometro-2024-12",
+          "variable": "P200110",
+          "category": "nc",
+          "published": 0.5,
+          "computed": 0.49
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "P200110",
+          "category": "muy_buena",
+          "published": 5.5,
+          "computed": 5.47
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "P200110",
+          "category": "buena",
+          "published": 20.8,
+          "computed": 20.81
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "P200110",
+          "category": "regular",
+          "published": 2.6,
+          "computed": 2.6
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "P200110",
+          "category": "mala",
+          "published": 23.4,
+          "computed": 23.35
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "P200110",
+          "category": "muy_mala",
+          "published": 47.6,
+          "computed": 47.56
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "P200110",
+          "category": "ns",
+          "published": 0,
+          "computed": 0.05
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "P200110",
+          "category": "nc",
+          "published": 0.2,
+          "computed": 0.16
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "P200110",
+          "category": "muy_buena",
+          "published": 7.3,
+          "computed": 7.3
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "P200110",
+          "category": "buena",
+          "published": 14.7,
+          "computed": 14.68
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "P200110",
+          "category": "regular",
+          "published": 10.1,
+          "computed": 10.06
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "P200110",
+          "category": "mala",
+          "published": 22.6,
+          "computed": 22.59
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "P200110",
+          "category": "muy_mala",
+          "published": 44.9,
+          "computed": 44.95
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "P200110",
+          "category": "ns",
+          "published": 0.1,
+          "computed": 0.14
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "P200110",
+          "category": "nc",
+          "published": 0.3,
+          "computed": 0.28
+        },
+        {
+          "study": "barometro-2026-03",
+          "variable": "P200110",
+          "category": "muy_buena",
+          "published": 10.9,
+          "computed": 10.92
+        },
+        {
+          "study": "barometro-2026-03",
+          "variable": "P200110",
+          "category": "buena",
+          "published": 18.7,
+          "computed": 18.68
+        },
+        {
+          "study": "barometro-2026-03",
+          "variable": "P200110",
+          "category": "regular",
+          "published": 9.1,
+          "computed": 9.05
+        },
+        {
+          "study": "barometro-2026-03",
+          "variable": "P200110",
+          "category": "mala",
+          "published": 20,
+          "computed": 20
+        },
+        {
+          "study": "barometro-2026-03",
+          "variable": "P200110",
+          "category": "muy_mala",
+          "published": 41.3,
+          "computed": 41.26
+        },
+        {
+          "study": "barometro-2026-03",
+          "variable": "P200110",
+          "category": "ns",
+          "published": 0,
+          "computed": 0.02
+        },
+        {
+          "study": "barometro-2026-03",
+          "variable": "P200110",
+          "category": "nc",
+          "published": 0.1,
+          "computed": 0.07
+        }
+      ],
+      "caveats": [
+        "La variable P200110 designa preguntas distintas: en diciembre de 2020 y marzo de 2021 es la gestión de Pedro Sánchez como presidente; desde septiembre de 2022, la del Gobierno de Pedro Sánchez. En esas dos oleadas la serie usa P200109 (Gobierno del PSOE y Podemos).",
+        "En diciembre de 2020 y marzo de 2021 la valoración personal de Sánchez como presidente dio resultados casi idénticos a los de su Gobierno (mala o muy mala: 64,7 % y 67,9 %, frente a 67,7 % y 68,9 %).",
+        "La respuesta intermedia («Regular», no se lee) oscila entre el 3 % y el 19 %; para comparar en el tiempo conviene mirar el saldo entre valoraciones buenas y malas.",
+        "Es la opinión de residentes en Andalucía sobre el Gobierno de España, no una muestra nacional.",
+        "Desde marzo de 2026 «muy buena» gana peso dentro de las valoraciones positivas: es el 36,9 % de ellas en marzo y el 33,2 % en septiembre de 2026, frente a entre el 7,3 % y el 20,8 % de 2020 a 2025. Ocurre a la vez en la valoración de Juanma Moreno y, en septiembre de 2026, en la de la Junta. El reparto entre «mala» y «muy mala» no cambia: «muy mala» es entre el 66,6 % y el 67,4 % de las valoraciones negativas desde septiembre de 2025. Para comparar con oleadas anteriores conviene sumar «muy buena» y «buena».",
+        "En marzo de 2023 la respuesta «Regular» va del 6,7 % de Almería al 27,3 % de Córdoba, mucho más de lo que permite el error de muestreo; en las demás oleadas la distancia entre provincias va de 3 a 13 puntos. Las cifras provinciales de esa oleada no son comparables con las de otras."
+      ],
+      "middle": {
+        "keys": [
+          "buena",
+          "mala",
+          "muy_buena",
+          "muy_mala",
+          "regular"
+        ],
+        "note": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+ "note": "Elecciones celebradas en Andalucía y otros acontecimientos, con su fuente oficial. Las marcadas optional no se dibujan en los gráficos de series.",
+ "events": [
+  {
+   "date": "2019-11-10",
+   "label": "Generales nov. 2019",
+   "type": "generales",
+   "description": "Elecciones al Congreso de los Diputados y al Senado convocadas por el Real Decreto 551/2019, que disolvió las Cortes elegidas el 28 de abril de 2019.",
+   "source_url": "https://www.boe.es/eli/es/rd/2019/09/24/551",
+   "source_name": "BOE núm. 230, 24 sept. 2019: Real Decreto 551/2019, de 24 de septiembre (BOE-A-2019-13558)"
+  },
+  {
+   "date": "2020-01-07",
+   "label": "Investidura Sánchez 2020",
+   "type": "gobierno",
+   "optional": true,
+   "description": "El Congreso otorga su confianza a Pedro Sánchez como presidente del Gobierno por mayoría simple en segunda votación.",
+   "source_url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2020-231",
+   "source_name": "BOE núm. 7, 8 ene. 2020: Real Decreto 1/2020, de 7 de enero, de nombramiento (BOE-A-2020-231)"
+  },
+  {
+   "date": "2020-03-14",
+   "label": "Estado de alarma",
+   "type": "pandemia",
+   "description": "El Gobierno declara el estado de alarma en todo el territorio nacional para gestionar la crisis sanitaria de la COVID-19 (Real Decreto 463/2020).",
+   "source_url": "https://www.boe.es/eli/es/rd/2020/03/14/463",
+   "source_name": "BOE núm. 67, 14 mar. 2020: Real Decreto 463/2020, de 14 de marzo (BOE-A-2020-3692)"
+  },
+  {
+   "date": "2022-06-19",
+   "label": "Andaluzas 2022",
+   "type": "autonomicas",
+   "description": "Elecciones al Parlamento de Andalucía convocadas por el Decreto del Presidente 4/2022, que disolvió el Parlamento elegido el 2 de diciembre de 2018.",
+   "source_url": "https://www.juntadeandalucia.es/boja/2022/514/1",
+   "source_name": "BOJA extraordinario núm. 14, 26 abr. 2022: Decreto del Presidente 4/2022, de 25 de abril"
+  },
+  {
+   "date": "2022-07-21",
+   "label": "Investidura Moreno 2022",
+   "type": "gobierno",
+   "optional": true,
+   "description": "El Parlamento de Andalucía elige a Juan Manuel Moreno presidente de la Junta de Andalucía en la sesión de investidura de los días 20 y 21 de julio de 2022.",
+   "source_url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2022-12161",
+   "source_name": "BOE núm. 175, 22 jul. 2022: Real Decreto 610/2022, de 21 de julio, de nombramiento (BOE-A-2022-12161)"
+  },
+  {
+   "date": "2023-05-28",
+   "label": "Municipales 2023",
+   "type": "municipales",
+   "description": "Elecciones locales en toda España convocadas por el Real Decreto 207/2023, en las que se eligieron los concejales de los ayuntamientos andaluces.",
+   "source_url": "https://www.boe.es/eli/es/rd/2023/04/03/207",
+   "source_name": "BOE núm. 80, 4 abr. 2023: Real Decreto 207/2023, de 3 de abril (BOE-A-2023-8458)"
+  },
+  {
+   "date": "2023-07-23",
+   "label": "Generales jul. 2023",
+   "type": "generales",
+   "description": "Elecciones al Congreso de los Diputados y al Senado convocadas por el Real Decreto 400/2023, que disolvió las Cortes elegidas el 10 de noviembre de 2019.",
+   "source_url": "https://www.boe.es/eli/es/rd/2023/05/29/400",
+   "source_name": "BOE núm. 128, 30 may. 2023: Real Decreto 400/2023, de 29 de mayo (BOE-A-2023-12663)"
+  },
+  {
+   "date": "2023-11-16",
+   "label": "Investidura Sánchez 2023",
+   "type": "gobierno",
+   "optional": true,
+   "description": "El Congreso otorga su confianza a Pedro Sánchez como presidente del Gobierno por mayoría absoluta en primera votación.",
+   "source_url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2023-23302",
+   "source_name": "BOE núm. 275, 17 nov. 2023: Real Decreto 828/2023, de 16 de noviembre, de nombramiento (BOE-A-2023-23302)"
+  },
+  {
+   "date": "2024-06-09",
+   "label": "Europeas 2024",
+   "type": "europeas",
+   "description": "Elecciones al Parlamento Europeo en España convocadas por el Real Decreto 363/2024, de 9 de abril.",
+   "source_url": "https://www.boe.es/eli/es/rd/2024/04/09/363",
+   "source_name": "BOE núm. 93, 16 abr. 2024: Real Decreto 363/2024, de 9 de abril (BOE-A-2024-7479)"
+  },
+  {
+   "date": "2026-05-17",
+   "label": "Andaluzas 2026",
+   "type": "autonomicas",
+   "description": "Elecciones al Parlamento de Andalucía convocadas por el Decreto del Presidente 2/2026, que disolvió el Parlamento elegido el 19 de junio de 2022.",
+   "source_url": "https://www.juntadeandalucia.es/boja/2026/505/1",
+   "source_name": "BOJA extraordinario núm. 5, 24 mar. 2026: Decreto del Presidente 2/2026, de 23 de marzo (resultados: Junta Electoral de Andalucía, BOJA núm. 108, 8 jun. 2026)"
+  },
+  {
+   "date": "2026-07-02",
+   "label": "Investidura Moreno 2026",
+   "type": "gobierno",
+   "optional": true,
+   "description": "El Parlamento de Andalucía elige a Juan Manuel Moreno presidente de la Junta de Andalucía en segunda votación, después de no obtener la mayoría absoluta en la primera, el 30 de junio de 2026.",
+   "source_url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-14503",
+   "source_name": "BOE núm. 162, 4 jul. 2026: Real Decreto 558/2026, de 3 de julio, de nombramiento (BOE-A-2026-14503; sesión de los días 29 y 30 de junio y 2 de julio)"
+  },
+  {
+   "date": "2026-11-29",
+   "label": "Generales nov. 2026",
+   "type": "generales",
+   "description": "Elecciones al Congreso de los Diputados y al Senado convocadas por el Real Decreto 806/2026, que disolvió las Cortes elegidas el 23 de julio de 2023.",
+   "source_url": "https://www.boe.es/eli/es/rd/2026/10/05/806",
+   "source_name": "BOE núm. 248, 6 oct. 2026: Real Decreto 806/2026, de 5 de octubre (BOE-A-2026-20742)"
+  }
+ ]
+}

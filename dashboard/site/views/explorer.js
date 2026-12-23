@@ -1,0 +1,139 @@
+// Every question asked in three or more Barómetros, grouped automatically,
+// and the matrix of which question was asked when.
+import { d3, el, $, state, fold, loadExp, waveIndex, barometers, setTitle, batteryTitle, tidyLabel } from "../lib/core.js";
+import { paint, MAIN_PARTIES, NEUTRAL, colourFor } from "../lib/colours.js";
+import { lineChart } from "../lib/linechart.js";
+import { wordingBlock } from "../lib/wording.js";
+import { exportButtons } from "../lib/export.js";
+import { legend, tableAndCsv, sourceNote, eventsToggle, copyLinkButton, EXPORT_SOURCE } from "../lib/ui.js";
+
+export function explorerList(current, query = "") {
+  const q = fold(query.trim());
+  const items = state.meta.explorer
+    .filter((e) => !q || fold(`${e.title} ${e.wording || ""} ${(e.variables || []).join(" ")}`).includes(q))
+    .sort((a, b) => b.waves.length - a.waves.length);
+  $("#exp-count").textContent = `${items.length} ${items.length === 1 ? "pregunta" : "preguntas"}`;
+  const row = (e) => {
+    const bt = batteryTitle(e);
+    return el("li", {}, el("a", { href: `#/explorador/${e.id}`, "aria-current": e.id === current ? "true" : null, title: e.title },
+      bt.item ? [el("strong", { class: "item", text: bt.item }), el("span", { class: "qline", text: bt.question })] : e.title,
+      el("span", { class: "meta", text: `${e.waves.length} oleadas · ${e.kind === "mean" ? "media" : "respuestas"}${e.curated ? " · tiene versión armonizada" : ""}` })));
+  };
+  const questions = items.filter((e) => !e.classification), classif = items.filter((e) => e.classification);
+  $("#exp-list").replaceChildren(...questions.map(row), ...(classif.length ? [el("li", { class: "list-head", text: "Variables de clasificación" }), ...classif.map(row)] : []));
+  // On phones a select stands for the list, so that the chart comes first.
+  const sel = $("#exp-select");
+  if (sel) sel.replaceChildren(...items.map((e) => { const bt = batteryTitle(e); return el("option", { value: e.id, selected: e.id === current, text: bt.item ? `${bt.item} · ${bt.question}` : e.title }); }));
+}
+
+export async function renderExplorer(id, token) {
+  const list = state.meta.explorer;
+  const entry = list.find((e) => e.id === id) || list.slice().sort((a, b) => b.waves.length - a.waves.length)[0];
+  explorerList(entry.id, $("#exp-search").value);
+  setTitle(entry.title, "Preguntas repetidas");
+  const data = await loadExp(entry.id);
+  if (token != null && token !== state.routeToken) return;
+  const panel = $("#exp-panel");
+  const waves = waveIndex();
+  const isMean = data.kind === "mean";
+  const cats = isMean ? [] : paint(data.categories.map((c) => ({ ...c, label: tidyLabel(c.label) })));
+  const pts = (pickV) => Object.entries(data.waves).filter(([w]) => waves.get(w)).map(([w, e]) => {
+    const v = pickV(e);
+    return v ? { wave: w, date: waves.get(w).date, v: v[0], lo: v[1], hi: v[2], n: e.n } : null;
+  }).filter(Boolean);
+  const options = isMean
+    ? [{ key: "mean", label: "Media", colour: colourFor("x", 0), points: pts((e) => e.v.mean) }]
+    : cats.map((c) => ({ ...c, points: pts((e) => e.v[c.key]) })).filter((o) => o.points.length);
+  const memo = `exp:${entry.id}`;
+  const params = new URLSearchParams((location.hash.split("?")[1]) || "");
+  const wanted = (params.get("ver") || "").split(",").filter((k) => options.some((o) => o.key === k));
+  if (wanted.length) state.visible.set(memo, new Set(wanted));
+  if (!state.visible.has(memo)) {
+    const vis = new Set();
+    const parties = options.filter((o) => MAIN_PARTIES.includes(o.key));
+    (parties.length >= 3 ? parties : options.filter((o) => !NEUTRAL.includes(o.key)).sort((a, b) => d3.max(b.points, (p) => p.v) - d3.max(a.points, (p) => p.v)).slice(0, 6)).forEach((o) => vis.add(o.key));
+    state.visible.set(memo, vis);
+  }
+  const visible = state.visible.get(memo);
+  const chartHost = el("div", { class: "chart-host" });
+  const actions = el("div", { class: "actions" });
+  const tableHost = el("div");
+  const notes = el("div", { class: "notes" });
+  const ordered = Object.keys(data.waves).filter((w) => waves.get(w)).sort((a, b) => waves.get(a).i - waves.get(b).i);
+  const newest = data.waves[ordered[ordered.length - 1]];
+  const controls = el("div", { class: "controls" }, eventsToggle(() => renderExplorer(id)));
+  const curated = entry.curated && state.meta.indicators.find((i) => i.id === entry.curated);
+  const flagBase = Object.values(data.waves).some((e) => e.base === "todos") ? "Porcentaje sobre todos los entrevistados de cada oleada: el fichero no distingue a quien no se le preguntó." : Object.values(data.waves).some((e) => e.base === "preguntados") ? "Porcentaje sobre quienes respondieron a la pregunta." : null;
+  panel.replaceChildren(...[
+    el("p", { class: "eyebrow", text: "Pregunta repetida, agrupada automáticamente" }),
+    (() => { const bt = batteryTitle(entry); return bt.item ? el("h2", {}, el("span", { class: "item-head", text: `${bt.item}. ` }), el("span", { class: "q-head", text: bt.question })) : el("h2", { text: data.title }); })(),
+    curated ? el("p", { class: "curated-link" }, "Esta pregunta tiene una versión armonizada, con las respuestas unificadas entre oleadas y comprobada con las tablas publicadas: ", el("a", { href: `#/indicadores/${curated.id}`, text: curated.title }), ".") : null,
+    el("p", { class: "sub", text: `${ordered.length} oleadas, de ${waves.get(ordered[0]).label} a ${waves.get(ordered[ordered.length - 1]).label}` }),
+    newest && newest.wording ? el("p", { class: "question" }, el("span", { class: "tag", text: "Pregunta, en la última oleada" }), newest.wording) : null,
+    flagBase ? el("p", { class: "hint", text: flagBase }) : null,
+    controls, chartHost, actions, tableHost, notes].filter(Boolean));
+  let box = null;
+  let shown;
+  let showAll = false;
+  const draw = () => {
+    shown = options.filter((o) => visible.has(o.key) || options.length === 1);
+    const holder = el("div");
+    const ranked = options.slice().sort((a, b) => d3.max(b.points, (p) => p.v) - d3.max(a.points, (p) => p.v));
+    const shownChips = showAll || ranked.length <= 12 ? options : options.filter((o) => ranked.slice(0, 10).includes(o) || visible.has(o.key));
+    const lg = options.length > 1 ? legend(shownChips, visible, (k) => {
+      visible.has(k) ? visible.delete(k) : visible.add(k);
+      const p = new URLSearchParams((location.hash.split("?")[1]) || "");
+      p.set("ver", [...visible].join(","));
+      history.replaceState(null, "", `#/explorador/${entry.id}?${p}`);
+      draw(); tableHost.replaceChildren(); actions.replaceChildren(); addActions();
+      const chip = chartHost.querySelector(`.chip[data-key="${CSS.escape(k)}"]`);
+      if (chip) chip.focus();
+    }) : null;
+    if (lg && shownChips.length < options.length) {
+      const more = el("button", { type: "button", class: "chip more-chips", text: `${options.length - shownChips.length} respuestas más` });
+      more.addEventListener("click", () => { showAll = true; draw(); });
+      lg.append(more);
+    }
+    chartHost.replaceChildren(...[lg, holder].filter(Boolean));
+    box = lineChart(holder, { series: shown, unit: isMean ? "media" : "% de entrevistados", mean: isMean, title: data.title, subtitle: "Pregunta agrupada automáticamente entre oleadas. Intervalos de confianza del 95\u00a0%.", exportName: entry.id });
+  };
+  const addActions = () => {
+    tableAndCsv(actions, tableHost, shown || [], { mean: isMean, name: entry.id });
+    actions.append(...exportButtons(() => box, () => EXPORT_SOURCE), copyLinkButton());
+  };
+  draw();
+  addActions();
+  notes.append(el("p", { class: "hint", text: "Esta pregunta se ha agrupado entre oleadas por su etiqueta y sus respuestas, que se alinean por su texto. Antes de leerla como una serie, compara la redacción de cada oleada." }));
+  const wording = {};
+  for (const [w, e] of Object.entries(data.waves)) wording[w] = { variable: e.variable, text: e.wording || e.label, verbatim: !!e.wording };
+  const wb = wordingBlock(wording, waves, { open: true });
+  if (wb) notes.append(wb);
+  notes.append(sourceNote(" Agrupación automática de preguntas."));
+}
+
+export function renderCoverage() {
+  setTitle("Qué se preguntó y cuándo");
+  const host = $("#coverage");
+  const bars = barometers();
+  const q = fold(($("#cov-search").value || "").trim());
+  const rows = state.meta.coverage.filter((r) => !q || fold(r.title).includes(q));
+  $("#cov-count").textContent = `${rows.length} ${rows.length === 1 ? "pregunta" : "preguntas"}`;
+  const years = [];
+  bars.forEach((w, i) => { const y = w.date.getFullYear(); if (!years.length || years[years.length - 1].y !== y) years.push({ y, from: i, n: 1 }); else years[years.length - 1].n++; });
+  // Rows are display: contents wrappers, so that the grid keeps its layout
+  // and screen readers can move by row and column.
+  const grid = el("div", { class: "cov-grid", role: "table", "aria-label": "Preguntas por oleada", style: `grid-template-columns: minmax(240px, 420px) repeat(${bars.length}, 18px) 40px` },
+    el("div", { class: "row", "aria-hidden": "true" }, el("div", { class: "y0" }), years.map((y) => el("div", { class: "yr", style: `grid-column: span ${y.n}`, text: y.y })), el("div")),
+    el("div", { class: "row", role: "row" },
+      el("div", { class: "h0", role: "columnheader", text: "Pregunta" }),
+      bars.map((w) => el("div", { class: "h", role: "columnheader", "aria-label": w.label, title: w.label, text: w.label.slice(0, 3) })),
+      el("div", { class: "h n", role: "columnheader", text: "Total" })));
+  for (const r of rows) {
+    const bt = batteryTitle(r);
+    grid.append(el("div", { class: "row", role: "row" },
+      el("a", { class: "t", role: "rowheader", href: `#/explorador/${r.id}`, title: r.title, text: bt.item ? `${bt.item} · ${bt.question}` : r.title }),
+      r.waves.map((on, i) => el("div", { role: "cell", class: `c${on ? " on" : ""}`, "aria-label": `${bars[i].label}: ${on ? "se preguntó" : "no se preguntó"}`, title: `${bars[i].label}: ${on ? "se preguntó" : "no se preguntó"}` })),
+      el("div", { class: "n", role: "cell", text: d3.sum(r.waves) })));
+  }
+  host.replaceChildren(grid);
+}

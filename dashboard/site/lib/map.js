@@ -1,0 +1,123 @@
+// Choropleth of the eight provinces of Andalusia, one wave at a time, with a
+// colour scale fixed across waves so that the slider shows change.
+import { d3, el, cssVar, f1, f2, fInt, state } from "./core.js";
+import { ramp, divergingRamp } from "./colours.js";
+import { showTip, hideTip } from "./tooltip.js";
+
+export const PROVINCES = [
+  { key: "almeria", label: "Almería" }, { key: "cadiz", label: "Cádiz" }, { key: "cordoba", label: "Córdoba" },
+  { key: "granada", label: "Granada" }, { key: "huelva", label: "Huelva" }, { key: "jaen", label: "Jaén" },
+  { key: "malaga", label: "Málaga" }, { key: "sevilla", label: "Sevilla" },
+];
+
+// values: {province: {v: [p, lo, hi], n}} for the wave shown; domain: [min, max] over all waves.
+export function provinceMap(host, { values, colour, mean = false, signed = false, domain, title = "", unit = "", waveLabel = "", exportName = "mapa", classes = false }) {
+  const geo = state.geo;
+  if (!geo) {
+    host.replaceChildren(el("p", { class: "hint", text: "No se ha podido cargar el mapa de provincias." }));
+    return null;
+  }
+  const provinces = { type: "FeatureCollection", features: geo.features.filter((f) => f.properties.key !== "andalucia") };
+  const width = Math.max(300, Math.min(host.clientWidth || 720, 760));
+  const height = Math.round(width * 0.56) + (width < 520 ? 84 : 54);
+  const projection = d3.geoConicConformal().parallels([36.5, 38.5]).rotate([4.6, 0]).fitExtent([[6, 8], [width - 6, height - 62]], provinces);
+  const path = d3.geoPath(projection);
+  const scale = signed ? divergingRamp() : ramp(colour);
+  // Classes: above the rest of Andalusia, not distinguishable, below (Holm).
+  const classFill = (c) => (signed ? (c > 0 ? cssVar("--ord-pos-strong") : c < 0 ? cssVar("--ord-neg-strong") : scale(0.5)) : c > 0 ? scale(1) : c < 0 ? scale(0.02) : scale(0.38));
+  const useClasses = classes && Object.values(values).some((x) => x && x.cls != null);
+  const t = (v) => (domain[1] > domain[0] ? Math.max(0, Math.min(1, (v - domain[0]) / (domain[1] - domain[0]))) : 0.5);
+  const clampedLo = Object.values(values).some((x) => x && x.v && x.v[0] < domain[0]) || domain.clampedLo;
+  const clampedHi = Object.values(values).some((x) => x && x.v && x.v[0] > domain[1]) || domain.clampedHi;
+  const fmt = signed ? (v) => `${v > 0 ? "+" : v < 0 ? "\u2212" : ""}${f1(Math.abs(v))}` : mean ? f2 : (v) => `${f1(v)}\u00a0%`;
+  const svg = d3.create("svg").attr("viewBox", `0 0 ${width} ${height}`).attr("width", width).attr("height", height)
+    .attr("role", "img").attr("aria-label", `${title}${waveLabel ? `, ${waveLabel}` : ""}`);
+  svg.append("title").text(`${title}${waveLabel ? `, ${waveLabel}` : ""}`);
+  const defs = svg.append("defs");
+  defs.append("pattern").attr("id", "nodata").attr("width", 6).attr("height", 6).attr("patternUnits", "userSpaceOnUse").attr("patternTransform", "rotate(45)")
+    .append("line").attr("x1", 0).attr("x2", 0).attr("y1", 0).attr("y2", 6).attr("stroke", cssVar("--axis")).attr("stroke-width", 2);
+
+  const g = svg.append("g").attr("class", "provinces");
+  for (const f of provinces.features) {
+    const key = f.properties.key;
+    const val = values[key];
+    const v = val && val.v ? val.v[0] : null;
+    const fill = v == null ? "url(#nodata)" : useClasses ? classFill(val.cls ?? 0) : scale(t(v));
+    const name = f.properties.name || key;
+    const p = g.append("path").attr("d", path(f)).attr("fill", fill).attr("class", "prov").attr("tabindex", 0)
+      .attr("aria-label", v == null ? `${name}: sin datos` : `${name}: ${fmt(v)}`);
+    const tipFor = (cx, cy) => {
+      if (v == null) { showTip(cx, cy, name, waveLabel, [{ colour: "transparent", value: "—", label: "Sin datos" }]); return; }
+      const cls = val.cls == null ? null : val.cls > 0 ? "Por encima del resto de Andalucía" : val.cls < 0 ? "Por debajo del resto de Andalucía" : "Sin diferencia clara con el resto de Andalucía";
+      showTip(cx, cy, name, waveLabel, [{ colour: useClasses ? classFill(val.cls ?? 0) : scale(t(v)), value: fmt(v), label: title,
+        ci: `IC 95\u00a0%: ${mean ? f2(val.v[1]) : f1(val.v[1])}–${mean ? f2(val.v[2]) : f1(val.v[2])} · n = ${fInt(val.n)}`, note: cls }]);
+    };
+    p.on("pointermove", (ev) => tipFor(ev.clientX, ev.clientY)).on("pointerleave", hideTip)
+      .on("focus", function () { const r = this.getBoundingClientRect(); tipFor(r.right, r.top); }).on("blur", hideTip);
+  }
+  // Borders drawn once over the fills.
+  g.append("path").attr("class", "borders").attr("d", provinces.features.map((f) => path(f)).join(" "));
+
+  // Labels: the province and its figure, with a halo in the surface colour.
+  const lab = svg.append("g").attr("class", "map-labels");
+  for (const f of provinces.features) {
+    const key = f.properties.key;
+    const val = values[key];
+    let [cx, cy] = path.centroid(f);
+    if (key === "cadiz") cx += 6;
+    if (key === "granada") { cx -= 8; cy += 6; }
+    if (key === "almeria") { cx += 8; cy += 12; }
+    const tx = lab.append("text").attr("x", cx).attr("y", cy).attr("text-anchor", "middle");
+    tx.append("tspan").attr("class", "pname").attr("x", cx).attr("dy", "-0.2em").text(f.properties.name || key);
+    tx.append("tspan").attr("class", "pval").attr("x", cx).attr("dy", "1.15em").text(val && val.v ? fmt(val.v[0]) : "—");
+  }
+
+  // Legend: the classes, or the scale fixed across waves.
+  const lw = Math.min(260, width - 40), lx = (width - lw) / 2, ly = height - (width < 520 && classes ? 74 : 40);
+  const lg = svg.append("g").attr("class", "map-legend").attr("transform", `translate(${useClasses ? 8 : lx},${ly})`);
+  if (useClasses) {
+    const items = [[1, "Por encima del resto"], [0, "Sin diferencia clara"], [-1, "Por debajo del resto"]];
+    const stacked = width < 520;
+    let xo = 0, yo = 0;
+    for (const [c, label] of items) {
+      lg.append("rect").attr("x", xo).attr("y", yo).attr("width", 14).attr("height", 12).attr("rx", 2).attr("fill", classFill(c)).attr("stroke", cssVar("--axis"));
+      lg.append("text").attr("x", xo + 19).attr("y", yo + 10).text(label);
+      if (stacked) yo += 16; else xo += 19 + label.length * 6.2 + 18;
+    }
+    lg.append("text").attr("x", 0).attr("y", stacked ? yo + 12 : 30).attr("class", "legend-title").text(stacked ? "Diferencia al 5\u00a0%, con corrección de Holm" : "Diferencia con el resto de Andalucía al 5\u00a0%, con la corrección de Holm por las 8 provincias");
+    const box0 = el("div", { class: "chart map" });
+    box0.append(svg.node());
+    box0.exportInfo = { svg: svg.node(), title: `${title}${waveLabel ? `, ${waveLabel}` : ""}`, unit, name: exportName, width, height };
+    host.replaceChildren(box0);
+    return box0;
+  }
+  const gradId = `grad-${Math.random().toString(36).slice(2, 8)}`;
+  const grad = defs.append("linearGradient").attr("id", gradId);
+  d3.range(0, 1.0001, 0.1).forEach((s) => grad.append("stop").attr("offset", `${s * 100}%`).attr("stop-color", scale(s)));
+  lg.append("rect").attr("width", lw).attr("height", 10).attr("rx", 2).attr("fill", `url(#${gradId})`);
+  lg.append("text").attr("x", 0).attr("y", 24).attr("text-anchor", "start").text(`${clampedLo ? "≤ " : ""}${fmt(domain[0])}`);
+  lg.append("text").attr("x", lw).attr("y", 24).attr("text-anchor", "end").text(`${clampedHi ? "≥ " : ""}${fmt(domain[1])}`);
+  lg.append("text").attr("x", lw / 2).attr("y", 24).attr("text-anchor", "middle").attr("class", "legend-title").text(unit || "");
+
+  const box = el("div", { class: "chart map" });
+  box.append(svg.node());
+  box.exportInfo = { svg: svg.node(), title: `${title}${waveLabel ? `, ${waveLabel}` : ""}`, unit, name: exportName, width, height };
+  host.replaceChildren(box);
+  return box;
+}
+
+// The colour domain of a series of maps: the 2nd to the 98th percentile of all
+// the figures, so that one odd province in one wave does not wash out the rest;
+// figures beyond it take the end colours and the legend says so.
+export function mapDomain(all, mean) {
+  const v = all.filter((x) => x != null && !Number.isNaN(x)).sort((a, b) => a - b);
+  if (!v.length) return [0, 1];
+  const q = (p) => v[Math.min(v.length - 1, Math.max(0, Math.round(p * (v.length - 1))))];
+  let lo = q(0.02), hi = q(0.98);
+  if (mean) { lo = Math.floor(lo * 10) / 10; hi = Math.ceil(hi * 10) / 10; } else { lo = Math.max(0, Math.floor(lo)); hi = Math.ceil(hi); }
+  if (hi <= lo) hi = lo + (mean ? 0.1 : 1);
+  const d = [lo, hi];
+  d.clampedLo = v[0] < lo;
+  d.clampedHi = v[v.length - 1] > hi;
+  return d;
+}

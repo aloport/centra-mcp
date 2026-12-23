@@ -1,0 +1,4300 @@
+{
+  "id": "identidad",
+  "family": "Identidad andaluza",
+  "title": "Identidad andaluza",
+  "description": "Cómo se sienten los andaluces respecto a Andalucía, España y su provincia, su orgullo, su vínculo con los símbolos y cómo ven la imagen de Andalucía, según la encuesta anual Identidad de Andalucía (2021-2026) y dos Barómetros.",
+  "series_type": "identidad",
+  "series_note": "Las olas de esta familia son las encuestas anuales Identidad de Andalucía (febrero, en torno al 28F), salvo el indicador sentimiento_pertenencia_barometro (series_type barometro). 2023 no tiene microdatos: sus valores van en published_only.",
+  "waves": [
+    {
+      "study": "identidad-de-andalucia-2021",
+      "fieldwork_start": "2021-02-08",
+      "fieldwork_end": "2021-02-11",
+      "n": 800,
+      "microdata": true
+    },
+    {
+      "study": "identidad-de-andalucia-2022",
+      "fieldwork_start": "2022-02-07",
+      "fieldwork_end": "2022-02-11",
+      "n": 1139,
+      "microdata": true
+    },
+    {
+      "study": "identidad-de-andalucia-2023",
+      "fieldwork_start": "2023-02-07",
+      "fieldwork_end": "2023-02-13",
+      "n": 1200,
+      "microdata": false
+    },
+    {
+      "study": "identidad-de-andalucia-2024",
+      "fieldwork_start": "2024-01-31",
+      "fieldwork_end": "2024-02-12",
+      "n": 1200,
+      "microdata": true
+    },
+    {
+      "study": "identidad-de-andalucia-2025",
+      "fieldwork_start": "2025-02-03",
+      "fieldwork_end": "2025-02-20",
+      "n": 2400,
+      "microdata": true
+    },
+    {
+      "study": "identidad-de-andalucia-2026",
+      "fieldwork_start": "2026-01-26",
+      "fieldwork_end": "2026-02-09",
+      "n": 2800,
+      "microdata": true
+    }
+  ],
+  "indicators": [
+    {
+      "id": "sentimiento_pertenencia",
+      "title": "Sentimiento de pertenencia: andaluz y español",
+      "kind": "categorical",
+      "unit": "% de entrevistados",
+      "question": "En general, en cuanto a su sentimiento de pertenencia al territorio, ¿diría usted que…? (Sólo se siente andaluz/a; Se siente más andaluz/a que español/a; Se siente tan andaluz/a como español/a; Se siente más español/a que andaluz/a; Sólo se siente español/a; Ninguna de las anteriores)",
+      "categories": [
+        {
+          "key": "solo_andaluz",
+          "label": "Solo andaluz"
+        },
+        {
+          "key": "mas_andaluz",
+          "label": "Más andaluz que español"
+        },
+        {
+          "key": "tan_andaluz_como_espanol",
+          "label": "Tan andaluz como español"
+        },
+        {
+          "key": "mas_espanol",
+          "label": "Más español que andaluz"
+        },
+        {
+          "key": "solo_espanol",
+          "label": "Solo español"
+        },
+        {
+          "key": "ninguna",
+          "label": "Ninguna de las anteriores"
+        },
+        {
+          "key": "ns",
+          "label": "No sabe"
+        },
+        {
+          "key": "nc",
+          "label": "No contesta"
+        }
+      ],
+      "series": [
+        {
+          "key": "main",
+          "label": "Sentimiento de pertenencia",
+          "waves": [
+            {
+              "study": "identidad-de-andalucia-2021",
+              "variable": "P11",
+              "map": {
+                "1": "solo_andaluz",
+                "2": "mas_andaluz",
+                "3": "tan_andaluz_como_espanol",
+                "4": "mas_espanol",
+                "5": "solo_espanol",
+                "6": "ninguna",
+                "98": "ns",
+                "99": "nc"
+              },
+              "wording": "En general, en cuanto a su sentimiento de pertenencia al territorio ¿diría Ud. que…? (LEER)"
+            },
+            {
+              "study": "identidad-de-andalucia-2022",
+              "variable": "P10",
+              "map": {
+                "1": "solo_andaluz",
+                "2": "mas_andaluz",
+                "3": "tan_andaluz_como_espanol",
+                "4": "mas_espanol",
+                "5": "solo_espanol",
+                "6": "ninguna",
+                "98": "ns",
+                "99": "nc"
+              },
+              "note": "Ponderado con PESO, como las tablas publicadas.",
+              "wording": "En general, en cuanto a su sentimiento de pertenencia al territorio ¿diría Ud. que…? (LEER)"
+            },
+            {
+              "study": "identidad-de-andalucia-2024",
+              "variable": "P29",
+              "map": {
+                "1": "solo_andaluz",
+                "2": "mas_andaluz",
+                "3": "tan_andaluz_como_espanol",
+                "4": "mas_espanol",
+                "5": "solo_espanol",
+                "6": "ninguna",
+                "98": "ns",
+                "99": "nc"
+              },
+              "wording": "En general, en cuanto a su sentimiento de pertenencia al territorio ¿diría Ud. que…? (LEER)"
+            },
+            {
+              "study": "identidad-de-andalucia-2025",
+              "variable": "P29",
+              "map": {
+                "1": "solo_andaluz",
+                "2": "mas_andaluz",
+                "3": "tan_andaluz_como_espanol",
+                "4": "mas_espanol",
+                "5": "solo_espanol",
+                "6": "ninguna",
+                "98": "ns",
+                "99": "nc"
+              },
+              "note": "Ponderado con PESO (muestra de 2.400 con 200 entrevistas fijas por provincia y el resto proporcional), como las tablas publicadas.",
+              "wording": "En general, en cuanto a su sentimiento de pertenencia al territorio ¿diría Ud. que…?"
+            },
+            {
+              "study": "identidad-de-andalucia-2026",
+              "variable": "P17",
+              "map": {
+                "1": "solo_andaluz",
+                "2": "mas_andaluz",
+                "3": "tan_andaluz_como_espanol",
+                "4": "mas_espanol",
+                "5": "solo_espanol",
+                "6": "ninguna",
+                "98": "ns",
+                "99": "nc"
+              },
+              "wording": "En general, en cuanto a su sentimiento de pertenencia al territorio, ¿diría usted que…?"
+            }
+          ]
+        }
+      ],
+      "published_only": [
+        {
+          "study": "identidad-de-andalucia-2023",
+          "variable": "P17",
+          "source": "Identidad28F2023_TabFrec_202302.pdf",
+          "values": {
+            "solo_andaluz": 1.5,
+            "mas_andaluz": 18.5,
+            "tan_andaluz_como_espanol": 64.3,
+            "mas_espanol": 11.1,
+            "solo_espanol": 2.1,
+            "ninguna": 2.2,
+            "ns": 0,
+            "nc": 0.3
+          },
+          "note": "Sin microdatos publicados (el fichero que enlaza el CENTRA no es un SAV válido): valores de la tabla publicada."
+        }
+      ],
+      "not_asked": [],
+      "related": [
+        "sentimiento_pertenencia_barometro"
+      ],
+      "breaks": [],
+      "checks": [
+        {
+          "study": "identidad-de-andalucia-2021",
+          "variable": "P11",
+          "category": "tan_andaluz_como_espanol",
+          "published": 77.1,
+          "computed": 77.12
+        },
+        {
+          "study": "identidad-de-andalucia-2021",
+          "variable": "P11",
+          "category": "mas_andaluz",
+          "published": 11.8,
+          "computed": 11.75
+        },
+        {
+          "study": "identidad-de-andalucia-2022",
+          "variable": "P10",
+          "category": "tan_andaluz_como_espanol",
+          "published": 68.5,
+          "computed": 68.48
+        },
+        {
+          "study": "identidad-de-andalucia-2024",
+          "variable": "P29",
+          "category": "mas_andaluz",
+          "published": 22,
+          "computed": 22
+        },
+        {
+          "study": "identidad-de-andalucia-2025",
+          "variable": "P29",
+          "category": "tan_andaluz_como_espanol",
+          "published": 54.1,
+          "computed": 54.07
+        },
+        {
+          "study": "identidad-de-andalucia-2026",
+          "variable": "P17",
+          "category": "tan_andaluz_como_espanol",
+          "published": 59.3,
+          "computed": 59.29
+        },
+        {
+          "study": "identidad-de-andalucia-2026",
+          "variable": "P17",
+          "category": "mas_andaluz",
+          "published": 24.9,
+          "computed": 24.93
+        },
+        {
+          "study": "identidad-de-andalucia-2022",
+          "variable": "P10",
+          "category": "mas_espanol",
+          "published": 10.5,
+          "computed": 10.53
+        },
+        {
+          "study": "identidad-de-andalucia-2024",
+          "variable": "P29",
+          "category": "solo_espanol",
+          "published": 2.3,
+          "computed": 2.25
+        },
+        {
+          "study": "identidad-de-andalucia-2025",
+          "variable": "P29",
+          "category": "mas_andaluz",
+          "published": 26.8,
+          "computed": 26.78
+        }
+      ],
+      "caveats": [
+        "Encuesta anual Identidad de Andalucía (en torno al 28F, entrevistas telefónicas), no el Barómetro trimestral: muestras de 800 (2021) a 2.800 (2026) entrevistas.",
+        "2023 no tiene microdatos publicados; su punto procede de la tabla de frecuencias del CENTRA.",
+        "La misma pregunta se hizo en los Barómetros de junio de 2019 y diciembre de 2020 (indicador aparte), con muestras y fechas distintas.",
+        "En 2025, el único año en que la muestra asignó 200 entrevistas fijas a cada provincia y repartió el resto en proporción a la población, varias medidas de identidad (orgullo, escalas, símbolos) caen a la vez respecto a 2024 y 2026; conviene leer ese año con cautela.",
+        "En 2021 (800 entrevistas, sin ponderar), en 500 de las entrevistas las respuestas a preguntas de identidad parecidas guardan menos relación entre sí que en el resto y que en 2022-2025: la correlación entre identificarse con la bandera y con el himno de España es de 0,27 en esas 500, frente a 0,58 en las otras 300 y a entre 0,64 y 0,70 en 2022-2025. En Sevilla, «tan andaluz como español» llega al 87,0 % en las 100 últimas entrevistas del fichero (correlación de 0,26) y al 62,0 % en las 92 anteriores (0,57). El 77,1 % de 2021 está 10,6 puntos por encima del Barómetro de diciembre de 2020 (66,5 %). La caída de 2022 conviene leerla con cautela.",
+        "Los cambios de 2024 se miden frente a 2022, la última encuesta anterior con microdatos. El punto de 2023 procede de la tabla publicada y no tiene intervalo de confianza."
+      ],
+      "changes_suppress": [
+        {
+          "study": "identidad-de-andalucia-2025",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "*"
+        },
+        {
+          "study": "identidad-de-andalucia-2026",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "*"
+        },
+        {
+          "study": "identidad-de-andalucia-2022",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "*"
+        }
+      ]
+    },
+    {
+      "id": "sentimiento_pertenencia_barometro",
+      "series_type": "barometro",
+      "title": "Sentimiento de pertenencia en el Barómetro",
+      "kind": "categorical",
+      "unit": "% de entrevistados",
+      "question": "En general, en cuanto a su sentimiento de pertenencia al territorio ¿diría Ud. que…?",
+      "categories": [
+        {
+          "key": "solo_andaluz",
+          "label": "Solo andaluz"
+        },
+        {
+          "key": "mas_andaluz",
+          "label": "Más andaluz que español"
+        },
+        {
+          "key": "tan_andaluz_como_espanol",
+          "label": "Tan andaluz como español"
+        },
+        {
+          "key": "mas_espanol",
+          "label": "Más español que andaluz"
+        },
+        {
+          "key": "solo_espanol",
+          "label": "Solo español"
+        },
+        {
+          "key": "ninguna",
+          "label": "Ninguna de las anteriores"
+        },
+        {
+          "key": "ns",
+          "label": "No sabe"
+        },
+        {
+          "key": "nc",
+          "label": "No contesta"
+        }
+      ],
+      "series": [
+        {
+          "key": "main",
+          "label": "Sentimiento de pertenencia",
+          "waves": [
+            {
+              "study": "barometro-2019-06",
+              "variable": "P2000",
+              "map": {
+                "1": "solo_andaluz",
+                "2": "mas_andaluz",
+                "3": "tan_andaluz_como_espanol",
+                "4": "mas_espanol",
+                "5": "solo_espanol",
+                "6": "ninguna",
+                "98": "ns",
+                "99": "nc"
+              },
+              "wording": "En general, en cuanto a su sentimiento de pertenencia al territorio ¿diría Ud. que…? (LEER)",
+              "note": "Sin ponderar: el fichero no trae coeficiente y así se reproduce la tabla publicada."
+            },
+            {
+              "study": "barometro-2020-12",
+              "variable": "P2000",
+              "map": {
+                "1": "solo_andaluz",
+                "2": "mas_andaluz",
+                "3": "tan_andaluz_como_espanol",
+                "4": "mas_espanol",
+                "5": "solo_espanol",
+                "6": "ninguna",
+                "98": "ns",
+                "99": "nc"
+              },
+              "note": "Ponderado con C_PESOS, como las tablas publicadas.",
+              "wording": "En general, en cuanto a su sentimiento de pertenencia al territorio ¿diría Ud. que?"
+            }
+          ]
+        }
+      ],
+      "not_asked": [
+        "barometro-2019-12",
+        "barometro-2020-06",
+        "barometro-2020-09",
+        "barometro-2021-03",
+        "barometro-2021-06",
+        "barometro-2021-09",
+        "barometro-2021-12",
+        "barometro-2022-03",
+        "barometro-2022-06",
+        "barometro-2022-09",
+        "barometro-2022-12",
+        "barometro-2023-03",
+        "barometro-2023-06",
+        "barometro-2023-09",
+        "barometro-2023-12",
+        "barometro-2024-03",
+        "barometro-2024-06",
+        "barometro-2024-09",
+        "barometro-2024-12",
+        "barometro-2025-03",
+        "barometro-2025-06",
+        "barometro-2025-09",
+        "barometro-2025-12",
+        "barometro-2026-03",
+        "barometro-2026-06",
+        "barometro-2026-09"
+      ],
+      "related": [
+        "sentimiento_pertenencia"
+      ],
+      "breaks": [
+        {
+          "study": "barometro-2020-06",
+          "note": "Cambio de diseño: de unas 2.600 entrevistas mixtas (teléfono, internet y, en junio de 2019, presencial) a 3.600 entrevistas telefónicas (móviles y fijos). Las dos oleadas de 2019 no son estrictamente comparables con las siguientes.",
+          "affects": [
+            "*"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "study": "barometro-2019-06",
+          "variable": "P2000",
+          "category": "tan_andaluz_como_espanol",
+          "published": 69.7,
+          "computed": 69.66
+        },
+        {
+          "study": "barometro-2019-06",
+          "variable": "P2000",
+          "category": "mas_andaluz",
+          "published": 14.1,
+          "computed": 14.05
+        },
+        {
+          "study": "barometro-2020-12",
+          "variable": "P2000",
+          "category": "tan_andaluz_como_espanol",
+          "published": 66.5,
+          "computed": 66.53
+        },
+        {
+          "study": "barometro-2020-12",
+          "variable": "P2000",
+          "category": "ninguna",
+          "published": 5.4,
+          "computed": 5.38
+        },
+        {
+          "study": "barometro-2019-06",
+          "variable": "P2000",
+          "category": "solo_andaluz",
+          "published": 2.8,
+          "computed": 2.85
+        },
+        {
+          "study": "barometro-2020-12",
+          "variable": "P2000",
+          "category": "mas_espanol",
+          "published": 9.7,
+          "computed": 9.7
+        }
+      ],
+      "caveats": [
+        "Solo dos Barómetros incluyen esta pregunta (junio de 2019 y diciembre de 2020); la serie continua está en la encuesta anual Identidad de Andalucía.",
+        "Sirve de referencia anterior a 2021 para el indicador de la encuesta de Identidad, pero las muestras, fechas y contextos del cuestionario son distintos.",
+        "Entre junio de 2019 y diciembre de 2020 algunos grupos cambian mucho más que el total. Entre quienes se sitúan a la derecha (7 a 10), «más español que andaluz» pasa del 4,8 % al 18,4 % y «tan andaluz como español» del 81,8 % al 65,3 %; con estudios medios, «tan andaluz como español» pasa del 79,7 % al 65,7 %. En el total esas respuestas se mueven 1,9 y 3,1 puntos. Los desgloses de junio de 2019, con entrevistas por teléfono, internet y presenciales, no son estrictamente comparables con los de diciembre de 2020."
+      ]
+    },
+    {
+      "id": "identidad_provincial",
+      "title": "Sentimiento de pertenencia: provincia y Andalucía",
+      "kind": "categorical",
+      "unit": "% de entrevistados",
+      "question": "En general, en cuanto a su sentimiento de pertenencia al territorio, ¿diría usted que…? (Sólo se siente de [provincia]; Se siente más [gentilicio] que andaluz/a; Se siente tan [gentilicio] como andaluz/a; Se siente más andaluz/a que [gentilicio]; Sólo se siente andaluz/a)",
+      "categories": [
+        {
+          "key": "solo_provincia",
+          "label": "Solo de su provincia"
+        },
+        {
+          "key": "mas_provincia",
+          "label": "Más de su provincia que andaluz"
+        },
+        {
+          "key": "tan_provincia_como_andaluz",
+          "label": "Tan de su provincia como andaluz"
+        },
+        {
+          "key": "mas_andaluz_que_provincia",
+          "label": "Más andaluz que de su provincia"
+        },
+        {
+          "key": "solo_andaluz",
+          "label": "Solo andaluz"
+        },
+        {
+          "key": "otra",
+          "label": "Otra respuesta o ninguna"
+        },
+        {
+          "key": "ns",
+          "label": "No sabe"
+        },
+        {
+          "key": "nc",
+          "label": "No contesta"
+        }
+      ],
+      "series": [
+        {
+          "key": "main",
+          "label": "Provincia y Andalucía",
+          "waves": [
+            {
+              "study": "identidad-de-andalucia-2022",
+              "variable": "P19",
+              "map": {
+                "1": "solo_provincia",
+                "2": "mas_provincia",
+                "3": "tan_provincia_como_andaluz",
+                "4": "mas_andaluz_que_provincia",
+                "5": "solo_andaluz",
+                "6": "otra",
+                "98": "ns",
+                "99": "nc"
+              },
+              "note": "Ponderado con PESO.",
+              "wording": "En general, en cuanto a su sentimiento de pertenencia al territorio ¿diría Ud. que…? (LEER)"
+            },
+            {
+              "study": "identidad-de-andalucia-2024",
+              "variable": "P30",
+              "map": {
+                "1": "solo_provincia",
+                "2": "mas_provincia",
+                "3": "tan_provincia_como_andaluz",
+                "4": "mas_andaluz_que_provincia",
+                "5": "solo_andaluz",
+                "6": "otra",
+                "98": "ns",
+                "99": "nc"
+              },
+              "wording": "En general, en cuanto a su sentimiento de pertenencia al territorio ¿diría Ud. que…? (LEER)"
+            },
+            {
+              "study": "identidad-de-andalucia-2025",
+              "variable": "P30",
+              "map": {
+                "1": "solo_provincia",
+                "2": "mas_provincia",
+                "3": "tan_provincia_como_andaluz",
+                "4": "mas_andaluz_que_provincia",
+                "5": "solo_andaluz",
+                "6": "otra",
+                "98": "ns",
+                "99": "nc"
+              },
+              "note": "Ponderado con PESO.",
+              "wording": "En general, en cuanto a su sentimiento de pertenencia al territorio ¿diría Ud. que…? (LEER GENTILICIOS DE LAS PROVINCIAS)"
+            },
+            {
+              "study": "identidad-de-andalucia-2026",
+              "variable": "P18",
+              "map": {
+                "1": "solo_provincia",
+                "2": "mas_provincia",
+                "3": "tan_provincia_como_andaluz",
+                "4": "mas_andaluz_que_provincia",
+                "5": "solo_andaluz",
+                "6": "otra",
+                "98": "ns",
+                "99": "nc"
+              },
+              "note": "El código 6 figura como «Ninguna de las anteriores» en el fichero y en la tabla publicada, y como «Otro, ¿cuál?» en el cuestionario.",
+              "wording": "En general, en cuanto a su sentimiento de pertenencia al territorio, ¿diría usted que…?"
+            }
+          ]
+        }
+      ],
+      "published_only": [
+        {
+          "study": "identidad-de-andalucia-2023",
+          "variable": "P18",
+          "source": "Identidad28F2023_TabFrec_202302.pdf",
+          "values": {
+            "solo_provincia": 2.3,
+            "mas_provincia": 17.6,
+            "tan_provincia_como_andaluz": 58,
+            "mas_andaluz_que_provincia": 7.8,
+            "solo_andaluz": 11.4,
+            "otra": 1.3,
+            "ns": 0.5,
+            "nc": 1.2
+          },
+          "note": "Sin microdatos publicados: valores de la tabla publicada."
+        }
+      ],
+      "not_asked": [
+        "identidad-de-andalucia-2021"
+      ],
+      "breaks": [
+        {
+          "study": "identidad-de-andalucia-2026",
+          "note": "En el fichero y en la tabla publicada la última opción pasa a llamarse «Ninguna de las anteriores» (el cuestionario sigue diciendo «Otro, ¿cuál?»). Ese año la respuesta intermedia cae de cerca del 60 % al 37 % y «más andaluz que de su provincia» sube del 7 % al 22 %, un salto que la tabla publicada confirma.",
+          "affects": [
+            "*"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "study": "identidad-de-andalucia-2022",
+          "variable": "P19",
+          "category": "tan_provincia_como_andaluz",
+          "published": 57.9,
+          "computed": 57.95
+        },
+        {
+          "study": "identidad-de-andalucia-2024",
+          "variable": "P30",
+          "category": "solo_andaluz",
+          "published": 11.7,
+          "computed": 11.67
+        },
+        {
+          "study": "identidad-de-andalucia-2024",
+          "variable": "P30",
+          "category": "mas_provincia",
+          "published": 19.1,
+          "computed": 19.08
+        },
+        {
+          "study": "identidad-de-andalucia-2025",
+          "variable": "P30",
+          "category": "tan_provincia_como_andaluz",
+          "published": 60.8,
+          "computed": 60.75
+        },
+        {
+          "study": "identidad-de-andalucia-2026",
+          "variable": "P18",
+          "category": "tan_provincia_como_andaluz",
+          "published": 37.3,
+          "computed": 37.32
+        },
+        {
+          "study": "identidad-de-andalucia-2026",
+          "variable": "P18",
+          "category": "mas_andaluz_que_provincia",
+          "published": 22.3,
+          "computed": 22.29
+        },
+        {
+          "study": "identidad-de-andalucia-2022",
+          "variable": "P19",
+          "category": "otra",
+          "published": 4,
+          "computed": 4.04
+        },
+        {
+          "study": "identidad-de-andalucia-2022",
+          "variable": "P19",
+          "category": "solo_provincia",
+          "published": 2.4,
+          "computed": 2.37
+        },
+        {
+          "study": "identidad-de-andalucia-2025",
+          "variable": "P30",
+          "category": "solo_andaluz",
+          "published": 7.7,
+          "computed": 7.69
+        },
+        {
+          "study": "identidad-de-andalucia-2026",
+          "variable": "P18",
+          "category": "solo_provincia",
+          "published": 6.1,
+          "computed": 6.07
+        },
+        {
+          "study": "identidad-de-andalucia-2026",
+          "variable": "P18",
+          "category": "otra",
+          "published": 0.5,
+          "computed": 0.54
+        }
+      ],
+      "caveats": [
+        "El entrevistador nombra la provincia y el gentilicio de cada entrevistado (almeriense, gaditano, cordobés...).",
+        "El cambio de 2026 es demasiado brusco para atribuirlo solo a la opinión: conviene leerlo como posible efecto de cuestionario o de campo.",
+        "En 2026 las cinco respuestas apenas se distinguen en las demás medidas de identidad. La media en la escala de andaluz es 8,1 entre quienes se sienten solo de su provincia y 8,7 entre quienes se sienten tan de su provincia como andaluces; entre 2022 y 2025 esa distancia iba de 2,0 a 4,1 puntos (6,3 frente a 9,2 en 2024)."
+      ]
+    },
+    {
+      "id": "escala_andaluz_espanol",
+      "title": "Cuán andaluz y cuán español se siente (0-10)",
+      "kind": "mean",
+      "unit": "media (0-10)",
+      "question": "Me puede decir, siendo 0 «Nada andaluz» y 10 «Muy andaluz», ¿dónde se ubicaría? / Y siendo 0 «Nada español» y 10 «Muy español», ¿dónde se ubicaría?",
+      "series": [
+        {
+          "key": "andaluz",
+          "label": "Andaluz (0 nada, 10 muy)",
+          "question": "Me puede decir, siendo 0 «Nada andaluz» y 10 «Muy andaluz», ¿dónde se ubicaría?",
+          "waves": [
+            {
+              "study": "identidad-de-andalucia-2021",
+              "variable": "P3",
+              "valid": [
+                0,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "wording": "Me puede decir, siendo 0 nada andaluz y 10 muy andaluz. ¿Dónde se ubicaría? SÓLO UNA RESPUESTA"
+            },
+            {
+              "study": "identidad-de-andalucia-2022",
+              "variable": "P1",
+              "valid": [
+                0,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "note": "Ponderado con PESO.",
+              "wording": "Me puede decir, siendo 0 nada andaluz y 10 muy andaluz. ¿Dónde se ubicaría? SÓLO UNA RESPUESTA"
+            },
+            {
+              "study": "identidad-de-andalucia-2024",
+              "variable": "P13",
+              "valid": [
+                0,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "wording": "Me puede decir, siendo 0 nada andaluz y 10 muy andaluz. ¿Dónde se ubicaría? SÓLO UNA RESPUESTA"
+            },
+            {
+              "study": "identidad-de-andalucia-2025",
+              "variable": "P15",
+              "valid": [
+                0,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "note": "Ponderado con PESO.",
+              "wording": "Me puede decir, siendo 0 nada andaluz y 10 muy andaluz,¿dónde se ubicaría?"
+            },
+            {
+              "study": "identidad-de-andalucia-2026",
+              "variable": "P6",
+              "valid": [
+                0,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "wording": "Me puede decir, siendo 0 \"Nada andaluz\" y 10 \"Muy andaluz\", ¿dónde se ubicaría?"
+            }
+          ]
+        },
+        {
+          "key": "espanol",
+          "label": "Español (0 nada, 10 muy)",
+          "question": "Y siendo 0 «Nada español» y 10 «Muy español», ¿dónde se ubicaría?",
+          "waves": [
+            {
+              "study": "identidad-de-andalucia-2021",
+              "variable": "P4",
+              "valid": [
+                0,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "wording": "Y, siendo 0 nada español y 10 muy español, ¿Dónde se ubicaría? SÓLO UNA RESPUESTA"
+            },
+            {
+              "study": "identidad-de-andalucia-2022",
+              "variable": "P2",
+              "valid": [
+                0,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "note": "Ponderado con PESO.",
+              "wording": "Y, siendo 0 nada español y 10 muy español, ¿Dónde se ubicaría? SÓLO UNA RESPUESTA"
+            },
+            {
+              "study": "identidad-de-andalucia-2024",
+              "variable": "P14",
+              "valid": [
+                0,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "wording": "Y, siendo 0 nada español y 10 muy español, ¿Dónde se ubicaría? SÓLO UNA RESPUESTA"
+            },
+            {
+              "study": "identidad-de-andalucia-2025",
+              "variable": "P16",
+              "valid": [
+                0,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "note": "Ponderado con PESO.",
+              "wording": "Y, siendo 0 nada español y 10 muy español,¿dónde se ubicaría?"
+            },
+            {
+              "study": "identidad-de-andalucia-2026",
+              "variable": "P7",
+              "valid": [
+                0,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "wording": "Y siendo 0 \"Nada español\" y 10 \"Muy español\", ¿dónde se ubicaría?"
+            }
+          ]
+        }
+      ],
+      "published_only": [
+        {
+          "study": "identidad-de-andalucia-2023",
+          "series": "andaluz",
+          "variable": "P3",
+          "source": "Identidad28F2023_TabFrec_202302.pdf",
+          "values": {
+            "mean": 8.64
+          },
+          "note": "Sin microdatos publicados: media de la tabla publicada."
+        },
+        {
+          "study": "identidad-de-andalucia-2023",
+          "series": "espanol",
+          "variable": "P4",
+          "source": "Identidad28F2023_TabFrec_202302.pdf",
+          "values": {
+            "mean": 8.89
+          },
+          "note": "Sin microdatos publicados: media de la tabla publicada."
+        }
+      ],
+      "not_asked": [],
+      "breaks": [],
+      "checks": [
+        {
+          "series": "andaluz",
+          "study": "identidad-de-andalucia-2021",
+          "variable": "P3",
+          "category": "mean",
+          "published": 8.5,
+          "computed": 8.499
+        },
+        {
+          "series": "andaluz",
+          "study": "identidad-de-andalucia-2022",
+          "variable": "P1",
+          "category": "mean",
+          "published": 8.71,
+          "computed": 8.706
+        },
+        {
+          "series": "andaluz",
+          "study": "identidad-de-andalucia-2024",
+          "variable": "P13",
+          "category": "mean",
+          "published": 8.6,
+          "computed": 8.598
+        },
+        {
+          "series": "andaluz",
+          "study": "identidad-de-andalucia-2025",
+          "variable": "P15",
+          "category": "mean",
+          "published": 8.08,
+          "computed": 8.077
+        },
+        {
+          "series": "andaluz",
+          "study": "identidad-de-andalucia-2026",
+          "variable": "P6",
+          "category": "mean",
+          "published": 8.47,
+          "computed": 8.472
+        },
+        {
+          "series": "espanol",
+          "study": "identidad-de-andalucia-2021",
+          "variable": "P4",
+          "category": "mean",
+          "published": 8.9,
+          "computed": 8.899
+        },
+        {
+          "series": "espanol",
+          "study": "identidad-de-andalucia-2022",
+          "variable": "P2",
+          "category": "mean",
+          "published": 9.1,
+          "computed": 9.102
+        },
+        {
+          "series": "espanol",
+          "study": "identidad-de-andalucia-2024",
+          "variable": "P14",
+          "category": "mean",
+          "published": 8.84,
+          "computed": 8.84
+        },
+        {
+          "series": "espanol",
+          "study": "identidad-de-andalucia-2025",
+          "variable": "P16",
+          "category": "mean",
+          "published": 7.93,
+          "computed": 7.926
+        },
+        {
+          "series": "espanol",
+          "study": "identidad-de-andalucia-2026",
+          "variable": "P7",
+          "category": "mean",
+          "published": 8.57,
+          "computed": 8.567
+        }
+      ],
+      "caveats": [
+        "Medias sin No sabe ni No contesta (98 y 99).",
+        "Más de la mitad de los entrevistados se sitúa en el 10 en ambas escalas hasta 2024, por lo que las medias se mueven poco; en 2025 y 2026 el 10 baja a entre el 33 % y el 46 %.",
+        "En 2025 las dos medias bajan (8,08 en la escala de andaluz y 7,93 en la de español, frente a 8,60 y 8,84 en 2024) y en 2026 vuelven a subir (8,47 y 8,57). La escala de español baja en 2025 en las ocho provincias y en todos los tramos de edad. Ese año bajan también el orgullo de ser andaluz y de ser español, la identificación con seis de los ocho símbolos y la disposición a asumir riesgos, que vuelven a subir en 2026. Conviene leer 2025 con cautela."
+      ],
+      "changes_suppress": [
+        {
+          "study": "identidad-de-andalucia-2025",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "*"
+        },
+        {
+          "study": "identidad-de-andalucia-2026",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "*"
+        }
+      ]
+    },
+    {
+      "id": "orgullo_andaluz",
+      "title": "Orgullo de ser andaluz",
+      "kind": "categorical",
+      "unit": "% de entrevistados",
+      "question": "¿Hasta qué punto diría usted que se siente orgulloso de ser andaluz/a: muy orgulloso/a, bastante orgulloso/a, poco orgulloso/a o nada orgulloso/a?",
+      "categories": [
+        {
+          "key": "muy",
+          "label": "Muy orgulloso"
+        },
+        {
+          "key": "bastante",
+          "label": "Bastante orgulloso"
+        },
+        {
+          "key": "ni_mucho_ni_poco",
+          "label": "Ni mucho ni poco"
+        },
+        {
+          "key": "poco",
+          "label": "Poco orgulloso"
+        },
+        {
+          "key": "nada",
+          "label": "Nada orgulloso"
+        },
+        {
+          "key": "ns",
+          "label": "No sabe"
+        },
+        {
+          "key": "nc",
+          "label": "No contesta"
+        }
+      ],
+      "series": [
+        {
+          "key": "main",
+          "label": "Orgullo de ser andaluz",
+          "waves": [
+            {
+              "study": "identidad-de-andalucia-2021",
+              "variable": "P9",
+              "map": {
+                "1": "muy",
+                "2": "bastante",
+                "3": "ni_mucho_ni_poco",
+                "4": "poco",
+                "5": "nada",
+                "98": "ns",
+                "99": "nc"
+              },
+              "wording": "¿Hasta qué punto diría Vd. que se siente orgulloso de ser andaluz: muy orgulloso o nada orgulloso?"
+            },
+            {
+              "study": "identidad-de-andalucia-2022",
+              "variable": "P8",
+              "map": {
+                "1": "muy",
+                "2": "bastante",
+                "3": "ni_mucho_ni_poco",
+                "4": "poco",
+                "5": "nada",
+                "98": "ns",
+                "99": "nc"
+              },
+              "note": "Ponderado con PESO.",
+              "wording": "¿Hasta qué punto diría Vd. que se siente orgulloso de ser andaluz: muy orgulloso o nada orgulloso?"
+            },
+            {
+              "study": "identidad-de-andalucia-2024",
+              "variable": "P26",
+              "map": {
+                "1": "muy",
+                "2": "bastante",
+                "3": "ni_mucho_ni_poco",
+                "4": "poco",
+                "5": "nada",
+                "98": "ns",
+                "99": "nc"
+              },
+              "wording": "¿Hasta qué punto diría Vd. que se siente orgulloso de ser andaluz: muy orgulloso o nada orgulloso?"
+            },
+            {
+              "study": "identidad-de-andalucia-2025",
+              "variable": "P23",
+              "map": {
+                "1": "muy",
+                "2": "bastante",
+                "3": "ni_mucho_ni_poco",
+                "4": "poco",
+                "5": "nada",
+                "98": "ns",
+                "99": "nc"
+              },
+              "note": "Ponderado con PESO.",
+              "wording": "¿Hasta qué punto diría Ud. que se siente orgulloso de ser andaluz/a: muy orgulloso o nada orgulloso?"
+            },
+            {
+              "study": "identidad-de-andalucia-2026",
+              "variable": "P11",
+              "map": {
+                "1": "muy",
+                "2": "bastante",
+                "3": "ni_mucho_ni_poco",
+                "4": "poco",
+                "5": "nada",
+                "98": "ns",
+                "99": "nc"
+              },
+              "wording": "¿Hasta qué punto diría usted que se siente orgulloso de ser andaluz/a: muy orgulloso/a, bastante orgulloso/a, poco orgulloso/a o nada orgulloso/a?"
+            }
+          ]
+        }
+      ],
+      "published_only": [
+        {
+          "study": "identidad-de-andalucia-2023",
+          "variable": "P15",
+          "source": "Identidad28F2023_TabFrec_202302.pdf",
+          "values": {
+            "muy": 69.1,
+            "bastante": 22.5,
+            "ni_mucho_ni_poco": 4.8,
+            "poco": 1.9,
+            "nada": 0.4,
+            "ns": 0.5,
+            "nc": 0.8
+          },
+          "note": "Sin microdatos publicados: valores de la tabla publicada."
+        }
+      ],
+      "not_asked": [],
+      "related": [
+        "orgullo_espanol"
+      ],
+      "breaks": [
+        {
+          "study": "identidad-de-andalucia-2026",
+          "note": "La pregunta lee las cuatro opciones («muy, bastante, poco o nada orgulloso/a»); antes decía «muy orgulloso o nada orgulloso». «Ni mucho ni poco» sigue siendo un código no leído.",
+          "affects": [
+            "*"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "study": "identidad-de-andalucia-2021",
+          "variable": "P9",
+          "category": "muy",
+          "published": 71,
+          "computed": 71
+        },
+        {
+          "study": "identidad-de-andalucia-2022",
+          "variable": "P8",
+          "category": "muy",
+          "published": 64,
+          "computed": 64
+        },
+        {
+          "study": "identidad-de-andalucia-2024",
+          "variable": "P26",
+          "category": "muy",
+          "published": 73.1,
+          "computed": 73.08
+        },
+        {
+          "study": "identidad-de-andalucia-2025",
+          "variable": "P23",
+          "category": "muy",
+          "published": 52.2,
+          "computed": 52.21
+        },
+        {
+          "study": "identidad-de-andalucia-2026",
+          "variable": "P11",
+          "category": "muy",
+          "published": 72.3,
+          "computed": 72.29
+        },
+        {
+          "study": "identidad-de-andalucia-2026",
+          "variable": "P11",
+          "category": "bastante",
+          "published": 18.4,
+          "computed": 18.36
+        },
+        {
+          "study": "identidad-de-andalucia-2021",
+          "variable": "P9",
+          "category": "ni_mucho_ni_poco",
+          "published": 8.4,
+          "computed": 8.38
+        },
+        {
+          "study": "identidad-de-andalucia-2022",
+          "variable": "P8",
+          "category": "bastante",
+          "published": 23.2,
+          "computed": 23.18
+        },
+        {
+          "study": "identidad-de-andalucia-2025",
+          "variable": "P23",
+          "category": "poco",
+          "published": 4.2,
+          "computed": 4.2
+        }
+      ],
+      "caveats": [
+        "2025 marca el mínimo de la serie (52 % muy orgulloso) entre valores de 64 % a 73 % el resto de años; ver la nota sobre la muestra de 2025 en el sentimiento de pertenencia."
+      ],
+      "changes_suppress": [
+        {
+          "study": "identidad-de-andalucia-2025",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "*"
+        }
+      ]
+    },
+    {
+      "id": "orgullo_espanol",
+      "title": "Orgullo de ser español",
+      "kind": "categorical",
+      "unit": "% de entrevistados",
+      "question": "¿Hasta qué punto diría usted que se siente orgulloso/a de ser español/a: muy orgulloso/a, bastante orgulloso/a, poco orgulloso/a o nada orgulloso/a?",
+      "categories": [
+        {
+          "key": "muy",
+          "label": "Muy orgulloso"
+        },
+        {
+          "key": "bastante",
+          "label": "Bastante orgulloso"
+        },
+        {
+          "key": "ni_mucho_ni_poco",
+          "label": "Ni mucho ni poco"
+        },
+        {
+          "key": "poco",
+          "label": "Poco orgulloso"
+        },
+        {
+          "key": "nada",
+          "label": "Nada orgulloso"
+        },
+        {
+          "key": "ns",
+          "label": "No sabe"
+        },
+        {
+          "key": "nc",
+          "label": "No contesta"
+        }
+      ],
+      "series": [
+        {
+          "key": "main",
+          "label": "Orgullo de ser español",
+          "waves": [
+            {
+              "study": "identidad-de-andalucia-2021",
+              "variable": "P10",
+              "map": {
+                "1": "muy",
+                "2": "bastante",
+                "3": "ni_mucho_ni_poco",
+                "4": "poco",
+                "5": "nada",
+                "98": "ns",
+                "99": "nc"
+              },
+              "wording": "¿Hasta qué punto diría Vd. que se siente orgulloso de ser español: muy orgulloso o nada orgulloso?"
+            },
+            {
+              "study": "identidad-de-andalucia-2022",
+              "variable": "P9",
+              "map": {
+                "1": "muy",
+                "2": "bastante",
+                "3": "ni_mucho_ni_poco",
+                "4": "poco",
+                "5": "nada",
+                "98": "ns",
+                "99": "nc"
+              },
+              "note": "Ponderado con PESO.",
+              "wording": "¿Hasta qué punto diría Vd. que se siente orgulloso de ser español: muy orgulloso o nada orgulloso?"
+            },
+            {
+              "study": "identidad-de-andalucia-2024",
+              "variable": "P28",
+              "map": {
+                "1": "muy",
+                "2": "bastante",
+                "3": "ni_mucho_ni_poco",
+                "4": "poco",
+                "5": "nada",
+                "98": "ns",
+                "99": "nc"
+              },
+              "wording": "¿Hasta qué punto diría Vd. que se siente orgulloso de ser español: muy orgulloso o nada orgulloso?"
+            },
+            {
+              "study": "identidad-de-andalucia-2025",
+              "variable": "P27",
+              "map": {
+                "1": "muy",
+                "2": "bastante",
+                "3": "ni_mucho_ni_poco",
+                "4": "poco",
+                "5": "nada",
+                "98": "ns",
+                "99": "nc"
+              },
+              "note": "Ponderado con PESO.",
+              "wording": "¿Hasta qué punto diría Ud. que se siente orgulloso/a de ser español/a: muy orgulloso/a o nada orgulloso/a?"
+            },
+            {
+              "study": "identidad-de-andalucia-2026",
+              "variable": "P15",
+              "map": {
+                "1": "muy",
+                "2": "bastante",
+                "3": "ni_mucho_ni_poco",
+                "4": "poco",
+                "5": "nada",
+                "98": "ns",
+                "99": "nc"
+              },
+              "wording": "¿Hasta qué punto diría Vd. que se siente orgulloso/a de ser español/a: muy orgulloso/a, bastante orgulloso/a, poco orgulloso/a o nada orgulloso/a?"
+            }
+          ]
+        }
+      ],
+      "published_only": [
+        {
+          "study": "identidad-de-andalucia-2023",
+          "variable": "P16",
+          "source": "Identidad28F2023_TabFrec_202302.pdf",
+          "values": {
+            "muy": 64.4,
+            "bastante": 22.6,
+            "ni_mucho_ni_poco": 8.5,
+            "poco": 2.8,
+            "nada": 0.9,
+            "ns": 0.3,
+            "nc": 0.5
+          },
+          "note": "Sin microdatos publicados: valores de la tabla publicada."
+        }
+      ],
+      "not_asked": [],
+      "related": [
+        "orgullo_andaluz"
+      ],
+      "breaks": [
+        {
+          "study": "identidad-de-andalucia-2026",
+          "note": "La pregunta lee las cuatro opciones («muy, bastante, poco o nada orgulloso/a»); antes decía «muy orgulloso o nada orgulloso». «Ni mucho ni poco» sigue siendo un código no leído.",
+          "affects": [
+            "*"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "study": "identidad-de-andalucia-2021",
+          "variable": "P10",
+          "category": "muy",
+          "published": 65.8,
+          "computed": 65.75
+        },
+        {
+          "study": "identidad-de-andalucia-2022",
+          "variable": "P9",
+          "category": "muy",
+          "published": 66.8,
+          "computed": 66.81
+        },
+        {
+          "study": "identidad-de-andalucia-2024",
+          "variable": "P28",
+          "category": "muy",
+          "published": 59.6,
+          "computed": 59.58
+        },
+        {
+          "study": "identidad-de-andalucia-2025",
+          "variable": "P27",
+          "category": "muy",
+          "published": 41.4,
+          "computed": 41.35
+        },
+        {
+          "study": "identidad-de-andalucia-2026",
+          "variable": "P15",
+          "category": "muy",
+          "published": 55,
+          "computed": 55.04
+        },
+        {
+          "study": "identidad-de-andalucia-2026",
+          "variable": "P15",
+          "category": "ni_mucho_ni_poco",
+          "published": 9.7,
+          "computed": 9.68
+        },
+        {
+          "study": "identidad-de-andalucia-2022",
+          "variable": "P9",
+          "category": "ni_mucho_ni_poco",
+          "published": 5.7,
+          "computed": 5.71
+        },
+        {
+          "study": "identidad-de-andalucia-2024",
+          "variable": "P28",
+          "category": "poco",
+          "published": 4.9,
+          "computed": 4.92
+        },
+        {
+          "study": "identidad-de-andalucia-2025",
+          "variable": "P27",
+          "category": "bastante",
+          "published": 37.8,
+          "computed": 37.82
+        }
+      ],
+      "caveats": [
+        "En 2021-2023 se pregunta justo después del orgullo de ser andaluz; desde 2024 median las preguntas sobre los motivos de ese orgullo (en 2025, además, sobre fiestas populares, y en 2026 sobre si ese orgullo ha aumentado y por qué).",
+        "En 2025 «muy orgulloso» baja al 41,4 % (59,6 % en 2024) y «bastante» sube al 37,8 % (23,5 %); en 2026 quedan en el 55,0 % y el 28,7 %. La bajada de 2025 aparece en las ocho provincias, en todos los tramos de edad y entre quienes simpatizan con el PP (76,3 %, 57,6 % y 74,0 %), el PSOE, Vox o ningún partido. Ese año bajan también el orgullo de ser andaluz, las escalas de identidad y la identificación con los símbolos. Conviene leer 2025 con cautela."
+      ],
+      "changes_suppress": [
+        {
+          "study": "identidad-de-andalucia-2025",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "*"
+        }
+      ]
+    },
+    {
+      "id": "identificacion_simbolos",
+      "title": "Identificación con símbolos",
+      "kind": "categorical",
+      "unit": "% de entrevistados",
+      "question": "Dígame cuánto se identifica con… (LEER Y VALORAR CADA UNO DE LOS ÍTEMS). Se siente usted, ¿muy identificado/a, identificado/a, poco o nada identificado/a? Bandera de España, Bandera de Andalucía, Bandera de Europa, Con su acento, Himno de Andalucía, Himno de España, Himno de Europa, Escudo de Andalucía.",
+      "categories": [
+        {
+          "key": "muy_identificado",
+          "label": "Muy identificado"
+        },
+        {
+          "key": "identificado",
+          "label": "Identificado"
+        },
+        {
+          "key": "ni_mucho_ni_poco",
+          "label": "Ni mucho ni poco"
+        },
+        {
+          "key": "poco_identificado",
+          "label": "Poco identificado"
+        },
+        {
+          "key": "nada_identificado",
+          "label": "Nada identificado"
+        },
+        {
+          "key": "ns_nc",
+          "label": "No sabe / No contesta"
+        }
+      ],
+      "series": [
+        {
+          "key": "bandera_espana",
+          "label": "Bandera de España",
+          "waves": [
+            {
+              "study": "identidad-de-andalucia-2021",
+              "variable": "T6_1",
+              "map": {
+                "1": "muy_identificado",
+                "2": "identificado",
+                "3": "ni_mucho_ni_poco",
+                "4": "poco_identificado",
+                "5": "nada_identificado",
+                "99": "ns_nc"
+              },
+              "wording": "Dígame cuánto se identifica con… (leer y valorar cada uno de los ítems recogidos a continuación), ¿muy identificado o nada identificado? Ítem: Bandera de España"
+            },
+            {
+              "study": "identidad-de-andalucia-2022",
+              "variable": "P4_1",
+              "map": {
+                "1": "muy_identificado",
+                "2": "identificado",
+                "3": "ni_mucho_ni_poco",
+                "4": "poco_identificado",
+                "5": "nada_identificado",
+                "99": "ns_nc"
+              },
+              "note": "Ponderado con PESO.",
+              "wording": "Dígame cuánto se identifica con… (leer y valorar cada uno de los ítems recogidos a continuación), ¿muy identificado o nada identificado? Ítem: Bandera de España"
+            },
+            {
+              "study": "identidad-de-andalucia-2024",
+              "variable": "P15_1",
+              "map": {
+                "1": "muy_identificado",
+                "2": "identificado",
+                "3": "ni_mucho_ni_poco",
+                "4": "poco_identificado",
+                "5": "nada_identificado",
+                "99": "ns_nc"
+              },
+              "wording": "Dígame cuánto se identifica con… (leer y valorar cada uno de los ítems recogidos a continuación), ¿muy identificado o nada identificado? Ítem: Bandera de España"
+            },
+            {
+              "study": "identidad-de-andalucia-2025",
+              "variable": "P17_1",
+              "map": {
+                "1": "muy_identificado",
+                "2": "identificado",
+                "3": "ni_mucho_ni_poco",
+                "4": "poco_identificado",
+                "5": "nada_identificado",
+                "99": "ns_nc"
+              },
+              "note": "Ponderado con PESO.",
+              "wording": "Dígame cuánto se identifica con… (leer y valorar cada uno de los ítems recogidos a continuación), ¿muy identificado o nada identificado? Ítem: Bandera de España"
+            },
+            {
+              "study": "identidad-de-andalucia-2026",
+              "variable": "P8_1",
+              "map": {
+                "1": "muy_identificado",
+                "2": "identificado",
+                "3": "ni_mucho_ni_poco",
+                "4": "poco_identificado",
+                "5": "nada_identificado",
+                "98": "ns_nc",
+                "99": "ns_nc"
+              },
+              "note": "No sabe (98) y No contesta (99) van por separado en el fichero; se suman en «No sabe / No contesta» como en las oleadas anteriores.",
+              "wording": "Dígame cuánto se identifica con… (LEER Y VALORAR CADA UNO DE LOS ÍTEMS RECOGIDOS A CONTINUACIÓN). Se siente usted, ¿muy identificado/a, identificado/a, poco o nada identificado/a? Ítem: Bandera de España"
+            }
+          ]
+        },
+        {
+          "key": "bandera_andalucia",
+          "label": "Bandera de Andalucía",
+          "waves": [
+            {
+              "study": "identidad-de-andalucia-2021",
+              "variable": "T6_2",
+              "map": {
+                "1": "muy_identificado",
+                "2": "identificado",
+                "3": "ni_mucho_ni_poco",
+                "4": "poco_identificado",
+                "5": "nada_identificado",
+                "99": "ns_nc"
+              },
+              "wording": "Dígame cuánto se identifica con… (leer y valorar cada uno de los ítems recogidos a continuación), ¿muy identificado o nada identificado? Ítem: Bandera de Andalucía"
+            },
+            {
+              "study": "identidad-de-andalucia-2022",
+              "variable": "P4_2",
+              "map": {
+                "1": "muy_identificado",
+                "2": "identificado",
+                "3": "ni_mucho_ni_poco",
+                "4": "poco_identificado",
+                "5": "nada_identificado",
+                "99": "ns_nc"
+              },
+              "note": "Ponderado con PESO.",
+              "wording": "Dígame cuánto se identifica con… (leer y valorar cada uno de los ítems recogidos a continuación), ¿muy identificado o nada identificado? Ítem: Bandera de Andalucía"
+            },
+            {
+              "study": "identidad-de-andalucia-2024",
+              "variable": "P15_2",
+              "map": {
+                "1": "muy_identificado",
+                "2": "identificado",
+                "3": "ni_mucho_ni_poco",
+                "4": "poco_identificado",
+                "5": "nada_identificado",
+                "99": "ns_nc"
+              },
+              "wording": "Dígame cuánto se identifica con… (leer y valorar cada uno de los ítems recogidos a continuación), ¿muy identificado o nada identificado? Ítem: Bandera de Andalucía"
+            },
+            {
+              "study": "identidad-de-andalucia-2025",
+              "variable": "P17_2",
+              "map": {
+                "1": "muy_identificado",
+                "2": "identificado",
+                "3": "ni_mucho_ni_poco",
+                "4": "poco_identificado",
+                "5": "nada_identificado",
+                "99": "ns_nc"
+              },
+              "note": "Ponderado con PESO.",
+              "wording": "Dígame cuánto se identifica con… (leer y valorar cada uno de los ítems recogidos a continuación), ¿muy identificado o nada identificado? Ítem: Bandera de Andalucía"
+            },
+            {
+              "study": "identidad-de-andalucia-2026",
+              "variable": "P8_2",
+              "map": {
+                "1": "muy_identificado",
+                "2": "identificado",
+                "3": "ni_mucho_ni_poco",
+                "4": "poco_identificado",
+                "5": "nada_identificado",
+                "98": "ns_nc",
+                "99": "ns_nc"
+              },
+              "note": "No sabe (98) y No contesta (99) van por separado en el fichero; se suman en «No sabe / No contesta» como en las oleadas anteriores.",
+              "wording": "Dígame cuánto se identifica con… (LEER Y VALORAR CADA UNO DE LOS ÍTEMS RECOGIDOS A CONTINUACIÓN). Se siente usted, ¿muy identificado/a, identificado/a, poco o nada identificado/a? Ítem: Bandera de Andalucía"
+            }
+          ]
+        },
+        {
+          "key": "bandera_europa",
+          "label": "Bandera de Europa",
+          "waves": [
+            {
+              "study": "identidad-de-andalucia-2021",
+              "variable": "T6_3",
+              "map": {
+                "1": "muy_identificado",
+                "2": "identificado",
+                "3": "ni_mucho_ni_poco",
+                "4": "poco_identificado",
+                "5": "nada_identificado",
+                "99": "ns_nc"
+              },
+              "wording": "Dígame cuánto se identifica con… (leer y valorar cada uno de los ítems recogidos a continuación), ¿muy identificado o nada identificado? Ítem: Bandera de Europa"
+            },
+            {
+              "study": "identidad-de-andalucia-2022",
+              "variable": "P4_3",
+              "map": {
+                "1": "muy_identificado",
+                "2": "identificado",
+                "3": "ni_mucho_ni_poco",
+                "4": "poco_identificado",
+                "5": "nada_identificado",
+                "99": "ns_nc"
+              },
+              "note": "Ponderado con PESO.",
+              "wording": "Dígame cuánto se identifica con… (leer y valorar cada uno de los ítems recogidos a continuación), ¿muy identificado o nada identificado? Ítem: Bandera de Europa"
+            },
+            {
+              "study": "identidad-de-andalucia-2024",
+              "variable": "P15_3",
+              "map": {
+                "1": "muy_identificado",
+                "2": "identificado",
+                "3": "ni_mucho_ni_poco",
+                "4": "poco_identificado",
+                "5": "nada_identificado",
+                "99": "ns_nc"
+              },
+              "wording": "Dígame cuánto se identifica con… (leer y valorar cada uno de los ítems recogidos a continuación), ¿muy identificado o nada identificado? Ítem: Bandera de Europa"
+            },
+            {
+              "study": "identidad-de-andalucia-2025",
+              "variable": "P17_3",
+              "map": {
+                "1": "muy_identificado",
+                "2": "identificado",
+                "3": "ni_mucho_ni_poco",
+                "4": "poco_identificado",
+                "5": "nada_identificado",
+                "99": "ns_nc"
+              },
+              "note": "Ponderado con PESO.",
+              "wording": "Dígame cuánto se identifica con… (leer y valorar cada uno de los ítems recogidos a continuación), ¿muy identificado o nada identificado? Ítem: Bandera de Europa"
+            },
+            {
+              "study": "identidad-de-andalucia-2026",
+              "variable": "P8_3",
+              "map": {
+                "1": "muy_identificado",
+                "2": "identificado",
+                "3": "ni_mucho_ni_poco",
+                "4": "poco_identificado",
+                "5": "nada_identificado",
+                "98": "ns_nc",
+                "99": "ns_nc"
+              },
+              "note": "No sabe (98) y No contesta (99) van por separado en el fichero; se suman en «No sabe / No contesta» como en las oleadas anteriores.",
+              "wording": "Dígame cuánto se identifica con… (LEER Y VALORAR CADA UNO DE LOS ÍTEMS RECOGIDOS A CONTINUACIÓN). Se siente usted, ¿muy identificado/a, identificado/a, poco o nada identificado/a? Ítem: Bandera de Europa"
+            }
+          ]
+        },
+        {
+          "key": "acento",
+          "label": "Su acento",
+          "waves": [
+            {
+              "study": "identidad-de-andalucia-2021",
+              "variable": "T6_4",
+              "map": {
+                "1": "muy_identificado",
+                "2": "identificado",
+                "3": "ni_mucho_ni_poco",
+                "4": "poco_identificado",
+                "5": "nada_identificado",
+                "99": "ns_nc"
+              },
+              "wording": "Dígame cuánto se identifica con… (leer y valorar cada uno de los ítems recogidos a continuación), ¿muy identificado o nada identificado? Ítem: Su acento"
+            },
+            {
+              "study": "identidad-de-andalucia-2022",
+              "variable": "P4_4",
+              "map": {
+                "1": "muy_identificado",
+                "2": "identificado",
+                "3": "ni_mucho_ni_poco",
+                "4": "poco_identificado",
+                "5": "nada_identificado",
+                "99": "ns_nc"
+              },
+              "note": "Ponderado con PESO.",
+              "wording": "Dígame cuánto se identifica con… (leer y valorar cada uno de los ítems recogidos a continuación), ¿muy identificado o nada identificado? Ítem: Su acento"
+            },
+            {
+              "study": "identidad-de-andalucia-2024",
+              "variable": "P15_4",
+              "map": {
+                "1": "muy_identificado",
+                "2": "identificado",
+                "3": "ni_mucho_ni_poco",
+                "4": "poco_identificado",
+                "5": "nada_identificado",
+                "99": "ns_nc"
+              },
+              "wording": "Dígame cuánto se identifica con… (leer y valorar cada uno de los ítems recogidos a continuación), ¿muy identificado o nada identificado? Ítem: Su acento"
+            },
+            {
+              "study": "identidad-de-andalucia-2025",
+              "variable": "P17_4",
+              "map": {
+                "1": "muy_identificado",
+                "2": "identificado",
+                "3": "ni_mucho_ni_poco",
+                "4": "poco_identificado",
+                "5": "nada_identificado",
+                "99": "ns_nc"
+              },
+              "note": "Ponderado con PESO.",
+              "wording": "Dígame cuánto se identifica con… (leer y valorar cada uno de los ítems recogidos a continuación), ¿muy identificado o nada identificado? Ítem: Su acento"
+            },
+            {
+              "study": "identidad-de-andalucia-2026",
+              "variable": "P8_4",
+              "map": {
+                "1": "muy_identificado",
+                "2": "identificado",
+                "3": "ni_mucho_ni_poco",
+                "4": "poco_identificado",
+                "5": "nada_identificado",
+                "98": "ns_nc",
+                "99": "ns_nc"
+              },
+              "note": "No sabe (98) y No contesta (99) van por separado en el fichero; se suman en «No sabe / No contesta» como en las oleadas anteriores.",
+              "wording": "Dígame cuánto se identifica con… (LEER Y VALORAR CADA UNO DE LOS ÍTEMS RECOGIDOS A CONTINUACIÓN). Se siente usted, ¿muy identificado/a, identificado/a, poco o nada identificado/a? Ítem: Su acento"
+            }
+          ]
+        },
+        {
+          "key": "himno_andalucia",
+          "label": "Himno de Andalucía",
+          "waves": [
+            {
+              "study": "identidad-de-andalucia-2021",
+              "variable": "T6_5",
+              "map": {
+                "1": "muy_identificado",
+                "2": "identificado",
+                "3": "ni_mucho_ni_poco",
+                "4": "poco_identificado",
+                "5": "nada_identificado",
+                "99": "ns_nc"
+              },
+              "wording": "Dígame cuánto se identifica con… (leer y valorar cada uno de los ítems recogidos a continuación), ¿muy identificado o nada identificado? Ítem: Himno de Andalucía"
+            },
+            {
+              "study": "identidad-de-andalucia-2022",
+              "variable": "P4_5",
+              "map": {
+                "1": "muy_identificado",
+                "2": "identificado",
+                "3": "ni_mucho_ni_poco",
+                "4": "poco_identificado",
+                "5": "nada_identificado",
+                "99": "ns_nc"
+              },
+              "note": "Ponderado con PESO.",
+              "wording": "Dígame cuánto se identifica con… (leer y valorar cada uno de los ítems recogidos a continuación), ¿muy identificado o nada identificado? Ítem: Himno de Andalucía"
+            },
+            {
+              "study": "identidad-de-andalucia-2024",
+              "variable": "P15_5",
+              "map": {
+                "1": "muy_identificado",
+                "2": "identificado",
+                "3": "ni_mucho_ni_poco",
+                "4": "poco_identificado",
+                "5": "nada_identificado",
+                "99": "ns_nc"
+              },
+              "wording": "Dígame cuánto se identifica con… (leer y valorar cada uno de los ítems recogidos a continuación), ¿muy identificado o nada identificado? Ítem: Himno de Andalucía"
+            },
+            {
+              "study": "identidad-de-andalucia-2025",
+              "variable": "P17_5",
+              "map": {
+                "1": "muy_identificado",
+                "2": "identificado",
+                "3": "ni_mucho_ni_poco",
+                "4": "poco_identificado",
+                "5": "nada_identificado",
+                "99": "ns_nc"
+              },
+              "note": "Ponderado con PESO.",
+              "wording": "Dígame cuánto se identifica con… (leer y valorar cada uno de los ítems recogidos a continuación), ¿muy identificado o nada identificado? Ítem: Himno de Andalucía"
+            },
+            {
+              "study": "identidad-de-andalucia-2026",
+              "variable": "P8_5",
+              "map": {
+                "1": "muy_identificado",
+                "2": "identificado",
+                "3": "ni_mucho_ni_poco",
+                "4": "poco_identificado",
+                "5": "nada_identificado",
+                "98": "ns_nc",
+                "99": "ns_nc"
+              },
+              "note": "No sabe (98) y No contesta (99) van por separado en el fichero; se suman en «No sabe / No contesta» como en las oleadas anteriores.",
+              "wording": "Dígame cuánto se identifica con… (LEER Y VALORAR CADA UNO DE LOS ÍTEMS RECOGIDOS A CONTINUACIÓN). Se siente usted, ¿muy identificado/a, identificado/a, poco o nada identificado/a? Ítem: Himno de Andalucía"
+            }
+          ]
+        },
+        {
+          "key": "himno_espana",
+          "label": "Himno de España",
+          "waves": [
+            {
+              "study": "identidad-de-andalucia-2021",
+              "variable": "T6_6",
+              "map": {
+                "1": "muy_identificado",
+                "2": "identificado",
+                "3": "ni_mucho_ni_poco",
+                "4": "poco_identificado",
+                "5": "nada_identificado",
+                "99": "ns_nc"
+              },
+              "wording": "Dígame cuánto se identifica con… (leer y valorar cada uno de los ítems recogidos a continuación), ¿muy identificado o nada identificado? Ítem: Himno de España"
+            },
+            {
+              "study": "identidad-de-andalucia-2022",
+              "variable": "P4_6",
+              "map": {
+                "1": "muy_identificado",
+                "2": "identificado",
+                "3": "ni_mucho_ni_poco",
+                "4": "poco_identificado",
+                "5": "nada_identificado",
+                "99": "ns_nc"
+              },
+              "note": "Ponderado con PESO.",
+              "wording": "Dígame cuánto se identifica con… (leer y valorar cada uno de los ítems recogidos a continuación), ¿muy identificado o nada identificado? Ítem: Himno de España"
+            },
+            {
+              "study": "identidad-de-andalucia-2024",
+              "variable": "P15_6",
+              "map": {
+                "1": "muy_identificado",
+                "2": "identificado",
+                "3": "ni_mucho_ni_poco",
+                "4": "poco_identificado",
+                "5": "nada_identificado",
+                "99": "ns_nc"
+              },
+              "wording": "Dígame cuánto se identifica con… (leer y valorar cada uno de los ítems recogidos a continuación), ¿muy identificado o nada identificado? Ítem: Himno de España"
+            },
+            {
+              "study": "identidad-de-andalucia-2025",
+              "variable": "P17_6",
+              "map": {
+                "1": "muy_identificado",
+                "2": "identificado",
+                "3": "ni_mucho_ni_poco",
+                "4": "poco_identificado",
+                "5": "nada_identificado",
+                "99": "ns_nc"
+              },
+              "note": "Ponderado con PESO.",
+              "wording": "Dígame cuánto se identifica con… (leer y valorar cada uno de los ítems recogidos a continuación), ¿muy identificado o nada identificado? Ítem: Himno de España"
+            },
+            {
+              "study": "identidad-de-andalucia-2026",
+              "variable": "P8_6",
+              "map": {
+                "1": "muy_identificado",
+                "2": "identificado",
+                "3": "ni_mucho_ni_poco",
+                "4": "poco_identificado",
+                "5": "nada_identificado",
+                "98": "ns_nc",
+                "99": "ns_nc"
+              },
+              "note": "No sabe (98) y No contesta (99) van por separado en el fichero; se suman en «No sabe / No contesta» como en las oleadas anteriores.",
+              "wording": "Dígame cuánto se identifica con… (LEER Y VALORAR CADA UNO DE LOS ÍTEMS RECOGIDOS A CONTINUACIÓN). Se siente usted, ¿muy identificado/a, identificado/a, poco o nada identificado/a? Ítem: Himno de España"
+            }
+          ]
+        },
+        {
+          "key": "himno_europa",
+          "label": "Himno de Europa",
+          "waves": [
+            {
+              "study": "identidad-de-andalucia-2021",
+              "variable": "T6_7",
+              "map": {
+                "1": "muy_identificado",
+                "2": "identificado",
+                "3": "ni_mucho_ni_poco",
+                "4": "poco_identificado",
+                "5": "nada_identificado",
+                "99": "ns_nc"
+              },
+              "wording": "Dígame cuánto se identifica con… (leer y valorar cada uno de los ítems recogidos a continuación), ¿muy identificado o nada identificado? Ítem: Himno de Europa"
+            },
+            {
+              "study": "identidad-de-andalucia-2022",
+              "variable": "P4_7",
+              "map": {
+                "1": "muy_identificado",
+                "2": "identificado",
+                "3": "ni_mucho_ni_poco",
+                "4": "poco_identificado",
+                "5": "nada_identificado",
+                "99": "ns_nc"
+              },
+              "note": "Ponderado con PESO.",
+              "wording": "Dígame cuánto se identifica con… (leer y valorar cada uno de los ítems recogidos a continuación), ¿muy identificado o nada identificado? Ítem: Himno de Europa"
+            },
+            {
+              "study": "identidad-de-andalucia-2024",
+              "variable": "P15_7",
+              "map": {
+                "1": "muy_identificado",
+                "2": "identificado",
+                "3": "ni_mucho_ni_poco",
+                "4": "poco_identificado",
+                "5": "nada_identificado",
+                "99": "ns_nc"
+              },
+              "wording": "Dígame cuánto se identifica con… (leer y valorar cada uno de los ítems recogidos a continuación), ¿muy identificado o nada identificado? Ítem: Himno de Europa"
+            },
+            {
+              "study": "identidad-de-andalucia-2025",
+              "variable": "P17_7",
+              "map": {
+                "1": "muy_identificado",
+                "2": "identificado",
+                "3": "ni_mucho_ni_poco",
+                "4": "poco_identificado",
+                "5": "nada_identificado",
+                "99": "ns_nc"
+              },
+              "note": "Ponderado con PESO.",
+              "wording": "Dígame cuánto se identifica con… (leer y valorar cada uno de los ítems recogidos a continuación), ¿muy identificado o nada identificado? Ítem: Himno de Europa"
+            },
+            {
+              "study": "identidad-de-andalucia-2026",
+              "variable": "P8_7",
+              "map": {
+                "1": "muy_identificado",
+                "2": "identificado",
+                "3": "ni_mucho_ni_poco",
+                "4": "poco_identificado",
+                "5": "nada_identificado",
+                "98": "ns_nc",
+                "99": "ns_nc"
+              },
+              "note": "No sabe (98) y No contesta (99) van por separado en el fichero; se suman en «No sabe / No contesta» como en las oleadas anteriores.",
+              "wording": "Dígame cuánto se identifica con… (LEER Y VALORAR CADA UNO DE LOS ÍTEMS RECOGIDOS A CONTINUACIÓN). Se siente usted, ¿muy identificado/a, identificado/a, poco o nada identificado/a? Ítem: Himno de Europa"
+            }
+          ]
+        },
+        {
+          "key": "escudo_andalucia",
+          "label": "Escudo de Andalucía",
+          "waves": [
+            {
+              "study": "identidad-de-andalucia-2022",
+              "variable": "P4_8",
+              "map": {
+                "1": "muy_identificado",
+                "2": "identificado",
+                "3": "ni_mucho_ni_poco",
+                "4": "poco_identificado",
+                "5": "nada_identificado",
+                "99": "ns_nc"
+              },
+              "note": "Ponderado con PESO.",
+              "wording": "Dígame cuánto se identifica con… (leer y valorar cada uno de los ítems recogidos a continuación), ¿muy identificado o nada identificado? Ítem: Escudo de Andalucía"
+            },
+            {
+              "study": "identidad-de-andalucia-2024",
+              "variable": "P15_8",
+              "map": {
+                "1": "muy_identificado",
+                "2": "identificado",
+                "3": "ni_mucho_ni_poco",
+                "4": "poco_identificado",
+                "5": "nada_identificado",
+                "99": "ns_nc"
+              },
+              "wording": "Dígame cuánto se identifica con… (leer y valorar cada uno de los ítems recogidos a continuación), ¿muy identificado o nada identificado? Ítem: Escudo de Andalucía"
+            },
+            {
+              "study": "identidad-de-andalucia-2025",
+              "variable": "P17_8",
+              "map": {
+                "1": "muy_identificado",
+                "2": "identificado",
+                "3": "ni_mucho_ni_poco",
+                "4": "poco_identificado",
+                "5": "nada_identificado",
+                "99": "ns_nc"
+              },
+              "note": "Ponderado con PESO.",
+              "wording": "Dígame cuánto se identifica con… (leer y valorar cada uno de los ítems recogidos a continuación), ¿muy identificado o nada identificado? Ítem: Escudo de Andalucía"
+            },
+            {
+              "study": "identidad-de-andalucia-2026",
+              "variable": "P8_8",
+              "map": {
+                "1": "muy_identificado",
+                "2": "identificado",
+                "3": "ni_mucho_ni_poco",
+                "4": "poco_identificado",
+                "5": "nada_identificado",
+                "98": "ns_nc",
+                "99": "ns_nc"
+              },
+              "note": "No sabe (98) y No contesta (99) van por separado en el fichero; se suman en «No sabe / No contesta» como en las oleadas anteriores.",
+              "wording": "Dígame cuánto se identifica con… (LEER Y VALORAR CADA UNO DE LOS ÍTEMS RECOGIDOS A CONTINUACIÓN). Se siente usted, ¿muy identificado/a, identificado/a, poco o nada identificado/a? Ítem: Escudo de Andalucía"
+            }
+          ],
+          "not_asked": [
+            "identidad-de-andalucia-2021"
+          ]
+        }
+      ],
+      "published_only": [
+        {
+          "study": "identidad-de-andalucia-2023",
+          "series": "bandera_andalucia",
+          "variable": "P5",
+          "source": "Identidad28F2023_TabFrec_202302.pdf",
+          "values": {
+            "muy_identificado": 65.8,
+            "identificado": 26.4,
+            "ni_mucho_ni_poco": 1.3,
+            "poco_identificado": 4.3,
+            "nada_identificado": 2.1,
+            "ns_nc": 0.2
+          },
+          "note": "Sin microdatos publicados: valores de la tabla publicada."
+        },
+        {
+          "study": "identidad-de-andalucia-2023",
+          "series": "bandera_espana",
+          "variable": "P5",
+          "source": "Identidad28F2023_TabFrec_202302.pdf",
+          "values": {
+            "muy_identificado": 55.4,
+            "identificado": 30.8,
+            "ni_mucho_ni_poco": 1.2,
+            "poco_identificado": 9.3,
+            "nada_identificado": 3.1,
+            "ns_nc": 0.3
+          },
+          "note": "Sin microdatos publicados: valores de la tabla publicada."
+        },
+        {
+          "study": "identidad-de-andalucia-2023",
+          "series": "himno_andalucia",
+          "variable": "P5",
+          "source": "Identidad28F2023_TabFrec_202302.pdf",
+          "values": {
+            "muy_identificado": 57.7,
+            "identificado": 28.1,
+            "ni_mucho_ni_poco": 2,
+            "poco_identificado": 7.4,
+            "nada_identificado": 4.2,
+            "ns_nc": 0.7
+          },
+          "note": "Sin microdatos publicados: valores de la tabla publicada."
+        },
+        {
+          "study": "identidad-de-andalucia-2023",
+          "series": "himno_espana",
+          "variable": "P5",
+          "source": "Identidad28F2023_TabFrec_202302.pdf",
+          "values": {
+            "muy_identificado": 51.6,
+            "identificado": 32,
+            "ni_mucho_ni_poco": 1,
+            "poco_identificado": 10,
+            "nada_identificado": 4.8,
+            "ns_nc": 0.6
+          },
+          "note": "Sin microdatos publicados: valores de la tabla publicada."
+        },
+        {
+          "study": "identidad-de-andalucia-2023",
+          "series": "escudo_andalucia",
+          "variable": "P5",
+          "source": "Identidad28F2023_TabFrec_202302.pdf",
+          "values": {
+            "muy_identificado": 54.9,
+            "identificado": 32.5,
+            "ni_mucho_ni_poco": 1.8,
+            "poco_identificado": 7.4,
+            "nada_identificado": 3.4,
+            "ns_nc": 0
+          },
+          "note": "Sin microdatos publicados: valores de la tabla publicada."
+        },
+        {
+          "study": "identidad-de-andalucia-2023",
+          "series": "acento",
+          "variable": "P5",
+          "source": "Identidad28F2023_TabFrec_202302.pdf",
+          "values": {
+            "muy_identificado": 72.8,
+            "identificado": 20.9,
+            "ni_mucho_ni_poco": 1.3,
+            "poco_identificado": 2.3,
+            "nada_identificado": 2,
+            "ns_nc": 0.8
+          },
+          "note": "Sin microdatos publicados: valores de la tabla publicada."
+        },
+        {
+          "study": "identidad-de-andalucia-2023",
+          "series": "bandera_europa",
+          "variable": "P5",
+          "source": "Identidad28F2023_TabFrec_202302.pdf",
+          "values": {
+            "muy_identificado": 24.8,
+            "identificado": 43.5,
+            "ni_mucho_ni_poco": 5,
+            "poco_identificado": 17.7,
+            "nada_identificado": 7.7,
+            "ns_nc": 1.4
+          },
+          "note": "Sin microdatos publicados: valores de la tabla publicada."
+        },
+        {
+          "study": "identidad-de-andalucia-2023",
+          "series": "himno_europa",
+          "variable": "P5",
+          "source": "Identidad28F2023_TabFrec_202302.pdf",
+          "values": {
+            "muy_identificado": 14,
+            "identificado": 26.6,
+            "ni_mucho_ni_poco": 4.4,
+            "poco_identificado": 20,
+            "nada_identificado": 24.2,
+            "ns_nc": 10.8
+          },
+          "note": "Sin microdatos publicados: valores de la tabla publicada."
+        }
+      ],
+      "not_asked": [],
+      "breaks": [
+        {
+          "study": "identidad-de-andalucia-2022",
+          "note": "Se añade el escudo de Andalucía, que no figuraba en 2021.",
+          "affects": [
+            "escudo_andalucia"
+          ]
+        },
+        {
+          "study": "identidad-de-andalucia-2025",
+          "note": "Con la misma pregunta que en 2024, la respuesta no leída «ni mucho ni poco» pasa del 1-5 % al 8-22 % según el símbolo (7-17 % en 2026); es probable un cambio en la forma de registrar las respuestas.",
+          "affects": [
+            "*"
+          ]
+        },
+        {
+          "study": "identidad-de-andalucia-2026",
+          "note": "La pregunta lee «muy identificado/a, identificado/a, poco o nada identificado/a» y el fichero separa No sabe y No contesta (aquí sumados).",
+          "affects": [
+            "*"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "series": "bandera_espana",
+          "study": "identidad-de-andalucia-2021",
+          "variable": "T6_1",
+          "category": "muy_identificado",
+          "published": 58.5,
+          "computed": 58.5
+        },
+        {
+          "series": "bandera_espana",
+          "study": "identidad-de-andalucia-2022",
+          "variable": "P4_1",
+          "category": "muy_identificado",
+          "published": 59.2,
+          "computed": 59.17
+        },
+        {
+          "series": "bandera_espana",
+          "study": "identidad-de-andalucia-2024",
+          "variable": "P15_1",
+          "category": "muy_identificado",
+          "published": 58.7,
+          "computed": 58.67
+        },
+        {
+          "series": "bandera_espana",
+          "study": "identidad-de-andalucia-2025",
+          "variable": "P17_1",
+          "category": "muy_identificado",
+          "published": 40.9,
+          "computed": 40.91
+        },
+        {
+          "series": "bandera_espana",
+          "study": "identidad-de-andalucia-2026",
+          "variable": "P8_1",
+          "category": "muy_identificado",
+          "published": 49,
+          "computed": 48.96
+        },
+        {
+          "series": "bandera_andalucia",
+          "study": "identidad-de-andalucia-2021",
+          "variable": "T6_2",
+          "category": "muy_identificado",
+          "published": 59.6,
+          "computed": 59.62
+        },
+        {
+          "series": "bandera_andalucia",
+          "study": "identidad-de-andalucia-2022",
+          "variable": "P4_2",
+          "category": "muy_identificado",
+          "published": 57.7,
+          "computed": 57.68
+        },
+        {
+          "series": "bandera_andalucia",
+          "study": "identidad-de-andalucia-2024",
+          "variable": "P15_2",
+          "category": "muy_identificado",
+          "published": 65.8,
+          "computed": 65.75
+        },
+        {
+          "series": "bandera_andalucia",
+          "study": "identidad-de-andalucia-2025",
+          "variable": "P17_2",
+          "category": "muy_identificado",
+          "published": 50.7,
+          "computed": 50.69
+        },
+        {
+          "series": "bandera_andalucia",
+          "study": "identidad-de-andalucia-2026",
+          "variable": "P8_2",
+          "category": "muy_identificado",
+          "published": 54.6,
+          "computed": 54.64
+        },
+        {
+          "series": "bandera_europa",
+          "study": "identidad-de-andalucia-2021",
+          "variable": "T6_3",
+          "category": "muy_identificado",
+          "published": 26.3,
+          "computed": 26.25
+        },
+        {
+          "series": "bandera_europa",
+          "study": "identidad-de-andalucia-2022",
+          "variable": "P4_3",
+          "category": "poco_identificado",
+          "published": 17.3,
+          "computed": 17.29
+        },
+        {
+          "series": "bandera_europa",
+          "study": "identidad-de-andalucia-2024",
+          "variable": "P15_3",
+          "category": "muy_identificado",
+          "published": 24.7,
+          "computed": 24.67
+        },
+        {
+          "series": "bandera_europa",
+          "study": "identidad-de-andalucia-2026",
+          "variable": "P8_3",
+          "category": "muy_identificado",
+          "published": 27.4,
+          "computed": 27.36
+        },
+        {
+          "series": "acento",
+          "study": "identidad-de-andalucia-2021",
+          "variable": "T6_4",
+          "category": "muy_identificado",
+          "published": 67.6,
+          "computed": 67.62
+        },
+        {
+          "series": "acento",
+          "study": "identidad-de-andalucia-2024",
+          "variable": "P15_4",
+          "category": "muy_identificado",
+          "published": 72.8,
+          "computed": 72.75
+        },
+        {
+          "series": "acento",
+          "study": "identidad-de-andalucia-2025",
+          "variable": "P17_4",
+          "category": "muy_identificado",
+          "published": 63.1,
+          "computed": 63.12
+        },
+        {
+          "series": "acento",
+          "study": "identidad-de-andalucia-2026",
+          "variable": "P8_4",
+          "category": "muy_identificado",
+          "published": 60.1,
+          "computed": 60.07
+        },
+        {
+          "series": "himno_andalucia",
+          "study": "identidad-de-andalucia-2021",
+          "variable": "T6_5",
+          "category": "muy_identificado",
+          "published": 49.4,
+          "computed": 49.37
+        },
+        {
+          "series": "himno_andalucia",
+          "study": "identidad-de-andalucia-2022",
+          "variable": "P4_5",
+          "category": "muy_identificado",
+          "published": 51.1,
+          "computed": 51.09
+        },
+        {
+          "series": "himno_andalucia",
+          "study": "identidad-de-andalucia-2024",
+          "variable": "P15_5",
+          "category": "muy_identificado",
+          "published": 58.5,
+          "computed": 58.5
+        },
+        {
+          "series": "himno_andalucia",
+          "study": "identidad-de-andalucia-2025",
+          "variable": "P17_5",
+          "category": "muy_identificado",
+          "published": 44.9,
+          "computed": 44.91
+        },
+        {
+          "series": "himno_andalucia",
+          "study": "identidad-de-andalucia-2026",
+          "variable": "P8_5",
+          "category": "muy_identificado",
+          "published": 53.4,
+          "computed": 53.36
+        },
+        {
+          "series": "himno_espana",
+          "study": "identidad-de-andalucia-2021",
+          "variable": "T6_6",
+          "category": "muy_identificado",
+          "published": 50.3,
+          "computed": 50.25
+        },
+        {
+          "series": "himno_espana",
+          "study": "identidad-de-andalucia-2022",
+          "variable": "P4_6",
+          "category": "muy_identificado",
+          "published": 53.5,
+          "computed": 53.46
+        },
+        {
+          "series": "himno_espana",
+          "study": "identidad-de-andalucia-2024",
+          "variable": "P15_6",
+          "category": "muy_identificado",
+          "published": 50.3,
+          "computed": 50.33
+        },
+        {
+          "series": "himno_espana",
+          "study": "identidad-de-andalucia-2025",
+          "variable": "P17_6",
+          "category": "muy_identificado",
+          "published": 35.8,
+          "computed": 35.77
+        },
+        {
+          "series": "himno_espana",
+          "study": "identidad-de-andalucia-2026",
+          "variable": "P8_6",
+          "category": "muy_identificado",
+          "published": 44.4,
+          "computed": 44.39
+        },
+        {
+          "series": "himno_europa",
+          "study": "identidad-de-andalucia-2021",
+          "variable": "T6_7",
+          "category": "ns_nc",
+          "published": 10.8,
+          "computed": 10.75
+        },
+        {
+          "series": "himno_europa",
+          "study": "identidad-de-andalucia-2022",
+          "variable": "P4_7",
+          "category": "ns_nc",
+          "published": 16.2,
+          "computed": 16.15
+        },
+        {
+          "series": "himno_europa",
+          "study": "identidad-de-andalucia-2024",
+          "variable": "P15_7",
+          "category": "ns_nc",
+          "published": 13.4,
+          "computed": 13.42
+        },
+        {
+          "series": "himno_europa",
+          "study": "identidad-de-andalucia-2025",
+          "variable": "P17_7",
+          "category": "ns_nc",
+          "published": 2.9,
+          "computed": 2.93
+        },
+        {
+          "series": "himno_europa",
+          "study": "identidad-de-andalucia-2026",
+          "variable": "P8_7",
+          "category": "ns_nc",
+          "published": 5.6,
+          "computed": 5.64,
+          "note": "Publicado: No sabe 5,3 + No contesta 0,4 (5,64 en el fichero)."
+        },
+        {
+          "series": "escudo_andalucia",
+          "study": "identidad-de-andalucia-2022",
+          "variable": "P4_8",
+          "category": "muy_identificado",
+          "published": 47.1,
+          "computed": 47.06
+        },
+        {
+          "series": "escudo_andalucia",
+          "study": "identidad-de-andalucia-2024",
+          "variable": "P15_8",
+          "category": "muy_identificado",
+          "published": 55.1,
+          "computed": 55.08
+        },
+        {
+          "series": "escudo_andalucia",
+          "study": "identidad-de-andalucia-2025",
+          "variable": "P17_8",
+          "category": "muy_identificado",
+          "published": 40.9,
+          "computed": 40.94
+        },
+        {
+          "series": "escudo_andalucia",
+          "study": "identidad-de-andalucia-2026",
+          "variable": "P8_8",
+          "category": "muy_identificado",
+          "published": 51.2,
+          "computed": 51.18
+        },
+        {
+          "series": "escudo_andalucia",
+          "study": "identidad-de-andalucia-2022",
+          "variable": "P4_8",
+          "category": "ni_mucho_ni_poco",
+          "published": 5.2,
+          "computed": 5.18
+        },
+        {
+          "series": "himno_europa",
+          "study": "identidad-de-andalucia-2025",
+          "variable": "P17_7",
+          "category": "ni_mucho_ni_poco",
+          "published": 22.3,
+          "computed": 22.28
+        },
+        {
+          "series": "acento",
+          "study": "identidad-de-andalucia-2025",
+          "variable": "P17_4",
+          "category": "identificado",
+          "published": 23.4,
+          "computed": 23.36
+        },
+        {
+          "series": "acento",
+          "study": "identidad-de-andalucia-2026",
+          "variable": "P8_4",
+          "category": "identificado",
+          "published": 28.8,
+          "computed": 28.79
+        }
+      ],
+      "caveats": [
+        "Cada símbolo es una serie: el gráfico muestra un símbolo cada vez o compara la categoría «muy identificado» entre símbolos.",
+        "El escudo de Andalucía no se preguntó en 2021.",
+        "La respuesta no leída «ni mucho ni poco» sube en todos los símbolos del 1-5 % de 2024 al 8-22 % de 2025 y al 7-17 % de 2026, lo que apunta a un cambio en la forma de registrar las respuestas más que a un cambio de actitud.",
+        "La respuesta no leída «ni mucho ni poco» también cambia antes de 2025. En la bandera de Europa pasa del 7,0 % en 2021 al 12,8 % en 2022 y al 5,0 % en 2023 y 2024; en el himno de Europa, del 8,8 % al 10,5 % y después al 4,4 % y al 3,5 %. Las demás respuestas de esos símbolos se mueven con ella: entre 2022 y 2024, en el himno de Europa «poco identificado» sube 8,7 puntos y «nada identificado» 6,9."
+      ],
+      "middle": {
+        "keys": [
+          "*",
+          "nada_identificado",
+          "ni_mucho_ni_poco",
+          "poco_identificado"
+        ],
+        "note": "La respuesta no leída «ni mucho ni poco» también cambia antes de 2025. En la bandera de Europa pasa del 7,0 % en 2021 al 12,8 % en 2022 y al 5,0 % en 2023 y 2024; en el himno de Europa, del 8,8 % al 10,5 % y después al 4,4 % y al 3,5 %. Las demás respuestas de esos símbolos se mueven con ella: entre 2022 y 2024, en el himno de Europa «poco identificado» sube 8,7 puntos y «nada identificado» 6,9."
+      }
+    },
+    {
+      "id": "bandera_ideologia_partido",
+      "title": "La bandera andaluza: ¿evoca una ideología o un partido?",
+      "kind": "categorical",
+      "unit": "% de entrevistados",
+      "question": "Y cuando hablamos de la bandera de Andalucía, ¿piensa en alguna ideología o partido político concreto? (RESPUESTA ESPONTÁNEA)",
+      "categories": [
+        {
+          "key": "ninguno",
+          "label": "Ninguno"
+        },
+        {
+          "key": "izquierda",
+          "label": "Izquierda"
+        },
+        {
+          "key": "extrema_izquierda",
+          "label": "Extrema izquierda"
+        },
+        {
+          "key": "andalucista",
+          "label": "Andalucista"
+        },
+        {
+          "key": "centro",
+          "label": "Centro"
+        },
+        {
+          "key": "derecha",
+          "label": "Derecha"
+        },
+        {
+          "key": "psoe",
+          "label": "PSOE"
+        },
+        {
+          "key": "pp",
+          "label": "PP"
+        },
+        {
+          "key": "iu",
+          "label": "IU"
+        },
+        {
+          "key": "otros",
+          "label": "Otros partidos"
+        },
+        {
+          "key": "ns",
+          "label": "No sabe"
+        },
+        {
+          "key": "nc",
+          "label": "No contesta"
+        }
+      ],
+      "series": [
+        {
+          "key": "main",
+          "label": "Ideología o partido que evoca la bandera",
+          "waves": [
+            {
+              "study": "identidad-de-andalucia-2021",
+              "variable": "P8",
+              "map": {
+                "1": "izquierda",
+                "2": "extrema_izquierda",
+                "3": "andalucista",
+                "4": "derecha",
+                "5": "centro",
+                "6": "pp",
+                "7": "psoe",
+                "8": "iu",
+                "9": "otros",
+                "10": "otros",
+                "11": "ninguno",
+                "98": "ns",
+                "99": "nc"
+              },
+              "note": "El código 9 (Partido Andalucista, PA) se suma a «otros», junto al código 10. PA: 0,1 %.",
+              "wording": "¿Y cuando hablamos de la bandera de Andalucía piensa en alguna ideología o partido político concreto? NO LEER"
+            },
+            {
+              "study": "identidad-de-andalucia-2022",
+              "variable": "P5",
+              "map": {
+                "1": "izquierda",
+                "2": "extrema_izquierda",
+                "3": "andalucista",
+                "4": "derecha",
+                "5": "centro",
+                "6": "pp",
+                "7": "psoe",
+                "8": "iu",
+                "9": "otros",
+                "10": "otros",
+                "11": "ninguno",
+                "98": "ns",
+                "99": "nc"
+              },
+              "note": "Ponderado con PESO. El código 9 (Partido Andalucista, PA) se suma a «otros», junto al código 10. PA: 0 %.",
+              "wording": "¿Y cuando hablamos de la bandera de Andalucía piensa en alguna ideología o partido político concreto? NO LEER"
+            },
+            {
+              "study": "identidad-de-andalucia-2024",
+              "variable": "P16",
+              "map": {
+                "1": "izquierda",
+                "2": "extrema_izquierda",
+                "3": "andalucista",
+                "4": "derecha",
+                "5": "centro",
+                "6": "pp",
+                "7": "psoe",
+                "8": "iu",
+                "9": "otros",
+                "10": "otros",
+                "11": "ninguno",
+                "98": "ns",
+                "99": "nc"
+              },
+              "note": "El código 9 (Partido Andalucista, PA) se suma a «otros», junto al código 10. PA: 0 %.",
+              "wording": "¿Y cuando hablamos de la bandera de Andalucía piensa en alguna ideología o partido político concreto? NO LEER"
+            },
+            {
+              "study": "identidad-de-andalucia-2025",
+              "variable": "P19",
+              "map": {
+                "1": "izquierda",
+                "2": "extrema_izquierda",
+                "3": "andalucista",
+                "4": "derecha",
+                "5": "centro",
+                "6": "pp",
+                "7": "psoe",
+                "8": "iu",
+                "9": "otros",
+                "10": "otros",
+                "11": "ninguno",
+                "98": "ns",
+                "99": "nc"
+              },
+              "note": "Ponderado con PESO. El código 9 (Partido Andalucista, PA) se suma a «otros», junto al código 10. PA: 2,1 %.",
+              "wording": "¿Y cuando hablamos de la bandera de Andalucía piensa en alguna ideología o partido político concreto? (RESPUESTA ESPONTÁNEA)"
+            },
+            {
+              "study": "identidad-de-andalucia-2026",
+              "variable": "P10",
+              "map": {
+                "1": "izquierda",
+                "2": "extrema_izquierda",
+                "3": "andalucista",
+                "4": "derecha",
+                "5": "centro",
+                "6": "pp",
+                "7": "psoe",
+                "8": "iu",
+                "9": "otros",
+                "10": "otros",
+                "11": "ninguno",
+                "98": "ns",
+                "99": "nc"
+              },
+              "note": "El código 9 (Partido Andalucista, PA) se suma a «otros», junto al código 10. PA: 1,4 %.",
+              "wording": "¿Y cuando hablamos de la bandera de Andalucía piensa en alguna ideología o partido político concreto? (RESPUESTA ESPONTÁNEA)"
+            }
+          ]
+        }
+      ],
+      "published_only": [
+        {
+          "study": "identidad-de-andalucia-2023",
+          "variable": "P6",
+          "source": "Identidad28F2023_TabFrec_202302.pdf",
+          "values": {
+            "ninguno": 85.1,
+            "izquierda": 2.9,
+            "extrema_izquierda": 0,
+            "andalucista": 2.5,
+            "centro": 0,
+            "derecha": 1.2,
+            "psoe": 3,
+            "pp": 1.8,
+            "iu": 0.2,
+            "otros": 0.9,
+            "ns": 1.6,
+            "nc": 0.8
+          },
+          "note": "Sin microdatos publicados: valores de la tabla publicada. «Otros» suma Partido Andalucista (0,2), Vox (0,3, que solo aparece este año en la tabla) y otros (0,4); el cuestionario de 2023 no ofrecía «Extrema izquierda» y la tabla no muestra «Centro»."
+        }
+      ],
+      "not_asked": [],
+      "breaks": [],
+      "checks": [
+        {
+          "study": "identidad-de-andalucia-2021",
+          "variable": "P8",
+          "category": "ninguno",
+          "published": 86.8,
+          "computed": 86.75
+        },
+        {
+          "study": "identidad-de-andalucia-2022",
+          "variable": "P5",
+          "category": "ninguno",
+          "published": 84.3,
+          "computed": 84.29
+        },
+        {
+          "study": "identidad-de-andalucia-2022",
+          "variable": "P5",
+          "category": "psoe",
+          "published": 5.4,
+          "computed": 5.35
+        },
+        {
+          "study": "identidad-de-andalucia-2024",
+          "variable": "P16",
+          "category": "ninguno",
+          "published": 89.2,
+          "computed": 89.17
+        },
+        {
+          "study": "identidad-de-andalucia-2025",
+          "variable": "P19",
+          "category": "ninguno",
+          "published": 60.5,
+          "computed": 60.54
+        },
+        {
+          "study": "identidad-de-andalucia-2025",
+          "variable": "P19",
+          "category": "izquierda",
+          "published": 10.7,
+          "computed": 10.68
+        },
+        {
+          "study": "identidad-de-andalucia-2026",
+          "variable": "P10",
+          "category": "ninguno",
+          "published": 81.5,
+          "computed": 81.54
+        },
+        {
+          "study": "identidad-de-andalucia-2026",
+          "variable": "P10",
+          "category": "izquierda",
+          "published": 7.6,
+          "computed": 7.64
+        },
+        {
+          "study": "identidad-de-andalucia-2021",
+          "variable": "P8",
+          "category": "otros",
+          "published": 1,
+          "computed": 1,
+          "note": "Publicado: PA 0,1 + Otro 0,9."
+        },
+        {
+          "study": "identidad-de-andalucia-2024",
+          "variable": "P16",
+          "category": "pp",
+          "published": 2.6,
+          "computed": 2.58
+        },
+        {
+          "study": "identidad-de-andalucia-2026",
+          "variable": "P10",
+          "category": "andalucista",
+          "published": 1,
+          "computed": 1
+        },
+        {
+          "study": "identidad-de-andalucia-2026",
+          "variable": "P10",
+          "category": "otros",
+          "published": 2.2,
+          "computed": 2.18,
+          "note": "Publicado: Partido Andalucista 1,4 + Otros 0,8."
+        }
+      ],
+      "caveats": [
+        "Respuesta espontánea: el entrevistador no lee las opciones.",
+        "Entre el 81 % y el 89 % no asocia la bandera a ninguna ideología o partido, salvo en 2025 (60 %), año en que crecen a la vez «izquierda» (10,7 %) y «andalucista» (9,2 %).",
+        "El Partido Andalucista se agrupa en «otros» para usar las claves comunes de partidos del panel; su peso es mínimo salvo en 2025 (2,1 %) y 2026 (1,4 %)."
+      ],
+      "changes_suppress": [
+        {
+          "study": "identidad-de-andalucia-2025",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "*"
+        },
+        {
+          "study": "identidad-de-andalucia-2026",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "*"
+        }
+      ]
+    },
+    {
+      "id": "bandera_evoca",
+      "title": "Qué o quién evoca la bandera andaluza",
+      "kind": "categorical",
+      "unit": "% de entrevistados",
+      "question": "Y cuando hablamos de la bandera de Andalucía, ¿qué o quién se le viene a la cabeza? (ABIERTA. SOLO UNA RESPUESTA)",
+      "categories": [
+        {
+          "key": "blas_infante",
+          "label": "Blas Infante"
+        },
+        {
+          "key": "autonomia",
+          "label": "Proceso y conquista de la Autonomía"
+        },
+        {
+          "key": "simbolos",
+          "label": "Símbolos (himno, escudo, colores)"
+        },
+        {
+          "key": "jornaleros_campo",
+          "label": "Jornaleros, agricultores, el campo"
+        },
+        {
+          "key": "trabajadores",
+          "label": "Los trabajadores andaluces"
+        },
+        {
+          "key": "pueblo_andaluz",
+          "label": "El pueblo andaluz"
+        },
+        {
+          "key": "mi_tierra",
+          "label": "Mi tierra"
+        },
+        {
+          "key": "familia_raices",
+          "label": "Familia, raíces, recuerdos"
+        },
+        {
+          "key": "orgullo_identidad",
+          "label": "Orgullo, identidad, pertenencia"
+        },
+        {
+          "key": "emociones_positivas",
+          "label": "Emociones y sentimientos positivos"
+        },
+        {
+          "key": "esperanza",
+          "label": "Esperanza"
+        },
+        {
+          "key": "lucha",
+          "label": "Lucha"
+        },
+        {
+          "key": "libertad",
+          "label": "Libertad"
+        },
+        {
+          "key": "identidad_territorial",
+          "label": "Identidad territorial (comunidad, provincia, localidad)"
+        },
+        {
+          "key": "andalucia_general",
+          "label": "Andalucía en general"
+        },
+        {
+          "key": "historia_cultura",
+          "label": "Historia, cultura y patrimonio"
+        },
+        {
+          "key": "personajes_cultura",
+          "label": "Personajes de la cultura"
+        },
+        {
+          "key": "paisaje_clima",
+          "label": "Paisaje, naturaleza, clima"
+        },
+        {
+          "key": "futbol_deportes",
+          "label": "Fútbol y otros deportes"
+        },
+        {
+          "key": "politica",
+          "label": "Temas y personajes políticos"
+        },
+        {
+          "key": "juanma_moreno",
+          "label": "Juanma Moreno"
+        },
+        {
+          "key": "junta",
+          "label": "La Junta de Andalucía"
+        },
+        {
+          "key": "otra",
+          "label": "Otras respuestas"
+        },
+        {
+          "key": "nada",
+          "label": "Con nada / nadie"
+        },
+        {
+          "key": "ns",
+          "label": "No sabe"
+        },
+        {
+          "key": "nc",
+          "label": "No contesta"
+        }
+      ],
+      "series": [
+        {
+          "key": "main",
+          "label": "Lo que evoca la bandera",
+          "waves": [
+            {
+              "study": "identidad-de-andalucia-2024",
+              "variable": "P17",
+              "map": {
+                "1": "pueblo_andaluz",
+                "2": "mi_tierra",
+                "3": "orgullo_identidad",
+                "4": "blas_infante",
+                "6": "trabajadores",
+                "8": "libertad",
+                "9": "juanma_moreno",
+                "10": "identidad_territorial",
+                "11": "junta",
+                "12": "familia_raices",
+                "13": "otra",
+                "14": "personajes_cultura",
+                "15": "paisaje_clima",
+                "16": "politica",
+                "17": "simbolos",
+                "18": "autonomia",
+                "19": "andalucia_general",
+                "20": "historia_cultura",
+                "21": "emociones_positivas",
+                "22": "futbol_deportes",
+                "23": "jornaleros_campo",
+                "97": "nada",
+                "98": "ns",
+                "99": "nc"
+              },
+              "wording": "¿Y cuándo hablamos de la bandera de Andalucía, qué o quién se le viene a la cabeza? (Sólo una respuesta)"
+            },
+            {
+              "study": "identidad-de-andalucia-2025",
+              "variable": "P18",
+              "map": {
+                "1": "pueblo_andaluz",
+                "2": "mi_tierra",
+                "3": "orgullo_identidad",
+                "4": "blas_infante",
+                "6": "trabajadores",
+                "8": "libertad",
+                "9": "juanma_moreno",
+                "10": "identidad_territorial",
+                "11": "junta",
+                "12": "familia_raices",
+                "13": "otra",
+                "14": "personajes_cultura",
+                "15": "paisaje_clima",
+                "16": "politica",
+                "17": "simbolos",
+                "18": "autonomia",
+                "19": "andalucia_general",
+                "20": "historia_cultura",
+                "21": "emociones_positivas",
+                "22": "futbol_deportes",
+                "23": "jornaleros_campo",
+                "24": "lucha",
+                "25": "esperanza",
+                "97": "nada",
+                "98": "ns",
+                "99": "nc"
+              },
+              "note": "Ponderado con PESO.",
+              "wording": "¿Y cuándo hablamos de la bandera de Andalucía, qué o quién se le viene a la cabeza?"
+            },
+            {
+              "study": "identidad-de-andalucia-2026",
+              "variable": "P9",
+              "map": {
+                "1": "pueblo_andaluz",
+                "2": "mi_tierra",
+                "3": "orgullo_identidad",
+                "4": "blas_infante",
+                "6": "trabajadores",
+                "8": "libertad",
+                "9": "juanma_moreno",
+                "10": "identidad_territorial",
+                "11": "junta",
+                "12": "familia_raices",
+                "13": "otra",
+                "14": "personajes_cultura",
+                "15": "paisaje_clima",
+                "16": "politica",
+                "17": "simbolos",
+                "18": "autonomia",
+                "19": "andalucia_general",
+                "20": "historia_cultura",
+                "21": "emociones_positivas",
+                "22": "futbol_deportes",
+                "23": "jornaleros_campo",
+                "24": "lucha",
+                "25": "esperanza",
+                "97": "nada",
+                "98": "ns",
+                "99": "nc"
+              },
+              "wording": "¿Y cuándo hablamos de la bandera de Andalucía, qué o quién se le viene a la cabeza? (ABIERTA. SOLO UNA RESPUESTA)"
+            }
+          ]
+        }
+      ],
+      "published_only": [
+        {
+          "study": "identidad-de-andalucia-2023",
+          "variable": "P7",
+          "source": "Identidad28F2023_TabFrec_202302.pdf",
+          "values": {
+            "blas_infante": 12,
+            "familia_raices": 11.3,
+            "mi_tierra": 8.8,
+            "pueblo_andaluz": 6.6,
+            "orgullo_identidad": 5.2,
+            "simbolos": 4.9,
+            "andalucia_general": 4.8,
+            "identidad_territorial": 4.2,
+            "paisaje_clima": 3,
+            "politica": 3,
+            "emociones_positivas": 2.9,
+            "autonomia": 2.8,
+            "historia_cultura": 2.8,
+            "trabajadores": 2.7,
+            "personajes_cultura": 1.8,
+            "libertad": 1.4,
+            "juanma_moreno": 1.2,
+            "futbol_deportes": 0.9,
+            "junta": 0.5,
+            "otra": 3.3,
+            "nada": 6,
+            "ns": 9.5,
+            "nc": 0.8
+          },
+          "note": "Sin microdatos publicados: valores de la tabla publicada, ya con la codificación que se usa desde 2024 (sin «jornaleros», «lucha» ni «esperanza»)."
+        }
+      ],
+      "not_asked": [],
+      "excluded": [
+        {
+          "study": "identidad-de-andalucia-2021",
+          "variable": "P7",
+          "reason": "Se preguntó, pero la respuesta abierta se codificó con otras categorías (p. ej. «Andalucía como región», «Corrupción y fraude», «Símbolo de identidad»), no comparables con las de 2023-2026."
+        },
+        {
+          "study": "identidad-de-andalucia-2022",
+          "variable": "P6",
+          "reason": "Se preguntó, pero con otra codificación de la respuesta abierta («Política», «Personas influyentes», «Patrimonio»...), no comparable con la de 2023-2026."
+        }
+      ],
+      "breaks": [
+        {
+          "study": "identidad-de-andalucia-2024",
+          "note": "Primer año con la categoría «Jornaleros, agricultores, el campo» (3,5 %), que no figura en la codificación de 2023.",
+          "affects": [
+            "*"
+          ]
+        },
+        {
+          "study": "identidad-de-andalucia-2025",
+          "note": "Se añaden los códigos «Lucha» y «Esperanza»; «Símbolos» pasa del 4 % al 22 %. Las categorías de una pregunta abierta dependen de la codificación de cada año.",
+          "affects": [
+            "*"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "study": "identidad-de-andalucia-2024",
+          "variable": "P17",
+          "category": "blas_infante",
+          "published": 5.9,
+          "computed": 5.92
+        },
+        {
+          "study": "identidad-de-andalucia-2024",
+          "variable": "P17",
+          "category": "nc",
+          "published": 14.8,
+          "computed": 14.75
+        },
+        {
+          "study": "identidad-de-andalucia-2025",
+          "variable": "P18",
+          "category": "simbolos",
+          "published": 22.2,
+          "computed": 22.24
+        },
+        {
+          "study": "identidad-de-andalucia-2025",
+          "variable": "P18",
+          "category": "esperanza",
+          "published": 12.3,
+          "computed": 12.31
+        },
+        {
+          "study": "identidad-de-andalucia-2026",
+          "variable": "P9",
+          "category": "jornaleros_campo",
+          "published": 15.2,
+          "computed": 15.18
+        },
+        {
+          "study": "identidad-de-andalucia-2026",
+          "variable": "P9",
+          "category": "autonomia",
+          "published": 11.6,
+          "computed": 11.61
+        },
+        {
+          "study": "identidad-de-andalucia-2024",
+          "variable": "P17",
+          "category": "familia_raices",
+          "published": 6.6,
+          "computed": 6.58
+        },
+        {
+          "study": "identidad-de-andalucia-2025",
+          "variable": "P18",
+          "category": "blas_infante",
+          "published": 14.8,
+          "computed": 14.81
+        },
+        {
+          "study": "identidad-de-andalucia-2026",
+          "variable": "P9",
+          "category": "esperanza",
+          "published": 8.5,
+          "computed": 8.5
+        },
+        {
+          "study": "identidad-de-andalucia-2026",
+          "variable": "P9",
+          "category": "simbolos",
+          "published": 13.1,
+          "computed": 13.07
+        }
+      ],
+      "caveats": [
+        "Pregunta abierta codificada a posteriori; los cambios de un año a otro reflejan también cambios en la codificación.",
+        "Se pregunta desde 2021, pero solo 2023-2026 comparten categorías; 2021 y 2022 quedan fuera de la serie.",
+        "En 2024 el 28,6 % no da una respuesta con contenido: «no contesta» 14,8 %, «con nada o nadie» 11,4 % y «no sabe» 2,4 %. En 2023 eran el 16,3 %, en 2025 el 9,3 % y en 2026 el 13,9 %. Como los porcentajes se calculan sobre todos los entrevistados, las respuestas con contenido pesan menos en 2024 que en los demás años."
+      ],
+      "changes_suppress": [
+        {
+          "study": "identidad-de-andalucia-2026",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "*"
+        }
+      ]
+    },
+    {
+      "id": "critica_acento",
+      "title": "Qué siente cuando critican el acento andaluz",
+      "kind": "categorical",
+      "unit": "% de entrevistados",
+      "question": "¿Cuándo critican el acento andaluz, le produce algún sentimiento o emoción?",
+      "categories": [
+        {
+          "key": "enfado",
+          "label": "Enfado"
+        },
+        {
+          "key": "indiferencia",
+          "label": "Indiferencia"
+        },
+        {
+          "key": "verguenza",
+          "label": "Vergüenza"
+        },
+        {
+          "key": "orgullo",
+          "label": "Orgullo"
+        },
+        {
+          "key": "reafirmacion",
+          "label": "Reafirmación"
+        },
+        {
+          "key": "rabia",
+          "label": "Rabia / coraje"
+        },
+        {
+          "key": "tristeza",
+          "label": "Tristeza"
+        },
+        {
+          "key": "rechazo",
+          "label": "Rechazo"
+        },
+        {
+          "key": "indignacion",
+          "label": "Indignación"
+        },
+        {
+          "key": "risa",
+          "label": "Risa"
+        },
+        {
+          "key": "ninguna",
+          "label": "Ninguna"
+        },
+        {
+          "key": "otra",
+          "label": "Otra"
+        },
+        {
+          "key": "ns",
+          "label": "No sabe"
+        },
+        {
+          "key": "nc",
+          "label": "No contesta"
+        }
+      ],
+      "series": [
+        {
+          "key": "main",
+          "label": "Emoción ante la crítica al acento",
+          "waves": [
+            {
+              "study": "identidad-de-andalucia-2021",
+              "variable": "P12",
+              "map": {
+                "1": "enfado",
+                "2": "indiferencia",
+                "3": "verguenza",
+                "4": "orgullo",
+                "5": "reafirmacion",
+                "6": "otra",
+                "7": "risa",
+                "8": "rechazo",
+                "9": "indignacion",
+                "10": "ninguna",
+                "98": "ns",
+                "99": "nc"
+              },
+              "wording": "¿Cuándo critican el acento andaluz, le produce algún sentimiento o emoción?"
+            },
+            {
+              "study": "identidad-de-andalucia-2022",
+              "variable": "P21",
+              "map": {
+                "1": "enfado",
+                "2": "indiferencia",
+                "3": "verguenza",
+                "4": "orgullo",
+                "5": "reafirmacion",
+                "6": "otra",
+                "98": "ns",
+                "99": "nc"
+              },
+              "note": "Ponderado con PESO. Solo cinco emociones codificadas: «Otra» recoge el 15,6 %.",
+              "wording": "¿Cuándo critican el acento andaluz, le produce algún sentimiento o emoción?"
+            },
+            {
+              "study": "identidad-de-andalucia-2024",
+              "variable": "P25",
+              "map": {
+                "1": "enfado",
+                "2": "indiferencia",
+                "3": "verguenza",
+                "4": "orgullo",
+                "5": "reafirmacion",
+                "6": "rabia",
+                "7": "tristeza",
+                "8": "rechazo",
+                "9": "otra",
+                "98": "ns",
+                "99": "nc"
+              },
+              "wording": "¿Cuándo critican el acento andaluz, le produce algún sentimiento o emoción?"
+            }
+          ]
+        }
+      ],
+      "published_only": [
+        {
+          "study": "identidad-de-andalucia-2023",
+          "variable": "P14",
+          "source": "Identidad28F2023_TabFrec_202302.pdf",
+          "values": {
+            "enfado": 62,
+            "indiferencia": 15.5,
+            "verguenza": 5.1,
+            "orgullo": 2.8,
+            "reafirmacion": 4.6,
+            "rabia": 2.8,
+            "tristeza": 2.3,
+            "rechazo": 1.5,
+            "otra": 2.4,
+            "ns": 0.5,
+            "nc": 0.5
+          },
+          "note": "Sin microdatos publicados: valores de la tabla publicada (respuesta espontánea)."
+        }
+      ],
+      "not_asked": [
+        "identidad-de-andalucia-2025",
+        "identidad-de-andalucia-2026"
+      ],
+      "breaks": [
+        {
+          "study": "identidad-de-andalucia-2022",
+          "note": "Lista de emociones más corta (sin risa, rechazo, indignación ni ninguna); «Otra» sube al 15,6 %.",
+          "affects": [
+            "*"
+          ]
+        },
+        {
+          "study": "identidad-de-andalucia-2023",
+          "note": "Desde 2023 (tabla publicada) y en 2024 se codifican aparte rabia/coraje, tristeza y rechazo; el enfado pasa del 39 % al 62-66 %.",
+          "affects": [
+            "*"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "study": "identidad-de-andalucia-2021",
+          "variable": "P12",
+          "category": "enfado",
+          "published": 38.6,
+          "computed": 38.62
+        },
+        {
+          "study": "identidad-de-andalucia-2021",
+          "variable": "P12",
+          "category": "indiferencia",
+          "published": 30.4,
+          "computed": 30.37
+        },
+        {
+          "study": "identidad-de-andalucia-2022",
+          "variable": "P21",
+          "category": "enfado",
+          "published": 39.5,
+          "computed": 39.5
+        },
+        {
+          "study": "identidad-de-andalucia-2022",
+          "variable": "P21",
+          "category": "otra",
+          "published": 15.6,
+          "computed": 15.64
+        },
+        {
+          "study": "identidad-de-andalucia-2024",
+          "variable": "P25",
+          "category": "enfado",
+          "published": 65.8,
+          "computed": 65.83
+        },
+        {
+          "study": "identidad-de-andalucia-2024",
+          "variable": "P25",
+          "category": "rabia",
+          "published": 2.6,
+          "computed": 2.58
+        },
+        {
+          "study": "identidad-de-andalucia-2021",
+          "variable": "P12",
+          "category": "orgullo",
+          "published": 12.5,
+          "computed": 12.5
+        },
+        {
+          "study": "identidad-de-andalucia-2021",
+          "variable": "P12",
+          "category": "ninguna",
+          "published": 0.4,
+          "computed": 0.38
+        },
+        {
+          "study": "identidad-de-andalucia-2022",
+          "variable": "P21",
+          "category": "indiferencia",
+          "published": 25,
+          "computed": 25.02
+        }
+      ],
+      "caveats": [
+        "Respuesta espontánea con listas de emociones distintas cada año; el salto del enfado entre 2022 y 2023 coincide con el cambio de codificación.",
+        "No se preguntó en 2025 ni en 2026.",
+        "Desde 2023 la entrevista incluye, cuatro preguntas antes, otra sobre qué sentimiento produce que se hable mal de Andalucía, con las mismas opciones (enfado, vergüenza, indiferencia, orgullo, reafirmación u otra). En 2021 y 2022 no había esa pregunta. Su entrada coincide con el salto del enfado: 39,5 % en 2022, 62,0 % en 2023 y 65,8 % en 2024."
+      ]
+    },
+    {
+      "id": "imagen_resto_espana",
+      "title": "Cómo se habla de Andalucía en el resto de España",
+      "kind": "categorical",
+      "unit": "% de entrevistados",
+      "question": "¿Cree que en el resto de España se habla bien o mal de Andalucía?",
+      "categories": [
+        {
+          "key": "bien",
+          "label": "Bien"
+        },
+        {
+          "key": "ni_bien_ni_mal",
+          "label": "Ni bien ni mal"
+        },
+        {
+          "key": "mal",
+          "label": "Mal"
+        },
+        {
+          "key": "ns",
+          "label": "No sabe"
+        },
+        {
+          "key": "nc",
+          "label": "No contesta"
+        }
+      ],
+      "series": [
+        {
+          "key": "main",
+          "label": "Se habla de Andalucía",
+          "waves": [
+            {
+              "study": "identidad-de-andalucia-2024",
+              "variable": "P19",
+              "map": {
+                "1": "bien",
+                "2": "ni_bien_ni_mal",
+                "3": "mal",
+                "98": "ns",
+                "99": "nc"
+              },
+              "wording": "¿Cree que en el resto de España se habla bien o mal de Andalucía?"
+            },
+            {
+              "study": "identidad-de-andalucia-2025",
+              "variable": "P20",
+              "map": {
+                "1": "bien",
+                "2": "ni_bien_ni_mal",
+                "3": "mal",
+                "98": "ns",
+                "99": "nc"
+              },
+              "note": "Ponderado con PESO.",
+              "wording": "¿Cree que en el resto de España se habla bien o mal de Andalucía?"
+            },
+            {
+              "study": "identidad-de-andalucia-2026",
+              "variable": "P19",
+              "map": {
+                "1": "bien",
+                "2": "ni_bien_ni_mal",
+                "3": "mal",
+                "98": "ns",
+                "99": "nc"
+              },
+              "wording": "¿Cree que en el resto de España se habla bien o mal de Andalucía?"
+            }
+          ]
+        }
+      ],
+      "not_asked": [
+        "identidad-de-andalucia-2021",
+        "identidad-de-andalucia-2022",
+        "identidad-de-andalucia-2023"
+      ],
+      "breaks": [],
+      "checks": [
+        {
+          "study": "identidad-de-andalucia-2024",
+          "variable": "P19",
+          "category": "bien",
+          "published": 38.3,
+          "computed": 38.25
+        },
+        {
+          "study": "identidad-de-andalucia-2024",
+          "variable": "P19",
+          "category": "mal",
+          "published": 37.7,
+          "computed": 37.67
+        },
+        {
+          "study": "identidad-de-andalucia-2025",
+          "variable": "P20",
+          "category": "mal",
+          "published": 54.5,
+          "computed": 54.51
+        },
+        {
+          "study": "identidad-de-andalucia-2026",
+          "variable": "P19",
+          "category": "mal",
+          "published": 41.7,
+          "computed": 41.71
+        },
+        {
+          "study": "identidad-de-andalucia-2026",
+          "variable": "P19",
+          "category": "bien",
+          "published": 34,
+          "computed": 33.96
+        },
+        {
+          "study": "identidad-de-andalucia-2024",
+          "variable": "P19",
+          "category": "ni_bien_ni_mal",
+          "published": 19.3,
+          "computed": 19.33
+        },
+        {
+          "study": "identidad-de-andalucia-2025",
+          "variable": "P20",
+          "category": "bien",
+          "published": 28.5,
+          "computed": 28.55
+        },
+        {
+          "study": "identidad-de-andalucia-2026",
+          "variable": "P19",
+          "category": "ns",
+          "published": 5.8,
+          "computed": 5.79
+        }
+      ],
+      "caveats": [
+        "«Ni bien ni mal» no se lee al entrevistado.",
+        "En 2025 «mal» sube al 54,5 % (37,7 % en 2024) y «bien» baja al 28,5 % (38,3 %); en 2026 quedan en el 41,7 % y el 34,0 %. En 2025 el «no sabe» baja al 1,2 % (4,3 % en 2024 y 5,8 % en 2026). La subida de «mal» aparece en las ocho provincias y en todos los tramos de edad, el mismo año en que bajan el orgullo, las escalas de identidad y la disposición a asumir riesgos. Conviene leer 2025 con cautela."
+      ],
+      "changes_suppress": [
+        {
+          "study": "identidad-de-andalucia-2025",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "*"
+        },
+        {
+          "study": "identidad-de-andalucia-2026",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "*"
+        }
+      ]
+    },
+    {
+      "id": "imagen_evolucion_anual",
+      "title": "La imagen de Andalucía en el resto de España en el último año",
+      "kind": "categorical",
+      "unit": "% de entrevistados",
+      "question": "En el último año, ¿cree que la imagen de Andalucía ha mejorado o ha empeorado en el resto de España?",
+      "categories": [
+        {
+          "key": "mejorado",
+          "label": "Ha mejorado"
+        },
+        {
+          "key": "igual",
+          "label": "Sigue igual"
+        },
+        {
+          "key": "empeorado",
+          "label": "Ha empeorado"
+        },
+        {
+          "key": "ns",
+          "label": "No sabe"
+        },
+        {
+          "key": "nc",
+          "label": "No contesta"
+        }
+      ],
+      "series": [
+        {
+          "key": "main",
+          "label": "Evolución de la imagen en el último año",
+          "waves": [
+            {
+              "study": "identidad-de-andalucia-2024",
+              "variable": "P20",
+              "map": {
+                "1": "mejorado",
+                "2": "empeorado",
+                "3": "igual",
+                "98": "ns",
+                "99": "nc"
+              },
+              "wording": "En el último año, ¿cree que la imagen de Andalucía ha mejorado o ha empeorado en el resto de España?"
+            },
+            {
+              "study": "identidad-de-andalucia-2025",
+              "variable": "P21",
+              "map": {
+                "1": "mejorado",
+                "2": "empeorado",
+                "3": "igual",
+                "98": "ns",
+                "99": "nc"
+              },
+              "note": "Ponderado con PESO.",
+              "wording": "En el último año, ¿cree que la imagen de Andalucía ha mejorado o ha empeorado en el resto de España?"
+            },
+            {
+              "study": "identidad-de-andalucia-2026",
+              "variable": "P20",
+              "map": {
+                "1": "mejorado",
+                "2": "empeorado",
+                "3": "igual",
+                "98": "ns",
+                "99": "nc"
+              },
+              "wording": "En el último año, ¿cree que la imagen de Andalucía ha mejorado o ha empeorado en el resto de España?"
+            }
+          ]
+        }
+      ],
+      "not_asked": [
+        "identidad-de-andalucia-2021",
+        "identidad-de-andalucia-2022",
+        "identidad-de-andalucia-2023"
+      ],
+      "breaks": [],
+      "checks": [
+        {
+          "study": "identidad-de-andalucia-2024",
+          "variable": "P20",
+          "category": "mejorado",
+          "published": 58.8,
+          "computed": 58.75
+        },
+        {
+          "study": "identidad-de-andalucia-2025",
+          "variable": "P21",
+          "category": "mejorado",
+          "published": 48,
+          "computed": 47.97
+        },
+        {
+          "study": "identidad-de-andalucia-2025",
+          "variable": "P21",
+          "category": "igual",
+          "published": 35.4,
+          "computed": 35.35
+        },
+        {
+          "study": "identidad-de-andalucia-2026",
+          "variable": "P20",
+          "category": "mejorado",
+          "published": 53.5,
+          "computed": 53.46
+        },
+        {
+          "study": "identidad-de-andalucia-2024",
+          "variable": "P20",
+          "category": "empeorado",
+          "published": 16.8,
+          "computed": 16.75
+        },
+        {
+          "study": "identidad-de-andalucia-2025",
+          "variable": "P21",
+          "category": "empeorado",
+          "published": 14.7,
+          "computed": 14.69
+        },
+        {
+          "study": "identidad-de-andalucia-2026",
+          "variable": "P20",
+          "category": "igual",
+          "published": 21,
+          "computed": 20.96
+        }
+      ],
+      "caveats": [
+        "«Igual» no se lee al entrevistado.",
+        "«Igual» no se lee al entrevistado en ninguno de los tres cuestionarios, pero pasa del 17,8 % en 2024 al 35,4 % en 2025 y vuelve al 21,0 % en 2026. El «no sabe» hace lo contrario (6,8 %, 1,9 % y 9,4 %) y «mejorado» baja y vuelve a subir (58,8 %, 48,0 % y 53,5 %). La subida de «igual» en 2025 aparece en las ocho provincias, en todos los tramos de edad, entre los simpatizantes del PP, del PSOE, de Vox y de los partidos a la izquierda del PSOE y entre quienes no se sienten cercanos a ningún partido. Conviene no comparar 2025 con los años vecinos."
+      ],
+      "middle": {
+        "keys": [
+          "*",
+          "igual",
+          "mejorado",
+          "ns"
+        ],
+        "note": "«Igual» no se lee al entrevistado en ninguno de los tres cuestionarios, pero pasa del 17,8 % en 2024 al 35,4 % en 2025 y vuelve al 21,0 % en 2026. El «no sabe» hace lo contrario (6,8 %, 1,9 % y 9,4 %) y «mejorado» baja y vuelve a subir (58,8 %, 48,0 % y 53,5 %). La subida de «igual» en 2025 aparece en las ocho provincias, en todos los tramos de edad, entre los simpatizantes del PP, del PSOE, de Vox y de los partidos a la izquierda del PSOE y entre quienes no se sienten cercanos a ningún partido. Conviene no comparar 2025 con los años vecinos."
+      }
+    },
+    {
+      "id": "imagen_evolucion_cuatro_anos",
+      "title": "La imagen de Andalucía en los últimos cuatro años",
+      "kind": "categorical",
+      "unit": "% de entrevistados",
+      "question": "En su opinión, ¿cree usted que la imagen de Andalucía en los últimos cuatro años ha mejorado o ha empeorado?",
+      "categories": [
+        {
+          "key": "mejorado_mucho",
+          "label": "Ha mejorado mucho"
+        },
+        {
+          "key": "mejorado_algo",
+          "label": "Ha mejorado algo"
+        },
+        {
+          "key": "igual",
+          "label": "Sigue igual"
+        },
+        {
+          "key": "empeorado_algo",
+          "label": "Ha empeorado algo"
+        },
+        {
+          "key": "empeorado_mucho",
+          "label": "Ha empeorado mucho"
+        },
+        {
+          "key": "ns",
+          "label": "No sabe"
+        },
+        {
+          "key": "nc",
+          "label": "No contesta"
+        }
+      ],
+      "series": [
+        {
+          "key": "main",
+          "label": "Evolución de la imagen en cuatro años",
+          "waves": [
+            {
+              "study": "identidad-de-andalucia-2024",
+              "variable": "P31",
+              "map": {
+                "1": "mejorado_mucho",
+                "2": "mejorado_algo",
+                "3": "igual",
+                "4": "empeorado_algo",
+                "5": "empeorado_mucho",
+                "98": "ns",
+                "99": "nc"
+              },
+              "wording": "En su opinión, ¿Cree usted que la imagen de Andalucía en los últimos cuatro años ha mejorado o ha empeorado?"
+            },
+            {
+              "study": "identidad-de-andalucia-2025",
+              "variable": "P31",
+              "map": {
+                "1": "mejorado_mucho",
+                "2": "mejorado_algo",
+                "3": "igual",
+                "4": "empeorado_algo",
+                "5": "empeorado_mucho",
+                "98": "ns",
+                "99": "nc"
+              },
+              "note": "Ponderado con PESO.",
+              "wording": "En su opinión, ¿cree usted que la imagen de Andalucía en los últimos cuatro años ha mejorado o ha empeorado?"
+            }
+          ]
+        }
+      ],
+      "published_only": [
+        {
+          "study": "identidad-de-andalucia-2023",
+          "variable": "P19",
+          "source": "Identidad28F2023_TabFrec_202302.pdf",
+          "values": {
+            "mejorado_mucho": 30.6,
+            "mejorado_algo": 36.3,
+            "igual": 15.4,
+            "empeorado_algo": 7.8,
+            "empeorado_mucho": 5.5,
+            "ns": 4.3,
+            "nc": 0.3
+          },
+          "note": "Sin microdatos publicados: valores de la tabla publicada."
+        }
+      ],
+      "not_asked": [
+        "identidad-de-andalucia-2021",
+        "identidad-de-andalucia-2022",
+        "identidad-de-andalucia-2026"
+      ],
+      "breaks": [],
+      "checks": [
+        {
+          "study": "identidad-de-andalucia-2024",
+          "variable": "P31",
+          "category": "mejorado_algo",
+          "published": 41.7,
+          "computed": 41.67
+        },
+        {
+          "study": "identidad-de-andalucia-2024",
+          "variable": "P31",
+          "category": "mejorado_mucho",
+          "published": 25.5,
+          "computed": 25.5
+        },
+        {
+          "study": "identidad-de-andalucia-2025",
+          "variable": "P31",
+          "category": "mejorado_mucho",
+          "published": 24.5,
+          "computed": 24.49
+        },
+        {
+          "study": "identidad-de-andalucia-2025",
+          "variable": "P31",
+          "category": "empeorado_algo",
+          "published": 15.8,
+          "computed": 15.8
+        },
+        {
+          "study": "identidad-de-andalucia-2024",
+          "variable": "P31",
+          "category": "igual",
+          "published": 13.1,
+          "computed": 13.08
+        },
+        {
+          "study": "identidad-de-andalucia-2025",
+          "variable": "P31",
+          "category": "mejorado_algo",
+          "published": 36.6,
+          "computed": 36.56
+        }
+      ],
+      "caveats": [
+        "Tres años con la pregunta (2023-2025), pero solo dos con microdatos; 2023 viene de la tabla publicada.",
+        "Los cuatro años por los que se pregunta coinciden aproximadamente con los Gobiernos de Juanma Moreno (desde enero de 2019).",
+        "En 2025 «ha empeorado» (algo o mucho) sube del 16,0 % al 22,9 % y el «no sabe» baja del 3,3 % al 0,6 %. Ese mismo año bajan el orgullo y las escalas de identidad y empeora la opinión sobre cómo se habla de Andalucía en el resto de España, que en 2026 vuelven a valores próximos a los de 2024. Conviene leer 2025 con cautela."
+      ],
+      "changes_suppress": [
+        {
+          "study": "identidad-de-andalucia-2025",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "*"
+        }
+      ]
+    },
+    {
+      "id": "disposicion_riesgo_identidad",
+      "title": "Disposición a asumir riesgos (0-10)",
+      "kind": "mean",
+      "unit": "media (0-10)",
+      "question": "La gente se enfrenta, a menudo, a riesgos cuando debe tomar decisiones económicas, profesionales o en otros aspectos de la vida. ¿Cómo se posicionaría usted en una escala de 0 a 10, teniendo en cuenta que 0 es «Nada dispuesto/a a asumir riesgos» y 10 «Totalmente dispuesto/a a asumir riesgos»?",
+      "series": [
+        {
+          "key": "main",
+          "label": "Disposición a asumir riesgos",
+          "waves": [
+            {
+              "study": "identidad-de-andalucia-2024",
+              "variable": "P7",
+              "valid": [
+                0,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "wording": "La gente se enfrenta, a menudo, a riesgos cuando debe tomar decisiones económicas, profesionales o en otros aspectos de la vida. ¿Cómo se posicionaría usted en una escala del 0 al 10, teniendo en cuenta que el 0 es «nada dispuesto/a a asumir riesgos» y el 10 «totalmente dispuesto/a a asumir riesgos»?"
+            },
+            {
+              "study": "identidad-de-andalucia-2025",
+              "variable": "P5",
+              "valid": [
+                0,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "note": "Ponderado con PESO.",
+              "wording": "¿Cómo se posicionaría usted en una escala del 0 al 10, teniendo en cuenta que el 0 es «Nada dispuesto/a a asumir riesgos» y el 10 «Totalmente dispuesto/a a asumir riesgos»?"
+            },
+            {
+              "study": "identidad-de-andalucia-2026",
+              "variable": "P5",
+              "valid": [
+                0,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "wording": "La gente se enfrenta, a menudo, a riesgos cuando debe tomar decisiones económicas, profesionales o en otros aspectos de la vida. ¿Cómo se posicionaría usted en una escala de 0 a 10, teniendo en cuenta que 0 es «Nada dispuesto/a a asumir riesgos» y 10 «Totalmente dispuesto/a a asumir riesgos»?"
+            }
+          ]
+        }
+      ],
+      "not_asked": [
+        "identidad-de-andalucia-2021",
+        "identidad-de-andalucia-2022",
+        "identidad-de-andalucia-2023"
+      ],
+      "breaks": [],
+      "checks": [
+        {
+          "study": "identidad-de-andalucia-2024",
+          "variable": "P7",
+          "category": "mean",
+          "published": 6.5,
+          "computed": 6.495
+        },
+        {
+          "study": "identidad-de-andalucia-2025",
+          "variable": "P5",
+          "category": "mean",
+          "published": 5.78,
+          "computed": 5.783
+        },
+        {
+          "study": "identidad-de-andalucia-2026",
+          "variable": "P5",
+          "category": "mean",
+          "published": 6.37,
+          "computed": 6.37
+        }
+      ],
+      "caveats": [
+        "Rasgo de personalidad incluido en la encuesta de Identidad desde 2024; no es una medida de identidad territorial.",
+        "Medias sin No sabe ni No contesta.",
+        "En 2025 la media baja a 5,78 (6,50 en 2024) y en 2026 vuelve a 6,37. La pregunta va al comienzo de la entrevista, antes del bloque de identidad, y la bajada de 2025 aparece en las ocho provincias y en todos los tramos de edad. Ese año bajan también el orgullo, las escalas de identidad y la valoración de la imagen de Andalucía. Conviene leer 2025 con cautela."
+      ],
+      "changes_suppress": [
+        {
+          "study": "identidad-de-andalucia-2025",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "*"
+        },
+        {
+          "study": "identidad-de-andalucia-2026",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "*"
+        }
+      ]
+    },
+    {
+      "id": "simpatia_partido_identidad",
+      "title": "Partido más cercano (encuesta de Identidad)",
+      "kind": "categorical",
+      "unit": "% de entrevistados",
+      "question": "¿Podría decirme por qué partido siente usted más simpatía o lo considera más cercano a sus propias ideas? (RESPUESTA ESPONTÁNEA)",
+      "categories": [
+        {
+          "key": "pp",
+          "label": "PP"
+        },
+        {
+          "key": "psoe",
+          "label": "PSOE"
+        },
+        {
+          "key": "vox",
+          "label": "Vox"
+        },
+        {
+          "key": "cs",
+          "label": "Ciudadanos"
+        },
+        {
+          "key": "aa",
+          "label": "Adelante Andalucía"
+        },
+        {
+          "key": "podemos",
+          "label": "Podemos"
+        },
+        {
+          "key": "iu",
+          "label": "IU"
+        },
+        {
+          "key": "por_andalucia",
+          "label": "Por Andalucía"
+        },
+        {
+          "key": "sumar",
+          "label": "Sumar"
+        },
+        {
+          "key": "salf",
+          "label": "Se Acabó La Fiesta"
+        },
+        {
+          "key": "pacma",
+          "label": "PACMA"
+        },
+        {
+          "key": "otros",
+          "label": "Otros partidos"
+        },
+        {
+          "key": "ninguno",
+          "label": "Ninguno"
+        },
+        {
+          "key": "ns",
+          "label": "No sabe"
+        },
+        {
+          "key": "nc",
+          "label": "No contesta"
+        }
+      ],
+      "series": [
+        {
+          "key": "main",
+          "label": "Partido más cercano",
+          "waves": [
+            {
+              "study": "identidad-de-andalucia-2022",
+              "variable": "P34",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "aa",
+                "4": "podemos",
+                "5": "cs",
+                "6": "vox",
+                "7": "iu",
+                "8": "otros",
+                "9": "ninguno",
+                "98": "ns",
+                "99": "nc"
+              },
+              "note": "Ponderado con PESO. Adelante Andalucía es ya el partido andalucista de Teresa Rodríguez.",
+              "wording": "¿Podría decirme por qué partido siente Ud. más simpatía o lo considera más cercano a sus propias ideas? (RESPUESTA ESPONTÁNEA, SÓLO UNA RESPUESTA)"
+            },
+            {
+              "study": "identidad-de-andalucia-2024",
+              "variable": "P35",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "aa",
+                "4": "podemos",
+                "5": "cs",
+                "6": "vox",
+                "7": "iu",
+                "8": "otros",
+                "9": "ninguno",
+                "10": "sumar",
+                "98": "ns",
+                "99": "nc"
+              },
+              "wording": "¿Podría decirme por qué partido siente Ud. más simpatía o lo considera más cercano a sus propias ideas? (RESPUESTA ESPONTÁNEA, SÓLO UNA RESPUESTA)"
+            },
+            {
+              "study": "identidad-de-andalucia-2025",
+              "variable": "P2005",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "por_andalucia",
+                "5": "aa",
+                "6": "cs",
+                "7": "pacma",
+                "8": "salf",
+                "9": "otros",
+                "10": "ninguno",
+                "98": "ns",
+                "99": "nc"
+              },
+              "note": "Ponderado con PESO. El fichero dice «Por Andalucía/Sumar» (coalición de partidos de Sumar, según la tabla de 2026): se muestra como Por Andalucía. Podemos e IU dejan de figurar por separado.",
+              "wording": "¿Podría decirme por qué partido siente Ud. más simpatía o lo considera más cercano a sus propias ideas? (RESPUESTA ESPONTÁNEA)"
+            },
+            {
+              "study": "identidad-de-andalucia-2026",
+              "variable": "P2005",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "por_andalucia",
+                "5": "aa",
+                "6": "cs",
+                "7": "pacma",
+                "8": "salf",
+                "9": "otros",
+                "10": "ninguno",
+                "98": "ns",
+                "99": "nc"
+              },
+              "note": "El fichero dice «Por Andalucía/Sumar» (coalición de partidos de Sumar, según la tabla de 2026): se muestra como Por Andalucía.",
+              "wording": "¿Podría decirme por qué partido siente usted más simpatía o lo considera más cercano a sus propias ideas? (RESPUESTA ESPONTÁNEA)"
+            }
+          ]
+        }
+      ],
+      "published_only": [
+        {
+          "study": "identidad-de-andalucia-2023",
+          "variable": "P20",
+          "source": "Identidad28F2023_TabFrec_202302.pdf",
+          "values": {
+            "pp": 28.9,
+            "psoe": 15.1,
+            "aa": 2,
+            "podemos": 1.4,
+            "cs": 2.5,
+            "vox": 4.8,
+            "iu": 1.1,
+            "otros": 1.7,
+            "ninguno": 29.6,
+            "ns": 4.9,
+            "nc": 8.1
+          },
+          "note": "Sin microdatos publicados: valores de la tabla publicada."
+        }
+      ],
+      "not_asked": [
+        "identidad-de-andalucia-2021"
+      ],
+      "breaks": [
+        {
+          "study": "identidad-de-andalucia-2024",
+          "note": "Se añade Sumar a la lista.",
+          "affects": [
+            "sumar",
+            "podemos",
+            "iu",
+            "otros"
+          ]
+        },
+        {
+          "study": "identidad-de-andalucia-2025",
+          "note": "Nueva lista: Por Andalucía/Sumar, PACMA y Se Acabó La Fiesta; Podemos e IU ya no aparecen por separado.",
+          "affects": [
+            "por_andalucia",
+            "sumar",
+            "podemos",
+            "iu",
+            "pacma",
+            "salf",
+            "otros"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "study": "identidad-de-andalucia-2022",
+          "variable": "P34",
+          "category": "pp",
+          "published": 21.5,
+          "computed": 21.51
+        },
+        {
+          "study": "identidad-de-andalucia-2022",
+          "variable": "P34",
+          "category": "nc",
+          "published": 12.5,
+          "computed": 12.46
+        },
+        {
+          "study": "identidad-de-andalucia-2024",
+          "variable": "P35",
+          "category": "pp",
+          "published": 33.4,
+          "computed": 33.42
+        },
+        {
+          "study": "identidad-de-andalucia-2024",
+          "variable": "P35",
+          "category": "sumar",
+          "published": 3.1,
+          "computed": 3.08
+        },
+        {
+          "study": "identidad-de-andalucia-2025",
+          "variable": "P2005",
+          "category": "por_andalucia",
+          "published": 11.1,
+          "computed": 11.08
+        },
+        {
+          "study": "identidad-de-andalucia-2025",
+          "variable": "P2005",
+          "category": "pp",
+          "published": 23.2,
+          "computed": 23.2
+        },
+        {
+          "study": "identidad-de-andalucia-2026",
+          "variable": "P2005",
+          "category": "pp",
+          "published": 28,
+          "computed": 28.04
+        },
+        {
+          "study": "identidad-de-andalucia-2026",
+          "variable": "P2005",
+          "category": "ninguno",
+          "published": 20.6,
+          "computed": 20.57
+        },
+        {
+          "study": "identidad-de-andalucia-2022",
+          "variable": "P34",
+          "category": "aa",
+          "published": 0.2,
+          "computed": 0.18
+        },
+        {
+          "study": "identidad-de-andalucia-2024",
+          "variable": "P35",
+          "category": "vox",
+          "published": 7.8,
+          "computed": 7.75
+        },
+        {
+          "study": "identidad-de-andalucia-2025",
+          "variable": "P2005",
+          "category": "aa",
+          "published": 3.6,
+          "computed": 3.64
+        },
+        {
+          "study": "identidad-de-andalucia-2026",
+          "variable": "P2005",
+          "category": "por_andalucia",
+          "published": 6.3,
+          "computed": 6.32
+        }
+      ],
+      "caveats": [
+        "Variable de contexto de la encuesta de Identidad, útil para cruzar con las preguntas de identidad; la serie de simpatía de partido del Barómetro está en su propia familia.",
+        "Las listas de partidos cambian entre 2022, 2024 y 2025.",
+        "Entre 2025 y 2026 bajan Ciudadanos (del 3,4 % al 0,6 %), Se Acabó La Fiesta (del 2,5 % al 0,5 %) y Por Andalucía/Sumar (del 11,1 % al 6,3 %). En los Barómetros de marzo de 2025 y marzo de 2026, Ciudadanos pasa del 3,7 % al 2,3 %, Se Acabó La Fiesta del 1,3 % al 2,0 % y Por Andalucía (Por Andalucía/Sumar en 2025) del 8,9 % al 12,9 %.",
+        "El cuestionario de 2025 ofrece Podemos como respuesta propia (código 5), pero el fichero y la tabla publicada no lo recogen y numeran las demás opciones del 1 al 10. No consta dónde quedaron quienes respondieron Podemos. Por Andalucía/Sumar tiene el 11,1 % en 2025 y el 6,3 % en 2026, año en que el cuestionario ya no ofrece Podemos."
+      ],
+      "changes_suppress": [
+        {
+          "study": "identidad-de-andalucia-2025",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "*"
+        },
+        {
+          "study": "identidad-de-andalucia-2026",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "*"
+        }
+      ]
+    }
+  ]
+}

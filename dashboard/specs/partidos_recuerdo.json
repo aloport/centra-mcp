@@ -1,0 +1,2987 @@
+{
+  "id": "partidos_recuerdo",
+  "family": "Recuerdo de voto",
+  "title": "Recuerdo de voto en las últimas autonómicas",
+  "description": "Partido o coalición que los entrevistados dicen haber votado en las últimas elecciones al Parlamento de Andalucía, separado por elección de referencia (2018, 2022 y 2026), y participación declarada en las de 2018.",
+  "indicators": [
+    {
+      "id": "recuerdo_2018",
+      "title": "Recuerdo de voto: autonómicas de 2018",
+      "kind": "categorical",
+      "unit": "% de entrevistados",
+      "description": "Partido o coalición que los entrevistados dicen haber votado en las elecciones al Parlamento de Andalucía del 2 de diciembre de 2018.",
+      "question": "¿Y podría decirme a qué partido o coalición votó en las últimas elecciones al Parlamento de Andalucía? (ESPONTÁNEA. SÓLO UNA RESPUESTA)",
+      "categories": [
+        {
+          "key": "pp",
+          "label": "PP"
+        },
+        {
+          "key": "psoe",
+          "label": "PSOE"
+        },
+        {
+          "key": "vox",
+          "label": "Vox"
+        },
+        {
+          "key": "cs",
+          "label": "Ciudadanos"
+        },
+        {
+          "key": "aa_coalicion",
+          "label": "Adelante Andalucía (coalición 2018)"
+        },
+        {
+          "key": "podemos",
+          "label": "Podemos"
+        },
+        {
+          "key": "iu",
+          "label": "IU"
+        },
+        {
+          "key": "pacma",
+          "label": "PACMA"
+        },
+        {
+          "key": "otros",
+          "label": "Otros partidos"
+        },
+        {
+          "key": "nulo",
+          "label": "Voto nulo"
+        },
+        {
+          "key": "blanco",
+          "label": "En blanco"
+        },
+        {
+          "key": "no_voto",
+          "label": "No votó"
+        },
+        {
+          "key": "no_edad",
+          "label": "No tenía edad"
+        },
+        {
+          "key": "ns",
+          "label": "No sabe"
+        },
+        {
+          "key": "nc",
+          "label": "No contesta"
+        }
+      ],
+      "series": [
+        {
+          "key": "main",
+          "label": "Autonómicas de 2018",
+          "waves": [
+            {
+              "study": "barometro-2019-06",
+              "variable": "P2008b",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "cs",
+                "4": "aa_coalicion",
+                "5": "vox",
+                "7": "otros",
+                "8": "nulo",
+                "9": "blanco",
+                "10": "no_voto",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": null,
+              "wording": "¿Y podría decirme a qué partido o coalición votó en las últimas elecciones al Parlamento de Andalucía? (Solo a quienes dicen estar seguros de haber votado en P2008a. ESPONTÁNEA. SÓLO UNA RESPUESTA)",
+              "note": "Solo existe la variable recodificada por el CENTRA (P2008b), que suma como «Abstención» a quienes en P2008a dijeron no haber votado; «No sabe» y «No contesta» incluyen a quienes no saben o no contestan si votaron. El fichero no tiene ponderación y la tabla publicada tampoco está ponderada."
+            },
+            {
+              "study": "barometro-2019-12",
+              "variable": "P2008R",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "cs",
+                "4": "aa_coalicion",
+                "5": "vox",
+                "10": "pacma",
+                "11": "otros",
+                "13": "otros",
+                "14": "nulo",
+                "15": "blanco",
+                "16": "no_voto",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": null,
+              "wording": "¿Y podría decirme a qué partido o coalición votó? (Tras P2008, sobre las elecciones al Parlamento de Andalucía del 2 de diciembre de 2018; solo a quienes dicen estar seguros de haber votado. ESPONTÁNEA. SÓLO UNA RESPUESTA. Variable recodificada por el CENTRA)",
+              "note": "Solo existe la variable recodificada (P2008R). Su código «No votó» agrupa a quienes no fueron a votar, a quienes no tenían edad y a quienes no saben o no contestan si votaron en P2008. AxSí se cuenta en «Otros partidos». El fichero no trae ponderación y la tabla publicada pondera por provincia (las tasas de muestreo difieren entre provincias): se aplican los coeficientes por provincia reconstruidos (véase «Método y fuentes»)."
+            },
+            {
+              "study": "barometro-2020-06",
+              "variable": "P2008R",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "cs",
+                "4": "aa_coalicion",
+                "5": "podemos",
+                "6": "vox",
+                "10": "iu",
+                "11": "pacma",
+                "12": "otros",
+                "13": "otros",
+                "14": "otros",
+                "15": "otros",
+                "16": "nulo",
+                "17": "blanco",
+                "96": "no_edad",
+                "97": "no_voto",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "Coefpond",
+              "wording": "¿Y podría decirme a qué partido o coalición votó? (Tras P2008, sobre las elecciones al Parlamento de Andalucía del 2 de diciembre de 2018; solo a quienes dicen estar seguros de haber votado. RESPUESTA ESPONTÁNEA. SÓLO UNA RESPUESTA. Variable recodificada por el CENTRA)",
+              "note": "Solo existe la variable recodificada (P2008R). Los Verdes, «Partidos de izquierda», «Partidos de derecha» y «Otros» se cuentan en «Otros partidos». El peso Coefpond no se detecta solo (etiqueta «Coeficiente Ponderación»): con él los porcentajes coinciden con la tabla publicada; sin él, no."
+            },
+            {
+              "study": "barometro-2020-09",
+              "variable": "P2008A",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "cs",
+                "4": "aa_coalicion",
+                "5": "podemos",
+                "6": "vox",
+                "7": "otros",
+                "8": "nulo",
+                "9": "blanco",
+                "10": "no_edad",
+                "11": "no_voto",
+                "12": "pacma",
+                "13": "iu",
+                "14": "otros",
+                "15": "otros",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "Coefpond",
+              "wording": "¿Y podría decirme a qué partido o coalición votó en las últimas elecciones al Parlamento de Andalucía, el pasado 2 de diciembre de 2018? (NO LEER ALTERNATIVAS)",
+              "note": "Más País (que no se presentó en 2018) se cuenta en «Otros partidos»."
+            },
+            {
+              "study": "barometro-2020-12",
+              "variable": "P2008",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "cs",
+                "4": "aa_coalicion",
+                "5": "podemos",
+                "6": "vox",
+                "7": "otros",
+                "8": "nulo",
+                "9": "blanco",
+                "10": "no_edad",
+                "11": "no_voto",
+                "12": "pacma",
+                "13": "iu",
+                "14": "otros",
+                "15": "otros",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "C_PESOS",
+              "wording": "¿Y podría decirme a qué partido o coalición votó en las últimas elecciones al Parlamento de Andalucía? (RESPUESTA ESPONTÁNEA)",
+              "note": "Más País se cuenta en «Otros partidos»."
+            },
+            {
+              "study": "barometro-2021-03",
+              "variable": "P2008rec",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "cs",
+                "4": "aa_coalicion",
+                "6": "vox",
+                "7": "otros",
+                "8": "nulo",
+                "9": "blanco",
+                "10": "no_edad",
+                "11": "no_voto",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "C_PESOS",
+              "wording": "¿Y podría decirme a qué partido o coalición votó en las últimas elecciones al Parlamento de Andalucía? (ESPONTÁNEA. SOLO UNA RESPUESTA)",
+              "note": "Solo existe la variable recodificada (P2008rec); sus códigos no siguen la numeración del cuestionario (en el fichero Vox es el 6). El cuestionario ya no ofrece Podemos."
+            },
+            {
+              "study": "barometro-2021-06",
+              "variable": "P2008A",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "cs",
+                "4": "aa_coalicion",
+                "6": "vox",
+                "7": "otros",
+                "8": "nulo",
+                "9": "blanco",
+                "10": "no_edad",
+                "11": "no_voto",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "C_PESOS",
+              "wording": "¿Y podría decirme a qué partido o coalición votó en las últimas elecciones al Parlamento de Andalucía? (ESPONTÁNEA)",
+              "note": "El fichero etiqueta el código 4 «Adelante Andalucía / Andalucía no se Rinde (AnsR)»; en 2018 la papeleta era la coalición Adelante Andalucía. La tabla publicada indica que la variable está recodificada."
+            },
+            {
+              "study": "barometro-2021-09",
+              "variable": "P2008A",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "cs",
+                "4": "aa_coalicion",
+                "5": "vox",
+                "6": "otros",
+                "7": "nulo",
+                "8": "blanco",
+                "9": "no_edad",
+                "10": "no_voto",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "Peso",
+              "note": "El cuestionario numera 5=Podemos y 6=Vox, pero el fichero (recodificado, según la tabla publicada) tiene 5=Vox y 6=Otro partido y no separa Podemos, IU, PACMA ni Más País. El mapa sigue al fichero."
+            },
+            {
+              "study": "barometro-2021-12",
+              "variable": "P2008A",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "cs",
+                "4": "aa_coalicion",
+                "5": "vox",
+                "6": "otros",
+                "7": "nulo",
+                "8": "blanco",
+                "9": "no_edad",
+                "10": "no_voto",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "PESO"
+            },
+            {
+              "study": "barometro-2022-03",
+              "variable": "P2008a",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "cs",
+                "4": "aa_coalicion",
+                "5": "vox",
+                "7": "otros",
+                "8": "nulo",
+                "9": "blanco",
+                "10": "no_edad",
+                "11": "no_voto",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "C_PESOS",
+              "note": "El cuestionario numera 6=Otros partidos y 7=Voto nulo; el fichero salta el 6 (7=Otro, 8=Nulo, 9=En blanco). El mapa sigue al fichero."
+            }
+          ]
+        }
+      ],
+      "not_asked": [
+        "barometro-2022-06",
+        "barometro-2022-09",
+        "barometro-2022-12",
+        "barometro-2023-03",
+        "barometro-2023-06",
+        "barometro-2023-09",
+        "barometro-2023-12",
+        "barometro-2024-03",
+        "barometro-2024-06",
+        "barometro-2024-09",
+        "barometro-2024-12",
+        "barometro-2025-03",
+        "barometro-2025-06",
+        "barometro-2025-09",
+        "barometro-2025-12",
+        "barometro-2026-03",
+        "barometro-2026-06",
+        "barometro-2026-09"
+      ],
+      "breaks": [
+        {
+          "study": "barometro-2019-12",
+          "note": "La variable recodificada por el CENTRA agrupa en «No votó» a quienes no tenían edad y a quienes no saben o no contestan si votaron; PACMA aparece aparte.",
+          "affects": [
+            "no_voto",
+            "ns",
+            "nc",
+            "pacma",
+            "otros"
+          ]
+        },
+        {
+          "study": "barometro-2020-06",
+          "note": "Etiqueta discutida: Podemos e IU se recogen aparte aunque en 2018 concurrieron dentro de Adelante Andalucía, así que el recuerdo de la coalición se reparte entre las tres respuestas (también en septiembre y diciembre de 2020). «No tenía edad» vuelve a ser una categoría propia.",
+          "affects": [
+            "*"
+          ]
+        },
+        {
+          "study": "barometro-2020-06",
+          "note": "Cambio de diseño: de unas 2.600 entrevistas mixtas (teléfono, internet y, en junio de 2019, presencial) a 3.600 entrevistas telefónicas (móviles y fijos). Las dos oleadas de 2019 no son estrictamente comparables con las siguientes.",
+          "affects": [
+            "*"
+          ]
+        },
+        {
+          "study": "barometro-2020-09",
+          "note": "Desaparece la pregunta previa de participación: la pregunta se hace a toda la muestra y «No fui a votar» y «No voté porque no tenía edad» pasan a ser respuestas de la propia pregunta.",
+          "affects": [
+            "*"
+          ]
+        },
+        {
+          "study": "barometro-2021-03",
+          "note": "Podemos e IU dejan de recogerse aparte y Adelante Andalucía vuelve a reunir el recuerdo de la coalición de 2018. El fichero pasa a usar la etiqueta del nuevo partido (en junio y septiembre de 2021, «Adelante Andalucía/Andalucía no se Rinde»), pero la papeleta recordada es la de 2018.",
+          "affects": [
+            "aa_coalicion",
+            "podemos",
+            "iu",
+            "pacma",
+            "otros"
+          ]
+        },
+        {
+          "study": "barometro-2019-12",
+          "note": "Cambio de diseño: desaparecen las entrevistas presenciales (12,6 % en junio de 2019) y las entrevistas por internet pasan del 36,7 % al 51 %; el resto son telefónicas. También cambia la empresa que hace el trabajo de campo. El reparto de la muestra por provincias es casi idéntico en las dos oleadas, pero junio de 2019 se muestra sin ponderar, como su tabla publicada, y diciembre de 2019 ponderado por provincia. En diciembre de 2019 el recuerdo difiere según el modo: el PP tiene el 22,1 % por teléfono y el 11,2 % por internet, y «No votó», el 12,4 % y el 22,8 %. Junio y diciembre de 2019 no son comparables entre sí.",
+          "affects": [
+            "*"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "study": "barometro-2019-06",
+          "variable": "P2008b",
+          "category": "pp",
+          "published": 22.6,
+          "computed": 22.64
+        },
+        {
+          "study": "barometro-2019-06",
+          "variable": "P2008b",
+          "category": "psoe",
+          "published": 16.5,
+          "computed": 16.48
+        },
+        {
+          "study": "barometro-2019-06",
+          "variable": "P2008b",
+          "category": "aa_coalicion",
+          "published": 7,
+          "computed": 6.97
+        },
+        {
+          "study": "barometro-2019-06",
+          "variable": "P2008b",
+          "category": "vox",
+          "published": 5.2,
+          "computed": 5.24
+        },
+        {
+          "study": "barometro-2019-06",
+          "variable": "P2008b",
+          "category": "no_voto",
+          "published": 22.2,
+          "computed": 22.18
+        },
+        {
+          "study": "barometro-2019-06",
+          "variable": "P2008b",
+          "category": "nc",
+          "published": 9.9,
+          "computed": 9.9
+        },
+        {
+          "study": "barometro-2019-06",
+          "variable": "P2008b",
+          "category": "cs",
+          "published": 7.6,
+          "computed": 7.62
+        },
+        {
+          "study": "barometro-2019-06",
+          "variable": "P2008b",
+          "category": "ns",
+          "published": 7,
+          "computed": 7.01
+        },
+        {
+          "study": "barometro-2019-06",
+          "variable": "P2008b",
+          "category": "otros",
+          "published": 0.7,
+          "computed": 0.73
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P2008R",
+          "category": "pp",
+          "published": 16.3,
+          "computed": 16.71,
+          "note": "Con los coeficientes por provincia reconstruidos. En la tabla publicada «No votó» aparece como «Sistema» (perdidos)."
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P2008R",
+          "category": "psoe",
+          "published": 21.5,
+          "computed": 21.66,
+          "note": "Con los coeficientes por provincia reconstruidos. En la tabla publicada «No votó» aparece como «Sistema» (perdidos)."
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P2008R",
+          "category": "aa_coalicion",
+          "published": 11.9,
+          "computed": 11.65,
+          "note": "Con los coeficientes por provincia reconstruidos. En la tabla publicada «No votó» aparece como «Sistema» (perdidos)."
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P2008R",
+          "category": "vox",
+          "published": 7.9,
+          "computed": 7.8,
+          "note": "Con los coeficientes por provincia reconstruidos. En la tabla publicada «No votó» aparece como «Sistema» (perdidos)."
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P2008R",
+          "category": "no_voto",
+          "published": 18,
+          "computed": 17.81,
+          "note": "Con los coeficientes por provincia reconstruidos. En la tabla publicada «No votó» aparece como «Sistema» (perdidos)."
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P2008R",
+          "category": "nc",
+          "published": 6.5,
+          "computed": 6.7,
+          "note": "Con los coeficientes por provincia reconstruidos. En la tabla publicada «No votó» aparece como «Sistema» (perdidos)."
+        },
+        {
+          "study": "barometro-2020-06",
+          "variable": "P2008R",
+          "category": "pp",
+          "published": 19.7,
+          "computed": 19.72,
+          "note": "Calculado con el peso Coefpond, el coeficiente de ponderación del fichero."
+        },
+        {
+          "study": "barometro-2020-06",
+          "variable": "P2008R",
+          "category": "psoe",
+          "published": 21.3,
+          "computed": 21.34,
+          "note": "Calculado con el peso Coefpond, el coeficiente de ponderación del fichero."
+        },
+        {
+          "study": "barometro-2020-06",
+          "variable": "P2008R",
+          "category": "aa_coalicion",
+          "published": 2.2,
+          "computed": 2.17,
+          "note": "Calculado con el peso Coefpond, el coeficiente de ponderación del fichero."
+        },
+        {
+          "study": "barometro-2020-06",
+          "variable": "P2008R",
+          "category": "podemos",
+          "published": 6.6,
+          "computed": 6.56,
+          "note": "Calculado con el peso Coefpond, el coeficiente de ponderación del fichero."
+        },
+        {
+          "study": "barometro-2020-06",
+          "variable": "P2008R",
+          "category": "no_voto",
+          "published": 19.4,
+          "computed": 19.4,
+          "note": "Calculado con el peso Coefpond, el coeficiente de ponderación del fichero."
+        },
+        {
+          "study": "barometro-2020-06",
+          "variable": "P2008R",
+          "category": "nc",
+          "published": 8.7,
+          "computed": 8.67,
+          "note": "Calculado con el peso Coefpond, el coeficiente de ponderación del fichero."
+        },
+        {
+          "study": "barometro-2020-06",
+          "variable": "P2008R",
+          "category": "cs",
+          "published": 7.3,
+          "computed": 7.29
+        },
+        {
+          "study": "barometro-2020-06",
+          "variable": "P2008R",
+          "category": "vox",
+          "published": 6.1,
+          "computed": 6.08
+        },
+        {
+          "study": "barometro-2020-06",
+          "variable": "P2008R",
+          "category": "no_edad",
+          "published": 1.4,
+          "computed": 1.38
+        },
+        {
+          "study": "barometro-2020-06",
+          "variable": "P2008R",
+          "category": "blanco",
+          "published": 2.9,
+          "computed": 2.86
+        },
+        {
+          "study": "barometro-2020-09",
+          "variable": "P2008A",
+          "category": "pp",
+          "published": 21.5,
+          "computed": 21.5
+        },
+        {
+          "study": "barometro-2020-09",
+          "variable": "P2008A",
+          "category": "podemos",
+          "published": 6.7,
+          "computed": 6.67
+        },
+        {
+          "study": "barometro-2020-09",
+          "variable": "P2008A",
+          "category": "vox",
+          "published": 9.1,
+          "computed": 9.12
+        },
+        {
+          "study": "barometro-2020-09",
+          "variable": "P2008A",
+          "category": "pacma",
+          "published": 0.9,
+          "computed": 0.85
+        },
+        {
+          "study": "barometro-2020-09",
+          "variable": "P2008A",
+          "category": "no_voto",
+          "published": 11.6,
+          "computed": 11.58
+        },
+        {
+          "study": "barometro-2020-09",
+          "variable": "P2008A",
+          "category": "psoe",
+          "published": 20.4,
+          "computed": 20.42
+        },
+        {
+          "study": "barometro-2020-09",
+          "variable": "P2008A",
+          "category": "aa_coalicion",
+          "published": 3.3,
+          "computed": 3.29
+        },
+        {
+          "study": "barometro-2020-09",
+          "variable": "P2008A",
+          "category": "iu",
+          "published": 0.5,
+          "computed": 0.49
+        },
+        {
+          "study": "barometro-2020-12",
+          "variable": "P2008",
+          "category": "pp",
+          "published": 24.6,
+          "computed": 24.64
+        },
+        {
+          "study": "barometro-2020-12",
+          "variable": "P2008",
+          "category": "podemos",
+          "published": 5.4,
+          "computed": 5.36
+        },
+        {
+          "study": "barometro-2020-12",
+          "variable": "P2008",
+          "category": "vox",
+          "published": 9.1,
+          "computed": 9.14
+        },
+        {
+          "study": "barometro-2020-12",
+          "variable": "P2008",
+          "category": "aa_coalicion",
+          "published": 3,
+          "computed": 2.98
+        },
+        {
+          "study": "barometro-2020-12",
+          "variable": "P2008",
+          "category": "psoe",
+          "published": 19.1,
+          "computed": 19.07
+        },
+        {
+          "study": "barometro-2020-12",
+          "variable": "P2008",
+          "category": "no_voto",
+          "published": 12.2,
+          "computed": 12.17
+        },
+        {
+          "study": "barometro-2020-12",
+          "variable": "P2008",
+          "category": "otros",
+          "published": 1.1,
+          "computed": 1.14
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P2008rec",
+          "category": "pp",
+          "published": 24,
+          "computed": 23.97
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P2008rec",
+          "category": "aa_coalicion",
+          "published": 9.1,
+          "computed": 9.06
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P2008rec",
+          "category": "vox",
+          "published": 10,
+          "computed": 10.01
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P2008rec",
+          "category": "psoe",
+          "published": 19.5,
+          "computed": 19.52
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P2008rec",
+          "category": "no_voto",
+          "published": 11.7,
+          "computed": 11.72
+        },
+        {
+          "study": "barometro-2021-03",
+          "variable": "P2008rec",
+          "category": "nc",
+          "published": 7.1,
+          "computed": 7.05
+        },
+        {
+          "study": "barometro-2021-06",
+          "variable": "P2008A",
+          "category": "pp",
+          "published": 26.5,
+          "computed": 26.5
+        },
+        {
+          "study": "barometro-2021-06",
+          "variable": "P2008A",
+          "category": "aa_coalicion",
+          "published": 7.6,
+          "computed": 7.63
+        },
+        {
+          "study": "barometro-2021-06",
+          "variable": "P2008A",
+          "category": "vox",
+          "published": 5.7,
+          "computed": 5.72
+        },
+        {
+          "study": "barometro-2021-06",
+          "variable": "P2008A",
+          "category": "cs",
+          "published": 11.5,
+          "computed": 11.52
+        },
+        {
+          "study": "barometro-2021-06",
+          "variable": "P2008A",
+          "category": "ns",
+          "published": 7.1,
+          "computed": 7.14
+        },
+        {
+          "study": "barometro-2021-09",
+          "variable": "P2008A",
+          "category": "pp",
+          "published": 28.4,
+          "computed": 28.41
+        },
+        {
+          "study": "barometro-2021-09",
+          "variable": "P2008A",
+          "category": "aa_coalicion",
+          "published": 8.7,
+          "computed": 8.7
+        },
+        {
+          "study": "barometro-2021-09",
+          "variable": "P2008A",
+          "category": "vox",
+          "published": 8.6,
+          "computed": 8.57
+        },
+        {
+          "study": "barometro-2021-09",
+          "variable": "P2008A",
+          "category": "otros",
+          "published": 0.9,
+          "computed": 0.92
+        },
+        {
+          "study": "barometro-2021-09",
+          "variable": "P2008A",
+          "category": "no_voto",
+          "published": 9.2,
+          "computed": 9.21
+        },
+        {
+          "study": "barometro-2021-09",
+          "variable": "P2008A",
+          "category": "psoe",
+          "published": 13.6,
+          "computed": 13.61
+        },
+        {
+          "study": "barometro-2021-09",
+          "variable": "P2008A",
+          "category": "blanco",
+          "published": 5,
+          "computed": 5.01
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "P2008A",
+          "category": "pp",
+          "published": 25.1,
+          "computed": 25.1
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "P2008A",
+          "category": "aa_coalicion",
+          "published": 10.5,
+          "computed": 10.5
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "P2008A",
+          "category": "vox",
+          "published": 7.1,
+          "computed": 7.13
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "P2008A",
+          "category": "psoe",
+          "published": 19.9,
+          "computed": 19.93
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "P2008A",
+          "category": "otros",
+          "published": 2.1,
+          "computed": 2.14
+        },
+        {
+          "study": "barometro-2022-03",
+          "variable": "P2008a",
+          "category": "pp",
+          "published": 27.6,
+          "computed": 27.6
+        },
+        {
+          "study": "barometro-2022-03",
+          "variable": "P2008a",
+          "category": "psoe",
+          "published": 22.8,
+          "computed": 22.79
+        },
+        {
+          "study": "barometro-2022-03",
+          "variable": "P2008a",
+          "category": "vox",
+          "published": 10.6,
+          "computed": 10.55
+        },
+        {
+          "study": "barometro-2022-03",
+          "variable": "P2008a",
+          "category": "aa_coalicion",
+          "published": 8.9,
+          "computed": 8.92
+        },
+        {
+          "study": "barometro-2022-03",
+          "variable": "P2008a",
+          "category": "no_voto",
+          "published": 11.8,
+          "computed": 11.81
+        },
+        {
+          "study": "barometro-2022-03",
+          "variable": "P2008a",
+          "category": "cs",
+          "published": 4.9,
+          "computed": 4.88
+        },
+        {
+          "study": "barometro-2022-03",
+          "variable": "P2008a",
+          "category": "no_edad",
+          "published": 3.2,
+          "computed": 3.19
+        }
+      ],
+      "caveats": [
+        "Se refiere a las elecciones al Parlamento de Andalucía del 2 de diciembre de 2018. Desde junio de 2022 la misma pregunta se refiere a las de 2022, que se muestran en otro indicador; por eso las oleadas posteriores figuran como no preguntadas.",
+        "El recuerdo de voto no reproduce el resultado electoral: quienes dicen no haber votado son muchos menos que los abstencionistas reales.",
+        "En 2018 Podemos e IU concurrieron dentro de la coalición Adelante Andalucía. En junio, septiembre y diciembre de 2020 sus respuestas se recogen aparte: sumarlas a Adelante Andalucía aproxima el recuerdo de la coalición.",
+        "Adelante Andalucía se muestra en todas las oleadas como la coalición de 2018, aunque desde 2021 el fichero use la etiqueta del partido de Teresa Rodríguez: la papeleta recordada es la de 2018.",
+        "En junio y diciembre de 2019 y en junio de 2020 solo existe la variable recodificada por el CENTRA, que combina la pregunta de participación con la de partido.",
+        "Diciembre de 2019: el fichero publicado no trae la ponderación por provincia que usa la tabla publicada; se aplican esos coeficientes, reconstruidos, y las cifras coinciden con la tabla.",
+        "Diciembre de 2020: el fichero tiene códigos para IU y PACMA, pero ninguno tiene casos, y «Otros partidos» sube del 0,2 % al 1,1 %. En septiembre de 2020 IU, PACMA y «Otros partidos» sumaban el 1,5 %. Que IU y PACMA no tengan casos en diciembre de 2020 no indica que nadie las votara.",
+        "«No tenía edad» no se anota igual en todas las oleadas. Por la edad que declaran, entre el 3,2 % y el 3,5 % de los entrevistados de junio, septiembre y diciembre de 2021 no tenía 18 años el 2 de diciembre de 2018, pero el fichero anota «No tenía edad» al 0,15 %, al 0 % y al 0,85 %; en septiembre de 2021 el código no se usa. En diciembre de 2021, de 72 entrevistados que por su edad no podían votar en 2018, 13 figuran como «No tenía edad», 13 como «No votó» y 41 como votantes de algún partido o en blanco. En marzo de 2022 «No tenía edad» sube al 3,2 %. En las mismas oleadas «No votó» baja del 11,7 % al 8,4 % (junio de 2021) y sube del 8,9 % al 11,8 % (marzo de 2022). Los cambios de «No tenía edad» y de «No votó» de junio de 2021 a marzo de 2022 no son comparables.",
+        "Huelva, de junio de 2020 a marzo de 2021: entre el 23,2 % y el 35,0 % de los entrevistados de la provincia no contesta a qué partido votó, frente a entre el 4,0 % y el 10,5 % en las demás oleadas. Lo mismo ocurre en esas oleadas con la intención de voto (del 14,2 % al 30,0 %) y con la simpatía (del 11,8 % al 27,6 %). Las cifras de Huelva de esas cuatro oleadas no son comparables con las de otras oleadas.",
+        "Junio de 2021: en el fichero, el sexo y la edad no casan con el resto de respuestas. Solo el 52 % de quienes dicen estar jubilados tiene 65 años o más (84 % en marzo de 2021) y solo el 52 % de quienes se dedican a las tareas del hogar son mujeres (95 %). El recuerdo apenas varía por sexo, edad o estudios: Vox tiene el 5,6 % entre los hombres y el 5,9 % entre las mujeres, y el PP el 27,5 % entre 18 y 29 años y el 29,9 % con 65 años o más. Septiembre de 2021: la edad, los estudios y la ideología no casan con el partido recordado; quienes recuerdan haber votado al PP se sitúan en el 5,7 de media y quienes recuerdan haber votado al PSOE en el 5,1 (entre 6,0 y 6,9 y entre 3,9 y 4,4 en las demás oleadas). Los desgloses por sexo, edad y estudios de junio de 2021, y por edad, estudios e ideología de septiembre de 2021, no son comparables con los de otras oleadas.",
+        "El recuerdo se refiere siempre a las elecciones de 2018, pero su reparto cambia de una oleada a otra a la vez que la intención de voto y la simpatía por el mismo partido. En junio de 2021 Vox baja 4,3 puntos en recuerdo, 7,2 en intención y 7,1 en simpatía; en diciembre de 2021 el PSOE sube 6,3, 4,0 y 4,0, y en marzo de 2022 Vox sube 3,4, 7,7 y 7,4. El voto emitido en 2018 no cambia, así que esas subidas y bajadas no son cambios de voto."
+      ],
+      "changes_suppress": [
+        {
+          "study": "barometro-2020-12",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "iu"
+        },
+        {
+          "study": "barometro-2020-12",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "pacma"
+        },
+        {
+          "study": "barometro-2020-12",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "otros"
+        },
+        {
+          "study": "barometro-2021-06",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "no_edad"
+        },
+        {
+          "study": "barometro-2021-06",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "no_voto"
+        },
+        {
+          "study": "barometro-2021-09",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "no_edad"
+        },
+        {
+          "study": "barometro-2021-09",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "no_voto"
+        },
+        {
+          "study": "barometro-2021-12",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "no_edad"
+        },
+        {
+          "study": "barometro-2021-12",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "no_voto"
+        },
+        {
+          "study": "barometro-2022-03",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "no_edad"
+        },
+        {
+          "study": "barometro-2022-03",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "no_voto"
+        },
+        {
+          "study": "barometro-2021-06",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "vox"
+        },
+        {
+          "study": "barometro-2021-06",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "cs"
+        },
+        {
+          "study": "barometro-2021-06",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "ns"
+        },
+        {
+          "study": "barometro-2021-09",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "vox"
+        },
+        {
+          "study": "barometro-2021-09",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "cs"
+        },
+        {
+          "study": "barometro-2021-09",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "ns"
+        },
+        {
+          "study": "barometro-2021-09",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "psoe"
+        },
+        {
+          "study": "barometro-2021-09",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "blanco"
+        },
+        {
+          "study": "barometro-2021-09",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "otros"
+        },
+        {
+          "study": "barometro-2021-09",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "nc"
+        },
+        {
+          "study": "barometro-2021-12",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "psoe"
+        },
+        {
+          "study": "barometro-2021-12",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "blanco"
+        },
+        {
+          "study": "barometro-2021-12",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "otros"
+        },
+        {
+          "study": "barometro-2021-12",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "nc"
+        },
+        {
+          "study": "barometro-2022-03",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "cs"
+        },
+        {
+          "study": "barometro-2022-03",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "vox"
+        },
+        {
+          "study": "barometro-2022-03",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "pp"
+        },
+        {
+          "study": "barometro-2022-03",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "nulo"
+        },
+        {
+          "study": "barometro-2022-03",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "ns"
+        },
+        {
+          "study": "barometro-2022-03",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "nc"
+        }
+      ]
+    },
+    {
+      "id": "recuerdo_2022",
+      "title": "Recuerdo de voto: autonómicas de 2022",
+      "kind": "categorical",
+      "unit": "% de entrevistados",
+      "description": "Partido o coalición que los entrevistados dicen haber votado en las elecciones al Parlamento de Andalucía del 19 de junio de 2022.",
+      "question": "¿Y podría decirme a qué partido o coalición votó en las últimas elecciones al Parlamento de Andalucía? (RESPUESTA ESPONTÁNEA)",
+      "categories": [
+        {
+          "key": "pp",
+          "label": "PP"
+        },
+        {
+          "key": "psoe",
+          "label": "PSOE"
+        },
+        {
+          "key": "vox",
+          "label": "Vox"
+        },
+        {
+          "key": "cs",
+          "label": "Ciudadanos"
+        },
+        {
+          "key": "aa",
+          "label": "Adelante Andalucía"
+        },
+        {
+          "key": "por_andalucia",
+          "label": "Por Andalucía"
+        },
+        {
+          "key": "pacma",
+          "label": "PACMA"
+        },
+        {
+          "key": "otros",
+          "label": "Otros partidos"
+        },
+        {
+          "key": "nulo",
+          "label": "Voto nulo"
+        },
+        {
+          "key": "blanco",
+          "label": "En blanco"
+        },
+        {
+          "key": "no_voto",
+          "label": "No votó"
+        },
+        {
+          "key": "no_edad",
+          "label": "No tenía edad"
+        },
+        {
+          "key": "otra_ccaa",
+          "label": "Votaba en otra comunidad"
+        },
+        {
+          "key": "ns",
+          "label": "No sabe"
+        },
+        {
+          "key": "nc",
+          "label": "No contesta"
+        }
+      ],
+      "series": [
+        {
+          "key": "main",
+          "label": "Autonómicas de 2022",
+          "waves": [
+            {
+              "study": "barometro-2022-06",
+              "variable": "P2008a",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "por_andalucia",
+                "5": "aa",
+                "6": "cs",
+                "7": "otros",
+                "8": "nulo",
+                "9": "blanco",
+                "10": "no_edad",
+                "11": "no_voto",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "C_PESOS",
+              "wording": "¿Y podría decirme a qué partido o coalición votó en las últimas elecciones al Parlamento de Andalucía, del pasado 19 de junio de 2022? (RESPUESTA ESPONTÁNEA)",
+              "note": "Primera oleada tras las elecciones del 19 de junio de 2022 (trabajo de campo del 25 de junio al 7 de julio)."
+            },
+            {
+              "study": "barometro-2022-09",
+              "variable": "P2008A",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "por_andalucia",
+                "5": "aa",
+                "6": "cs",
+                "7": "otros",
+                "8": "nulo",
+                "9": "blanco",
+                "10": "no_edad",
+                "11": "no_voto",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "Peso"
+            },
+            {
+              "study": "barometro-2022-12",
+              "variable": "P2008A",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "por_andalucia",
+                "5": "aa",
+                "6": "cs",
+                "7": "otros",
+                "8": "nulo",
+                "9": "blanco",
+                "10": "no_edad",
+                "11": "no_voto",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "PESO"
+            },
+            {
+              "study": "barometro-2023-03",
+              "variable": "P2008A",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "por_andalucia",
+                "5": "aa",
+                "6": "cs",
+                "7": "otros",
+                "8": "nulo",
+                "9": "blanco",
+                "10": "no_edad",
+                "11": "no_voto",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "PESO"
+            },
+            {
+              "study": "barometro-2023-06",
+              "variable": "P2008A",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "por_andalucia",
+                "5": "aa",
+                "6": "cs",
+                "7": "otros",
+                "8": "nulo",
+                "9": "blanco",
+                "10": "no_edad",
+                "11": "no_voto",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "Peso",
+              "note": "El cuestionario numera 3=Ciudadanos, 4=Adelante Andalucía, 5=Por Andalucía y 6=Vox, pero el fichero sigue el orden habitual (3=Vox, 4=Por Andalucía, 6=Ciudadanos), que coincide con la tabla publicada. El mapa sigue al fichero."
+            },
+            {
+              "study": "barometro-2023-09",
+              "variable": "P2008A",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "por_andalucia",
+                "5": "aa",
+                "6": "cs",
+                "7": "otros",
+                "8": "nulo",
+                "9": "blanco",
+                "10": "no_edad",
+                "11": "no_voto",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "PESO",
+              "note": "El fichero etiqueta el código 4 «Por Andalucía/Sumar»; se cuenta como Por Andalucía, la coalición que se presentó en 2022."
+            },
+            {
+              "study": "barometro-2023-12",
+              "variable": "P2008A",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "por_andalucia",
+                "5": "aa",
+                "6": "cs",
+                "8": "otros",
+                "9": "nulo",
+                "10": "blanco",
+                "11": "no_edad",
+                "12": "no_voto",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "PESO",
+              "note": "El fichero etiqueta el código 4 «Por Andalucía/Sumar»; se cuenta como Por Andalucía, la coalición que se presentó en 2022. El fichero salta el código 7: Otros partidos es el 8, Nulo el 9, En blanco el 10, No tenía edad el 11 y No fui a votar el 12."
+            },
+            {
+              "study": "barometro-2024-03",
+              "variable": "P2008A",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "por_andalucia",
+                "5": "aa",
+                "6": "cs",
+                "7": "otros",
+                "8": "nulo",
+                "9": "blanco",
+                "10": "no_edad",
+                "11": "no_voto",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "PESO",
+              "note": "El fichero etiqueta el código 4 «Por Andalucía/Sumar»; se cuenta como Por Andalucía, la coalición que se presentó en 2022."
+            },
+            {
+              "study": "barometro-2024-06",
+              "variable": "P2008A",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "por_andalucia",
+                "5": "aa",
+                "6": "cs",
+                "7": "otros",
+                "8": "nulo",
+                "9": "blanco",
+                "10": "no_edad",
+                "11": "no_voto",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "PESO",
+              "wording": "¿Y podría decirme a qué partido o coalición votó en las últimas elecciones al Parlamento de Andalucía? (RESPUESTA ESPONTÁNEA)",
+              "note": "El fichero etiqueta el código 4 «Por Andalucía/Sumar»; se cuenta como Por Andalucía, la coalición que se presentó en 2022."
+            },
+            {
+              "study": "barometro-2024-09",
+              "variable": "P2008A",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "por_andalucia",
+                "5": "aa",
+                "6": "cs",
+                "7": "otros",
+                "8": "nulo",
+                "9": "blanco",
+                "10": "no_edad",
+                "11": "no_voto",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "PESO",
+              "note": "El fichero etiqueta el código 4 «Por Andalucía/Sumar»; se cuenta como Por Andalucía, la coalición que se presentó en 2022."
+            },
+            {
+              "study": "barometro-2024-12",
+              "variable": "P2008A",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "por_andalucia",
+                "5": "aa",
+                "6": "cs",
+                "7": "otros",
+                "8": "nulo",
+                "9": "blanco",
+                "10": "no_edad",
+                "11": "no_voto",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "PESO",
+              "note": "El fichero etiqueta el código 4 «Por Andalucía/Sumar»; se cuenta como Por Andalucía, la coalición que se presentó en 2022."
+            },
+            {
+              "study": "barometro-2025-03",
+              "variable": "P2008A",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "por_andalucia",
+                "5": "aa",
+                "6": "cs",
+                "7": "otros",
+                "8": "nulo",
+                "9": "blanco",
+                "10": "no_edad",
+                "11": "no_voto",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "PESO",
+              "note": "El fichero etiqueta el código 4 «Por Andalucía/Sumar»; se cuenta como Por Andalucía, la coalición que se presentó en 2022."
+            },
+            {
+              "study": "barometro-2025-06",
+              "variable": "P2008A",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "por_andalucia",
+                "5": "aa",
+                "6": "cs",
+                "7": "otros",
+                "8": "nulo",
+                "9": "blanco",
+                "10": "no_edad",
+                "11": "no_voto",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": null,
+              "note": "El fichero etiqueta el código 4 «Por Andalucía/Sumar»; se cuenta como Por Andalucía, la coalición que se presentó en 2022. El fichero no trae ponderación; los porcentajes sin ponderar coinciden con la tabla publicada. El voto nulo (4,4 %) supera al voto en blanco (0,8 %), al revés que en el resto de oleadas, también en la tabla publicada."
+            },
+            {
+              "study": "barometro-2025-09",
+              "variable": "P2008A",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "por_andalucia",
+                "5": "aa",
+                "6": "cs",
+                "7": "otros",
+                "8": "nulo",
+                "9": "blanco",
+                "10": "no_edad",
+                "11": "no_voto",
+                "98": "ns",
+                "99": "nc",
+                "12": "otra_ccaa"
+              },
+              "weight": "PESO",
+              "note": "El fichero etiqueta el código 4 «Por Andalucía/Sumar»; se cuenta como Por Andalucía, la coalición que se presentó en 2022. Primera oleada con la respuesta «Votaba en otra comunidad», que el cuestionario no recoge."
+            },
+            {
+              "study": "barometro-2025-12",
+              "variable": "P2008A",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "por_andalucia",
+                "5": "aa",
+                "6": "cs",
+                "7": "otros",
+                "8": "nulo",
+                "9": "blanco",
+                "10": "no_edad",
+                "11": "no_voto",
+                "98": "ns",
+                "99": "nc",
+                "12": "otra_ccaa"
+              },
+              "weight": "PESO",
+              "note": "El fichero etiqueta el código 4 «Por Andalucía/Sumar»; se cuenta como Por Andalucía, la coalición que se presentó en 2022."
+            },
+            {
+              "study": "barometro-2026-03",
+              "variable": "P2008A",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "por_andalucia",
+                "5": "aa",
+                "6": "cs",
+                "7": "pacma",
+                "8": "otros",
+                "9": "nulo",
+                "10": "blanco",
+                "11": "no_edad",
+                "12": "no_voto",
+                "13": "otra_ccaa",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "Peso",
+              "note": "El fichero separa PACMA (código 7), que el cuestionario no recoge, y desplaza los códigos siguientes. Última oleada que pregunta por las elecciones de 2022."
+            }
+          ]
+        }
+      ],
+      "not_asked": [
+        "barometro-2019-06",
+        "barometro-2019-12",
+        "barometro-2020-06",
+        "barometro-2020-09",
+        "barometro-2020-12",
+        "barometro-2021-03",
+        "barometro-2021-06",
+        "barometro-2021-09",
+        "barometro-2021-12",
+        "barometro-2022-03",
+        "barometro-2026-06",
+        "barometro-2026-09"
+      ],
+      "breaks": [
+        {
+          "study": "barometro-2022-06",
+          "note": "Cambia la elección de referencia: desde esta oleada la pregunta se refiere a las elecciones del 19 de junio de 2022 (antes, a las de diciembre de 2018, en otro indicador).",
+          "affects": [
+            "*"
+          ]
+        },
+        {
+          "study": "barometro-2023-09",
+          "note": "Por Andalucía pasa a etiquetarse «Por Andalucía/Sumar» (hasta diciembre de 2025).",
+          "affects": [
+            "por_andalucia",
+            "otros"
+          ]
+        },
+        {
+          "study": "barometro-2025-09",
+          "note": "Nueva respuesta: «Votaba en otra comunidad».",
+          "affects": [
+            "otra_ccaa",
+            "no_voto"
+          ]
+        },
+        {
+          "study": "barometro-2026-03",
+          "note": "PACMA se recoge aparte y la etiqueta vuelve a ser «Por Andalucía».",
+          "affects": [
+            "pacma",
+            "otros"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "study": "barometro-2022-06",
+          "variable": "P2008a",
+          "category": "pp",
+          "published": 38.1,
+          "computed": 38.07
+        },
+        {
+          "study": "barometro-2022-06",
+          "variable": "P2008a",
+          "category": "psoe",
+          "published": 17.5,
+          "computed": 17.45
+        },
+        {
+          "study": "barometro-2022-06",
+          "variable": "P2008a",
+          "category": "vox",
+          "published": 10.7,
+          "computed": 10.73
+        },
+        {
+          "study": "barometro-2022-06",
+          "variable": "P2008a",
+          "category": "por_andalucia",
+          "published": 4.7,
+          "computed": 4.73
+        },
+        {
+          "study": "barometro-2022-06",
+          "variable": "P2008a",
+          "category": "aa",
+          "published": 2.9,
+          "computed": 2.85
+        },
+        {
+          "study": "barometro-2022-06",
+          "variable": "P2008a",
+          "category": "no_voto",
+          "published": 13.5,
+          "computed": 13.5
+        },
+        {
+          "study": "barometro-2022-06",
+          "variable": "P2008a",
+          "category": "cs",
+          "published": 2.5,
+          "computed": 2.48
+        },
+        {
+          "study": "barometro-2022-09",
+          "variable": "P2008A",
+          "category": "pp",
+          "published": 34.3,
+          "computed": 34.35
+        },
+        {
+          "study": "barometro-2022-09",
+          "variable": "P2008A",
+          "category": "por_andalucia",
+          "published": 7.8,
+          "computed": 7.77
+        },
+        {
+          "study": "barometro-2022-09",
+          "variable": "P2008A",
+          "category": "psoe",
+          "published": 16.5,
+          "computed": 16.54
+        },
+        {
+          "study": "barometro-2022-09",
+          "variable": "P2008A",
+          "category": "aa",
+          "published": 4.1,
+          "computed": 4.12
+        },
+        {
+          "study": "barometro-2022-12",
+          "variable": "P2008A",
+          "category": "pp",
+          "published": 30.1,
+          "computed": 30.09
+        },
+        {
+          "study": "barometro-2022-12",
+          "variable": "P2008A",
+          "category": "por_andalucia",
+          "published": 8.8,
+          "computed": 8.82
+        },
+        {
+          "study": "barometro-2022-12",
+          "variable": "P2008A",
+          "category": "nulo",
+          "published": 3.6,
+          "computed": 3.6
+        },
+        {
+          "study": "barometro-2023-03",
+          "variable": "P2008A",
+          "category": "pp",
+          "published": 30.9,
+          "computed": 30.87
+        },
+        {
+          "study": "barometro-2023-03",
+          "variable": "P2008A",
+          "category": "psoe",
+          "published": 25.5,
+          "computed": 25.46
+        },
+        {
+          "study": "barometro-2023-03",
+          "variable": "P2008A",
+          "category": "aa",
+          "published": 2.7,
+          "computed": 2.71
+        },
+        {
+          "study": "barometro-2023-03",
+          "variable": "P2008A",
+          "category": "por_andalucia",
+          "published": 6.9,
+          "computed": 6.87
+        },
+        {
+          "study": "barometro-2023-06",
+          "variable": "P2008A",
+          "category": "pp",
+          "published": 33.3,
+          "computed": 33.33
+        },
+        {
+          "study": "barometro-2023-06",
+          "variable": "P2008A",
+          "category": "psoe",
+          "published": 23.4,
+          "computed": 23.45
+        },
+        {
+          "study": "barometro-2023-06",
+          "variable": "P2008A",
+          "category": "por_andalucia",
+          "published": 7.5,
+          "computed": 7.48
+        },
+        {
+          "study": "barometro-2023-06",
+          "variable": "P2008A",
+          "category": "vox",
+          "published": 6.3,
+          "computed": 6.31
+        },
+        {
+          "study": "barometro-2023-09",
+          "variable": "P2008A",
+          "category": "pp",
+          "published": 35.4,
+          "computed": 35.36
+        },
+        {
+          "study": "barometro-2023-09",
+          "variable": "P2008A",
+          "category": "por_andalucia",
+          "published": 7.4,
+          "computed": 7.39
+        },
+        {
+          "study": "barometro-2023-09",
+          "variable": "P2008A",
+          "category": "vox",
+          "published": 5.6,
+          "computed": 5.56
+        },
+        {
+          "study": "barometro-2023-09",
+          "variable": "P2008A",
+          "category": "aa",
+          "published": 5.2,
+          "computed": 5.22
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "P2008A",
+          "category": "pp",
+          "published": 39.4,
+          "computed": 39.39
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "P2008A",
+          "category": "otros",
+          "published": 0.4,
+          "computed": 0.43
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "P2008A",
+          "category": "nulo",
+          "published": 2,
+          "computed": 1.96
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "P2008A",
+          "category": "blanco",
+          "published": 3.3,
+          "computed": 3.25
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "P2008A",
+          "category": "no_voto",
+          "published": 9,
+          "computed": 8.98
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "P2008A",
+          "category": "psoe",
+          "published": 18.6,
+          "computed": 18.64
+        },
+        {
+          "study": "barometro-2023-12",
+          "variable": "P2008A",
+          "category": "aa",
+          "published": 3.8,
+          "computed": 3.81
+        },
+        {
+          "study": "barometro-2024-03",
+          "variable": "P2008A",
+          "category": "pp",
+          "published": 30.5,
+          "computed": 30.46
+        },
+        {
+          "study": "barometro-2024-03",
+          "variable": "P2008A",
+          "category": "no_voto",
+          "published": 13.8,
+          "computed": 13.83
+        },
+        {
+          "study": "barometro-2024-03",
+          "variable": "P2008A",
+          "category": "nc",
+          "published": 7.8,
+          "computed": 7.82
+        },
+        {
+          "study": "barometro-2024-03",
+          "variable": "P2008A",
+          "category": "psoe",
+          "published": 18.3,
+          "computed": 18.32
+        },
+        {
+          "study": "barometro-2024-03",
+          "variable": "P2008A",
+          "category": "por_andalucia",
+          "published": 5.8,
+          "computed": 5.82
+        },
+        {
+          "study": "barometro-2024-06",
+          "variable": "P2008A",
+          "category": "pp",
+          "published": 33,
+          "computed": 33.01
+        },
+        {
+          "study": "barometro-2024-06",
+          "variable": "P2008A",
+          "category": "no_edad",
+          "published": 2.8,
+          "computed": 2.82
+        },
+        {
+          "study": "barometro-2024-09",
+          "variable": "P2008A",
+          "category": "pp",
+          "published": 34.1,
+          "computed": 34.1
+        },
+        {
+          "study": "barometro-2024-09",
+          "variable": "P2008A",
+          "category": "vox",
+          "published": 4.2,
+          "computed": 4.21
+        },
+        {
+          "study": "barometro-2024-12",
+          "variable": "P2008A",
+          "category": "pp",
+          "published": 35.5,
+          "computed": 35.48
+        },
+        {
+          "study": "barometro-2024-12",
+          "variable": "P2008A",
+          "category": "por_andalucia",
+          "published": 7.5,
+          "computed": 7.54
+        },
+        {
+          "study": "barometro-2024-12",
+          "variable": "P2008A",
+          "category": "vox",
+          "published": 7.1,
+          "computed": 7.07
+        },
+        {
+          "study": "barometro-2025-03",
+          "variable": "P2008A",
+          "category": "pp",
+          "published": 31.9,
+          "computed": 31.86
+        },
+        {
+          "study": "barometro-2025-03",
+          "variable": "P2008A",
+          "category": "vox",
+          "published": 10.9,
+          "computed": 10.86
+        },
+        {
+          "study": "barometro-2025-03",
+          "variable": "P2008A",
+          "category": "psoe",
+          "published": 21.6,
+          "computed": 21.62
+        },
+        {
+          "study": "barometro-2025-03",
+          "variable": "P2008A",
+          "category": "aa",
+          "published": 2.1,
+          "computed": 2.12
+        },
+        {
+          "study": "barometro-2025-03",
+          "variable": "P2008A",
+          "category": "no_edad",
+          "published": 3.6,
+          "computed": 3.57
+        },
+        {
+          "study": "barometro-2025-06",
+          "variable": "P2008A",
+          "category": "pp",
+          "published": 30.7,
+          "computed": 30.69
+        },
+        {
+          "study": "barometro-2025-06",
+          "variable": "P2008A",
+          "category": "nulo",
+          "published": 4.4,
+          "computed": 4.44
+        },
+        {
+          "study": "barometro-2025-06",
+          "variable": "P2008A",
+          "category": "blanco",
+          "published": 0.8,
+          "computed": 0.75
+        },
+        {
+          "study": "barometro-2025-06",
+          "variable": "P2008A",
+          "category": "no_voto",
+          "published": 16.6,
+          "computed": 16.56
+        },
+        {
+          "study": "barometro-2025-06",
+          "variable": "P2008A",
+          "category": "psoe",
+          "published": 20.4,
+          "computed": 20.42
+        },
+        {
+          "study": "barometro-2025-06",
+          "variable": "P2008A",
+          "category": "aa",
+          "published": 4.2,
+          "computed": 4.22
+        },
+        {
+          "study": "barometro-2025-09",
+          "variable": "P2008A",
+          "category": "pp",
+          "published": 34,
+          "computed": 34.02
+        },
+        {
+          "study": "barometro-2025-09",
+          "variable": "P2008A",
+          "category": "por_andalucia",
+          "published": 9.2,
+          "computed": 9.25
+        },
+        {
+          "study": "barometro-2025-09",
+          "variable": "P2008A",
+          "category": "otra_ccaa",
+          "published": 0.5,
+          "computed": 0.52
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "P2008A",
+          "category": "pp",
+          "published": 29.3,
+          "computed": 29.33
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "P2008A",
+          "category": "nulo",
+          "published": 4.5,
+          "computed": 4.49
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "P2008A",
+          "category": "otra_ccaa",
+          "published": 0.7,
+          "computed": 0.71
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "P2008A",
+          "category": "psoe",
+          "published": 19.4,
+          "computed": 19.4
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "P2008A",
+          "category": "aa",
+          "published": 5.5,
+          "computed": 5.49
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "P2008A",
+          "category": "por_andalucia",
+          "published": 8.5,
+          "computed": 8.46
+        },
+        {
+          "study": "barometro-2026-03",
+          "variable": "P2008A",
+          "category": "pp",
+          "published": 31.6,
+          "computed": 31.64
+        },
+        {
+          "study": "barometro-2026-03",
+          "variable": "P2008A",
+          "category": "psoe",
+          "published": 22.4,
+          "computed": 22.36
+        },
+        {
+          "study": "barometro-2026-03",
+          "variable": "P2008A",
+          "category": "por_andalucia",
+          "published": 9,
+          "computed": 8.99
+        },
+        {
+          "study": "barometro-2026-03",
+          "variable": "P2008A",
+          "category": "pacma",
+          "published": 1.1,
+          "computed": 1.09
+        },
+        {
+          "study": "barometro-2026-03",
+          "variable": "P2008A",
+          "category": "otra_ccaa",
+          "published": 0.8,
+          "computed": 0.85
+        }
+      ],
+      "caveats": [
+        "Se refiere a las elecciones al Parlamento de Andalucía del 19 de junio de 2022 y se pregunta desde junio de 2022 hasta marzo de 2026. Antes y después la pregunta se refiere a otras elecciones, en indicadores aparte.",
+        "El recuerdo de voto no reproduce el resultado electoral: quienes dicen no haber votado son muchos menos que los abstencionistas reales.",
+        "Adelante Andalucía es aquí el partido de Teresa Rodríguez. Por Andalucía es la coalición de IU, Podemos, Más País y otros; entre septiembre de 2023 y diciembre de 2025 el fichero la llama «Por Andalucía/Sumar».",
+        "Junio de 2025: el fichero no trae ponderación; las cifras sin ponderar coinciden con la tabla publicada, incluido un voto nulo (4,4 %) inusualmente alto frente al voto en blanco (0,8 %).",
+        "«Votaba en otra comunidad» solo se recoge desde septiembre de 2025.",
+        "«No tenía edad» no se anota igual en todas las oleadas. De los entrevistados que, por la edad que declaran, no tenían 18 años el 19 de junio de 2022, el fichero anota «No tenía edad» a todos en junio y septiembre de 2024 y en junio de 2025, y a menos del 10 % en marzo y diciembre de 2024 y en septiembre y diciembre de 2025. La mayoría de los demás figura como votante de algún partido, en blanco, nulo o en «No votó». En diciembre de 2022 los 16 entrevistados anotados como «No tenía edad» tienen 20 años o más. «No tenía edad» va del 0,1 % al 4,4 % y sus cambios entre oleadas no son comparables.",
+        "Junio de 2025: «No votó» sube al 16,6 % (entre el 7,0 % y el 13,8 % en las demás oleadas) y «No contesta» baja al 0,7 % (entre el 1,3 % y el 7,8 %). De los 160 entrevistados que dicen haber votado nulo, 68 votarían ahora en blanco y 9 nulo; en marzo, septiembre y diciembre de 2025 la mayoría de quienes dicen haber votado nulo votaría nulo (24 de 39, 63 de 85 y 115 de 164). De los 596 que dicen no haber ido a votar, 85 votarían a Por Andalucía y 71 nulo (12 y 3 de 392 en marzo de 2025). El voto nulo, el voto en blanco, «No votó» y «No contesta» de junio de 2025 no son comparables con los de otras oleadas.",
+        "Marzo de 2024: el PP baja del 39,4 % al 30,5 %, y suben «No votó» (del 9,0 % al 13,8 %), «No contesta» (del 3,3 % al 7,8 %) y el voto en blanco (del 3,3 % al 5,4 %). En junio de 2024 «No contesta» baja al 1,6 %, el voto en blanco al 3,4 % y el PP sube al 33,0 %. En marzo de 2024 la intención de voto al PP baja 13,5 puntos y la simpatía por el PP 12,2; en junio la simpatía sube 6,9 puntos y la intención 1,9. El 60 % de quienes recuerdan haber votado al PP dice que lo votaría ahora, frente a entre el 68 % y el 91 % en las demás oleadas. Los cambios de marzo y de junio de 2024 no son comparables.",
+        "En marzo de 2023 y en marzo de 2025, además de Almería, se aparta de sus valores habituales Málaga, y en marzo de 2025 también Huelva. En Málaga el PP tiene el 21,9 % y el 18,2 % (entre el 30,4 % y el 45,8 % en las demás oleadas) y en marzo de 2023 el PSOE el 33,6 % (entre el 15,1 % y el 24,0 %). En Huelva Vox tiene el 22,1 % en marzo de 2025 (entre el 4,0 % y el 11,5 % en las demás oleadas), y en esa oleada también tiene su valor más alto en la intención de voto (25,2 %) y en la simpatía (23,4 %). En el total andaluz el exceso del PP en Almería y el defecto en Málaga casi se compensan: en marzo de 2025 el PP tiene el 31,9 %, el 28,4 % sin Almería y el 31,3 % sin Almería ni Málaga.",
+        "Septiembre de 2022: el recuerdo apenas varía por sexo, edad o provincia. El PP tiene el 34,6 % entre 18 y 29 años y el 32,8 % con 65 años o más (23,8 % y 37,6 % en diciembre de 2022), y Vox el 7,4 % entre los hombres y el 7,9 % entre las mujeres. Los desgloses por sexo, edad y provincia de septiembre de 2022 no son comparables con los de otras oleadas.",
+        "El recuerdo se refiere siempre a las elecciones de 2022, pero su reparto cambia de una oleada a otra a la vez que la intención de voto y la simpatía por el mismo partido. En marzo de 2023 el PSOE sube 9,2 puntos en recuerdo, 9,5 en intención y 9,8 en simpatía; en marzo de 2024 el PP baja 8,9, 13,5 y 12,2 puntos; en septiembre de 2024 Vox baja 2,9, 2,8 y 2,7; en marzo de 2025 Vox sube 3,8, 4,3 y 3,5, y en diciembre de 2025 el PP baja 4,7, 6,5 y 8,9. El voto emitido en 2022 no cambia, así que esas subidas y bajadas no son cambios de voto."
+      ],
+      "changes_suppress": [
+        {
+          "study": "barometro-2022-09",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "no_edad"
+        },
+        {
+          "study": "barometro-2022-12",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "no_edad"
+        },
+        {
+          "study": "barometro-2023-03",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "no_edad"
+        },
+        {
+          "study": "barometro-2023-06",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "no_edad"
+        },
+        {
+          "study": "barometro-2023-09",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "no_edad"
+        },
+        {
+          "study": "barometro-2023-12",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "no_edad"
+        },
+        {
+          "study": "barometro-2024-03",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "no_edad"
+        },
+        {
+          "study": "barometro-2024-06",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "no_edad"
+        },
+        {
+          "study": "barometro-2024-09",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "no_edad"
+        },
+        {
+          "study": "barometro-2024-12",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "no_edad"
+        },
+        {
+          "study": "barometro-2025-03",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "no_edad"
+        },
+        {
+          "study": "barometro-2025-06",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "no_edad"
+        },
+        {
+          "study": "barometro-2025-09",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "no_edad"
+        },
+        {
+          "study": "barometro-2025-12",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "no_edad"
+        },
+        {
+          "study": "barometro-2026-03",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "no_edad"
+        },
+        {
+          "study": "barometro-2025-06",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "nulo"
+        },
+        {
+          "study": "barometro-2025-06",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "blanco"
+        },
+        {
+          "study": "barometro-2025-06",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "no_voto"
+        },
+        {
+          "study": "barometro-2025-06",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "nc"
+        },
+        {
+          "study": "barometro-2025-06",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "otros"
+        },
+        {
+          "study": "barometro-2025-09",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "nulo"
+        },
+        {
+          "study": "barometro-2025-09",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "blanco"
+        },
+        {
+          "study": "barometro-2025-09",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "no_voto"
+        },
+        {
+          "study": "barometro-2025-09",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "nc"
+        },
+        {
+          "study": "barometro-2025-09",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "otros"
+        },
+        {
+          "study": "barometro-2024-03",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "pp"
+        },
+        {
+          "study": "barometro-2024-03",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "no_voto"
+        },
+        {
+          "study": "barometro-2024-03",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "nc"
+        },
+        {
+          "study": "barometro-2024-03",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "blanco"
+        },
+        {
+          "study": "barometro-2024-03",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "ns"
+        },
+        {
+          "study": "barometro-2024-06",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "pp"
+        },
+        {
+          "study": "barometro-2024-06",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "no_voto"
+        },
+        {
+          "study": "barometro-2024-06",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "nc"
+        },
+        {
+          "study": "barometro-2024-06",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "blanco"
+        },
+        {
+          "study": "barometro-2024-06",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "ns"
+        },
+        {
+          "study": "barometro-2023-03",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "psoe"
+        },
+        {
+          "study": "barometro-2023-03",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "aa"
+        },
+        {
+          "study": "barometro-2023-03",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "nulo"
+        },
+        {
+          "study": "barometro-2023-03",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "nc"
+        },
+        {
+          "study": "barometro-2023-06",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "psoe"
+        },
+        {
+          "study": "barometro-2023-06",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "aa"
+        },
+        {
+          "study": "barometro-2023-06",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "nulo"
+        },
+        {
+          "study": "barometro-2023-06",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "nc"
+        },
+        {
+          "study": "barometro-2024-09",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "vox"
+        },
+        {
+          "study": "barometro-2024-09",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "por_andalucia"
+        },
+        {
+          "study": "barometro-2024-09",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "nc"
+        },
+        {
+          "study": "barometro-2024-12",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "vox"
+        },
+        {
+          "study": "barometro-2024-12",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "por_andalucia"
+        },
+        {
+          "study": "barometro-2024-12",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "nc"
+        },
+        {
+          "study": "barometro-2025-03",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "vox"
+        },
+        {
+          "study": "barometro-2025-03",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "aa"
+        },
+        {
+          "study": "barometro-2025-03",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "ns"
+        },
+        {
+          "study": "barometro-2025-06",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "vox"
+        },
+        {
+          "study": "barometro-2025-06",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "aa"
+        },
+        {
+          "study": "barometro-2025-06",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "ns"
+        },
+        {
+          "study": "barometro-2025-12",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "pp"
+        },
+        {
+          "study": "barometro-2025-12",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "nulo"
+        },
+        {
+          "study": "barometro-2026-03",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "pp"
+        },
+        {
+          "study": "barometro-2026-03",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "nulo"
+        },
+        {
+          "study": "barometro-2023-12",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "otros"
+        },
+        {
+          "study": "barometro-2023-12",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "ns"
+        },
+        {
+          "study": "barometro-2024-03",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "otros"
+        },
+        {
+          "study": "barometro-2022-09",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "pp"
+        },
+        {
+          "study": "barometro-2022-09",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "vox"
+        },
+        {
+          "study": "barometro-2022-09",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "por_andalucia"
+        },
+        {
+          "study": "barometro-2022-09",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "blanco"
+        },
+        {
+          "study": "barometro-2022-09",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "ns"
+        }
+      ]
+    },
+    {
+      "id": "recuerdo_2026",
+      "title": "Recuerdo de voto: autonómicas de 2026",
+      "kind": "categorical",
+      "unit": "% de entrevistados",
+      "description": "Partido o coalición que los entrevistados dicen haber votado en las elecciones al Parlamento de Andalucía de mayo de 2026.",
+      "question": "¿Y podría decirme a qué partido o coalición votó en las últimas elecciones al Parlamento de Andalucía? (RESPUESTA ESPONTÁNEA)",
+      "categories": [
+        {
+          "key": "pp",
+          "label": "PP"
+        },
+        {
+          "key": "psoe",
+          "label": "PSOE"
+        },
+        {
+          "key": "vox",
+          "label": "Vox"
+        },
+        {
+          "key": "aa",
+          "label": "Adelante Andalucía"
+        },
+        {
+          "key": "por_andalucia",
+          "label": "Por Andalucía"
+        },
+        {
+          "key": "salf",
+          "label": "Se Acabó La Fiesta"
+        },
+        {
+          "key": "pacma",
+          "label": "PACMA"
+        },
+        {
+          "key": "otros",
+          "label": "Otros partidos"
+        },
+        {
+          "key": "nulo",
+          "label": "Voto nulo"
+        },
+        {
+          "key": "blanco",
+          "label": "En blanco"
+        },
+        {
+          "key": "no_voto",
+          "label": "No votó"
+        },
+        {
+          "key": "no_edad",
+          "label": "No tenía edad"
+        },
+        {
+          "key": "otra_ccaa",
+          "label": "Votaba en otra comunidad"
+        },
+        {
+          "key": "ns",
+          "label": "No sabe"
+        },
+        {
+          "key": "nc",
+          "label": "No contesta"
+        }
+      ],
+      "series": [
+        {
+          "key": "main",
+          "label": "Autonómicas de 2026",
+          "waves": [
+            {
+              "study": "barometro-2026-06",
+              "variable": "P2008A",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "por_andalucia",
+                "5": "aa",
+                "6": "salf",
+                "7": "otros",
+                "8": "nulo",
+                "9": "blanco",
+                "10": "no_edad",
+                "11": "no_voto",
+                "12": "otra_ccaa",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "Peso",
+              "wording": "¿Y podría decirme a qué partido o coalición votó en las últimas elecciones al Parlamento de Andalucía? (RESPUESTA ESPONTÁNEA)",
+              "note": "Primera oleada tras las elecciones de mayo de 2026. El cuestionario no da la fecha; la estimación de voto del informe de septiembre de 2026 se compara con las «Elecciones Andaluzas Mayo 2026», y el cambio de referencia se ve también en las opciones (Se Acabó La Fiesta, sin Ciudadanos) y en los resultados."
+            },
+            {
+              "study": "barometro-2026-09",
+              "variable": "P2008A",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "por_andalucia",
+                "5": "aa",
+                "6": "salf",
+                "7": "pacma",
+                "8": "otros",
+                "9": "nulo",
+                "10": "blanco",
+                "11": "no_edad",
+                "12": "no_voto",
+                "13": "otra_ccaa",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "Peso",
+              "note": "El fichero separa PACMA (código 7) y desplaza los códigos siguientes."
+            }
+          ]
+        }
+      ],
+      "not_asked": [
+        "barometro-2019-06",
+        "barometro-2019-12",
+        "barometro-2020-06",
+        "barometro-2020-09",
+        "barometro-2020-12",
+        "barometro-2021-03",
+        "barometro-2021-06",
+        "barometro-2021-09",
+        "barometro-2021-12",
+        "barometro-2022-03",
+        "barometro-2022-06",
+        "barometro-2022-09",
+        "barometro-2022-12",
+        "barometro-2023-03",
+        "barometro-2023-06",
+        "barometro-2023-09",
+        "barometro-2023-12",
+        "barometro-2024-03",
+        "barometro-2024-06",
+        "barometro-2024-09",
+        "barometro-2024-12",
+        "barometro-2025-03",
+        "barometro-2025-06",
+        "barometro-2025-09",
+        "barometro-2025-12",
+        "barometro-2026-03"
+      ],
+      "breaks": [
+        {
+          "study": "barometro-2026-06",
+          "note": "Cambia la elección de referencia: desde esta oleada la pregunta se refiere a las elecciones de mayo de 2026. Aparece Se Acabó La Fiesta y desaparece Ciudadanos.",
+          "affects": [
+            "*"
+          ]
+        },
+        {
+          "study": "barometro-2026-09",
+          "note": "PACMA se recoge aparte.",
+          "affects": [
+            "pacma",
+            "otros"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "study": "barometro-2026-06",
+          "variable": "P2008A",
+          "category": "pp",
+          "published": 31.5,
+          "computed": 31.48
+        },
+        {
+          "study": "barometro-2026-06",
+          "variable": "P2008A",
+          "category": "psoe",
+          "published": 16.1,
+          "computed": 16.13
+        },
+        {
+          "study": "barometro-2026-06",
+          "variable": "P2008A",
+          "category": "aa",
+          "published": 12.9,
+          "computed": 12.86
+        },
+        {
+          "study": "barometro-2026-06",
+          "variable": "P2008A",
+          "category": "vox",
+          "published": 9.4,
+          "computed": 9.41
+        },
+        {
+          "study": "barometro-2026-06",
+          "variable": "P2008A",
+          "category": "por_andalucia",
+          "published": 8,
+          "computed": 8
+        },
+        {
+          "study": "barometro-2026-06",
+          "variable": "P2008A",
+          "category": "salf",
+          "published": 1.7,
+          "computed": 1.66
+        },
+        {
+          "study": "barometro-2026-06",
+          "variable": "P2008A",
+          "category": "otros",
+          "published": 2.6,
+          "computed": 2.6
+        },
+        {
+          "study": "barometro-2026-06",
+          "variable": "P2008A",
+          "category": "no_voto",
+          "published": 8,
+          "computed": 7.95
+        },
+        {
+          "study": "barometro-2026-06",
+          "variable": "P2008A",
+          "category": "blanco",
+          "published": 3.5,
+          "computed": 3.51
+        },
+        {
+          "study": "barometro-2026-06",
+          "variable": "P2008A",
+          "category": "nulo",
+          "published": 1.7,
+          "computed": 1.72
+        },
+        {
+          "study": "barometro-2026-06",
+          "variable": "P2008A",
+          "category": "nc",
+          "published": 3.3,
+          "computed": 3.28
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "P2008A",
+          "category": "pp",
+          "published": 33.5,
+          "computed": 33.45
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "P2008A",
+          "category": "psoe",
+          "published": 17.7,
+          "computed": 17.68
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "P2008A",
+          "category": "aa",
+          "published": 10.3,
+          "computed": 10.26
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "P2008A",
+          "category": "vox",
+          "published": 9.7,
+          "computed": 9.75
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "P2008A",
+          "category": "por_andalucia",
+          "published": 6.7,
+          "computed": 6.69
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "P2008A",
+          "category": "salf",
+          "published": 1.7,
+          "computed": 1.67
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "P2008A",
+          "category": "pacma",
+          "published": 1.2,
+          "computed": 1.21
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "P2008A",
+          "category": "no_voto",
+          "published": 8.7,
+          "computed": 8.68
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "P2008A",
+          "category": "blanco",
+          "published": 4,
+          "computed": 4.01
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "P2008A",
+          "category": "otros",
+          "published": 0.5,
+          "computed": 0.53
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "P2008A",
+          "category": "nulo",
+          "published": 1.9,
+          "computed": 1.86
+        }
+      ],
+      "caveats": [
+        "Se refiere a las elecciones al Parlamento de Andalucía de mayo de 2026. El cuestionario no da la fecha; el informe de septiembre de 2026 compara su estimación con esas elecciones.",
+        "El recuerdo de voto no reproduce el resultado electoral: quienes dicen no haber votado son muchos menos que los abstencionistas reales.",
+        "Adelante Andalucía es el partido de Teresa Rodríguez y Por Andalucía la coalición de IU, Podemos y otros.",
+        "Por ahora solo hay dos oleadas con esta referencia.",
+        "Junio de 2026: la ideología casa menos con el partido recordado que en septiembre de 2026. Quienes recuerdan haber votado a Vox se sitúan en el 6,7 de media (7,5 en septiembre), y quienes recuerdan haber votado a Adelante Andalucía o a Por Andalucía, en el 4,0 (3,4 y 3,5 en septiembre). Entre quienes se sitúan a la derecha, el 5,1 % recuerda haber votado a Adelante Andalucía (0,4 % en septiembre). Lo mismo se ve en la simpatía por partido. Los desgloses por ideología de junio y de septiembre de 2026 no se pueden comparar."
+      ]
+    },
+    {
+      "id": "participacion_recuerdo",
+      "title": "Participación declarada en las autonómicas de 2018",
+      "kind": "categorical",
+      "unit": "% de entrevistados",
+      "description": "Situación que los entrevistados dicen haber tenido en las elecciones al Parlamento de Andalucía del 2 de diciembre de 2018: si votaron, si no fueron o si no tenían edad.",
+      "question": "En concreto, ¿cuál de las siguientes frases describe mejor su situación en las pasadas elecciones al Parlamento de Andalucía del 2 de diciembre del 2018?",
+      "categories": [
+        {
+          "key": "voto_seguro",
+          "label": "Seguro que votó"
+        },
+        {
+          "key": "habitual_no",
+          "label": "Suele votar, esa vez no"
+        },
+        {
+          "key": "penso_ir",
+          "label": "Pensó ir, pero no fue"
+        },
+        {
+          "key": "no_fue",
+          "label": "No fue a votar"
+        },
+        {
+          "key": "no_edad",
+          "label": "No tenía edad"
+        },
+        {
+          "key": "ns",
+          "label": "No sabe"
+        },
+        {
+          "key": "nc",
+          "label": "No contesta"
+        }
+      ],
+      "series": [
+        {
+          "key": "main",
+          "label": "Autonómicas de 2018",
+          "waves": [
+            {
+              "study": "barometro-2019-06",
+              "variable": "P2008a",
+              "map": {
+                "1": "no_edad",
+                "2": "no_fue",
+                "3": "penso_ir",
+                "4": "habitual_no",
+                "5": "voto_seguro",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": null,
+              "note": "El fichero no tiene ponderación y la tabla publicada tampoco está ponderada. Nadie eligió «No voté porque no tenía edad»."
+            },
+            {
+              "study": "barometro-2019-12",
+              "variable": "P2008",
+              "map": {
+                "1": "no_edad",
+                "2": "no_fue",
+                "3": "penso_ir",
+                "4": "habitual_no",
+                "5": "voto_seguro",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": null,
+              "note": "El fichero no trae ponderación y la tabla publicada pondera por provincia: se aplican los coeficientes por provincia reconstruidos (véase «Método y fuentes»)."
+            },
+            {
+              "study": "barometro-2020-06",
+              "variable": "P2008",
+              "map": {
+                "1": "no_edad",
+                "2": "no_fue",
+                "3": "penso_ir",
+                "4": "habitual_no",
+                "5": "voto_seguro",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "Coefpond",
+              "note": "El peso Coefpond no se detecta solo (etiqueta «Coeficiente Ponderación»): con él los porcentajes coinciden con la tabla publicada."
+            }
+          ]
+        }
+      ],
+      "not_asked": [
+        "barometro-2020-09",
+        "barometro-2020-12",
+        "barometro-2021-03",
+        "barometro-2021-06",
+        "barometro-2021-09",
+        "barometro-2021-12",
+        "barometro-2022-03",
+        "barometro-2022-06",
+        "barometro-2022-09",
+        "barometro-2022-12",
+        "barometro-2023-03",
+        "barometro-2023-06",
+        "barometro-2023-09",
+        "barometro-2023-12",
+        "barometro-2024-03",
+        "barometro-2024-06",
+        "barometro-2024-09",
+        "barometro-2024-12",
+        "barometro-2025-03",
+        "barometro-2025-06",
+        "barometro-2025-09",
+        "barometro-2025-12",
+        "barometro-2026-03",
+        "barometro-2026-06",
+        "barometro-2026-09"
+      ],
+      "breaks": [
+        {
+          "study": "barometro-2020-06",
+          "note": "Cambio de diseño: de unas 2.600 entrevistas mixtas (teléfono, internet y, en junio de 2019, presencial) a 3.600 entrevistas telefónicas (móviles y fijos). Las dos oleadas de 2019 no son estrictamente comparables con las siguientes.",
+          "affects": [
+            "*"
+          ]
+        },
+        {
+          "study": "barometro-2019-12",
+          "note": "Cambio de diseño: desaparecen las entrevistas presenciales (12,6 % en junio de 2019) y las entrevistas por internet pasan del 36,7 % al 51 %; el resto son telefónicas. También cambia la empresa que hace el trabajo de campo. El reparto de la muestra por provincias es casi idéntico en las dos oleadas, pero junio de 2019 se muestra sin ponderar, como su tabla publicada, y diciembre de 2019 ponderado por provincia. En diciembre de 2019 dice estar seguro de haber votado el 87,6 % de los entrevistados por teléfono y el 77,2 % de los entrevistados por internet; «Pensó ir, pero no fue» lo elige el 0,5 % y el 4,2 %. Junio y diciembre de 2019 no son comparables entre sí.",
+          "affects": [
+            "*"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "study": "barometro-2019-06",
+          "variable": "P2008a",
+          "category": "no_fue",
+          "published": 10.6,
+          "computed": 10.59
+        },
+        {
+          "study": "barometro-2019-06",
+          "variable": "P2008a",
+          "category": "penso_ir",
+          "published": 5.9,
+          "computed": 5.93
+        },
+        {
+          "study": "barometro-2019-06",
+          "variable": "P2008a",
+          "category": "habitual_no",
+          "published": 5.7,
+          "computed": 5.66
+        },
+        {
+          "study": "barometro-2019-06",
+          "variable": "P2008a",
+          "category": "voto_seguro",
+          "published": 70.2,
+          "computed": 70.16
+        },
+        {
+          "study": "barometro-2019-06",
+          "variable": "P2008a",
+          "category": "ns",
+          "published": 3,
+          "computed": 3
+        },
+        {
+          "study": "barometro-2019-06",
+          "variable": "P2008a",
+          "category": "nc",
+          "published": 4.7,
+          "computed": 4.66
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P2008",
+          "category": "no_edad",
+          "published": 0.9,
+          "computed": 0.88,
+          "note": "Con los coeficientes por provincia reconstruidos."
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P2008",
+          "category": "no_fue",
+          "published": 9,
+          "computed": 8.83,
+          "note": "Con los coeficientes por provincia reconstruidos."
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P2008",
+          "category": "penso_ir",
+          "published": 2.5,
+          "computed": 2.4,
+          "note": "Con los coeficientes por provincia reconstruidos."
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P2008",
+          "category": "habitual_no",
+          "published": 2.7,
+          "computed": 2.7,
+          "note": "Con los coeficientes por provincia reconstruidos."
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P2008",
+          "category": "voto_seguro",
+          "published": 82,
+          "computed": 82.19,
+          "note": "Con los coeficientes por provincia reconstruidos."
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P2008",
+          "category": "ns",
+          "published": 1.3,
+          "computed": 1.41,
+          "note": "Con los coeficientes por provincia reconstruidos."
+        },
+        {
+          "study": "barometro-2019-12",
+          "variable": "P2008",
+          "category": "nc",
+          "published": 1.6,
+          "computed": 1.6,
+          "note": "Con los coeficientes por provincia reconstruidos."
+        },
+        {
+          "study": "barometro-2020-06",
+          "variable": "P2008",
+          "category": "no_edad",
+          "published": 1.4,
+          "computed": 1.38,
+          "note": "Calculado con el peso Coefpond, el coeficiente de ponderación del fichero."
+        },
+        {
+          "study": "barometro-2020-06",
+          "variable": "P2008",
+          "category": "no_fue",
+          "published": 11,
+          "computed": 11.03,
+          "note": "Calculado con el peso Coefpond, el coeficiente de ponderación del fichero."
+        },
+        {
+          "study": "barometro-2020-06",
+          "variable": "P2008",
+          "category": "penso_ir",
+          "published": 3.6,
+          "computed": 3.64,
+          "note": "Calculado con el peso Coefpond, el coeficiente de ponderación del fichero."
+        },
+        {
+          "study": "barometro-2020-06",
+          "variable": "P2008",
+          "category": "habitual_no",
+          "published": 4.7,
+          "computed": 4.73,
+          "note": "Calculado con el peso Coefpond, el coeficiente de ponderación del fichero."
+        },
+        {
+          "study": "barometro-2020-06",
+          "variable": "P2008",
+          "category": "voto_seguro",
+          "published": 76,
+          "computed": 76,
+          "note": "Calculado con el peso Coefpond, el coeficiente de ponderación del fichero."
+        },
+        {
+          "study": "barometro-2020-06",
+          "variable": "P2008",
+          "category": "ns",
+          "published": 1.5,
+          "computed": 1.45,
+          "note": "Calculado con el peso Coefpond, el coeficiente de ponderación del fichero."
+        },
+        {
+          "study": "barometro-2020-06",
+          "variable": "P2008",
+          "category": "nc",
+          "published": 1.8,
+          "computed": 1.77,
+          "note": "Calculado con el peso Coefpond, el coeficiente de ponderación del fichero."
+        }
+      ],
+      "caveats": [
+        "Solo se preguntó en junio y diciembre de 2019 y en junio de 2020, siempre sobre las elecciones del 2 de diciembre de 2018. Desde septiembre de 2020 «No fui a votar» y «No voté porque no tenía edad» se recogen dentro de la pregunta de recuerdo de voto.",
+        "La participación declarada supera con mucho la participación oficial de 2018.",
+        "Diciembre de 2019: el fichero publicado no trae la ponderación por provincia que usa la tabla publicada; se aplican esos coeficientes, reconstruidos, y las cifras coinciden con la tabla."
+      ]
+    }
+  ]
+}

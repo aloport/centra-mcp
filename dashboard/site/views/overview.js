@@ -1,0 +1,179 @@
+// The front page: the last Barómetro at a glance, what moved beyond sampling
+// error since the wave before, the long series of vote intention with the
+// elections, the map of provinces, and the way into every topic.
+import { d3, el, $, state, f1, f2, fInt, fSigned1, fSigned2, fMonthYear, waveMonth, arr, loadInd, loadBy, waveIndex, waveName, fieldwork, barometers, setTitle } from "../lib/core.js";
+import { paint, colourFor, NEUTRAL, MAIN_PARTIES } from "../lib/colours.js";
+import { bars } from "../lib/bars.js";
+import { leaderScatter } from "../lib/scatter.js";
+import { lineChart } from "../lib/linechart.js";
+import { provinceMap, PROVINCES, mapDomain } from "../lib/map.js";
+import { eventsToggle } from "../lib/ui.js";
+import { moversBlock } from "./changes.js";
+
+const CARDS = [
+  { ind: "intencion_voto", title: "Intención directa de voto", note: "Respuesta directa, sin estimación de voto.", top: 8, exclude: NEUTRAL },
+  { ind: "valoracion_lideres", title: "Conocer y valorar a los líderes", note: "Nota media entre quienes los conocen; cruces: IC 95\u00a0%.", rating: true, scatter: true },
+  { ind: "problema_andalucia", title: "El principal problema de Andalucía", note: "Respuesta espontánea, agrupada por temas.", top: 6, exclude: ["ns", "nc", "otros", "ninguno"] },
+  { ind: "economia_personal_futuro", title: "Su economía personal dentro de un año", note: "", top: 5, ordinal: true },
+];
+
+const latestOf = (ind) => {
+  const waves = waveIndex();
+  return arr(ind.waves).filter((w) => waves.get(w)).sort((a, b) => waves.get(a).i - waves.get(b).i).pop();
+};
+
+async function card(host, cfg) {
+  const ind = state.meta.indicators.find((i) => i.id === cfg.ind);
+  if (!ind) { host.remove(); return; }
+  const data = await loadInd(ind.id);
+  const waves = waveIndex();
+  const last = latestOf(ind);
+  let rows = [];
+  let prev = null;
+  if (cfg.scatter) {
+    const pts = [];
+    for (const [k, s] of (ind.series || []).entries()) {
+      const e = (data.series[s.key] || {})[last];
+      if (!e || !e.v.mean || !e.v.know) continue;
+      prev = prev || e.prev;
+      pts.push({ key: s.key, label: s.label, colour: colourFor(s.party || s.key, k, "party"), know: e.v.know, mean: e.v.mean, n: e.n, nk: e.nk, prev: null });
+    }
+    const lw = waves.get(last);
+    const holder = el("div", { class: "card-chart" });
+    host.replaceChildren(
+      el("h3", {}, el("a", { href: `#/indicadores/${ind.id}`, text: cfg.title })),
+      el("p", { class: "card-sub", text: `${lw.label} · ${cfg.note}` }),
+      holder,
+      el("a", { class: "more", href: `#/indicadores/${ind.id}`, text: "Ver cada oleada" }));
+    const ys = pts.flatMap((p) => [p.mean[1], p.mean[2]]);
+    leaderScatter(holder, pts, { wave: last, title: cfg.title, xDomain: [0, 100], yDomain: [Math.floor(Math.min(...ys)) - 0.5, Math.ceil(Math.max(...ys)) + 0.5], height: 300 });
+    return;
+  }
+  if (cfg.rating) {
+    for (const [k, s] of (ind.series || []).entries()) {
+      const e = (data.series[s.key] || {})[last];
+      if (!e || !e.v.mean) continue;
+      prev = prev || e.prev;
+      rows.push({ key: s.key, label: s.label, colour: colourFor(s.party || s.key, k, "party"), v: e.v.mean, d: e.d && e.d.mean });
+    }
+    rows.sort((a, b) => b.v[0] - a.v[0]);
+  } else {
+    const e = (data.series[(ind.series || [])[0].key] || {})[last];
+    if (!e) { host.remove(); return; }
+    prev = e.prev;
+    const cats = paint(ind.categories || []);
+    rows = cats.filter((c) => e.v[c.key] && !(cfg.exclude || []).includes(c.key))
+      .map((c) => ({ key: c.key, label: c.label, colour: c.colour, v: e.v[c.key], d: e.d && e.d[c.key] }))
+      .sort((a, b) => (cfg.ordinal ? 0 : b.v[0] - a.v[0])).slice(0, cfg.top || 8);
+  }
+  const lw = waves.get(last), pw = prev ? waves.get(prev) : null;
+  const holder = el("div", { class: "card-chart" });
+  host.replaceChildren(
+    el("h3", {}, el("a", { href: `#/indicadores/${ind.id}`, text: cfg.title })),
+    el("p", { class: "card-sub", text: `${lw.label}${pw ? ` · cambio desde ${pw.label}, en negrita si supera la variación habitual entre oleadas` : ""}${cfg.note ? ` · ${cfg.note}` : ""}` }),
+    holder,
+    el("a", { class: "more", href: `#/indicadores/${ind.id}`, text: "Ver la serie completa" }));
+  const quiet = !!ind.middle || (pw && lw && pw.firm !== lw.firm);
+  for (const r of rows) if (quiet) r.quiet = true;
+  bars(holder, rows, { mean: !!cfg.rating, max: cfg.rating ? 10 : null, title: cfg.title, prevLabel: pw ? pw.label : "", waveLabel: waveName(lw), noise: (state.meta.noise && state.meta.noise.factor) || 1 });
+}
+
+async function featured(host) {
+  const ind = state.meta.indicators.find((i) => i.id === "intencion_voto");
+  if (!ind) { host.remove(); return; }
+  const data = await loadInd(ind.id);
+  const waves = waveIndex();
+  const cats = paint(ind.categories || []).filter((c) => MAIN_PARTIES.includes(c.key));
+  const series = cats.map((c) => ({ ...c, points: Object.entries(data.series.main || {}).filter(([w, e]) => waves.get(w) && e.v[c.key])
+    .map(([w, e]) => ({ wave: w, date: waves.get(w).date, v: e.v[c.key][0], lo: e.v[c.key][1], hi: e.v[c.key][2], n: e.n, d: e.d && e.d[c.key], prev: e.prev })) }))
+    .filter((s) => s.points.length);
+  const holder = el("div");
+  const redraw = () => lineChart(holder, { series, unit: "% de entrevistados", breaks: arr(ind.breaks), title: "Intención directa de voto en las elecciones andaluzas", exportName: "intencion_voto", height: 420 });
+  host.replaceChildren(
+    el("div", { class: "section-head" },
+      el("div", {}, el("h2", { text: "La intención de voto, desde 2019" }),
+        el("p", { class: "sub", text: "Porcentaje de entrevistados que dicen que votarían a cada partido en unas elecciones andaluzas (respuesta directa, sin estimación de voto), con su intervalo de confianza del 95\u00a0%. Las líneas verticales discontinuas marcan las elecciones y el estado de alarma; los números en círculo, los cambios de la pregunta." })),
+      eventsToggle(() => { redraw(); })),
+    holder,
+    el("p", { class: "hint" }, "Los números en círculo señalan cambios de la pregunta o de sus categorías; se explican en ", el("a", { href: "#/indicadores/intencion_voto", text: "la ficha del indicador" }), "."));
+  redraw();
+}
+
+async function mapTeaser(host) {
+  const ind = state.meta.indicators.find((i) => i.id === "valoracion_lideres");
+  if (!ind || !state.geo) { host.remove(); return; }
+  const data = await loadBy(ind.id);
+  const waves = waveIndex();
+  const s = (ind.series || []).find((x) => x.key === "juanma_moreno") || ind.series[0];
+  const byWave = data.series[s.key] || {};
+  const avail = Object.keys(byWave).filter((w) => waves.get(w) && byWave[w].by && byWave[w].by.desg_provincia).sort((a, b) => waves.get(a).i - waves.get(b).i);
+  if (!avail.length) { host.remove(); return; }
+  const last = avail[avail.length - 1];
+  const values = {};
+  for (const p of PROVINCES) { const e = byWave[last].by.desg_provincia[p.key]; if (e && e.v.mean) values[p.key] = { v: e.v.mean, n: e.n, cls: e.cls ? e.cls.mean : null }; }
+  const all = avail.flatMap((w) => PROVINCES.map((p) => byWave[w].by.desg_provincia[p.key]).filter((e) => e && e.v.mean).map((e) => e.v.mean[0]));
+  const holder = el("div");
+  host.replaceChildren(
+    el("h2", { text: `${s.label}, provincia a provincia` }),
+    el("p", { class: "sub", text: `Valoración media de 1 a 10 en el Barómetro de ${waveMonth(waves.get(last))}. El color marca las provincias que se separan del resto de Andalucía más de lo que explica el error de muestreo (con corrección por las ocho comparaciones).` }),
+    holder,
+    el("a", { class: "more", href: `#/indicadores/valoracion_lideres?vista=mapa&cat=${s.key}`, text: "Ver el mapa de cada oleada" }));
+  provinceMap(holder, { values, colour: colourFor(s.party || "pp", 0, "party"), mean: true, classes: true, domain: mapDomain(all, true), title: `Valoración de ${s.label}`, unit: "media de 1 a 10", waveLabel: waveName(waves.get(last)) });
+}
+
+function topics(host) {
+  const meta = state.meta;
+  const byId = new Map(meta.indicators.map((i) => [i.id, i]));
+  host.replaceChildren(
+    el("h2", { text: "Explora por temas" }),
+    el("div", { class: "topic-grid" }, meta.families.map((f) => {
+      const items = f.indicators.map((id) => byId.get(id)).filter((i) => i && i.waves && i.waves.length);
+      if (!items.length) return null;
+      return el("a", { class: "topic", href: `#/indicadores/${items[0].id}` },
+        el("span", { class: "t", text: f.title }),
+        el("span", { class: "n", text: `${items.length} ${items.length === 1 ? "indicador" : "indicadores"}` }),
+        el("span", { class: "list", text: items.slice(0, 4).map((i) => i.title).join(" · ") + (items.length > 4 ? " …" : "") }));
+    }),
+    el("a", { class: "topic alt", href: "#/explorador" }, el("span", { class: "t", text: "Todas las preguntas repetidas" }), el("span", { class: "n", text: `${meta.explorer.length} preguntas en tres o más Barómetros` }), el("span", { class: "list", text: "Agrupadas automáticamente, con la redacción de cada oleada." })),
+    el("a", { class: "topic alt", href: "#/cobertura" }, el("span", { class: "t", text: "Qué se preguntó y cuándo" }), el("span", { class: "n", text: "La matriz de preguntas y oleadas" }), el("span", { class: "list", text: "Para encontrar series largas y huecos." })),
+    el("a", { class: "topic alt", href: "#/oleadas" }, el("span", { class: "t", text: "Las oleadas" }), el("span", { class: "n", text: "Fechas, muestras y ponderación" }), el("span", { class: "list", text: "Con las elecciones en la misma cronología." }))));
+}
+
+export async function renderOverview(token) {
+  setTitle("");
+  const host = $("#overview");
+  const meta = state.meta;
+  const bars_ = barometers();
+  const lw = bars_[bars_.length - 1];
+  const c = meta.checks || {};
+  const comparable = (c.reproducida || 0) + (c.documentada || 0) + (c.difiere || 0);
+  const cardsHost = el("div", { class: "cards" }, CARDS.map(() => el("article", { class: "card loading" })));
+  const moversHost = el("section", { class: "block" });
+  const featuredHost = el("section", { class: "block" });
+  const mapHost = el("section", { class: "block map-teaser" });
+  const topicsHost = el("section", { class: "block" });
+  host.replaceChildren(
+    el("section", { class: "hero" },
+      el("div", { class: "hero-text" },
+        el("p", { class: "eyebrow", text: "Panel independiente · Datos del Barómetro Andaluz (Fundación CENTRA)" }),
+        el("h2", { class: "hero-title", text: "Lo que piensa Andalucía, oleada a oleada" }),
+        el("p", { class: "lede", text: `Los ${bars_.length} Barómetros desde junio de 2019 y las encuestas anuales de Identidad de Andalucía, con cifras calculadas a partir de sus microdatos: ${fInt(d3.sum(meta.waves, (w) => w.n || 0))} entrevistas y ${meta.indicators.filter((i) => i.waves && i.waves.length).length} indicadores armonizados, cada uno con su error de muestreo y la redacción literal de cada pregunta, y los del Barómetro con desgloses por grupos y provincias.` }),
+        el("p", { class: "trust" }, el("strong", { text: fInt(c.reproducida || 0) }), ` de ${fInt(comparable)} cifras de las tablas publicadas por el CENTRA reproducidas con una décima de margen. `, el("a", { href: "#/metodo", text: "Cómo se comprueba" }))),
+      el("div", { class: "hero-latest" },
+        el("p", { class: "eyebrow", text: "Última oleada" }),
+        el("p", { class: "big", text: lw.label }),
+        el("p", { class: "sub", text: `Trabajo de campo: ${fieldwork(lw)}` }),
+        el("p", { class: "sub", text: `${fInt(lw.n)} entrevistas telefónicas` }),
+        el("button", { type: "button", class: "search-cta", onclick: () => import("../lib/palette.js").then((m) => m.openPalette()) }, "Buscar un indicador o una pregunta", el("kbd", { text: "/" })))),
+    el("section", { class: "block" },
+      el("h2", { text: `${waveName(lw)}, en cuatro preguntas` }),
+      cardsHost),
+    moversHost, featuredHost, mapHost, topicsHost);
+  topics(topicsHost);
+  moversBlock(moversHost);
+  await Promise.all([
+    ...CARDS.map((cfg, k) => card(cardsHost.children[k], cfg).then(() => cardsHost.children[k] && cardsHost.children[k].classList.remove("loading")).catch((e) => console.error(e))),
+    featured(featuredHost).catch((e) => console.error(e)),
+    mapTeaser(mapHost).catch((e) => console.error(e)),
+  ]);
+}

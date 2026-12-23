@@ -1,0 +1,86 @@
+# Build the dashboard (dashboard/build.R) from the CENTRA's microdata and
+# publish it on GitHub Pages. Runs after each weekly catalogue build, when the
+# dashboard or the package changes on main, and on demand.
+
+name: dashboard
+
+on:
+  workflow_run:
+    workflows: [catalogue]
+    types: [completed]
+  push:
+    branches: [main]
+    paths:
+      - "dashboard/**"
+      - "R/**"
+      - "inst/extdata/**"
+      - ".github/workflows/dashboard.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      CENTRA_MCP_CACHE_DIR: ${{ github.workspace }}/.centra-cache
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          extra-packages: local::.
+
+      # The microdata downloaded by the catalogue workflow, so that only new
+      # files are downloaded here.
+      - name: Restore downloaded files
+        uses: actions/cache/restore@v4
+        with:
+          path: .centra-cache
+          key: centra-cache-${{ github.run_id }}
+          restore-keys: centra-cache-
+
+      - name: Build the data of the dashboard
+        run: |
+          mkdir -p _site
+          cp -R dashboard/site/. _site/
+          rm -rf _site/data
+          Rscript dashboard/build.R _site/data
+
+      # Every view and every indicator is opened in a browser before
+      # publishing: a console error, a failed request or a broken chart stops
+      # the deployment and the published site stays as it was.
+      - name: Check the pages before publishing
+        run: |
+          (cd _site && python3 -m http.server 8799 --bind 127.0.0.1 > /dev/null 2>&1 &)
+          npm install --no-save --no-audit --no-fund puppeteer-core@24
+          node dashboard/tests/smoke.cjs http://127.0.0.1:8799/
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    # Only the deployment can write to Pages.
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

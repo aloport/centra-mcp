@@ -112,7 +112,7 @@ Escribe como le hablarías a un colega. Cuanto más concretes el tema y las fech
 ### Consejos
 
 - **La búsqueda va por palabras, no por significado.** Si no aparece lo que esperas, propón sinónimos: «inmigración», «inmigrantes» y «extranjeros»; «vivienda» y «alquiler».
-- **Pide ver la redacción de la pregunta** antes de interpretar una cifra y, sobre todo, antes de comparar dos estudios. Las etiquetas de los ficheros a veces abrevian el cuestionario.
+- **Pide ver la redacción de la pregunta** antes de interpretar una cifra y, sobre todo, antes de comparar dos estudios. Las etiquetas de los ficheros a veces abrevian el cuestionario; `centra_describe_variables` da la pregunta literal del cuestionario, el ítem de la batería y las respuestas tal como se imprimieron, cotejados palabra por palabra.
 - **Comprueba qué variable ha usado.** Los nombres cambian de un estudio a otro, incluso entre Barómetros (`P2008b`, `P2008A`).
 - **El Barómetro es un solo PDF.** Contiene la ficha técnica, el cuestionario, las tablas de frecuencias, la estimación de voto y los cruces. Pide al asistente que busque en él el número de la pregunta.
 - **Pide una tabla o un gráfico**, si tu asistente sabe hacerlos. Pídele que incluya la nota de fuente.

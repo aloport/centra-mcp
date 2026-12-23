@@ -1,0 +1,101 @@
+// Colours: parties keep their validated colour everywhere; other answers take
+// the categorical slots in a fixed order; non-answers are greys.
+import { cssVar, d3 } from "./core.js";
+
+// Party keys in the order validated for colour-blind separation (light and dark).
+export const PARTY_ORDER = ["pp", "psoe", "por_andalucia", "vox", "aa", "aa_coalicion", "cs", "salf", "podemos", "sumar", "iu", "pacma"];
+export const NEUTRAL = ["otros", "ninguno", "blanco", "nulo", "no_votaria", "no_voto", "no_edad", "ns", "nc", "no_procede", "ns_nc"];
+export const MAIN_PARTIES = ["pp", "psoe", "por_andalucia", "vox", "aa", "aa_coalicion", "cs", "salf"];
+
+export function colourFor(key, index, palette) {
+  if (palette === "party" || PARTY_ORDER.includes(key)) {
+    const v = cssVar(`--party-${key}`);
+    if (v) return v;
+  }
+  const n = NEUTRAL.indexOf(key);
+  if (n >= 0) return cssVar(`--neutral-${(n % 4) + 1}`);
+  return cssVar(`--slot-${(index % 8) + 1}`);
+}
+
+// Categories in display order: parties in the validated order, then the rest
+// as the spec gives them, neutral answers last.
+export function orderCategories(cats) {
+  const party = cats.filter((c) => PARTY_ORDER.includes(c.key)).sort((a, b) => PARTY_ORDER.indexOf(a.key) - PARTY_ORDER.indexOf(b.key));
+  const neutral = cats.filter((c) => NEUTRAL.includes(c.key));
+  const rest = cats.filter((c) => !PARTY_ORDER.includes(c.key) && !NEUTRAL.includes(c.key));
+  return [...party, ...rest, ...neutral];
+}
+
+// Ordered answers, from the favourable end to the unfavourable one; a nested
+// list is the middle option. Their colours run from deep blue to deep orange
+// through a grey, dashed midpoint (validated for colour-blind readers in light
+// and dark mode).
+const ORDINAL_SCALES = [
+  ["muy_buena", "buena", ["ni_buena_ni_mala", "regular"], "mala", "muy_mala"],
+  ["mucho_mejor", "mejor", ["ni_mejor_ni_peor"], "peor", "mucho_peor"],
+  ["mejorado_mucho", "mejorado_algo", ["igual"], "empeorado_algo", "empeorado_mucho"],
+  ["mejor", ["igual"], "peor"],
+  ["mejorara", ["igual"], "empeorara"],
+  ["mejorado", ["igual"], "empeorado"],
+  ["positiva", ["ni_positiva_ni_negativa"], "negativa"],
+  ["bien", ["ni_bien_ni_mal"], "mal"],
+  ["muy", "bastante", ["ni_mucho_ni_poco"], "poco", "nada"],
+  ["muy_identificado", "identificado", ["ni_mucho_ni_poco"], "poco_identificado", "nada_identificado"],
+  ["confortable", "llega", "dificultades", "muchas_dificultades"],
+  ["nada_probable", "poco_probable", ["probable"], "bastante_probable", "muy_probable"],
+];
+
+function ordinalColours(keys) {
+  const set = new Set(keys);
+  for (const scale of ORDINAL_SCALES) {
+    const flat = scale.flat();
+    if (flat.filter((k) => set.has(k)).length < 3) continue;
+    // Not an ordered scale if other answers are mixed in (religiosity has
+    // "muy", "poco" and "nada" next to "atea" and "algo").
+    if (keys.filter((k) => !flat.includes(k) && !NEUTRAL.includes(k)).length > 1) continue;
+    const mid = scale.findIndex((x) => Array.isArray(x));
+    const pos = (mid >= 0 ? scale.slice(0, mid) : scale.slice(0, Math.ceil(scale.length / 2))).filter((k) => set.has(k));
+    const neg = (mid >= 0 ? scale.slice(mid + 1) : scale.slice(Math.ceil(scale.length / 2))).filter((k) => set.has(k));
+    const out = {};
+    pos.forEach((k, i) => { out[k] = { colour: cssVar(pos.length > 1 && i === pos.length - 1 ? "--ord-pos" : "--ord-pos-strong") }; });
+    neg.forEach((k, i) => { out[k] = { colour: cssVar(neg.length > 1 && i === 0 ? "--ord-neg" : "--ord-neg-strong") }; });
+    if (mid >= 0) for (const k of scale[mid]) if (set.has(k)) out[k] = { colour: cssVar("--ord-mid"), dashed: true };
+    return out;
+  }
+  return null;
+}
+
+// Categories with their colours, in display order: the slots are assigned
+// to the non-party, non-neutral answers in order, so a hidden answer never
+// repaints the others; ordered answers take the ordinal colours.
+export function paint(cats) {
+  let slot = 0;
+  const ordinal = ordinalColours(cats.map((c) => c.key));
+  return orderCategories(cats).map((c) => {
+    if (ordinal && ordinal[c.key]) return { ...c, colour: ordinal[c.key].colour, dashed: !!ordinal[c.key].dashed, ordinal: true };
+    const party = PARTY_ORDER.includes(c.key);
+    const neutral = NEUTRAL.includes(c.key);
+    const k = party || neutral ? 0 : slot++;
+    const colour = colourFor(c.key, k);
+    return { ...c, colour, dashed: c.key === "aa_coalicion" || (!party && !neutral && k >= 8) };
+  });
+}
+
+// A sequential ramp of one hue for maps: from a pale tint of the colour to a
+// deeper shade of it, interpolated in Lab so steps look even.
+export function ramp(colour) {
+  const base = d3.lab(colour);
+  const surface = d3.lab(cssVar("--surface") || "#fff");
+  const dark = surface.l < 50;
+  const pale = d3.interpolateLab(surface, base)(dark ? 0.22 : 0.12);
+  const deep = d3.lab(base.l + (dark ? 8 : -14), base.a, base.b);
+  return d3.interpolateLab(pale, deep);
+}
+
+// A diverging scale for balances: unfavourable orange through a pale neutral
+// to favourable blue, centred on zero.
+export function divergingRamp() {
+  const surface = d3.lab(cssVar("--surface") || "#fff");
+  const mid = d3.interpolateLab(surface, d3.lab(cssVar("--ord-mid")))(0.18);
+  return d3.interpolateRgbBasis([cssVar("--ord-neg-strong"), cssVar("--ord-neg"), mid, cssVar("--ord-pos"), cssVar("--ord-pos-strong")]);
+}

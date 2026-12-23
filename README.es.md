@@ -10,6 +10,18 @@ Es un proyecto independiente: no está afiliado al CENTRA ni cuenta con su respa
 
 Es una adaptación de [cis-mcp](https://github.com/jordi-munoz/cis-mcp), de Jordi Muñoz, del que toma el núcleo estadístico, la lectura de documentos y el diseño de las herramientas. Hay una [guía de uso](docs/guia-de-uso.md) con ejemplos de preguntas, cómo leer los resultados y soluciones a los problemas frecuentes.
 
+## Panel de datos
+
+[**Barómetro Andaluz en series**](https://aloport.github.io/centra-mcp/) es un panel público hecho con este paquete. Sigue 55 indicadores a lo largo de los 28 Barómetros desde junio de 2019 y de las encuestas anuales de Identidad de Andalucía, armonizados oleada a oleada, con:
+
+- intervalos de confianza del 95 %, y el cambio respecto a la oleada anterior con su propio intervalo;
+- desgloses por sexo, edad, provincia, tamaño de municipio, estudios e ideología;
+- mapas de las ocho provincias, que se pueden recorrer oleada a oleada;
+- la redacción literal de cada pregunta en cada oleada, con las palabras que cambian marcadas;
+- las elecciones y el estado de alarma por la COVID-19 en todas las series.
+
+Cada indicador se ha comprobado con las tablas de frecuencias que publica el CENTRA: unas 3.500 cifras, casi todas reproducidas con una décima de margen como máximo. El panel recoge además todas las preguntas que aparecen en tres o más Barómetros. Un [flujo de GitHub](.github/workflows/dashboard.yml) lo reconstruye cada semana con [`dashboard/build.R`](dashboard/build.R). Publica estimaciones, nunca los microdatos.
+
 ## Instalación
 
 Necesitas R 4.1 o posterior. En R:
@@ -78,6 +90,8 @@ El CENTRA no tiene una API de catálogo. El servidor une dos fuentes:
 Una página y un registro de Zenodo son el mismo estudio cuando la página cita el DOI del registro o, en el Barómetro, cuando coinciden año y mes. Los enlaces de las páginas pasan por una dirección que devuelve la propia página; el servidor usa la dirección donde la web guarda de verdad los ficheros (y, si falla, el enlace de descarga de la propia web), y comprueba que cada descarga empiece como corresponde a su formato, porque la web responde a algunos ficheros que no tiene con su página de inicio.
 
 Un [flujo de GitHub](.github/workflows/catalogue.yml) reconstruye cada semana el catálogo de estudios y el índice de preguntas y los publica en la [versión `catalogue`](https://github.com/aloport/centra-mcp/releases/tag/catalogue). El servidor los descarga la primera vez, comprueba su suma SHA-256 y después lee solo las páginas de los estudios nuevos, unos cinco segundos una vez al día. No hace falta registrarse y no se envía ningún dato sobre ti. Las peticiones van con el nombre `centra-mcp`, una por segundo de media.
+
+La redacción de las preguntas sale de los cuestionarios. [`inst/extdata/wording`](inst/extdata/wording) tiene un fichero por cada estudio con microdatos. Para cada variable da la pregunta literal, el ítem si es de una batería y las respuestas tal como se imprimieron. Cada texto se ha cotejado palabra por palabra con los documentos del CENTRA, y una segunda lectura ha revisado cada asignación de variable a pregunta. Una nota avisa cuando los códigos del fichero no coinciden con los impresos.
 
 Los datos de Zenodo tienen licencia CC BY-NC-ND 4.0: hay que citar al CENTRA, no se pueden usar con fines comerciales ni distribuir versiones modificadas de los datos.
 

@@ -6,7 +6,7 @@
 *.tar.gz
 *.Rcheck/
 
-# centrA microdata never go in the repository
+# CENTRA microdata and the generated dashboard data never go in the repository
 *.sav
 *.zip
 data/

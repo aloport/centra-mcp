@@ -1,0 +1,534 @@
+// One curated indicator: its series over the waves, by group, on the map of
+// provinces, the last wave against the one before, how it was asked, and how
+// it was checked against the CENTRA's published tables.
+import { d3, el, $, state, f1, f2, fInt, fSigned1, arr, loadInd, loadBy, waveIndex, waveName, fieldwork, download, setTitle, stale } from "../lib/core.js";
+import { paint, colourFor, MAIN_PARTIES, NEUTRAL } from "../lib/colours.js";
+import { cssVar } from "../lib/core.js";
+import { lineChart, panels } from "../lib/linechart.js";
+import { provinceMap, PROVINCES, mapDomain } from "../lib/map.js";
+import { latestDots } from "../lib/dots.js";
+import { leaderScatter } from "../lib/scatter.js";
+import { wordingBlock } from "../lib/wording.js";
+import { exportButtons } from "../lib/export.js";
+import { legend, tableAndCsv, sourceNote, sourceText, eventsToggle, copyLinkButton } from "../lib/ui.js";
+
+const STATUS = {
+  reproducida: "coincide", documentada: "diferencia documentada", otra_base: "otra base", no_mostrada: "no se muestra", difiere: "difiere",
+};
+
+export function indicatorList(current) {
+  const host = $("#ind-list");
+  const byId = new Map(state.meta.indicators.map((i) => [i.id, i]));
+  const groups = state.meta.families.map((f) => ({ f, items: f.indicators.map((id) => byId.get(id)).filter((i) => i && i.waves && i.waves.length) })).filter((g) => g.items.length);
+  // On small screens the list becomes a select, so that the chart comes first.
+  const select = el("select", { class: "ind-select", "aria-label": "Indicador", onchange: (e) => { location.hash = `#/indicadores/${e.target.value}`; } },
+    groups.map((g) => el("optgroup", { label: g.f.title }, g.items.map((i) => el("option", { value: i.id, selected: i.id === current, text: i.title })))));
+  host.replaceChildren(el("label", { class: "ind-select-wrap" }, el("span", { text: "Indicador" }), select), ...groups.flatMap((g) => [el("h3", { text: g.f.title }),
+    el("ul", {}, g.items.map((i) => el("li", {}, el("a", { href: `#/indicadores/${i.id}`, "aria-current": i.id === current ? "true" : null, text: i.title }))))]));
+  const cur = host.querySelector('[aria-current="true"]');
+  if (cur && cur.scrollIntoViewIfNeeded) cur.scrollIntoViewIfNeeded(false);
+}
+
+// The figure of one estimate for the measure shown.
+function pick(e, key, measure) {
+  if (!e) return null;
+  if (measure === "menciones") return e.m && e.m[key] ? { v: e.m[key], n: e.n } : null;
+  const v = e.v && e.v[key];
+  return v ? { v, n: key === "know" ? e.nk ?? e.n : e.n, d: e.d && e.d[key], prev: e.prev } : null;
+}
+
+function pointsFrom(byWave, key, measure, published) {
+  const waves = waveIndex();
+  const out = [];
+  for (const [wave, est] of Object.entries(byWave || {})) {
+    const w = waves.get(wave);
+    if (!w) continue;
+    const t = pick(est, key, measure);
+    if (t) out.push({ wave, date: w.date, v: t.v[0], lo: t.v[1], hi: t.v[2], n: t.n, d: measure === "menciones" ? null : t.d, prev: t.prev });
+  }
+  for (const [wave, po] of Object.entries(published || {})) {
+    const w = waves.get(wave);
+    const v = po && po.v ? po.v[key] : null;
+    if (w && v != null && measure !== "know" && measure !== "menciones") out.push({ wave, date: w.date, v: +v, lo: null, hi: null, n: null, published: true });
+  }
+  return out;
+}
+
+export async function renderIndicator(id, params, token) {
+  params = new URLSearchParams(params);
+  const meta = state.meta;
+  const fallback = meta.indicators.find((i) => i.id === "intencion_voto") || meta.indicators.find((i) => i.waves && i.waves.length);
+  const ind = meta.indicators.find((i) => i.id === id) || fallback;
+  if (!ind) { $("#ind-panel").replaceChildren(el("p", { text: "No hay indicadores." })); return; }
+  const unknown = id && ind.id !== id;
+  indicatorList(ind.id);
+  setTitle(ind.title);
+  const breakdownWanted = (params.get("desglose") && params.get("desglose") !== "total") || params.get("vista") === "mapa";
+  const data = breakdownWanted ? await loadBy(ind.id) : await loadInd(ind.id);
+  if (stale(token)) return;
+  const panel = $("#ind-panel");
+  const waves = waveIndex();
+  const rating = ind.kind === "rating", multiple = ind.kind === "multiple";
+  const isMean = ind.kind === "mean" || rating;
+  const bks = meta.breakdowns || [];
+  const groupsOk = ind.breakdown !== false && ind.groups !== false;
+  const breakdown = bks.some((b) => b.id === params.get("desglose")) && groupsOk ? params.get("desglose") : "total";
+  const layout = breakdown !== "total" ? "lineas" : params.get("vista") || (ind.kind === "rating" ? "conocer" : "lineas");
+  const balance = !!ind.saldo && params.get("medida") === "saldo";
+  const measure = rating ? (params.get("medida") === "know" ? "know" : "mean") : multiple && params.get("medida") === "menciones" ? "menciones" : "valor";
+  const showMean = isMean && measure !== "know";
+  const cats = isMean ? [] : paint(ind.categories || []);
+  const seriesKeys = (ind.series || []).map((s) => s.key);
+  // Several series: one line each (ratings, and means such as the two
+  // identity scales), or one at a time with a selector (the eight symbols).
+  const perSeries = rating || (ind.kind === "mean" && seriesKeys.length > 1);
+  const seriesPick = !perSeries && seriesKeys.length > 1;
+  const sMain = seriesPick && seriesKeys.includes(params.get("serie")) ? params.get("serie") : seriesKeys[0];
+  const pub = (k) => (data.published || {})[k] || null;
+  const identity = ind.series_type === "identidad";
+  const hasPublished = Object.keys(data.published || {}).length > 0;
+
+  // What can be shown: one line per category, or per leader for ratings.
+  let options;
+  if (rating) {
+    const seen = new Map();
+    options = (ind.series || []).map((s, i) => {
+      const n = (seen.get(s.party) || 0) + 1;
+      seen.set(s.party, n);
+      return { key: s.key, label: s.label, colour: colourFor(s.party || s.key, i, "party"), dashed: n > 1, points: pointsFrom(data.series[s.key], measure, measure) };
+    }).filter((o) => o.points.length);
+  } else if (perSeries) {
+    options = (ind.series || []).map((s, i) => ({ key: s.key, label: s.label, colour: colourFor(`serie-${s.key}`, i), points: pointsFrom(data.series[s.key], "mean", "mean", pub(s.key)) }))
+      .filter((o) => o.points.length);
+  } else if (isMean) {
+    options = [{ key: "mean", label: ind.title, colour: colourFor("x", 0), points: pointsFrom(data.series[sMain], "mean", "mean", pub(sMain)) }];
+  } else if (balance) {
+    options = [{ key: "saldo", label: "Saldo", colour: cssVar("--ord-pos-strong"), points: pointsFrom(data.series[sMain], "saldo", "valor") }];
+  } else {
+    options = cats.map((c) => ({ ...c, points: pointsFrom(data.series[sMain], c.key, measure === "menciones" ? "menciones" : "valor", pub(sMain)) }))
+      .filter((o) => o.points.length);
+  }
+
+  const fromUrl = params.get("ver");
+  const wanted = fromUrl ? fromUrl.split(",").filter((k) => options.some((o) => o.key === k)) : [];
+  if (wanted.length) state.visible.set(ind.id, new Set(wanted));
+  if (!state.visible.has(ind.id)) {
+    const visible = new Set();
+    const keys = options.map((o) => o.key);
+    const parties = keys.filter((k) => MAIN_PARTIES.includes(k));
+    if (rating) {
+      const recent = new Set(arr(ind.waves).slice(-3));
+      options.filter((o) => o.points.some((p) => recent.has(p.wave))).forEach((o) => visible.add(o.key));
+      if (visible.size < 3) options.slice().sort((a, b) => d3.max(b.points, (p) => p.date) - d3.max(a.points, (p) => p.date)).slice(0, 5).forEach((o) => visible.add(o.key));
+    } else if (parties.length >= 3) parties.forEach((k) => visible.add(k));
+    else options.filter((o) => !NEUTRAL.includes(o.key)).sort((a, b) => d3.max(b.points, (p) => p.v) - d3.max(a.points, (p) => p.v)).slice(0, 6).forEach((o) => visible.add(o.key));
+    state.visible.set(ind.id, visible);
+  }
+  const visible = state.visible.get(ind.id);
+
+  const microWaves = ind.waves.map((w) => waves.get(w)).filter(Boolean);
+  const first = microWaves[0], last = microWaves[microWaves.length - 1];
+  const ck = ind.checks || {};
+  const comparable = (ck.reproducida || 0) + (ck.documentada || 0) + (ck.difiere || 0);
+  const head = el("header", { class: "ind-head" },
+    unknown ? el("p", { class: "error", role: "alert", text: `No hay ningún indicador «${id}». Se muestra ${ind.title}.` }) : null,
+    el("p", { class: "eyebrow", text: ind.family_title }),
+    el("h2", { text: ind.title }),
+    el("p", { class: "sub" },
+      `${ind.unit || ""} · ${microWaves.length} oleadas${first && last ? `, de ${first.label} a ${last.label}` : ""}`,
+      comparable ? el("a", { class: "badge ok", href: "#comprobacion", onclick: (e) => { e.preventDefault(); const d = $("#comprobacion"); if (d) { d.open = true; d.scrollIntoView({ behavior: "smooth" }); } },
+        text: `${fInt(ck.reproducida)} de ${fInt(comparable)} cifras publicadas reproducidas` }) : null),
+    ind.question ? el("p", { class: "question" }, el("span", { class: "tag", text: "Pregunta, en la última oleada" }), ind.question) : null,
+    // An unstable middle option, flagged by the audit: said before the chart.
+    ind.middle && ind.middle.note ? el("div", { class: "warn-box", role: "note" }, el("strong", { text: "Opción intermedia inestable. " }), ind.middle.note,
+      ind.saldo ? [" ", el("a", { href: `#/indicadores/${ind.id}?medida=saldo`, text: "Ver el saldo" }), ", que depende menos de ella."] : null) : null);
+
+  const controls = el("div", { class: "controls" });
+  if (seriesPick) {
+    controls.append(el("label", { class: "control" }, ind.series_label || "Serie",
+      el("select", { "data-focus": "serie", onchange: (e) => go({ serie: e.target.value, ver: null }) }, (ind.series || []).map((x) => el("option", { value: x.key, selected: x.key === sMain, text: x.label })))));
+  }
+  const go = (patch) => {
+    const p = new URLSearchParams(params);
+    for (const [k, v] of Object.entries(patch)) (v == null ? p.delete(k) : p.set(k, v));
+    location.hash = `#/indicadores/${ind.id}${p.toString() ? `?${p}` : ""}`;
+  };
+  const isMap = layout === "mapa" && groupsOk;
+  if (groupsOk && bks.length && !isMap) {
+    controls.append(el("label", { class: "control" }, "Desglose",
+      el("select", { "data-focus": "desglose", onchange: (e) => go({ desglose: e.target.value === "total" ? null : e.target.value, vista: null }) },
+        el("option", { value: "total", selected: breakdown === "total", text: "Toda Andalucía" }),
+        bks.map((b) => el("option", { value: b.id, selected: breakdown === b.id, text: b.title.replace(/^Desglose:?\s*/i, "") })))));
+  }
+  let focus = params.get("cat");
+  const needsFocus = (breakdown !== "total" || isMap) && options.length > 1;
+  if (needsFocus) {
+    if (!focus || !options.find((o) => o.key === focus)) focus = (options.find((o) => visible.has(o.key)) || options[0]).key;
+    controls.append(el("label", { class: "control" }, rating ? "Líder" : perSeries ? "Serie" : "Respuesta",
+      el("select", { "data-focus": "cat", onchange: (e) => go({ cat: e.target.value }) }, options.map((o) => el("option", { value: o.key, selected: o.key === focus, text: o.label })))));
+  } else if (options.length === 1) focus = options[0].key;
+  if (rating) {
+    controls.append(el("div", { class: "control" }, "Medida", el("div", { class: "seg", role: "group", "aria-label": "Medida" },
+      el("button", { type: "button", "data-focus": "medida-mean", "aria-pressed": measure === "mean" ? "true" : "false", onclick: () => go({ medida: null }), text: "Valoración media" }),
+      el("button", { type: "button", "data-focus": "medida-know", "aria-pressed": measure === "know" ? "true" : "false", onclick: () => go({ medida: "know" }), text: "% que lo conoce" }))));
+  }
+  if (ind.saldo) {
+    controls.append(el("div", { class: "control" }, "Medida", el("div", { class: "seg", role: "group", "aria-label": "Medida" },
+      el("button", { type: "button", "data-focus": "medida-respuestas", "aria-pressed": balance ? "false" : "true", onclick: () => go({ medida: null, cat: null }), text: "Respuestas" }),
+      el("button", { type: "button", "data-focus": "medida-saldo", "aria-pressed": balance ? "true" : "false", onclick: () => go({ medida: "saldo", cat: null }), text: "Saldo" }))));
+  }
+  if (multiple) {
+    controls.append(el("div", { class: "control" }, "Base", el("div", { class: "seg", role: "group", "aria-label": "Base" },
+      el("button", { type: "button", "data-focus": "base-personas", "aria-pressed": measure !== "menciones" ? "true" : "false", onclick: () => go({ medida: null }), text: "% de personas" }),
+      el("button", { type: "button", "data-focus": "base-menciones", "aria-pressed": measure === "menciones" ? "true" : "false", onclick: () => go({ medida: "menciones" }), text: "% de menciones" }))));
+  }
+  const hasProv = bks.some((b) => b.id === "desg_provincia") && groupsOk && state.geo;
+  if (breakdown === "total") {
+    controls.append(el("div", { class: "control" }, "Vista", el("div", { class: "seg", role: "group", "aria-label": "Vista" },
+      el("button", { type: "button", "data-focus": "vista-lineas", "aria-pressed": layout === "lineas" ? "true" : "false", onclick: () => go({ vista: rating ? "lineas" : null, ola: null }), text: "Líneas" }),
+      options.length > 1 ? el("button", { type: "button", "data-focus": "vista-paneles", "aria-pressed": layout === "paneles" ? "true" : "false", onclick: () => go({ vista: "paneles", ola: null }), text: "Paneles" }) : null,
+      hasProv ? el("button", { type: "button", "data-focus": "vista-mapa", "aria-pressed": isMap ? "true" : "false", onclick: () => go({ vista: "mapa" }), text: "Mapa" }) : null,
+      rating ? el("button", { type: "button", "data-focus": "vista-conocer", "aria-pressed": layout === "conocer" ? "true" : "false", onclick: () => go({ vista: null, ola: null }), text: "Conocer y valorar" }) : null)));
+  }
+  const lineView = !isMap && !(rating && layout === "conocer") && layout !== "paneles";
+  if (lineView) controls.append(eventsToggle(() => renderIndicator(id, params)));
+
+  const chartHost = el("div", { class: "chart-host" });
+  const actions = el("div", { class: "actions" });
+  const tableHost = el("div");
+  let refreshActions = () => {};
+  const latestHost = el("section", { class: "latest" });
+  const notes = el("div", { class: "notes" });
+  panel.replaceChildren(head, controls, chartHost, actions, latestHost, notes);
+  const unit = rating ? (showMean ? "Valoración media (1 a 10)" : "% que lo conoce") : multiple && measure === "menciones" ? "% de las menciones" : balance ? "Saldo en puntos: % favorable menos % desfavorable" : ind.unit;
+  let box = null;
+  let shown = [];
+  const focusLabel = (options.find((o) => o.key === focus) || {}).label;
+
+  if (rating && layout === "conocer") {
+    shown = drawKnow(chartHost, { ind, data, options, params, go, setBox: (b) => { box = b; } });
+  } else if (isMap) {
+    shown = drawMap(chartHost, { ind, data, options, focus, measure, showMean, balance, unit, params, go, setBox: (b) => { box = b; } });
+  } else if (breakdown === "total") {
+    const draw = () => {
+      shown = layout === "paneles" ? options : options.filter((o) => visible.has(o.key) || options.length === 1);
+      const lg = options.length > 1 && layout !== "paneles" ? legend(options, visible, (k) => {
+        visible.has(k) ? visible.delete(k) : visible.add(k);
+        // The series shown go in the address, so that a shared link shows them.
+        const p = new URLSearchParams(params);
+        p.set("ver", [...visible].join(","));
+        params = p;
+        history.replaceState(null, "", `#/indicadores/${ind.id}?${p}`);
+        draw();
+        refreshActions();
+        const chip = chartHost.querySelector(`.chip[data-key="${CSS.escape(k)}"]`);
+        if (chip) chip.focus();
+      }) : null;
+      const holder = el("div");
+      chartHost.replaceChildren(...[lg, holder].filter(Boolean));
+      if (!shown.length) { holder.append(el("p", { class: "hint", text: "Ninguna serie seleccionada: elige una o más en la leyenda." })); box = null; return; }
+      if (layout === "paneles") { panels(holder, shown, { unit, mean: showMean, breaks: arr(ind.breaks), seriesKey: seriesPick ? sMain : null }); box = null; }
+      else box = lineChart(holder, { series: shown, unit, mean: showMean, signed: balance, breaks: arr(ind.breaks), breakKey: balance ? "*" : null, seriesKey: seriesPick ? sMain : null, title: balance ? `${ind.title}: saldo` : ind.title, subtitle: `${unit}. Intervalos de confianza del 95\u00a0%.`, exportName: balance ? `${ind.id}_saldo` : ind.id });
+    };
+    draw();
+  } else {
+    const b = bks.find((x) => x.id === breakdown);
+    const groups = b ? b.groups : [];
+    const sKey = perSeries ? focus : sMain;
+    const key = rating ? measure : isMean ? "mean" : balance ? "saldo" : focus;
+    const many = groups.filter((gr) => !NEUTRAL.includes(gr.key)).length > 4;
+    const answerColour = (options.find((o) => o.key === focus) || options[0] || {}).colour || colourFor("x", 0);
+    let slot = 0;
+    // Provinces in a 4 x 2 grid that follows the map: west to east, north then south.
+    const GEO = ["huelva", "sevilla", "cordoba", "jaen", "cadiz", "malaga", "granada", "almeria"];
+    const ordered = breakdown === "desg_provincia" ? groups.slice().sort((a, c) => GEO.indexOf(a.key) - GEO.indexOf(c.key)) : groups;
+    const items = ordered.filter((gr) => !NEUTRAL.includes(gr.key)).map((gr) => ({ key: gr.key, label: gr.label, colour: many ? answerColour : colourFor(`group-${gr.key}`, slot++),
+      points: pointsFrom(Object.fromEntries(Object.entries(data.series[sKey] || {}).map(([w, e]) => [w, e.by && e.by[breakdown] && e.by[breakdown][gr.key]]).filter(([, e]) => e && e.n >= 50)), key, measure) }))
+      .filter((it) => it.points.length >= 3);
+    for (const it of items) for (const pt of it.points) if (pt.n != null && pt.n < 100) pt.small = true;
+    // The whole of Andalusia, as a reference line in every panel.
+    const total = { key: "andalucia", label: "Andalucía", colour: "var(--ink-3)", ref: true, points: pointsFrom(data.series[sKey], key, measure) };
+    shown = items;
+    const label = balance ? "Saldo" : isMean && !perSeries ? ind.title : focusLabel;
+    chartHost.append(el("p", { class: "hint", text: items.length ? `${label}, por ${b ? b.title.toLowerCase() : breakdown}.` : "Este desglose no está disponible para este indicador." }));
+    const holder = el("div");
+    chartHost.append(holder);
+    if (breakdown === "desg_provincia") chartHost.append(breakdownCaveats("desg_provincia"));
+    const bk = perSeries ? focus : isMean ? "mean" : balance ? "*" : focus;
+    if (items.length > 4) panels(holder, items, { unit, mean: showMean, signed: balance, breaks: arr(ind.breaks), breakKey: bk, reference: total, columns: breakdown === "desg_provincia" ? 4 : null });
+    else if (items.length) box = lineChart(holder, { series: [total, ...items], unit, mean: showMean, signed: balance, breaks: arr(ind.breaks), breakKey: bk, title: `${ind.title}: ${label}`, subtitle: `${unit}, por ${b ? b.title.toLowerCase() : ""}. Intervalos de confianza del 95\u00a0%.`, exportName: `${ind.id}_${breakdown}` });
+    chartHost.append(el("p", { class: "hint", text: "La línea gris discontinua es el total de Andalucía. Puntos huecos: grupos con entre 50 y 99 entrevistas en esa oleada, de margen amplio. Se omiten los grupos con menos de 50 entrevistas y las respuestas «No sabe» y «No contesta» de la variable del desglose." }));
+  }
+
+  refreshActions = () => {
+    actions.replaceChildren();
+    tableAndCsv(actions, tableHost, shown, { mean: showMean, name: ind.id });
+    actions.append(el("button", { type: "button", onclick: () => fullCsv(ind, data), text: "CSV completo" }),
+      ...(box ? exportButtons(() => box, () => `${sourceText(identity, hasPublished)} aloport.github.io/centra-mcp`) : []), copyLinkButton());
+  };
+  refreshActions();
+  actions.after(tableHost);
+
+  // The last wave shows the answers even when the chart shows the balance.
+  const latestOptions = balance ? cats.map((c) => ({ ...c, points: [] })) : options;
+  drawLatest(latestHost, { ind, data, options: latestOptions, measure, showMean, rating, ordinal: cats.some((c) => c.ordinal), perSeries, sMain });
+
+  if (arr(ind.breaks).length) {
+    notes.append(el("h3", { text: lineView ? "Cambios que afectan a la comparación (marcas numeradas del gráfico)" : "Cambios que afectan a la comparación" }),
+      el("ol", { class: "breaks" }, arr(ind.breaks).map((b) => el("li", {}, el("strong", { text: waves.get(b.study) ? `${waves.get(b.study).label}: ` : "" }), b.note))));
+  }
+  if (arr(ind.caveats).length) notes.append(el("h3", { text: "Para leerlo bien" }), el("ul", {}, arr(ind.caveats).map((c) => el("li", { text: c }))));
+  if (arr(ind.not_asked).length) {
+    notes.append(el("p", { class: "hint", text: `No se preguntó en: ${arr(ind.not_asked).map((s) => (waves.get(s) || { label: s }).label).join(", ")}.` }));
+  }
+  const multi = seriesKeys.length > 1;
+  const wording = multi ? (data.wording || {})[perSeries ? focus || (options.find((o) => visible.has(o.key)) || options[0] || {}).key : sMain] || {} : data.wording || {};
+  const wb = wordingBlock(wording, waves);
+  if (wb) notes.append(wb);
+  if (data.checks && data.checks.length) notes.append(checksBlock(ind, data, options));
+  const related = arr(ind.related).map((r) => meta.indicators.find((i) => i.id === r)).filter(Boolean);
+  if (related.length) notes.append(el("h3", { text: "Indicadores relacionados" }), el("p", { class: "related" }, related.map((r) => el("a", { href: `#/indicadores/${r.id}`, class: "chip-link", text: r.title }))));
+  notes.append(sourceNote("", identity, hasPublished));
+}
+
+// The map of provinces for one answer (or leader), a wave at a time.
+function drawMap(host, { ind, data, options, focus, measure, showMean, balance, unit, params, go, setBox }) {
+  const waves = waveIndex();
+  const rating = ind.kind === "rating";
+  const perSeries = rating || (ind.kind === "mean" && (ind.series || []).length > 1);
+  const sMain = (ind.series || []).some((x) => x.key === params.get("serie")) ? params.get("serie") : (ind.series || [])[0].key;
+  const sKey = perSeries ? focus : sMain;
+  const key = rating ? measure : ind.kind === "mean" ? "mean" : balance ? "saldo" : focus;
+  const byWave = data.series[sKey] || {};
+  const avail = Object.keys(byWave).filter((w) => byWave[w].by && byWave[w].by.desg_provincia && waves.get(w)).sort((a, b) => waves.get(a).i - waves.get(b).i);
+  if (!avail.length) { host.replaceChildren(el("p", { class: "hint", text: "No hay datos por provincia para este indicador." })); return []; }
+  let wi = Math.max(0, avail.indexOf(params.get("ola")));
+  if (!params.get("ola")) wi = avail.length - 1;
+  const valuesAt = (w) => {
+    const by = byWave[w].by.desg_provincia;
+    const out = {};
+    for (const p of PROVINCES) {
+      const t = pick(by[p.key], key, measure);
+      // Fewer than 50 interviews (or raters): no figure on the map.
+      if (t && t.n >= 50) out[p.key] = { v: t.v, n: t.n, cls: measure === "menciones" || !by[p.key].cls ? null : by[p.key].cls[key] };
+    }
+    return out;
+  };
+  const all = avail.flatMap((w) => Object.values(valuesAt(w)).map((x) => x.v[0]));
+  let domain = mapDomain(all, showMean);
+  if (balance) { const mx = Math.ceil(Math.max(Math.abs(domain[0]), Math.abs(domain[1]))); domain = Object.assign([-mx, mx], { clampedLo: domain.clampedLo, clampedHi: domain.clampedHi }); }
+  const opt = options.find((o) => o.key === focus) || options[0];
+  const colour = perSeries ? opt.colour : ind.kind === "mean" ? colourFor("x", 0) : opt.colour;
+  const label = perSeries ? opt.label : ind.kind === "mean" ? ind.title : opt.label;
+  const wrap = el("div", { class: "map-wrap" });
+  const mapHost = el("div", { class: "map-host" });
+  const side = el("div", { class: "map-side" });
+  const slider = el("input", { type: "range", min: 0, max: avail.length - 1, step: 1, value: wi, "aria-label": "Oleada" });
+  const waveOut = el("output", { class: "wave-out" });
+  const continuous = params.get("color") === "escala";
+  const colourMode = el("div", { class: "control" }, "Color", el("div", { class: "seg", role: "group", "aria-label": "Color del mapa" },
+    el("button", { type: "button", "data-focus": "color-diferencias", "aria-pressed": continuous ? "false" : "true", onclick: () => go({ color: null }), text: "Diferencias" }),
+    el("button", { type: "button", "data-focus": "color-escala", "aria-pressed": continuous ? "true" : "false", onclick: () => go({ color: "escala" }), text: "Escala continua" })));
+  const draw = () => {
+    const w = avail[wi];
+    const wv = waves.get(w);
+    waveOut.textContent = wv.label;
+    slider.value = wi;
+    slider.setAttribute("aria-valuetext", wv.label);
+    const vals = valuesAt(w);
+    const box = provinceMap(mapHost, { values: vals, colour, mean: showMean, signed: balance, domain, classes: !continuous, title: `${ind.title}: ${balance ? "saldo" : label}`, unit, waveLabel: waveName(wv), exportName: `${ind.id}_mapa_${w}` });
+    setBox(box);
+    const total = pick(byWave[w], key, measure);
+    const fmt = balance ? fSigned1 : showMean ? f2 : (v) => `${f1(v)}\u00a0%`;
+    const rows = PROVINCES.map((p) => ({ ...p, x: vals[p.key] })).filter((r) => r.x).sort((a, b) => b.x.v[0] - a.x.v[0]);
+    side.replaceChildren(
+      el("p", { class: "map-total" }, el("span", { text: "Toda Andalucía" }), el("strong", { text: total ? fmt(total.v[0]) : "—" })),
+      el("table", { class: "data compact" },
+        el("thead", {}, el("tr", {}, el("th", { text: "Provincia" }), el("th", { text: balance ? "Saldo" : showMean ? "Media" : "%" }), el("th", { text: "IC 95\u00a0%" }), el("th", { text: "n" }))),
+        el("tbody", {}, rows.map((r) => el("tr", {}, el("td", { text: r.label }), el("td", { text: fmt(r.x.v[0]) }),
+          el("td", { text: r.x.v[1] === r.x.v[2] ? "—" : `${showMean ? f2(r.x.v[1]) : f1(r.x.v[1])}–${showMean ? f2(r.x.v[2]) : f1(r.x.v[2])}` }), el("td", { text: fInt(r.x.n) }))))),
+      el("p", { class: "hint", text: continuous
+        ? `Cada provincia tiene unos cientos de entrevistas por oleada (su número está en la tabla): los intervalos son anchos y las diferencias pequeñas entre provincias no son significativas. La escala de color es la misma en todas las oleadas${domain.clampedLo || domain.clampedHi ? "; las cifras fuera de ella toman el color del extremo" : ""}.`
+        : "Cada provincia se compara con el resto de Andalucía en la misma oleada. El color solo marca las diferencias que superan el error de muestreo con la corrección de Holm por las ocho comparaciones; las cifras de cada provincia, con su intervalo y su número de entrevistas, están en la tabla. Las provincias con menos de 50 entrevistas en la oleada quedan sin dato." }),
+      breakdownCaveats("desg_provincia"));
+  };
+  // The wave goes in the address without re-rendering the page.
+  const remember = () => { const p = new URLSearchParams(params); p.set("ola", avail[wi]); history.replaceState(null, "", `#/indicadores/${ind.id}?${p}`); };
+  slider.addEventListener("input", () => { wi = +slider.value; draw(); remember(); });
+  const step = (k) => el("button", { type: "button", class: "step", "aria-label": k < 0 ? "Oleada anterior" : "Oleada siguiente", text: k < 0 ? "‹" : "›",
+    onclick: () => { wi = Math.max(0, Math.min(avail.length - 1, wi + k)); draw(); remember(); } });
+  wrap.append(el("div", { class: "map-main" }, colourMode, mapHost, el("div", { class: "slider" }, step(-1), slider, step(1), waveOut)), side);
+  host.replaceChildren(wrap);
+  draw();
+  // The table view lists the provinces over the waves for the answer shown.
+  return PROVINCES.map((p, i) => ({ key: p.key, label: p.label, colour: colourFor(p.key, i),
+    points: avail.map((w) => { const x = valuesAt(w)[p.key]; const wv = waves.get(w); return x ? { wave: w, date: wv.date, v: x.v[0], lo: x.v[1], hi: x.v[2], n: x.n } : null; }).filter(Boolean) }));
+}
+
+// The last wave of the indicator against the wave before.
+function drawLatest(host, { ind, data, options, measure, showMean, rating, ordinal, perSeries = rating, sMain = null }) {
+  const waves = waveIndex();
+  const lastId = [...arr(ind.waves)].filter((w) => waves.get(w)).sort((a, b) => waves.get(a).i - waves.get(b).i).pop();
+  if (!lastId) return;
+  let rows = [];
+  let prevId = null;
+  if (perSeries) {
+    const k = rating ? measure : "mean";
+    for (const o of options) {
+      const e = (data.series[o.key] || {})[lastId];
+      const t = pick(e, k, k);
+      if (!t) continue;
+      prevId = prevId || t.prev;
+      const pe = t.prev ? (data.series[o.key] || {})[t.prev] : null;
+      const pt = pick(pe, k, k);
+      rows.push({ key: o.key, label: o.label, colour: o.colour, v: t.v, prev: pt ? pt.v[0] : null, d: t.d, n: t.n });
+    }
+  } else {
+    const sKey = sMain || (ind.series || [])[0].key;
+    const e = (data.series[sKey] || {})[lastId];
+    if (!e) return;
+    prevId = e.prev;
+    const pe = e.prev ? data.series[sKey][e.prev] : null;
+    const list = ind.kind === "mean" ? [{ key: "mean", label: ind.title, colour: options[0].colour }] : options;
+    for (const o of list) {
+      const t = pick(e, o.key, measure === "menciones" ? "menciones" : "valor");
+      if (!t) continue;
+      const pt = pick(pe, o.key, measure === "menciones" ? "menciones" : "valor");
+      rows.push({ key: o.key, label: o.label, colour: o.colour, v: t.v, prev: pt ? pt.v[0] : null, d: measure === "menciones" ? null : t.d, n: t.n });
+    }
+  }
+  if (!rows.length) return;
+  // Ordered scales keep their order; other answers go from the largest down.
+  rows = rows.sort((a, b) => (NEUTRAL.includes(a.key) - NEUTRAL.includes(b.key)) || (ordinal ? 0 : b.v[0] - a.v[0]));
+  const lw = waves.get(lastId), pw = prevId ? waves.get(prevId) : null;
+  const holder = el("div");
+  host.replaceChildren(
+    el("h3", { text: lastId === [...waves.values()].filter((w) => w.series === lw.series && w.microdata !== false).pop().id ? `La última oleada: ${waveName(lw)}` : `La última vez que se preguntó: ${waveName(lw)}` }),
+    el("p", { class: "hint", text: pw
+      ? `Punto relleno: ${lw.label}, con su intervalo de confianza del 95\u00a0%. Punto hueco: ${pw.label}, la oleada anterior en que se hizo la misma pregunta${pw.firm && lw.firm && pw.firm !== lw.firm ? ` (con otra empresa de campo: ${pw.firm})` : ""}. ${window.innerWidth < 560 ? "El cambio está en la información emergente de cada fila" : "El número de la derecha es el cambio; va en negrita cuando es mayor que la variación habitual entre oleadas (véase «Qué se ha movido»), sin corregir por comparaciones múltiples"}.`
+      : `${lw.label}, con su intervalo de confianza del 95\u00a0%.` }),
+    holder);
+  const suppressed = new Set(arr(ind.changes_suppress).filter((x) => x.study === lastId).map((x) => x.key || "*"));
+  const quiet = !!ind.middle || suppressed.has("*") || (pw && lw && pw.firm && lw.firm && pw.firm !== lw.firm);
+  for (const r of rows) if (quiet || suppressed.has(r.key)) r.quiet = true;
+  latestDots(holder, rows, { mean: showMean, wave: lastId, prevWave: prevId, title: `${ind.title}: ${waveName(lw)}`, noise: (state.meta.noise && state.meta.noise.factor) || 1 });
+}
+
+function checksBlock(ind, data, options) {
+  const waves = waveIndex();
+  const ck = ind.checks || {};
+  const label = (c) => {
+    const o = options.find((x) => x.key === c.category) || options.find((x) => x.key === c.series);
+    if (c.category === "mean" || c.category === "media") return ind.kind === "rating" ? `${(options.find((x) => x.key === c.series) || {}).label || c.series}: media` : "Media";
+    if (c.category === "conoce" || c.category === "know") return `${(options.find((x) => x.key === c.series) || {}).label || c.series}: lo conoce`;
+    return o ? o.label : c.category;
+  };
+  const rows = data.checks.slice().sort((a, b) => ((waves.get(a.study) || {}).i ?? 0) - ((waves.get(b.study) || {}).i ?? 0));
+  const comparable = (ck.reproducida || 0) + (ck.documentada || 0) + (ck.difiere || 0);
+  const csv = () => {
+    const lines = [["oleada", "estudio", "categoria", "publicada", "panel", "estado", "nota"].join(",")];
+    const q = (x) => `"${String(x ?? "").replace(/"/g, '""')}"`;
+    for (const c of rows) lines.push([(waves.get(c.study) || { label: c.study }).label, c.study, q(label(c)), c.published, c.dashboard ?? "", STATUS[c.status] || c.status, q(c.note)].join(","));
+    download(`${ind.id}_comprobacion.csv`, `\ufeff${lines.join("\n")}`, "text/csv;charset=utf-8");
+  };
+  return el("details", { class: "checks", id: "comprobacion" },
+    el("summary", {}, "Comprobación con las tablas publicadas por el CENTRA",
+      el("span", { class: "count", text: ` · ${fInt(ck.reproducida || 0)} de ${fInt(comparable)} coinciden` })),
+    el("p", { class: "hint", text: "Cada cifra publicada por el CENTRA en sus tablas de frecuencias se ha comparado con la que calcula este panel a partir de los microdatos. «Coincide»: a una décima como máximo. «Diferencia documentada»: el verificador obtuvo la misma cifra que el panel y anotó el motivo. «Otra base»: la tabla publicada mide otra cosa." }),
+    el("div", { class: "tablewrap" }, el("table", { class: "data" },
+      el("thead", {}, el("tr", {}, ["Oleada", "Categoría", "Publicada", "Panel", "Estado"].map((h) => el("th", { text: h })))),
+      el("tbody", {}, rows.map((c) => el("tr", { class: `st-${c.status}`, title: c.note || "" },
+        el("td", { text: (waves.get(c.study) || { label: c.study }).label }), el("td", { text: label(c) }),
+        el("td", { text: c.published == null ? "—" : (Math.abs(c.published) < 11 && ind.kind !== "categorical" && ind.kind !== "multiple" ? f2(c.published) : f1(c.published)) }),
+        el("td", { text: c.dashboard == null ? "—" : (Math.abs(c.dashboard) < 11 && ind.kind !== "categorical" && ind.kind !== "multiple" ? f2(c.dashboard) : f1(c.dashboard)) }),
+        el("td", { class: "status", text: STATUS[c.status] || c.status })))))),
+    el("div", { class: "actions" }, el("button", { type: "button", onclick: csv, text: "Descargar la comprobación (CSV)" })));
+}
+
+// What to know about a breakdown (the province subsamples), shown with it.
+function breakdownCaveats(id) {
+  const b = (state.meta.breakdowns || []).find((x) => x.id === id);
+  const cv = b ? arr(b.caveats) : [];
+  if (!cv.length) return null;
+  return el("details", { class: "bk-caveats", open: true }, el("summary", { text: `Sobre el desglose por ${b.title.toLowerCase()}` }), el("ul", {}, cv.map((c) => el("li", { text: c }))));
+}
+
+// Leaders in one wave: known by how many, rated how, and where they came from.
+function drawKnow(host, { ind, data, options, params, go, setBox }) {
+  const waves = waveIndex();
+  const all = new Set();
+  for (const o of options) for (const [w, e] of Object.entries(data.series[o.key] || {})) if (e.v && e.v.know && e.v.mean && waves.get(w)) all.add(w);
+  const avail = [...all].sort((a, b) => waves.get(a).i - waves.get(b).i);
+  if (!avail.length) { host.replaceChildren(el("p", { class: "hint", text: "No hay oleadas con la pregunta de conocimiento." })); return []; }
+  let wi = avail.indexOf(params.get("ola"));
+  if (wi < 0) wi = avail.length - 1;
+  const means = [], knows = [];
+  for (const o of options) for (const w of avail) { const e = (data.series[o.key] || {})[w]; if (e && e.v.know && e.v.mean) { means.push(e.v.mean[1], e.v.mean[2]); knows.push(e.v.know[1]); } }
+  const yDomain = [Math.floor(d3.min(means) * 2) / 2, Math.ceil(d3.max(means) * 2) / 2];
+  const xDomain = [Math.max(0, Math.floor(d3.min(knows) / 10) * 10), 100];
+  const chart = el("div");
+  const slider = el("input", { type: "range", min: 0, max: avail.length - 1, step: 1, value: wi, "aria-label": "Oleada" });
+  const out = el("output", { class: "wave-out" });
+  let timer = null;
+  const play = el("button", { type: "button", class: "play", "aria-pressed": "false", text: "Reproducir" });
+  const draw = () => {
+    const w = avail[wi];
+    out.textContent = waves.get(w).label;
+    slider.value = wi;
+    slider.setAttribute("aria-valuetext", waves.get(w).label);
+    const pts = [];
+    for (const o of options) {
+      const series = data.series[o.key] || {};
+      const e = series[w];
+      if (!e || !e.v.know || !e.v.mean) continue;
+      const earlier = avail.slice(0, wi).reverse().find((pw) => series[pw] && series[pw].v.know && series[pw].v.mean);
+      pts.push({ key: o.key, label: o.label, colour: o.colour, know: e.v.know, mean: e.v.mean, n: e.n, nk: e.nk,
+        prev: earlier ? { know: series[earlier].v.know[0], mean: series[earlier].v.mean[0], wave: earlier } : null });
+    }
+    setBox(leaderScatter(chart, pts, { wave: w, title: `${ind.title}: conocimiento y valoración, ${waveName(waves.get(w))}`, xDomain, yDomain }));
+  };
+  const remember = () => { const p = new URLSearchParams(params); p.set("ola", avail[wi]); history.replaceState(null, "", `#/indicadores/${ind.id}?${p}`); };
+  slider.addEventListener("input", () => { wi = +slider.value; draw(); remember(); });
+  play.addEventListener("click", () => {
+    if (timer) { clearInterval(timer); timer = null; play.setAttribute("aria-pressed", "false"); play.textContent = "Reproducir"; return; }
+    if (wi >= avail.length - 1) wi = 0;
+    play.setAttribute("aria-pressed", "true"); play.textContent = "Pausa";
+    draw();
+    timer = setInterval(() => {
+      if (!document.body.contains(slider) || wi >= avail.length - 1) { clearInterval(timer); timer = null; play.setAttribute("aria-pressed", "false"); play.textContent = "Reproducir"; return; }
+      wi += 1; draw();
+    }, 1300);
+  });
+  host.replaceChildren(chart, el("div", { class: "slider" }, play, slider, out),
+    el("p", { class: "hint", text: "Cada punto es un líder en la oleada elegida: a la derecha, más gente lo conoce; arriba, mejor lo valoran quienes lo conocen. Las líneas finas son los intervalos de confianza del 95\u00a0%; el punto hueco y el trazo marcan dónde estaba la última vez que se preguntó por él. Diciembre de 2019 es la primera oleada con la pregunta de conocimiento." }));
+  draw();
+  return options.map((o) => ({ ...o, points: o.points }));
+}
+
+// Every figure of the indicator for Andalusia as a whole: each series, answer
+// and measure, wave by wave, with its interval, base and change.
+function fullCsv(ind, data) {
+  const waves = waveIndex();
+  const cat = new Map((ind.categories || []).map((c) => [c.key, c.label]));
+  const ser = new Map((ind.series || []).map((x) => [x.key, x.label]));
+  const head = ["indicador", "serie", "oleada", "estudio", "inicio_campo", "fin_campo", "categoria", "etiqueta", "medida", "estimacion", "ic95_inf", "ic95_sup", "n", "cambio", "cambio_ic95_inf", "cambio_ic95_sup", "oleada_comparada"];
+  const q = (x) => `"${String(x ?? "").replace(/"/g, '""')}"`;
+  const lines = [head.join(",")];
+  for (const [sk, byWave] of Object.entries(data.series || {})) {
+    for (const [w, e] of Object.entries(byWave || {}).sort((a, b) => ((waves.get(a[0]) || {}).i ?? 0) - ((waves.get(b[0]) || {}).i ?? 0))) {
+      const wv = waves.get(w) || { label: w };
+      const emit = (key, v, measure, n) => {
+        const d = measure === "menciones" ? null : e.d && e.d[key];
+        lines.push([ind.id, q(ser.get(sk) || sk), q(wv.label), w, wv.start || "", wv.end || "", key, q(key === "mean" ? "media" : key === "know" ? "lo conoce" : key === "saldo" ? "saldo" : cat.get(key) || key), measure,
+          v[0], v[1], v[2], n ?? "", d ? d[0] : "", d ? d[1] : "", d ? d[2] : "", d ? e.prev : ""].join(","));
+      };
+      for (const [k, v] of Object.entries(e.v || {})) emit(k, v, k === "mean" ? "media" : k === "saldo" ? "saldo" : "porcentaje", k === "know" ? e.nk ?? e.n : e.n);
+      for (const [k, v] of Object.entries(e.m || {})) emit(k, v, "menciones", e.n);
+    }
+  }
+  for (const [w, po] of Object.entries(data.published || {})) {
+    const wv = waves.get(w) || { label: w };
+    for (const [k, v] of Object.entries((po && po.v) || {})) lines.push([ind.id, "", q(wv.label), w, wv.start || "", wv.end || "", k, q(cat.get(k) || k), "tabla publicada", v, "", "", "", "", "", "", ""].join(","));
+  }
+  download(`${ind.id}_completo.csv`, `\ufeff${lines.join("\n")}`, "text/csv;charset=utf-8");
+}

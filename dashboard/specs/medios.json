@@ -1,0 +1,2675 @@
+{
+  "id": "medios",
+  "family": "Medios y redes sociales",
+  "title": "Medios de información y redes sociales",
+  "description": "Por qué medios se informan los andaluces de las noticias de Andalucía, qué red social usan más y con qué frecuencia.",
+  "indicators": [
+    {
+      "id": "medios_informacion",
+      "title": "Medios por los que se informa de las noticias de Andalucía",
+      "kind": "multiple",
+      "unit": "% de entrevistados que citan cada medio",
+      "question": "¿A través de qué medio se informa usted de las noticias de Andalucía? (RESPUESTA ESPONTÁNEA. MÁXIMO DOS RESPUESTAS)",
+      "base_rule": "Cada medio: personas con la variable del medio en mention_code, sobre los entrevistados con al menos una respuesta registrada en las variables listadas (incluidas No sabe, No contesta y Ninguno). Si varias variables comparten clave en una oleada, basta con que la persona marque una. Una categoría sin variable en una oleada no se midió: se muestra como dato ausente, no como cero.",
+      "categories": [
+        {
+          "key": "television",
+          "label": "Televisión"
+        },
+        {
+          "key": "prensa_online",
+          "label": "Prensa digital"
+        },
+        {
+          "key": "radio",
+          "label": "Radio"
+        },
+        {
+          "key": "prensa_escrita",
+          "label": "Prensa escrita"
+        },
+        {
+          "key": "internet",
+          "label": "Internet (en general)"
+        },
+        {
+          "key": "google",
+          "label": "Google"
+        },
+        {
+          "key": "familiares_amigos",
+          "label": "Familiares y amigos"
+        },
+        {
+          "key": "facebook",
+          "label": "Facebook"
+        },
+        {
+          "key": "x_twitter",
+          "label": "X (Twitter)"
+        },
+        {
+          "key": "instagram",
+          "label": "Instagram"
+        },
+        {
+          "key": "tiktok",
+          "label": "TikTok"
+        },
+        {
+          "key": "youtube",
+          "label": "YouTube"
+        },
+        {
+          "key": "whatsapp",
+          "label": "WhatsApp"
+        },
+        {
+          "key": "telegram",
+          "label": "Telegram"
+        },
+        {
+          "key": "whatsapp_telegram",
+          "label": "WhatsApp o Telegram"
+        },
+        {
+          "key": "podcast",
+          "label": "Pódcast"
+        },
+        {
+          "key": "redes_sociales",
+          "label": "Redes sociales en general"
+        },
+        {
+          "key": "todos",
+          "label": "Todos los medios"
+        },
+        {
+          "key": "otro",
+          "label": "Otro"
+        },
+        {
+          "key": "ninguno",
+          "label": "Ninguno / no se informa"
+        },
+        {
+          "key": "ns",
+          "label": "No sabe"
+        },
+        {
+          "key": "nc",
+          "label": "No contesta"
+        }
+      ],
+      "series": [
+        {
+          "key": "main",
+          "label": "Total",
+          "waves": [
+            {
+              "study": "barometro-2021-06",
+              "variables": {
+                "BCHVC66000_1": "prensa_escrita",
+                "BCHVC66000_2": "prensa_online",
+                "BCHVC66000_3": "familiares_amigos",
+                "BCHVC66000_4": "radio",
+                "BCHVC66000_5": "television",
+                "BCHVC66000_6": "facebook",
+                "BCHVC66000_7": "x_twitter",
+                "BCHVC66000_8": "instagram",
+                "BCHVC66000_9": "google",
+                "BCHVC66000_10": "internet",
+                "BCHVC66000_11": "tiktok",
+                "BCHVC66000_12": "podcast",
+                "BCHVC66000_13": "otro",
+                "BCHVC66000_14": "ns",
+                "BCHVC66000_15": "nc",
+                "BCHVC66000_1B": "prensa_escrita",
+                "BCHVC66000_2B": "prensa_online",
+                "BCHVC66000_3B": "familiares_amigos",
+                "BCHVC66000_4B": "radio",
+                "BCHVC66000_5B": "television",
+                "BCHVC66000_6B": "facebook",
+                "BCHVC66000_7B": "x_twitter",
+                "BCHVC66000_8B": "instagram",
+                "BCHVC66000_9B": "google",
+                "BCHVC66000_10B": "internet",
+                "BCHVC66000_11B": "tiktok",
+                "BCHVC66000_12B": "podcast",
+                "BCHVC66000_13B": "otro"
+              },
+              "mention_code": 1,
+              "weight": "C_PESOS",
+              "n_base": 3591,
+              "mentions_per_person": 1.86,
+              "excluded_variables": [
+                "BCHVC66000_14B",
+                "BCHVC66000_15B"
+              ],
+              "note": "El fichero separa primera mención (BCHVC66000_1 a _15) y segunda mención (_1B a _15B); se cuentan ambas. Las marcas «No sabe» y «No contesta» de la segunda mención (_14B y _15B, 465 casos) señalan que no hubo segunda respuesta y no se cuentan. La tabla publicada recoge solo la primera mención. 9 entrevistados sin ninguna respuesta registrada quedan fuera de la base."
+            },
+            {
+              "study": "barometro-2022-06",
+              "variables": {
+                "BCHVC66000R1": "prensa_escrita",
+                "BCHVC66000R2": "prensa_online",
+                "BCHVC66000R3": "familiares_amigos",
+                "BCHVC66000R4": "radio",
+                "BCHVC66000R5": "television",
+                "BCHVC66000R6": "facebook",
+                "BCHVC66000R7": "x_twitter",
+                "BCHVC66000R8": "instagram",
+                "BCHVC66000R9": "google",
+                "BCHVC66000R10": "internet",
+                "BCHVC66000R11": "tiktok",
+                "BCHVC66000R12": "podcast",
+                "BCHVC66000R13": "otro",
+                "BCHVC66000R14": "redes_sociales",
+                "BCHVC66000R15": "youtube",
+                "BCHVC66000R16": "whatsapp_telegram",
+                "BCHVC66000R17": "ninguno",
+                "BCHVC66000R98": "ns",
+                "BCHVC66000R99": "nc"
+              },
+              "mention_code": 1,
+              "weight": "C_PESOS",
+              "n_base": 3600,
+              "mentions_per_person": 1.56,
+              "note": "Solo existen variables recodificadas (BCHVC66000R*). «Redes sociales en general», «YouTube» y «WhatsApp o Telegram» se codificaron a partir de respuestas abiertas; «No me informo» se trata como «Ninguno»."
+            },
+            {
+              "study": "barometro-2022-09",
+              "variables": {
+                "BCHVC66000_1": "prensa_escrita",
+                "BCHVC66000_2": "prensa_online",
+                "BCHVC66000_3": "familiares_amigos",
+                "BCHVC66000_4": "radio",
+                "BCHVC66000_5": "television",
+                "BCHVC66000_6": "facebook",
+                "BCHVC66000_7": "x_twitter",
+                "BCHVC66000_8": "instagram",
+                "BCHVC66000_9": "google",
+                "BCHVC66000_10": "internet",
+                "BCHVC66000_11": "tiktok",
+                "BCHVC66000_12": "podcast",
+                "BCHVC66000_13": "otro",
+                "BCHVC66000_14": "ninguno",
+                "BCHVC66000_98": "ns",
+                "BCHVC66000_99": "nc"
+              },
+              "mention_code": 1,
+              "weight": "Peso",
+              "n_base": 3600,
+              "mentions_per_person": 1.43,
+              "note": "«No suelo consumir noticias» se trata como «Ninguno»."
+            },
+            {
+              "study": "barometro-2022-12",
+              "variables": {
+                "BCHVC66000_1": "prensa_escrita",
+                "BCHVC66000_2": "prensa_online",
+                "BCHVC66000_3": "familiares_amigos",
+                "BCHVC66000_4": "radio",
+                "BCHVC66000_5": "television",
+                "BCHVC66000_6": "facebook",
+                "BCHVC66000_7": "x_twitter",
+                "BCHVC66000_8": "instagram",
+                "BCHVC66000_9": "google",
+                "BCHVC66000_10": "internet",
+                "BCHVC66000_11": "tiktok",
+                "BCHVC66000_12": "podcast",
+                "BCHVC66000_13": "otro",
+                "BCHVC66000_17": "ninguno",
+                "BCHVC66000_98": "ns",
+                "BCHVC66000_99": "nc"
+              },
+              "mention_code": 1,
+              "weight": "PESO",
+              "n_base": 3600,
+              "mentions_per_person": 1.62,
+              "note": "«No suelo consumir noticias» (variable _17) se trata como «Ninguno»."
+            },
+            {
+              "study": "barometro-2023-03",
+              "variables": {
+                "BCHVC66000R1": "prensa_escrita",
+                "BCHVC66000R2": "prensa_online",
+                "BCHVC66000R3": "familiares_amigos",
+                "BCHVC66000R4": "radio",
+                "BCHVC66000R5": "television",
+                "BCHVC66000R6": "facebook",
+                "BCHVC66000R7": "x_twitter",
+                "BCHVC66000R8": "instagram",
+                "BCHVC66000R9": "google",
+                "BCHVC66000R10": "internet",
+                "BCHVC66000R11": "tiktok",
+                "BCHVC66000R12": "podcast",
+                "BCHVC66000R13": "otro",
+                "BCHVC66000R14": "redes_sociales",
+                "BCHVC66000R15": "youtube",
+                "BCHVC66000R16": "whatsapp_telegram",
+                "BCHVC66000R17": "ninguno",
+                "BCHVC66000R98": "ns",
+                "BCHVC66000R99": "nc"
+              },
+              "mention_code": 1,
+              "weight": "PESO",
+              "n_base": 3600,
+              "mentions_per_person": 1.68,
+              "note": "Solo existen variables recodificadas (BCHVC66000R*). «Redes sociales en general», «YouTube» y «WhatsApp o Telegram» se codificaron a partir de respuestas abiertas; «No me informo» se trata como «Ninguno»."
+            },
+            {
+              "study": "barometro-2023-06",
+              "variables": {
+                "BCHVC66000_1": "prensa_escrita",
+                "BCHVC66000_2": "prensa_online",
+                "BCHVC66000_3": "familiares_amigos",
+                "BCHVC66000_4": "radio",
+                "BCHVC66000_5": "television",
+                "BCHVC66000_6": "facebook",
+                "BCHVC66000_7": "x_twitter",
+                "BCHVC66000_8": "instagram",
+                "BCHVC66000_9": "google",
+                "BCHVC66000_10": "internet",
+                "BCHVC66000_11": "tiktok",
+                "BCHVC66000_12": "podcast",
+                "BCHVC66000_13": "otro",
+                "BCHVC66000_14": "ninguno",
+                "BCHVC66000_98": "ns",
+                "BCHVC66000_99": "nc"
+              },
+              "mention_code": 1,
+              "weight": "Peso",
+              "n_base": 3600,
+              "mentions_per_person": 1.29,
+              "note": "«No suelo consumir noticias» se trata como «Ninguno». Es la oleada con menos respuestas por persona (1,29 de media)."
+            },
+            {
+              "study": "barometro-2023-09",
+              "variables": {
+                "BCHVC66000_1": "prensa_escrita",
+                "BCHVC66000_2": "prensa_online",
+                "BCHVC66000_3": "familiares_amigos",
+                "BCHVC66000_4": "radio",
+                "BCHVC66000_5": "television",
+                "BCHVC66000_6": "facebook",
+                "BCHVC66000_7": "x_twitter",
+                "BCHVC66000_8": "instagram",
+                "BCHVC66000_9": "google",
+                "BCHVC66000_10": "internet",
+                "BCHVC66000_11": "tiktok",
+                "BCHVC66000_12": "podcast",
+                "BCHVC66000_13": "otro",
+                "BCHVC66000_98": "ns",
+                "BCHVC66000_99": "nc"
+              },
+              "mention_code": 1,
+              "weight": "PESO",
+              "n_base": 3600,
+              "mentions_per_person": 1.66,
+              "note": "El fichero no tiene categoría «Ninguno»."
+            },
+            {
+              "study": "barometro-2023-12",
+              "variables": {
+                "BCHVC66000_1": "prensa_escrita",
+                "BCHVC66000_2": "prensa_online",
+                "BCHVC66000_3": "familiares_amigos",
+                "BCHVC66000_4": "radio",
+                "BCHVC66000_5": "television",
+                "BCHVC66000_6": "facebook",
+                "BCHVC66000_7": "x_twitter",
+                "BCHVC66000_8": "instagram",
+                "BCHVC66000_9": "google",
+                "BCHVC66000_10": "internet",
+                "BCHVC66000_11": "tiktok",
+                "BCHVC66000_12": "podcast",
+                "BCHVC66000_13": "youtube",
+                "BCHVC66000_14": "otro",
+                "BCHVC66000_98": "ns",
+                "BCHVC66000_99": "nc"
+              },
+              "mention_code": 1,
+              "weight": "PESO",
+              "n_base": 3600,
+              "mentions_per_person": 1.56,
+              "note": "YouTube se codificó aparte; el fichero no tiene categoría «Ninguno»."
+            },
+            {
+              "study": "barometro-2024-03",
+              "variables": {
+                "BCHVC66000_1": "prensa_escrita",
+                "BCHVC66000_2": "prensa_online",
+                "BCHVC66000_3": "familiares_amigos",
+                "BCHVC66000_4": "radio",
+                "BCHVC66000_5": "television",
+                "BCHVC66000_6": "facebook",
+                "BCHVC66000_7": "x_twitter",
+                "BCHVC66000_8": "instagram",
+                "BCHVC66000_9": "google",
+                "BCHVC66000_10": "internet",
+                "BCHVC66000_11": "tiktok",
+                "BCHVC66000_12": "podcast",
+                "BCHVC66000_13": "youtube",
+                "BCHVC66000_14": "whatsapp",
+                "BCHVC66000_15": "otro",
+                "BCHVC66000_16": "todos",
+                "BCHVC66000_98": "ns",
+                "BCHVC66000_99": "nc"
+              },
+              "mention_code": 2,
+              "weight": "PESO",
+              "n_base": 3632,
+              "mentions_per_person": 1.47,
+              "note": "Variables codificadas 1 = No y 2 = Sí: la mención es el código 2. WhatsApp, YouTube y «Todos en general» se codificaron aparte; el fichero no tiene categoría «Ninguno»."
+            },
+            {
+              "study": "barometro-2024-06",
+              "variables": {
+                "BCHVC66000_1": "prensa_escrita",
+                "BCHVC66000_2": "prensa_online",
+                "BCHVC66000_3": "familiares_amigos",
+                "BCHVC66000_4": "radio",
+                "BCHVC66000_5": "television",
+                "BCHVC66000_6": "facebook",
+                "BCHVC66000_7": "x_twitter",
+                "BCHVC66000_8": "instagram",
+                "BCHVC66000_9": "google",
+                "BCHVC66000_10": "internet",
+                "BCHVC66000_11": "tiktok",
+                "BCHVC66000_12": "podcast",
+                "BCHVC66000_13": "otro",
+                "BCHVC66000_14": "youtube",
+                "BCHVC66000_15": "telegram",
+                "BCHVC66000_98": "ns",
+                "BCHVC66000_99": "nc"
+              },
+              "mention_code": 1,
+              "weight": "PESO",
+              "n_base": 3600,
+              "mentions_per_person": 1.63,
+              "note": "El cuestionario ofrecía «Ninguna» (código 14), pero el fichero no la recoge: su variable _14 es YouTube."
+            },
+            {
+              "study": "barometro-2024-09",
+              "variables": {
+                "BCHVC66000_1": "prensa_escrita",
+                "BCHVC66000_2": "prensa_online",
+                "BCHVC66000_3": "familiares_amigos",
+                "BCHVC66000_4": "radio",
+                "BCHVC66000_5": "television",
+                "BCHVC66000_6": "facebook",
+                "BCHVC66000_7": "x_twitter",
+                "BCHVC66000_8": "instagram",
+                "BCHVC66000_9": "google",
+                "BCHVC66000_10": "internet",
+                "BCHVC66000_11": "tiktok",
+                "BCHVC66000_12": "podcast",
+                "BCHVC66000_13": "otro",
+                "BCHVC66000_14": "whatsapp",
+                "BCHVC66000_15": "telegram",
+                "BCHVC66000_16": "youtube",
+                "BCHVC66000_98": "ns",
+                "BCHVC66000_99": "nc"
+              },
+              "mention_code": 1,
+              "weight": "PESO",
+              "n_base": 3600,
+              "mentions_per_person": 1.61,
+              "note": "El cuestionario ofrecía «Ninguna», pero el fichero no la recoge: su variable _14 es WhatsApp."
+            },
+            {
+              "study": "barometro-2024-12",
+              "variables": {
+                "BCHVC66000_1": "prensa_escrita",
+                "BCHVC66000_2": "prensa_online",
+                "BCHVC66000_3": "familiares_amigos",
+                "BCHVC66000_4": "radio",
+                "BCHVC66000_5": "television",
+                "BCHVC66000_6": "facebook",
+                "BCHVC66000_7": "x_twitter",
+                "BCHVC66000_8": "instagram",
+                "BCHVC66000_9": "google",
+                "BCHVC66000_10": "internet",
+                "BCHVC66000_11": "tiktok",
+                "BCHVC66000_12": "podcast",
+                "BCHVC66000_15": "telegram",
+                "BCHVC66000_16": "youtube",
+                "BCHVC66000_13": "otro",
+                "BCHVC66000_98": "ns",
+                "BCHVC66000_99": "nc"
+              },
+              "mention_code": 1,
+              "weight": "PESO",
+              "n_base": 3600,
+              "mentions_per_person": 1.67,
+              "note": "El cuestionario numera 13 = WhatsApp y 14 = Telegram; el fichero etiqueta _13 como «Otro» y _15 como Telegram, y no tiene WhatsApp ni «Ninguno». Se sigue el fichero, que coincide con la tabla publicada."
+            },
+            {
+              "study": "barometro-2025-03",
+              "variables": {
+                "BCHVC66000_1": "prensa_escrita",
+                "BCHVC66000_2": "prensa_online",
+                "BCHVC66000_3": "familiares_amigos",
+                "BCHVC66000_4": "radio",
+                "BCHVC66000_5": "television",
+                "BCHVC66000_6": "facebook",
+                "BCHVC66000_7": "x_twitter",
+                "BCHVC66000_8": "instagram",
+                "BCHVC66000_9": "google",
+                "BCHVC66000_10": "internet",
+                "BCHVC66000_11": "tiktok",
+                "BCHVC66000_12": "podcast",
+                "BCHVC66000_14": "whatsapp",
+                "BCHVC66000_15": "telegram",
+                "BCHVC66000_16": "youtube",
+                "BCHVC66000_13": "otro",
+                "BCHVC66000_98": "ns",
+                "BCHVC66000_99": "nc"
+              },
+              "mention_code": 1,
+              "weight": "PESO",
+              "n_base": 3600,
+              "mentions_per_person": 1.65,
+              "note": "El fichero no tiene categoría «Ninguno»."
+            },
+            {
+              "study": "barometro-2025-06",
+              "variables": {
+                "BCHVC66000_1": "prensa_escrita",
+                "BCHVC66000_2": "prensa_online",
+                "BCHVC66000_3": "familiares_amigos",
+                "BCHVC66000_4": "radio",
+                "BCHVC66000_5": "television",
+                "BCHVC66000_6": "facebook",
+                "BCHVC66000_7": "x_twitter",
+                "BCHVC66000_8": "instagram",
+                "BCHVC66000_9": "google",
+                "BCHVC66000_10": "internet",
+                "BCHVC66000_11": "tiktok",
+                "BCHVC66000_12": "podcast",
+                "BCHVC66000_13": "otro",
+                "BCHVC66000_14": "ninguno",
+                "BCHVC66000_15": "telegram",
+                "BCHVC66000_16": "youtube",
+                "BCHVC66000_98": "ns",
+                "BCHVC66000_99": "nc"
+              },
+              "mention_code": 1,
+              "weight": null,
+              "n_base": 3581,
+              "mentions_per_person": 1.64,
+              "note": "El fichero no trae variable de ponderación: resultados sin ponderar, que coinciden con la tabla publicada. 19 entrevistados sin ninguna respuesta registrada quedan fuera de la base."
+            },
+            {
+              "study": "barometro-2025-09",
+              "variables": {
+                "BCHVC66000_1": "prensa_escrita",
+                "BCHVC66000_2": "prensa_online",
+                "BCHVC66000_3": "familiares_amigos",
+                "BCHVC66000_4": "radio",
+                "BCHVC66000_5": "television",
+                "BCHVC66000_6": "facebook",
+                "BCHVC66000_7": "x_twitter",
+                "BCHVC66000_8": "instagram",
+                "BCHVC66000_9": "google",
+                "BCHVC66000_10": "internet",
+                "BCHVC66000_11": "tiktok",
+                "BCHVC66000_12": "podcast",
+                "BCHVC66000_13": "otro",
+                "BCHVC66000_14": "ninguno",
+                "BCHVC66000_16": "youtube",
+                "BCHVC66000_98": "ns",
+                "BCHVC66000_99": "nc"
+              },
+              "mention_code": 1,
+              "weight": "PESO",
+              "n_base": 3600,
+              "mentions_per_person": 1.67
+            },
+            {
+              "study": "barometro-2025-12",
+              "variables": {
+                "BCHVC66000_1": "prensa_escrita",
+                "BCHVC66000_2": "prensa_online",
+                "BCHVC66000_3": "familiares_amigos",
+                "BCHVC66000_4": "radio",
+                "BCHVC66000_5": "television",
+                "BCHVC66000_6": "facebook",
+                "BCHVC66000_7": "x_twitter",
+                "BCHVC66000_8": "instagram",
+                "BCHVC66000_9": "google",
+                "BCHVC66000_10": "internet",
+                "BCHVC66000_11": "tiktok",
+                "BCHVC66000_12": "podcast",
+                "BCHVC66000R13": "otro",
+                "BCHVC66000_14": "ninguno",
+                "BCHVC66000R98": "ns",
+                "BCHVC66000R99": "nc"
+              },
+              "mention_code": 1,
+              "weight": "PESO",
+              "n_base": 3600,
+              "mentions_per_person": 1,
+              "note": "El fichero registra una sola respuesta por persona aunque el cuestionario admitía dos, así que los porcentajes son más bajos que en el resto de oleadas. «Otros», «No sabe» y «No contesta» solo existen como variables recodificadas (BCHVC66000R13, R98 y R99)."
+            },
+            {
+              "study": "barometro-2026-03",
+              "variables": {
+                "BCHVC66000_1": "prensa_escrita",
+                "BCHVC66000_2": "prensa_online",
+                "BCHVC66000_3": "familiares_amigos",
+                "BCHVC66000_4": "radio",
+                "BCHVC66000_5": "television",
+                "BCHVC66000_6": "facebook",
+                "BCHVC66000_7": "x_twitter",
+                "BCHVC66000_8": "instagram",
+                "BCHVC66000_9": "google",
+                "BCHVC66000_10": "internet",
+                "BCHVC66000_11": "tiktok",
+                "BCHVC66000_12": "podcast",
+                "BCHVC66000_13": "otro",
+                "BCHVC66000_14": "ninguno",
+                "BCHVC66000_15": "telegram",
+                "BCHVC66000_16": "youtube",
+                "BCHVC66000_98": "ns",
+                "BCHVC66000_99": "nc"
+              },
+              "mention_code": 1,
+              "weight": "Peso",
+              "n_base": 3596,
+              "mentions_per_person": 1.66,
+              "note": "4 entrevistados sin ninguna respuesta registrada quedan fuera de la base."
+            },
+            {
+              "study": "barometro-2026-06",
+              "variables": {
+                "BCHVC66000_1": "prensa_escrita",
+                "BCHVC66000_2": "prensa_online",
+                "BCHVC66000_3": "familiares_amigos",
+                "BCHVC66000_4": "radio",
+                "BCHVC66000_5": "television",
+                "BCHVC66000_6": "facebook",
+                "BCHVC66000_7": "x_twitter",
+                "BCHVC66000_8": "instagram",
+                "BCHVC66000_9": "google",
+                "BCHVC66000_10": "internet",
+                "BCHVC66000_11": "tiktok",
+                "BCHVC66000_12": "podcast",
+                "BCHVC66000_13": "otro",
+                "BCHVC66000_14": "ninguno",
+                "BCHVC66000_16": "youtube",
+                "BCHVC66000_98": "ns",
+                "BCHVC66000_99": "nc"
+              },
+              "mention_code": 1,
+              "weight": "Peso",
+              "n_base": 3600,
+              "mentions_per_person": 1.57
+            },
+            {
+              "study": "barometro-2026-09",
+              "variables": {
+                "BCHVC66000_1": "prensa_escrita",
+                "BCHVC66000_2": "prensa_online",
+                "BCHVC66000_3": "familiares_amigos",
+                "BCHVC66000_4": "radio",
+                "BCHVC66000_5": "television",
+                "BCHVC66000_6": "facebook",
+                "BCHVC66000_7": "x_twitter",
+                "BCHVC66000_8": "instagram",
+                "BCHVC66000_9": "google",
+                "BCHVC66000_10": "internet",
+                "BCHVC66000_11": "tiktok",
+                "BCHVC66000_12": "podcast",
+                "BCHVC66000_13": "otro",
+                "BCHVC66000_14": "ninguno",
+                "BCHVC66000_16": "youtube",
+                "BCHVC66000_98": "ns",
+                "BCHVC66000_99": "nc"
+              },
+              "mention_code": 1,
+              "weight": "Peso",
+              "n_base": 3600,
+              "mentions_per_person": 1.6,
+              "note": "La tabla publicada parece tener desplazadas las etiquetas de las seis categorías menores (Ninguno, TikTok, Google, Pódcast, YouTube y Otro): sus valores coinciden con los del fichero corridos una posición. Se siguen las etiquetas del fichero, que respetan la numeración del cuestionario."
+            }
+          ]
+        }
+      ],
+      "not_asked": [
+        "barometro-2019-06",
+        "barometro-2019-12",
+        "barometro-2020-06",
+        "barometro-2020-09",
+        "barometro-2020-12",
+        "barometro-2021-03",
+        "barometro-2021-09",
+        "barometro-2021-12",
+        "barometro-2022-03"
+      ],
+      "breaks": [
+        {
+          "study": "barometro-2022-06",
+          "note": "Desde junio de 2022 las dos respuestas se recogen en una sola batería. En junio de 2021 había primera y segunda mención por separado y casi todos dieron dos respuestas (1,86 de media, frente a 1,3-1,7 después), lo que eleva los porcentajes de esa oleada.",
+          "affects": [
+            "*"
+          ]
+        },
+        {
+          "study": "barometro-2024-06",
+          "note": "La instrucción pasa de «NO LEER» a «RESPUESTA ESPONTÁNEA» (misma lógica) y el cuestionario añade «Ninguna», que el fichero solo recoge desde junio de 2025.",
+          "affects": [
+            "ninguno",
+            "otro",
+            "ns",
+            "nc"
+          ]
+        },
+        {
+          "study": "barometro-2024-09",
+          "note": "Twitter pasa a llamarse «X (Twitter)» y luego «X».",
+          "affects": [
+            "x_twitter",
+            "otro",
+            "whatsapp"
+          ]
+        },
+        {
+          "study": "barometro-2025-12",
+          "note": "El fichero recoge una sola respuesta por persona: todos los medios bajan y la oleada no es comparable con las demás.",
+          "affects": [
+            "*"
+          ]
+        },
+        {
+          "study": "barometro-2026-03",
+          "note": "Vuelven a recogerse hasta dos respuestas por persona.",
+          "affects": [
+            "*"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "study": "barometro-2021-06",
+          "variable": "BCHVC66000_5",
+          "category": "television",
+          "published": 46,
+          "computed": 45.96,
+          "basis": "porcentaje sobre la primera mención (tabla publicada «PRIMERA MENCIÓN»)",
+          "computed_respondents": 70.35
+        },
+        {
+          "study": "barometro-2021-06",
+          "variable": "BCHVC66000_2",
+          "category": "prensa_online",
+          "published": 19,
+          "computed": 19.02,
+          "basis": "porcentaje sobre la primera mención (tabla publicada «PRIMERA MENCIÓN»)",
+          "computed_respondents": 31.85
+        },
+        {
+          "study": "barometro-2021-06",
+          "variable": "BCHVC66000_4",
+          "category": "radio",
+          "published": 11.5,
+          "computed": 11.47,
+          "basis": "porcentaje sobre la primera mención (tabla publicada «PRIMERA MENCIÓN»)",
+          "computed_respondents": 28.39
+        },
+        {
+          "study": "barometro-2021-06",
+          "variable": "BCHVC66000_1",
+          "category": "prensa_escrita",
+          "published": 8.4,
+          "computed": 8.35,
+          "basis": "porcentaje sobre la primera mención (tabla publicada «PRIMERA MENCIÓN»)",
+          "computed_respondents": 16.46
+        },
+        {
+          "study": "barometro-2021-06",
+          "variable": "BCHVC66000_10",
+          "category": "internet",
+          "published": 7.0,
+          "computed": 6.96,
+          "basis": "porcentaje sobre la primera mención (tabla publicada «PRIMERA MENCIÓN»)",
+          "computed_respondents": 15.67
+        },
+        {
+          "study": "barometro-2022-06",
+          "variable": "BCHVC66000R5",
+          "category": "television",
+          "published": 42.3,
+          "computed": 42.27,
+          "basis": "porcentaje sobre el total de menciones, como publica el CENTRA",
+          "computed_respondents": 66.05
+        },
+        {
+          "study": "barometro-2022-06",
+          "variable": "BCHVC66000R2",
+          "category": "prensa_online",
+          "published": 13.9,
+          "computed": 13.89,
+          "basis": "porcentaje sobre el total de menciones, como publica el CENTRA",
+          "computed_respondents": 21.71
+        },
+        {
+          "study": "barometro-2022-06",
+          "variable": "BCHVC66000R6",
+          "category": "facebook",
+          "published": 5.3,
+          "computed": 5.26,
+          "basis": "porcentaje sobre el total de menciones, como publica el CENTRA",
+          "computed_respondents": 8.21
+        },
+        {
+          "study": "barometro-2022-09",
+          "variable": "BCHVC66000_5",
+          "category": "television",
+          "published": 35.2,
+          "computed": 35.24,
+          "basis": "porcentaje sobre el total de menciones, como publica el CENTRA",
+          "computed_respondents": 50.52
+        },
+        {
+          "study": "barometro-2022-09",
+          "variable": "BCHVC66000_14",
+          "category": "ninguno",
+          "published": 1.9,
+          "computed": 1.92,
+          "basis": "porcentaje sobre el total de menciones, como publica el CENTRA",
+          "computed_respondents": 2.75
+        },
+        {
+          "study": "barometro-2022-12",
+          "variable": "BCHVC66000_2",
+          "category": "prensa_online",
+          "published": 21.9,
+          "computed": 21.92,
+          "basis": "porcentaje sobre el total de menciones, como publica el CENTRA",
+          "computed_respondents": 35.46
+        },
+        {
+          "study": "barometro-2023-03",
+          "variable": "BCHVC66000R5",
+          "category": "television",
+          "published": 38.6,
+          "computed": 38.56,
+          "basis": "porcentaje sobre el total de menciones, como publica el CENTRA",
+          "computed_respondents": 64.87
+        },
+        {
+          "study": "barometro-2023-03",
+          "variable": "BCHVC66000R3",
+          "category": "familiares_amigos",
+          "published": 10.1,
+          "computed": 10.07,
+          "basis": "porcentaje sobre el total de menciones, como publica el CENTRA",
+          "computed_respondents": 16.94
+        },
+        {
+          "study": "barometro-2023-09",
+          "variable": "BCHVC66000_10",
+          "category": "internet",
+          "published": 12.2,
+          "computed": 12.22,
+          "basis": "porcentaje sobre el total de menciones, como publica el CENTRA",
+          "computed_respondents": 20.35
+        },
+        {
+          "study": "barometro-2024-03",
+          "variable": "BCHVC66000_5",
+          "category": "television",
+          "published": 38.3,
+          "computed": 38.3,
+          "basis": "porcentaje sobre el total de menciones, como publica el CENTRA",
+          "computed_respondents": 56.26
+        },
+        {
+          "study": "barometro-2024-03",
+          "variable": "BCHVC66000_10",
+          "category": "internet",
+          "published": 19,
+          "computed": 19.03,
+          "basis": "porcentaje sobre el total de menciones, como publica el CENTRA",
+          "computed_respondents": 27.95
+        },
+        {
+          "study": "barometro-2024-09",
+          "variable": "BCHVC66000_4",
+          "category": "radio",
+          "published": 17.1,
+          "computed": 17.08,
+          "basis": "porcentaje sobre el total de menciones, como publica el CENTRA",
+          "computed_respondents": 27.45
+        },
+        {
+          "study": "barometro-2024-09",
+          "variable": "BCHVC66000_14",
+          "category": "whatsapp",
+          "published": 0.1,
+          "computed": 0.11,
+          "basis": "porcentaje sobre el total de menciones, como publica el CENTRA",
+          "computed_respondents": 0.17
+        },
+        {
+          "study": "barometro-2025-03",
+          "variable": "BCHVC66000_3",
+          "category": "familiares_amigos",
+          "published": 8.4,
+          "computed": 8.37,
+          "basis": "porcentaje sobre el total de menciones, como publica el CENTRA",
+          "computed_respondents": 13.81
+        },
+        {
+          "study": "barometro-2025-03",
+          "variable": "BCHVC66000_14",
+          "category": "whatsapp",
+          "published": 1.4,
+          "computed": 1.41,
+          "basis": "porcentaje sobre el total de menciones, como publica el CENTRA",
+          "computed_respondents": 2.32
+        },
+        {
+          "study": "barometro-2025-06",
+          "variable": "BCHVC66000_5",
+          "category": "television",
+          "published": 32.3,
+          "computed": 32.26,
+          "basis": "porcentaje sobre el total de menciones, como publica el CENTRA (sin ponderar)",
+          "computed_respondents": 52.89
+        },
+        {
+          "study": "barometro-2025-06",
+          "variable": "BCHVC66000_2",
+          "category": "prensa_online",
+          "published": 23.2,
+          "computed": 23.16,
+          "basis": "porcentaje sobre el total de menciones, como publica el CENTRA (sin ponderar)",
+          "computed_respondents": 37.98
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "BCHVC66000_5",
+          "category": "television",
+          "published": 38,
+          "computed": 38.03,
+          "basis": "una respuesta por persona: menciones y personas coinciden",
+          "computed_respondents": 38.03
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "BCHVC66000_14",
+          "category": "ninguno",
+          "published": 2.2,
+          "computed": 2.23,
+          "basis": "una respuesta por persona: menciones y personas coinciden",
+          "computed_respondents": 2.23
+        },
+        {
+          "study": "barometro-2026-06",
+          "variable": "BCHVC66000_4",
+          "category": "radio",
+          "published": 15.3,
+          "computed": 15.31,
+          "basis": "porcentaje sobre el total de menciones, como publica el CENTRA",
+          "computed_respondents": 23.98
+        },
+        {
+          "study": "barometro-2026-06",
+          "variable": "BCHVC66000_14",
+          "category": "ninguno",
+          "published": 2.7,
+          "computed": 2.74,
+          "basis": "porcentaje sobre el total de menciones, como publica el CENTRA",
+          "computed_respondents": 4.29
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "BCHVC66000_5",
+          "category": "television",
+          "published": 33.8,
+          "computed": 33.82,
+          "basis": "porcentaje sobre el total de menciones, como publica el CENTRA",
+          "computed_respondents": 54.24
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "BCHVC66000_2",
+          "category": "prensa_online",
+          "published": 20.6,
+          "computed": 20.57,
+          "basis": "porcentaje sobre el total de menciones, como publica el CENTRA",
+          "computed_respondents": 32.99
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "BCHVC66000_14",
+          "category": "ninguno",
+          "published": 1.2,
+          "computed": 1.63,
+          "basis": "porcentaje sobre el total de menciones, como publica el CENTRA",
+          "computed_respondents": 2.61,
+          "note": "No cuadra: la tabla publicada parece tener corridas las etiquetas de las categorías menores (su «Otro» 1,6 % equivale al «Ninguno» del fichero, 1,63 %)."
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "BCHVC66000_13",
+          "category": "otro",
+          "published": 1.6,
+          "computed": 0.27,
+          "basis": "porcentaje sobre el total de menciones, como publica el CENTRA",
+          "computed_respondents": 0.43,
+          "note": "No cuadra por el mismo desplazamiento de etiquetas en la tabla publicada (su «YouTube» 0,3 % equivale al «Otro» del fichero, 0,27 %)."
+        }
+      ],
+      "caveats": [
+        "Los porcentajes son personas que citan cada medio sobre los entrevistados con alguna respuesta; como se admiten dos respuestas, suman más de 100.",
+        "El CENTRA publica el porcentaje sobre el total de menciones (suma 100), así que sus cifras son más bajas que las de este panel; los controles con las tablas publicadas se hacen en esa base.",
+        "El número medio de respuestas por persona cambia entre oleadas (1,0 en diciembre de 2025; 1,29 en junio de 2023; 1,86 en junio de 2021) y mueve todos los porcentajes a la vez: las variaciones pequeñas entre oleadas no deben leerse como cambios de hábitos.",
+        "Es una pregunta de respuesta espontánea: YouTube, WhatsApp, Telegram o «Ninguno» solo se codificaron en algunas oleadas; donde no existen, esas respuestas quedan en «Otro» o no se recogen.",
+        "«Internet» y «Google» son respuestas genéricas que el entrevistado no atribuye a un medio concreto.",
+        "Con la misma pregunta, las oleadas de junio de 2022, marzo de 2023 y marzo de 2025 (trabajo de campo de Invest Group) y la de marzo de 2024 (Dialoga) se apartan de las de COTESA desde septiembre de 2022 (sin contar diciembre de 2025, que recoge una sola respuesta). Prensa digital: entre el 18,1 % y el 21,7 % en esas cuatro oleadas, frente a entre el 23,9 % y el 38,0 % con COTESA. Familiares y amigos: entre el 11,0 % y el 16,9 % con Invest Group, frente a entre el 1,3 % y el 6,1 % con COTESA. Televisión: entre el 62,9 % y el 66,0 % con Invest Group, frente a entre el 50,5 % y el 58,7 % con COTESA. Esas muestras tienen menos universitarios (entre el 26 % y el 27 % con Invest Group, el 35 % con Dialoga y entre el 42 % y el 50 % con COTESA) y la ponderación no corrige los estudios, pero la distancia en «Familiares y amigos» se mantiene entre los universitarios (del 7,9 % al 12,1 % con Invest Group, del 0,6 % al 5,7 % con COTESA). Las subidas y bajadas al entrar y salir de esas oleadas no deben leerse como cambios de hábitos.",
+        "Desgloses que no deben usarse. En septiembre de 2022 las respuestas no varían con la edad, el sexo ni la provincia: cita la televisión el 48,7 % de los menores de 30 años y el 50,1 % de los mayores de 65 (en las demás oleadas, entre 9 y 38 puntos más entre los mayores). Pasa lo mismo con casi todas las preguntas de ese fichero, incluida la intención de voto. En junio de 2021, junio de 2024 y septiembre de 2024 casi ninguna pregunta del fichero varía con el sexo, y en marzo de 2024 casi ninguna varía con la provincia. En las oleadas de Invest Group (junio de 2022, marzo de 2023 y marzo de 2025), «Familiares y amigos» varía entre provincias más que en cualquier oleada de COTESA, también fuera de Almería: en marzo de 2025 va del 4,9 % en Cádiz al 28,9 % en Málaga y el 29,3 % en Almería; con COTESA ninguna provincia pasa del 8,3 %.",
+        "En junio de 2024 «Otro» (1,5 %) incluye las 13 menciones de YouTube y las 10 de Telegram, que también se cuentan en su propia categoría, y 11 respuestas del tipo «ninguno» o «no me informo». Sin ellas, «Otro» sería el 0,5 %.",
+        "Entre oleadas seguidas de COTESA sin cambios en la pregunta, las cifras varían entre tres y cuatro veces más de lo que permite el error de muestreo: la mitad de esos cambios superan el umbral habitual de significación del 5 %. Por ejemplo, «Internet» pasa del 17,1 % en junio de 2024 al 24,1 % en septiembre y al 17,8 % en diciembre. Un cambio de una sola oleada no indica una tendencia."
+      ],
+      "changes_suppress": [
+        {
+          "study": "barometro-2022-09",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "*"
+        },
+        {
+          "study": "barometro-2022-12",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "*"
+        },
+        {
+          "study": "barometro-2023-03",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "*"
+        },
+        {
+          "study": "barometro-2023-06",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "*"
+        },
+        {
+          "study": "barometro-2024-03",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "*"
+        },
+        {
+          "study": "barometro-2024-06",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "*"
+        },
+        {
+          "study": "barometro-2025-03",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "*"
+        },
+        {
+          "study": "barometro-2025-06",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "*"
+        },
+        {
+          "study": "barometro-2026-09",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "ninguno"
+        },
+        {
+          "study": "barometro-2026-09",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "prensa_escrita"
+        },
+        {
+          "study": "barometro-2026-09",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "google"
+        },
+        {
+          "study": "barometro-2022-06",
+          "reason": "En junio de 2022, marzo de 2023 y marzo de 2025 quienes se informan por familiares y amigos son el 11,0 %, el 16,9 % y el 13,8 %, frente a entre el 1,3 % y el 6,1 % en las demás oleadas. En marzo de 2023 y marzo de 2025 la televisión queda 12,1 y 7,2 puntos por encima de las oleadas de alrededor y la prensa digital 11,8 y 14,8 puntos por debajo. Esas oleadas tienen una muestra de otra composición (véase «Método»): sus cambios frente a la oleada anterior y la siguiente deben leerse con cautela.",
+          "key": "*"
+        },
+        {
+          "study": "barometro-2022-09",
+          "reason": "En junio de 2022, marzo de 2023 y marzo de 2025 quienes se informan por familiares y amigos son el 11,0 %, el 16,9 % y el 13,8 %, frente a entre el 1,3 % y el 6,1 % en las demás oleadas. En marzo de 2023 y marzo de 2025 la televisión queda 12,1 y 7,2 puntos por encima de las oleadas de alrededor y la prensa digital 11,8 y 14,8 puntos por debajo. Esas oleadas tienen una muestra de otra composición (véase «Método»): sus cambios frente a la oleada anterior y la siguiente deben leerse con cautela.",
+          "key": "*"
+        },
+        {
+          "study": "barometro-2023-03",
+          "reason": "En junio de 2022, marzo de 2023 y marzo de 2025 quienes se informan por familiares y amigos son el 11,0 %, el 16,9 % y el 13,8 %, frente a entre el 1,3 % y el 6,1 % en las demás oleadas. En marzo de 2023 y marzo de 2025 la televisión queda 12,1 y 7,2 puntos por encima de las oleadas de alrededor y la prensa digital 11,8 y 14,8 puntos por debajo. Esas oleadas tienen una muestra de otra composición (véase «Método»): sus cambios frente a la oleada anterior y la siguiente deben leerse con cautela.",
+          "key": "*"
+        },
+        {
+          "study": "barometro-2023-06",
+          "reason": "En junio de 2022, marzo de 2023 y marzo de 2025 quienes se informan por familiares y amigos son el 11,0 %, el 16,9 % y el 13,8 %, frente a entre el 1,3 % y el 6,1 % en las demás oleadas. En marzo de 2023 y marzo de 2025 la televisión queda 12,1 y 7,2 puntos por encima de las oleadas de alrededor y la prensa digital 11,8 y 14,8 puntos por debajo. Esas oleadas tienen una muestra de otra composición (véase «Método»): sus cambios frente a la oleada anterior y la siguiente deben leerse con cautela.",
+          "key": "*"
+        },
+        {
+          "study": "barometro-2025-03",
+          "reason": "En junio de 2022, marzo de 2023 y marzo de 2025 quienes se informan por familiares y amigos son el 11,0 %, el 16,9 % y el 13,8 %, frente a entre el 1,3 % y el 6,1 % en las demás oleadas. En marzo de 2023 y marzo de 2025 la televisión queda 12,1 y 7,2 puntos por encima de las oleadas de alrededor y la prensa digital 11,8 y 14,8 puntos por debajo. Esas oleadas tienen una muestra de otra composición (véase «Método»): sus cambios frente a la oleada anterior y la siguiente deben leerse con cautela.",
+          "key": "*"
+        },
+        {
+          "study": "barometro-2025-06",
+          "reason": "En junio de 2022, marzo de 2023 y marzo de 2025 quienes se informan por familiares y amigos son el 11,0 %, el 16,9 % y el 13,8 %, frente a entre el 1,3 % y el 6,1 % en las demás oleadas. En marzo de 2023 y marzo de 2025 la televisión queda 12,1 y 7,2 puntos por encima de las oleadas de alrededor y la prensa digital 11,8 y 14,8 puntos por debajo. Esas oleadas tienen una muestra de otra composición (véase «Método»): sus cambios frente a la oleada anterior y la siguiente deben leerse con cautela.",
+          "key": "*"
+        }
+      ]
+    },
+    {
+      "id": "red_mas_usada",
+      "title": "Red social que más usa a diario",
+      "kind": "categorical",
+      "unit": "% de entrevistados",
+      "question": "¿Y cuál es la red social que más usa a diario?",
+      "categories": [
+        {
+          "key": "whatsapp",
+          "label": "WhatsApp"
+        },
+        {
+          "key": "facebook",
+          "label": "Facebook"
+        },
+        {
+          "key": "instagram",
+          "label": "Instagram"
+        },
+        {
+          "key": "x_twitter",
+          "label": "X (Twitter)"
+        },
+        {
+          "key": "tiktok",
+          "label": "TikTok"
+        },
+        {
+          "key": "youtube",
+          "label": "YouTube"
+        },
+        {
+          "key": "telegram",
+          "label": "Telegram"
+        },
+        {
+          "key": "linkedin",
+          "label": "LinkedIn"
+        },
+        {
+          "key": "bluesky",
+          "label": "Bluesky"
+        },
+        {
+          "key": "internet_buscadores",
+          "label": "Internet o buscadores"
+        },
+        {
+          "key": "prensa_digital",
+          "label": "Prensa digital"
+        },
+        {
+          "key": "todas",
+          "label": "Todas"
+        },
+        {
+          "key": "otro",
+          "label": "Otra"
+        },
+        {
+          "key": "ninguno",
+          "label": "Ninguna"
+        },
+        {
+          "key": "ns",
+          "label": "No sabe"
+        },
+        {
+          "key": "nc",
+          "label": "No contesta"
+        }
+      ],
+      "series": [
+        {
+          "key": "main",
+          "label": "Total",
+          "waves": [
+            {
+              "study": "barometro-2021-06",
+              "variable": "BCHVC67000",
+              "map": {
+                "1": "facebook",
+                "2": "x_twitter",
+                "3": "instagram",
+                "4": "tiktok",
+                "5": "ninguno",
+                "6": "whatsapp",
+                "7": "linkedin",
+                "8": "telegram",
+                "9": "otro",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "C_PESOS",
+              "n_base": 3600,
+              "note": "WhatsApp no figuraba entre las opciones del cuestionario; WhatsApp, LinkedIn y Telegram se codificaron a partir de «Otra». La tabla publicada suma WhatsApp a «Otra» (3,0 %)."
+            },
+            {
+              "study": "barometro-2022-06",
+              "variable": "BCHVC67000",
+              "map": {
+                "1": "facebook",
+                "2": "x_twitter",
+                "3": "instagram",
+                "4": "tiktok",
+                "5": "whatsapp",
+                "6": "otro",
+                "7": "ninguno",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "C_PESOS",
+              "n_base": 3600,
+              "note": "WhatsApp figuraba en el cuestionario, pero solo lo eligió el 3 %. El fichero numera 6 = Otra y 7 = Ninguna, al revés que el cuestionario; se sigue el fichero, que coincide con la tabla publicada."
+            },
+            {
+              "study": "barometro-2022-09",
+              "variable": "BCHVC67000",
+              "map": {
+                "1": "facebook",
+                "2": "x_twitter",
+                "3": "instagram",
+                "4": "tiktok",
+                "5": "whatsapp",
+                "6": "ninguno",
+                "7": "otro",
+                "8": "linkedin",
+                "9": "youtube",
+                "10": "telegram",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "Peso",
+              "n_base": 3600
+            },
+            {
+              "study": "barometro-2022-12",
+              "variable": "BCHVC67000",
+              "map": {
+                "1": "facebook",
+                "2": "x_twitter",
+                "3": "instagram",
+                "4": "tiktok",
+                "5": "whatsapp",
+                "6": "ninguno",
+                "7": "otro",
+                "8": "linkedin",
+                "9": "youtube",
+                "10": "telegram",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "PESO",
+              "n_base": 3600,
+              "note": "LinkedIn tiene código en el fichero pero ningún caso."
+            },
+            {
+              "study": "barometro-2023-03",
+              "variable": "BCHVC67000",
+              "map": {
+                "1": "facebook",
+                "2": "x_twitter",
+                "3": "instagram",
+                "4": "tiktok",
+                "5": "whatsapp",
+                "6": "ninguno",
+                "7": "otro",
+                "8": "youtube",
+                "9": "telegram",
+                "10": "internet_buscadores",
+                "11": "prensa_digital",
+                "12": "linkedin",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "PESO",
+              "n_base": 3600,
+              "note": "Incluye «Internet o buscadores» y «Prensa digital» codificados a partir de «Otra» (respuestas que no son redes sociales; «Prensa digital» no tiene casos)."
+            },
+            {
+              "study": "barometro-2023-06",
+              "variable": "BCHVC67000",
+              "map": {
+                "1": "facebook",
+                "2": "x_twitter",
+                "3": "instagram",
+                "4": "tiktok",
+                "5": "ninguno",
+                "6": "whatsapp",
+                "7": "youtube",
+                "8": "linkedin",
+                "9": "otro",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "Peso",
+              "n_base": 3600,
+              "note": "WhatsApp no figuraba entre las opciones del cuestionario; se codificó a partir de «Otra»."
+            },
+            {
+              "study": "barometro-2023-09",
+              "variable": "BCHVC67000",
+              "map": {
+                "1": "facebook",
+                "2": "x_twitter",
+                "3": "instagram",
+                "4": "tiktok",
+                "5": "youtube",
+                "6": "whatsapp",
+                "7": "telegram",
+                "8": "linkedin",
+                "9": "otro",
+                "10": "ninguno",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "PESO",
+              "n_base": 3600,
+              "note": "WhatsApp no figuraba entre las opciones del cuestionario; se codificó a partir de «Otra»."
+            },
+            {
+              "study": "barometro-2023-12",
+              "variable": "BCHVC67000",
+              "map": {
+                "1": "facebook",
+                "2": "x_twitter",
+                "3": "instagram",
+                "4": "tiktok",
+                "5": "youtube",
+                "6": "whatsapp",
+                "7": "linkedin",
+                "9": "otro",
+                "10": "ninguno",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "PESO",
+              "n_base": 3600,
+              "note": "WhatsApp no figuraba entre las opciones del cuestionario; se codificó a partir de «Otra»."
+            },
+            {
+              "study": "barometro-2024-03",
+              "variable": "BCHVC67000",
+              "map": {
+                "1": "facebook",
+                "2": "x_twitter",
+                "3": "instagram",
+                "4": "tiktok",
+                "5": "whatsapp",
+                "6": "youtube",
+                "7": "linkedin",
+                "8": "telegram",
+                "9": "otro",
+                "10": "todas",
+                "11": "ninguno",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "PESO",
+              "n_base": 3632,
+              "note": "WhatsApp vuelve a figurar entre las opciones. «Todas» se codificó aparte."
+            },
+            {
+              "study": "barometro-2024-06",
+              "variable": "BCHVC67000",
+              "map": {
+                "1": "facebook",
+                "2": "x_twitter",
+                "3": "instagram",
+                "4": "tiktok",
+                "5": "youtube",
+                "6": "whatsapp",
+                "7": "telegram",
+                "8": "ninguno",
+                "9": "otro",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "PESO",
+              "n_base": 3600
+            },
+            {
+              "study": "barometro-2024-09",
+              "variable": "BCHVC67000",
+              "map": {
+                "1": "facebook",
+                "2": "x_twitter",
+                "3": "instagram",
+                "4": "tiktok",
+                "5": "youtube",
+                "6": "whatsapp",
+                "7": "telegram",
+                "8": "linkedin",
+                "9": "ninguno",
+                "10": "otro",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "PESO",
+              "n_base": 3600
+            },
+            {
+              "study": "barometro-2024-12",
+              "variable": "BCHVC67000",
+              "map": {
+                "1": "facebook",
+                "2": "x_twitter",
+                "3": "instagram",
+                "4": "tiktok",
+                "5": "youtube",
+                "6": "whatsapp",
+                "7": "telegram",
+                "8": "linkedin",
+                "9": "ninguno",
+                "10": "otro",
+                "11": "bluesky",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "PESO",
+              "n_base": 3600,
+              "note": "Primera oleada con Bluesky codificado."
+            },
+            {
+              "study": "barometro-2025-03",
+              "variable": "BCHVC67000",
+              "map": {
+                "1": "facebook",
+                "2": "x_twitter",
+                "3": "instagram",
+                "4": "tiktok",
+                "5": "ninguno",
+                "6": "otro",
+                "7": "whatsapp",
+                "8": "youtube",
+                "9": "telegram",
+                "10": "linkedin",
+                "11": "todas",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "PESO",
+              "n_base": 3600
+            },
+            {
+              "study": "barometro-2025-06",
+              "variable": "BCHVC67000",
+              "map": {
+                "1": "facebook",
+                "2": "x_twitter",
+                "3": "instagram",
+                "4": "tiktok",
+                "5": "ninguno",
+                "6": "otro",
+                "7": "whatsapp",
+                "8": "youtube",
+                "9": "telegram",
+                "10": "linkedin",
+                "11": "todas",
+                "12": "bluesky",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": null,
+              "n_base": 3600,
+              "note": "El fichero no trae variable de ponderación: resultados sin ponderar."
+            },
+            {
+              "study": "barometro-2025-09",
+              "variable": "BCHVC67000",
+              "map": {
+                "1": "facebook",
+                "2": "x_twitter",
+                "3": "instagram",
+                "4": "tiktok",
+                "5": "ninguno",
+                "6": "otro",
+                "7": "whatsapp",
+                "8": "youtube",
+                "9": "linkedin",
+                "10": "bluesky",
+                "11": "telegram",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "PESO",
+              "n_base": 3600
+            },
+            {
+              "study": "barometro-2025-12",
+              "variable": "BCHVC67000",
+              "map": {
+                "1": "facebook",
+                "2": "x_twitter",
+                "3": "instagram",
+                "4": "tiktok",
+                "5": "ninguno",
+                "6": "otro",
+                "7": "whatsapp",
+                "8": "youtube",
+                "9": "linkedin",
+                "10": "bluesky",
+                "11": "telegram",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "PESO",
+              "n_base": 3600
+            },
+            {
+              "study": "barometro-2026-03",
+              "variable": "BCHVC67000",
+              "map": {
+                "1": "facebook",
+                "2": "x_twitter",
+                "3": "instagram",
+                "4": "tiktok",
+                "5": "ninguno",
+                "6": "otro",
+                "7": "whatsapp",
+                "8": "youtube",
+                "9": "telegram",
+                "10": "linkedin",
+                "11": "todas",
+                "12": "bluesky",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "Peso",
+              "n_base": 3600
+            },
+            {
+              "study": "barometro-2026-06",
+              "variable": "BCHVC67000",
+              "map": {
+                "1": "facebook",
+                "2": "x_twitter",
+                "3": "instagram",
+                "4": "tiktok",
+                "5": "ninguno",
+                "6": "otro",
+                "7": "whatsapp",
+                "8": "youtube",
+                "9": "telegram",
+                "10": "linkedin",
+                "11": "todas",
+                "12": "bluesky",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "Peso",
+              "n_base": 3600
+            },
+            {
+              "study": "barometro-2026-09",
+              "variable": "BCHVC67000",
+              "map": {
+                "1": "facebook",
+                "2": "x_twitter",
+                "3": "instagram",
+                "4": "tiktok",
+                "5": "ninguno",
+                "6": "otro",
+                "7": "whatsapp",
+                "8": "youtube",
+                "9": "telegram",
+                "10": "linkedin",
+                "11": "todas",
+                "12": "bluesky",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "Peso",
+              "n_base": 3600
+            }
+          ]
+        }
+      ],
+      "not_asked": [
+        "barometro-2019-06",
+        "barometro-2019-12",
+        "barometro-2020-06",
+        "barometro-2020-09",
+        "barometro-2020-12",
+        "barometro-2021-03",
+        "barometro-2021-09",
+        "barometro-2021-12",
+        "barometro-2022-03"
+      ],
+      "breaks": [
+        {
+          "study": "barometro-2022-06",
+          "note": "WhatsApp entra en la lista de opciones del cuestionario (en junio de 2021 solo se recogía como «Otra»).",
+          "affects": [
+            "*"
+          ]
+        },
+        {
+          "study": "barometro-2022-09",
+          "note": "WhatsApp pasa del 3 % al 35 % y «Ninguna» cae del 31 % al 12 % sin cambio de redacción.",
+          "affects": [
+            "*"
+          ]
+        },
+        {
+          "study": "barometro-2023-06",
+          "note": "WhatsApp sale de la lista de opciones hasta diciembre de 2023: cae al 3-6 % y suben Facebook, Instagram y «Ninguna».",
+          "affects": [
+            "*"
+          ]
+        },
+        {
+          "study": "barometro-2024-03",
+          "note": "WhatsApp vuelve a la lista de opciones y recupera el primer puesto.",
+          "affects": [
+            "*"
+          ]
+        },
+        {
+          "study": "barometro-2024-09",
+          "note": "Twitter pasa a llamarse «X (Twitter)» y luego «X».",
+          "affects": [
+            "x_twitter",
+            "otro",
+            "linkedin"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "study": "barometro-2021-06",
+          "variable": "BCHVC67000",
+          "category": "facebook",
+          "published": 35.1,
+          "computed": 35.31,
+          "note": "Diferencia de 0,2 puntos. En junio de 2021 las tablas publicadas de este bloque difieren ligeramente del fichero (también «Ninguna», 38,6 frente a 38,49, y la frecuencia de uso)."
+        },
+        {
+          "study": "barometro-2021-06",
+          "variable": "BCHVC67000",
+          "category": "ninguno",
+          "published": 38.6,
+          "computed": 38.49
+        },
+        {
+          "study": "barometro-2021-06",
+          "variable": "BCHVC67000",
+          "category": "instagram",
+          "published": 12.1,
+          "computed": 12.12
+        },
+        {
+          "study": "barometro-2021-06",
+          "variable": "BCHVC67000",
+          "category": "otro",
+          "published": 3,
+          "computed": 2.98,
+          "note": "La tabla publicada suma WhatsApp (0,88) a «Otra» (2,10).",
+          "sum_of": [
+            "otro",
+            "whatsapp"
+          ]
+        },
+        {
+          "study": "barometro-2022-06",
+          "variable": "BCHVC67000",
+          "category": "facebook",
+          "published": 34,
+          "computed": 33.96
+        },
+        {
+          "study": "barometro-2022-06",
+          "variable": "BCHVC67000",
+          "category": "whatsapp",
+          "published": 3,
+          "computed": 3.05
+        },
+        {
+          "study": "barometro-2022-06",
+          "variable": "BCHVC67000",
+          "category": "ninguno",
+          "published": 30.6,
+          "computed": 30.55,
+          "note": "Confirma que el fichero (7 = Ninguna, 6 = Otra) y no el cuestionario lleva la numeración buena."
+        },
+        {
+          "study": "barometro-2022-06",
+          "variable": "BCHVC67000",
+          "category": "otro",
+          "published": 1.4,
+          "computed": 1.38
+        },
+        {
+          "study": "barometro-2022-09",
+          "variable": "BCHVC67000",
+          "category": "ninguno",
+          "published": 11.7,
+          "computed": 11.73
+        },
+        {
+          "study": "barometro-2022-12",
+          "variable": "BCHVC67000",
+          "category": "whatsapp",
+          "published": 35.5,
+          "computed": 35.49
+        },
+        {
+          "study": "barometro-2023-03",
+          "variable": "BCHVC67000",
+          "category": "whatsapp",
+          "published": 48.9,
+          "computed": 48.91
+        },
+        {
+          "study": "barometro-2023-03",
+          "variable": "BCHVC67000",
+          "category": "facebook",
+          "published": 15.2,
+          "computed": 15.19
+        },
+        {
+          "study": "barometro-2023-06",
+          "variable": "BCHVC67000",
+          "category": "ninguno",
+          "published": 17.9,
+          "computed": 17.9
+        },
+        {
+          "study": "barometro-2023-09",
+          "variable": "BCHVC67000",
+          "category": "instagram",
+          "published": 31.8,
+          "computed": 31.85
+        },
+        {
+          "study": "barometro-2023-09",
+          "variable": "BCHVC67000",
+          "category": "whatsapp",
+          "published": 3.3,
+          "computed": 3.25
+        },
+        {
+          "study": "barometro-2024-03",
+          "variable": "BCHVC67000",
+          "category": "whatsapp",
+          "published": 38.6,
+          "computed": 38.65
+        },
+        {
+          "study": "barometro-2024-06",
+          "variable": "BCHVC67000",
+          "category": "whatsapp",
+          "published": 34.5,
+          "computed": 34.53
+        },
+        {
+          "study": "barometro-2024-06",
+          "variable": "BCHVC67000",
+          "category": "ninguno",
+          "published": 7.3,
+          "computed": 7.33
+        },
+        {
+          "study": "barometro-2025-03",
+          "variable": "BCHVC67000",
+          "category": "tiktok",
+          "published": 12.9,
+          "computed": 12.85
+        },
+        {
+          "study": "barometro-2025-09",
+          "variable": "BCHVC67000",
+          "category": "instagram",
+          "published": 20.8,
+          "computed": 20.85
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "BCHVC67000",
+          "category": "whatsapp",
+          "published": 30.7,
+          "computed": 30.66
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "BCHVC67000",
+          "category": "instagram",
+          "published": 22.1,
+          "computed": 22.09
+        },
+        {
+          "study": "barometro-2026-03",
+          "variable": "BCHVC67000",
+          "category": "instagram",
+          "published": 23.1,
+          "computed": 23.05
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "BCHVC67000",
+          "category": "whatsapp",
+          "published": 33.3,
+          "computed": 33.33
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "BCHVC67000",
+          "category": "facebook",
+          "published": 15.3,
+          "computed": 15.32
+        },
+        {
+          "study": "barometro-2026-09",
+          "variable": "BCHVC67000",
+          "category": "ninguno",
+          "published": 10.3,
+          "computed": 10.34
+        }
+      ],
+      "caveats": [
+        "Se pregunta a todos los entrevistados, también a quienes no usan redes («Ninguna»).",
+        "La cuota de WhatsApp depende de que figure entre las opciones del cuestionario: no figuraba en junio de 2021 ni de junio a diciembre de 2023. En esas oleadas sus usuarios se reparten entre otras redes y «Ninguna», así que las series de WhatsApp, Facebook, Instagram y «Ninguna» no son comparables a lo largo de todo el periodo.",
+        "YouTube, Telegram, LinkedIn, Bluesky y «Todas» solo se codificaron (a partir de «Otra») en algunas oleadas; donde no tienen código, esas respuestas están en «Otra».",
+        "Las dos primeras mediciones (junio de 2021 y junio de 2022) dan mucho más «Ninguna» que todas las posteriores.",
+        "Las oleadas de junio de 2022, marzo de 2023 y marzo de 2025 (trabajo de campo de Invest Group) y la de marzo de 2024 (Dialoga) dan menos Instagram que todas las de COTESA desde septiembre de 2022: entre el 9,1 % y el 16,6 %, frente a entre el 18,6 % y el 31,8 %. En las tres de marzo, X queda entre el 4,9 % y el 5,8 % (entre el 6,4 % y el 12,5 % con COTESA desde septiembre de 2022). TikTok llega al 12,9 % en marzo de 2025 (como mucho el 8,1 % con COTESA) y WhatsApp al 48,9 % en marzo de 2023 (como mucho el 39,2 %). Esas muestras tienen menos universitarios, pero entre los universitarios Instagram también queda por debajo (del 12,0 % al 18,9 %, frente a entre el 23,0 % y el 36,5 % con COTESA desde diciembre de 2022). Las subidas y bajadas al entrar y salir de esas oleadas no deben leerse como cambios de uso.",
+        "Desgloses que no deben usarse. En junio de 2021 y septiembre de 2022 la red más usada apenas varía con la edad: en septiembre de 2022 elige Instagram el 17,8 % de los menores de 30 años y el 19,9 % de los mayores de 65 (en las demás oleadas, entre 19,5 y 42,5 puntos menos entre los mayores). En septiembre de 2022 tampoco varía con el sexo ni la provincia, y lo mismo ocurre con casi todas las preguntas de ese fichero, incluida la intención de voto. En junio y septiembre de 2024 apenas varía con el sexo (X: 8,1 % de los hombres y 7,3 % de las mujeres en junio; en las demás oleadas, entre 1,6 y 8,3 puntos más entre los hombres), y en marzo de 2024 no varía con la provincia. En las oleadas de Invest Group (junio de 2022, marzo de 2023 y marzo de 2025), «Ninguna» llega al 73,5 %, al 50,3 % y al 39,6 % de los mayores de 65, frente a entre el 10,6 % y el 33,2 % con COTESA desde diciembre de 2022.",
+        "Entre oleadas seguidas de COTESA sin cambios en la pregunta, las cifras varían unas tres veces más de lo que permite el error de muestreo: casi la mitad de esos cambios superan el umbral habitual de significación del 5 %. Por ejemplo, «Ninguna» pasa del 7,3 % en junio de 2024 al 13,0 % en septiembre, con subidas en todas las edades, y en esa oleada sube también el «Nunca» de la frecuencia de uso. Un cambio de una sola oleada no indica una tendencia."
+      ],
+      "changes_suppress": [
+        {
+          "study": "barometro-2022-12",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "*"
+        },
+        {
+          "study": "barometro-2023-03",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "*"
+        },
+        {
+          "study": "barometro-2024-06",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "*"
+        },
+        {
+          "study": "barometro-2025-03",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "*"
+        },
+        {
+          "study": "barometro-2025-06",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "*"
+        },
+        {
+          "study": "barometro-2026-09",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "whatsapp"
+        },
+        {
+          "study": "barometro-2026-09",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "facebook"
+        },
+        {
+          "study": "barometro-2024-09",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "ninguno"
+        }
+      ]
+    },
+    {
+      "id": "redes_frecuencia",
+      "title": "Frecuencia de uso de las redes sociales",
+      "kind": "categorical",
+      "unit": "% de entrevistados",
+      "question": "¿Con qué frecuencia usa las redes sociales (por ejemplo, WhatsApp, Facebook, X, Instagram, etc.)?",
+      "categories": [
+        {
+          "key": "diario_3h",
+          "label": "A diario, 3 horas o más"
+        },
+        {
+          "key": "diario_1a3h",
+          "label": "A diario, entre 1 y 3 horas"
+        },
+        {
+          "key": "diario_menos1h",
+          "label": "A diario, menos de 1 hora"
+        },
+        {
+          "key": "menos_frecuente",
+          "label": "Cada dos días o menos"
+        },
+        {
+          "key": "nunca",
+          "label": "Nunca"
+        },
+        {
+          "key": "ns",
+          "label": "No sabe"
+        },
+        {
+          "key": "nc",
+          "label": "No contesta"
+        }
+      ],
+      "series": [
+        {
+          "key": "main",
+          "label": "Total",
+          "waves": [
+            {
+              "study": "barometro-2021-06",
+              "variable": "BCHVC68000",
+              "map": {
+                "1": "diario_3h",
+                "2": "diario_1a3h",
+                "3": "diario_menos1h",
+                "4": "menos_frecuente",
+                "5": "nunca",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "C_PESOS",
+              "n_base": 3600,
+              "wording": "¿Con qué frecuencia usas las redes sociales (por ejemplo, Facebook, Twitter, Instagram, etc.)?",
+              "note": "La tabla publicada da «Nunca» 40,0 % y «No contesta» 1,4 %, frente a 39,5 % y 2,6 % en el fichero; las demás categorías difieren en 0,1-0,3 puntos. Se sigue el fichero."
+            },
+            {
+              "study": "barometro-2022-06",
+              "variable": "BCHVC68000",
+              "map": {
+                "1": "diario_3h",
+                "2": "diario_1a3h",
+                "3": "diario_menos1h",
+                "4": "menos_frecuente",
+                "5": "nunca",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "C_PESOS",
+              "n_base": 3600,
+              "wording": "¿Con qué frecuencia usas las redes sociales (por ejemplo, Facebook, Twitter, Instagram, etc.)?"
+            },
+            {
+              "study": "barometro-2023-06",
+              "variable": "BCHVC68000",
+              "map": {
+                "1": "diario_3h",
+                "2": "diario_1a3h",
+                "3": "diario_menos1h",
+                "4": "menos_frecuente",
+                "5": "nunca",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "Peso",
+              "n_base": 3600,
+              "wording": "¿Con qué frecuencia usas las redes sociales (por ejemplo, Facebook, Twitter, Instagram, etc.)?"
+            },
+            {
+              "study": "barometro-2023-09",
+              "variable": "BCHVC68000",
+              "map": {
+                "1": "diario_3h",
+                "2": "diario_1a3h",
+                "3": "diario_menos1h",
+                "4": "menos_frecuente",
+                "5": "nunca",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "PESO",
+              "n_base": 3600,
+              "wording": "¿Con qué frecuencia usas las redes sociales (por ejemplo, Facebook, Twitter, Instagram, etc.)?"
+            },
+            {
+              "study": "barometro-2023-12",
+              "variable": "BCHVC68000",
+              "map": {
+                "1": "diario_3h",
+                "2": "diario_1a3h",
+                "3": "diario_menos1h",
+                "4": "menos_frecuente",
+                "5": "nunca",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "PESO",
+              "n_base": 3600,
+              "wording": "¿Con qué frecuencia usas las redes sociales (por ejemplo, Facebook, Twitter, Instagram, etc.)?"
+            },
+            {
+              "study": "barometro-2024-03",
+              "variable": "BCHVC68000",
+              "map": {
+                "1": "diario_3h",
+                "2": "diario_1a3h",
+                "3": "diario_menos1h",
+                "4": "menos_frecuente",
+                "5": "nunca",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "PESO",
+              "n_base": 3632,
+              "wording": "¿Con qué frecuencia usa las redes sociales (por ejemplo, Facebook, Twitter, Instagram, etc.)?"
+            },
+            {
+              "study": "barometro-2024-06",
+              "variable": "BCHVC68000",
+              "map": {
+                "1": "diario_3h",
+                "2": "diario_1a3h",
+                "3": "diario_menos1h",
+                "4": "menos_frecuente",
+                "5": "nunca",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "PESO",
+              "n_base": 3600
+            },
+            {
+              "study": "barometro-2024-09",
+              "variable": "BCHVC68000",
+              "map": {
+                "1": "diario_3h",
+                "2": "diario_1a3h",
+                "3": "diario_menos1h",
+                "4": "menos_frecuente",
+                "5": "nunca",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "PESO",
+              "n_base": 3600
+            },
+            {
+              "study": "barometro-2024-12",
+              "variable": "BCHVC68000",
+              "map": {
+                "1": "diario_3h",
+                "2": "diario_1a3h",
+                "3": "diario_menos1h",
+                "4": "menos_frecuente",
+                "5": "nunca",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "PESO",
+              "n_base": 3600
+            },
+            {
+              "study": "barometro-2025-03",
+              "variable": "BCHVC68000",
+              "map": {
+                "1": "diario_3h",
+                "2": "diario_1a3h",
+                "3": "diario_menos1h",
+                "4": "menos_frecuente",
+                "5": "nunca",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "PESO",
+              "n_base": 3600
+            },
+            {
+              "study": "barometro-2025-06",
+              "variable": "BCHVC68000",
+              "map": {
+                "1": "diario_3h",
+                "2": "diario_1a3h",
+                "3": "diario_menos1h",
+                "4": "menos_frecuente",
+                "5": "nunca",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": null,
+              "n_base": 3600,
+              "note": "El fichero no trae variable de ponderación: resultados sin ponderar."
+            },
+            {
+              "study": "barometro-2025-09",
+              "variable": "BCHVC68000",
+              "map": {
+                "1": "diario_3h",
+                "2": "diario_1a3h",
+                "3": "diario_menos1h",
+                "4": "menos_frecuente",
+                "5": "nunca"
+              },
+              "weight": "PESO",
+              "n_base": 3600,
+              "note": "El fichero no tiene códigos de No sabe ni No contesta (todos los entrevistados están en las cinco categorías de respuesta)."
+            },
+            {
+              "study": "barometro-2025-12",
+              "variable": "BCHVC68000",
+              "map": {
+                "1": "diario_3h",
+                "2": "diario_1a3h",
+                "3": "diario_menos1h",
+                "4": "menos_frecuente",
+                "5": "nunca",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "PESO",
+              "n_base": 3600
+            },
+            {
+              "study": "barometro-2026-03",
+              "variable": "BCHVC68000",
+              "map": {
+                "1": "diario_3h",
+                "2": "diario_1a3h",
+                "3": "diario_menos1h",
+                "4": "menos_frecuente",
+                "5": "nunca",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "Peso",
+              "n_base": 3600
+            },
+            {
+              "study": "barometro-2026-06",
+              "variable": "BCHVC68000",
+              "map": {
+                "1": "diario_3h",
+                "2": "diario_1a3h",
+                "3": "diario_menos1h",
+                "4": "menos_frecuente",
+                "5": "nunca",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "Peso",
+              "n_base": 3600
+            }
+          ]
+        }
+      ],
+      "not_asked": [
+        "barometro-2019-06",
+        "barometro-2019-12",
+        "barometro-2020-06",
+        "barometro-2020-09",
+        "barometro-2020-12",
+        "barometro-2021-03",
+        "barometro-2021-09",
+        "barometro-2021-12",
+        "barometro-2022-03",
+        "barometro-2022-09",
+        "barometro-2022-12",
+        "barometro-2023-03",
+        "barometro-2026-09"
+      ],
+      "breaks": [
+        {
+          "study": "barometro-2023-06",
+          "note": "Quienes nunca usan redes pasan del 28 % (junio de 2022) al 13 % sin cambio de redacción: las dos primeras mediciones dan niveles de no uso muy superiores a todas las posteriores.",
+          "affects": [
+            "*"
+          ]
+        },
+        {
+          "study": "barometro-2024-06",
+          "note": "El ejemplo de la pregunta añade WhatsApp en primer lugar («por ejemplo, WhatsApp, Facebook, Twitter, Instagram»), lo que puede elevar el uso declarado.",
+          "affects": [
+            "*"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "study": "barometro-2021-06",
+          "variable": "BCHVC68000",
+          "category": "nunca",
+          "published": 40,
+          "computed": 39.46,
+          "note": "Diferencia de 0,5 puntos; «No contesta» publicado 1,4 frente a 2,61 en el fichero."
+        },
+        {
+          "study": "barometro-2021-06",
+          "variable": "BCHVC68000",
+          "category": "diario_3h",
+          "published": 5.6,
+          "computed": 5.49
+        },
+        {
+          "study": "barometro-2021-06",
+          "variable": "BCHVC68000",
+          "category": "nc",
+          "published": 1.4,
+          "computed": 2.61,
+          "note": "No cuadra; no se ha encontrado la causa (no es otra ponderación ni un filtro evidente)."
+        },
+        {
+          "study": "barometro-2022-06",
+          "variable": "BCHVC68000",
+          "category": "nunca",
+          "published": 28.4,
+          "computed": 28.41
+        },
+        {
+          "study": "barometro-2022-06",
+          "variable": "BCHVC68000",
+          "category": "diario_1a3h",
+          "published": 25.8,
+          "computed": 25.81
+        },
+        {
+          "study": "barometro-2023-06",
+          "variable": "BCHVC68000",
+          "category": "nunca",
+          "published": 13.4,
+          "computed": 13.39
+        },
+        {
+          "study": "barometro-2023-09",
+          "variable": "BCHVC68000",
+          "category": "nunca",
+          "published": 9.3,
+          "computed": 9.29
+        },
+        {
+          "study": "barometro-2023-09",
+          "variable": "BCHVC68000",
+          "category": "diario_1a3h",
+          "published": 34.4,
+          "computed": 34.36
+        },
+        {
+          "study": "barometro-2024-03",
+          "variable": "BCHVC68000",
+          "category": "diario_3h",
+          "published": 12.2,
+          "computed": 12.17
+        },
+        {
+          "study": "barometro-2024-06",
+          "variable": "BCHVC68000",
+          "category": "nunca",
+          "published": 6.5,
+          "computed": 6.45
+        },
+        {
+          "study": "barometro-2024-12",
+          "variable": "BCHVC68000",
+          "category": "nunca",
+          "published": 10.2,
+          "computed": 10.17
+        },
+        {
+          "study": "barometro-2025-06",
+          "variable": "BCHVC68000",
+          "category": "nunca",
+          "published": 3.8,
+          "computed": 3.78
+        },
+        {
+          "study": "barometro-2025-09",
+          "variable": "BCHVC68000",
+          "category": "nunca",
+          "published": 6.9,
+          "computed": 6.86
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "BCHVC68000",
+          "category": "diario_1a3h",
+          "published": 41.7,
+          "computed": 41.69
+        },
+        {
+          "study": "barometro-2025-12",
+          "variable": "BCHVC68000",
+          "category": "nunca",
+          "published": 4.3,
+          "computed": 4.3
+        },
+        {
+          "study": "barometro-2026-03",
+          "variable": "BCHVC68000",
+          "category": "diario_1a3h",
+          "published": 39.4,
+          "computed": 39.37
+        },
+        {
+          "study": "barometro-2026-06",
+          "variable": "BCHVC68000",
+          "category": "diario_1a3h",
+          "published": 37.8,
+          "computed": 37.75
+        },
+        {
+          "study": "barometro-2026-06",
+          "variable": "BCHVC68000",
+          "category": "nunca",
+          "published": 8.2,
+          "computed": 8.22
+        }
+      ],
+      "caveats": [
+        "Se pregunta a todos los entrevistados.",
+        "No se preguntó entre septiembre de 2022 y marzo de 2023 ni en septiembre de 2026.",
+        "Desde junio de 2024 el ejemplo de la pregunta incluye WhatsApp; antes solo citaba Facebook, Twitter e Instagram.",
+        "Las mediciones de junio de 2021 y junio de 2022 dan mucho más «Nunca» (39 % y 28 %) que todas las posteriores (4-16 %), sin cambio de redacción: esa caída debe leerse con cautela.",
+        "En junio de 2021 esta pregunta y la de la red social más usada no cuadran entre sí: el 36 % de quienes dicen no usar nunca las redes nombra una red como la más usada (entre el 1 % y el 23 % en las demás oleadas), así que esa oleada debe leerse con especial cautela.",
+        "Entre oleadas seguidas de COTESA las cifras oscilan entre tres y cuatro veces más de lo que permite el error de muestreo, y los saltos mayores se dan en todos los grupos de edad a la vez. «A diario, 3 horas o más» pasa del 17,4 % en junio de 2024 al 8,2 % en septiembre y al 12,8 % en diciembre (entre los menores de 30 años, del 32,2 % al 12,5 % y al 24,6 %). «Nunca» pasa del 9,3 % en septiembre de 2023 al 15,7 % en diciembre. Un cambio de una sola oleada no indica una tendencia.",
+        "En junio de 2021 la frecuencia de uso apenas varía con la edad. Entre los menores de 30 años, el 6,2 % usa las redes a diario 3 horas o más y el 36,0 % no las usa nunca; en las demás oleadas, entre el 12,5 % y el 37,6 % y entre el 0,2 % y el 6,4 %. Los desgloses de esa oleada no deben usarse. En las oleadas de Invest Group (junio de 2022 y marzo de 2025) la distancia entre edades es mayor que en todas las demás: «Nunca» llega al 71,8 % y al 38,9 % de los mayores de 65, frente a entre el 7,4 % y el 26,0 % con COTESA desde junio de 2023."
+      ],
+      "changes_suppress": [
+        {
+          "study": "barometro-2022-06",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "*"
+        },
+        {
+          "study": "barometro-2023-12",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "*"
+        },
+        {
+          "study": "barometro-2024-03",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "*"
+        },
+        {
+          "study": "barometro-2024-09",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "*"
+        },
+        {
+          "study": "barometro-2024-12",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "*"
+        },
+        {
+          "study": "barometro-2025-03",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "*"
+        },
+        {
+          "study": "barometro-2025-06",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "*"
+        }
+      ]
+    },
+    {
+      "id": "hogar_fijo_internet",
+      "title": "Teléfono fijo e internet en el hogar",
+      "kind": "categorical",
+      "unit": "% de entrevistados",
+      "sample_control": true,
+      "question": "¿Tiene teléfono fijo e internet en su hogar? (ESPONTÁNEA. SÓLO UNA RESPUESTA)",
+      "categories": [
+        {
+          "key": "fijo_internet_usa_ambos",
+          "label": "Fijo e internet (usa los dos)"
+        },
+        {
+          "key": "fijo_internet_sin_usar_fijo",
+          "label": "Fijo e internet (no usa el fijo)"
+        },
+        {
+          "key": "solo_internet",
+          "label": "Solo internet"
+        },
+        {
+          "key": "solo_fijo",
+          "label": "Solo fijo"
+        },
+        {
+          "key": "ni_fijo_ni_internet",
+          "label": "Ni fijo ni internet"
+        },
+        {
+          "key": "ns",
+          "label": "No sabe"
+        },
+        {
+          "key": "nc",
+          "label": "No contesta"
+        }
+      ],
+      "series": [
+        {
+          "key": "main",
+          "label": "Total",
+          "waves": [
+            {
+              "study": "barometro-2020-06",
+              "variable": "PC8",
+              "map": {
+                "1": "fijo_internet_usa_ambos",
+                "2": "fijo_internet_sin_usar_fijo",
+                "3": "solo_internet",
+                "4": "solo_fijo",
+                "5": "ni_fijo_ni_internet",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "Coefpond",
+              "n_base": 3600,
+              "note": "Muestra con un 70,6 % de entrevistas a móviles."
+            },
+            {
+              "study": "barometro-2021-06",
+              "variable": "PC8",
+              "map": {
+                "1": "fijo_internet_usa_ambos",
+                "2": "fijo_internet_sin_usar_fijo",
+                "3": "solo_internet",
+                "4": "solo_fijo",
+                "5": "ni_fijo_ni_internet",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "C_PESOS",
+              "n_base": 3600,
+              "note": "Muestra con un 75,8 % de entrevistas a móviles y un 24,2 % a fijos."
+            },
+            {
+              "study": "barometro-2021-09",
+              "variable": "PC8",
+              "map": {
+                "1": "fijo_internet_usa_ambos",
+                "2": "fijo_internet_sin_usar_fijo",
+                "3": "solo_internet",
+                "4": "solo_fijo",
+                "5": "ni_fijo_ni_internet",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "Peso",
+              "n_base": 3600
+            },
+            {
+              "study": "barometro-2021-12",
+              "variable": "PC8",
+              "map": {
+                "1": "fijo_internet_usa_ambos",
+                "2": "fijo_internet_sin_usar_fijo",
+                "3": "solo_internet",
+                "4": "solo_fijo",
+                "5": "ni_fijo_ni_internet",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "PESO",
+              "n_base": 3600,
+              "note": "Muestra con un 60 % de entrevistas a móviles y un 40 % a fijos."
+            },
+            {
+              "study": "barometro-2022-03",
+              "variable": "PC8",
+              "map": {
+                "1": "fijo_internet_usa_ambos",
+                "2": "fijo_internet_sin_usar_fijo",
+                "3": "solo_internet",
+                "4": "solo_fijo",
+                "5": "ni_fijo_ni_internet",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "C_PESOS",
+              "n_base": 3600
+            },
+            {
+              "study": "barometro-2022-06",
+              "variable": "PC8",
+              "map": {
+                "1": "fijo_internet_usa_ambos",
+                "2": "fijo_internet_sin_usar_fijo",
+                "3": "solo_internet",
+                "4": "solo_fijo",
+                "5": "ni_fijo_ni_internet",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "C_PESOS",
+              "n_base": 3600
+            },
+            {
+              "study": "barometro-2023-12",
+              "variable": "C7",
+              "map": {
+                "1": "fijo_internet_usa_ambos",
+                "2": "fijo_internet_sin_usar_fijo",
+                "3": "solo_internet",
+                "4": "solo_fijo",
+                "5": "ni_fijo_ni_internet",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "PESO",
+              "n_base": 3600,
+              "note": "La variable se llama C7."
+            },
+            {
+              "study": "barometro-2024-03",
+              "variable": "PC7",
+              "map": {
+                "1": "fijo_internet_usa_ambos",
+                "2": "fijo_internet_sin_usar_fijo",
+                "3": "solo_internet",
+                "4": "solo_fijo",
+                "5": "ni_fijo_ni_internet",
+                "98": "ns",
+                "99": "nc"
+              },
+              "weight": "PESO",
+              "n_base": 3632,
+              "note": "La variable se llama PC7."
+            }
+          ]
+        }
+      ],
+      "not_asked": [
+        "barometro-2019-06",
+        "barometro-2019-12",
+        "barometro-2020-09",
+        "barometro-2020-12",
+        "barometro-2021-03",
+        "barometro-2022-09",
+        "barometro-2022-12",
+        "barometro-2023-03",
+        "barometro-2023-06",
+        "barometro-2023-09",
+        "barometro-2024-06",
+        "barometro-2024-09",
+        "barometro-2024-12",
+        "barometro-2025-03",
+        "barometro-2025-06",
+        "barometro-2025-09",
+        "barometro-2025-12",
+        "barometro-2026-03",
+        "barometro-2026-06",
+        "barometro-2026-09"
+      ],
+      "breaks": [],
+      "checks": [
+        {
+          "study": "barometro-2021-06",
+          "variable": "PC8",
+          "category": "fijo_internet_usa_ambos",
+          "published": 71.5,
+          "computed": 71.54
+        },
+        {
+          "study": "barometro-2021-06",
+          "variable": "PC8",
+          "category": "solo_internet",
+          "published": 9.3,
+          "computed": 9.27
+        },
+        {
+          "study": "barometro-2021-09",
+          "variable": "PC8",
+          "category": "fijo_internet_usa_ambos",
+          "published": 43.9,
+          "computed": 43.93
+        },
+        {
+          "study": "barometro-2021-09",
+          "variable": "PC8",
+          "category": "solo_internet",
+          "published": 29.6,
+          "computed": 29.56
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "PC8",
+          "category": "fijo_internet_usa_ambos",
+          "published": 63.7,
+          "computed": 63.72
+        },
+        {
+          "study": "barometro-2021-12",
+          "variable": "PC8",
+          "category": "solo_internet",
+          "published": 17.4,
+          "computed": 17.38
+        },
+        {
+          "study": "barometro-2022-03",
+          "variable": "PC8",
+          "category": "fijo_internet_usa_ambos",
+          "published": 37.5,
+          "computed": 37.48
+        },
+        {
+          "study": "barometro-2022-03",
+          "variable": "PC8",
+          "category": "ni_fijo_ni_internet",
+          "published": 10.5,
+          "computed": 10.49
+        },
+        {
+          "study": "barometro-2022-06",
+          "variable": "PC8",
+          "category": "fijo_internet_usa_ambos",
+          "published": 40.3,
+          "computed": 40.28
+        },
+        {
+          "study": "barometro-2022-06",
+          "variable": "PC8",
+          "category": "solo_internet",
+          "published": 23.8,
+          "computed": 23.84
+        }
+      ],
+      "caveats": [
+        "Es una pregunta de control de la muestra telefónica, que combina móviles y fijos en proporciones fijadas de antemano (70/30 en casi todas las oleadas, 75,8/24,2 en junio de 2021 y 60/40 en diciembre de 2021). Su distribución refleja ese diseño y no el equipamiento real de los hogares andaluces: los saltos entre oleadas no son tendencias.",
+        "En diciembre de 2019 y de septiembre de 2020 a marzo de 2021 se preguntó solo por el teléfono fijo, con otras categorías; esas oleadas figuran como no preguntadas.",
+        "No hay tablas publicadas de esta pregunta en junio de 2020, diciembre de 2023 ni marzo de 2024, ni oleadas con la pregunta en 2025-2026.",
+        "En septiembre de 2021 y diciembre de 2023 casi nadie aparece con «Solo fijo» (3 y 7 entrevistas de 3.600; entre 101 y 410 en las demás oleadas), tampoco entre los mayores de 65 años (0,2 % y 0,7 %, frente a entre el 8,9 % y el 39,7 %). En esas dos oleadas las categorías de esta pregunta no son comparables con las del resto.",
+        "Es una pregunta de control de la muestra telefónica, que combina móviles y fijos en proporciones fijadas de antemano (70/30 en casi todas las oleadas, 75,8/24,2 en junio de 2021 y 60/40 en diciembre de 2021). Los saltos entre oleadas no siguen esas proporciones: con diseños de 70/30 o casi, los hogares con fijo van del 54,3 % (marzo de 2024) al 85,6 % (junio de 2020), y junio de 2021, la oleada con más entrevistas a móviles, da la cifra más alta (87,9 %). Los saltos entre oleadas no son tendencias.",
+        "En junio de 2021 las respuestas apenas varían con la edad: dicen tener solo fijo el 7,6 % de los menores de 30 años y el 10,9 % de los mayores de 65 (en las demás oleadas, como mucho el 1,6 % de los menores de 30). Los desgloses de esa oleada no deben usarse."
+      ],
+      "changes_suppress": [
+        {
+          "study": "barometro-2021-06",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "*"
+        },
+        {
+          "study": "barometro-2021-09",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "*"
+        },
+        {
+          "study": "barometro-2021-12",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "*"
+        },
+        {
+          "study": "barometro-2022-03",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "*"
+        },
+        {
+          "study": "barometro-2022-06",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "*"
+        },
+        {
+          "study": "barometro-2023-12",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "*"
+        },
+        {
+          "study": "barometro-2024-03",
+          "reason": "oleada que se aparta de las vecinas por motivos ajenos a la opinión",
+          "key": "*"
+        }
+      ]
+    }
+  ],
+  "excluded_items": [
+    {
+      "item": "Inteligencia artificial",
+      "studies": [
+        "barometro-2024-03",
+        "barometro-2026-06"
+      ],
+      "reason": "Baterías distintas (IA1-IA19 en marzo de 2024, BARIA01-BARIA15 en junio de 2026) y solo dos oleadas."
+    },
+    {
+      "item": "Opiniones sobre redes sociales (BARRED1-BARRED4)",
+      "studies": [
+        "barometro-2026-06"
+      ],
+      "reason": "Una sola oleada."
+    },
+    {
+      "item": "Usos de internet y pandemia (BCHVC64000-BCHVC64400)",
+      "studies": [
+        "barometro-2021-06",
+        "barometro-2022-06"
+      ],
+      "reason": "Dos oleadas."
+    },
+    {
+      "item": "Medio por el que se informa de política en primer lugar (P2902) y fiabilidad de cadenas (P4002)",
+      "studies": [
+        "barometro-2020-09"
+      ],
+      "reason": "Una sola oleada."
+    },
+    {
+      "item": "Teléfono fijo en el hogar (versión sin internet)",
+      "studies": [
+        "barometro-2019-12",
+        "barometro-2020-09",
+        "barometro-2020-12",
+        "barometro-2021-03"
+      ],
+      "reason": "Otra pregunta y otras categorías; control de muestra."
+    }
+  ]
+}
