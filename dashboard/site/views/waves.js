@@ -15,7 +15,9 @@ const WEIGHTING = (w) => {
 export function renderWaves() {
   setTitle("Oleadas");
   const host = $("#waves");
-  const waves = [...waveIndex().values()].sort((a, b) => a.date - b.date);
+  const all = [...waveIndex().values()];
+  const nCis = all.filter((w) => w.series === "cis").length;
+  const waves = all.filter((w) => w.series !== "cis").sort((a, b) => a.date - b.date);
   const events = state.allEvents || state.events || [];
   const width = Math.max(320, host.clientWidth || 1000);
   const lanes = [
@@ -78,7 +80,7 @@ export function renderWaves() {
   const firms = [...new Set(waves.filter((w) => w.series === "barometro").map((w) => w.firm).filter(Boolean))];
   host.replaceChildren(
     el("h2", { text: "Las oleadas" }),
-    el("p", { class: "sub", text: `${waves.filter((w) => w.series === "barometro").length} Barómetros y ${waves.filter((w) => w.series === "identidad").length} encuestas de Identidad de Andalucía, de ${fDay(waves[0].startDate || waves[0].date)} a ${fDay(waves[waves.length - 1].endDate || waves[waves.length - 1].date)}. Pulsa una oleada para ver su ficha.` }),
+    el("p", { class: "sub", text: `${waves.filter((w) => w.series === "barometro").length} Barómetros y ${waves.filter((w) => w.series === "identidad").length} encuestas de Identidad de Andalucía, de ${fDay(waves[0].startDate || waves[0].date)} a ${fDay(waves[waves.length - 1].endDate || waves[waves.length - 1].date)}. Pulsa una oleada para ver su ficha.${nCis ? ` Además, ${nCis} barómetros mensuales del CIS aportan sus entrevistados de Andalucía a algunos indicadores.` : ""}` }),
     chart,
     el("p", { class: "firm-legend" }, "Empresa de campo de cada Barómetro: ", firms.map((f) => el("span", { class: "firm-item" }, el("span", { class: `firm-sw firm-${firmKey(f)}` }), f))),
     moreInfo("Por qué importa la empresa de campo", el("p", { text: "Las oleadas de Invest Group (junio de 2020 a marzo de 2021, marzo y junio de 2022, marzo de 2023 y marzo de 2025) y la de Dialoga (marzo de 2024) tienen otra composición de la muestra (por ejemplo, menos entrevistados con estudios universitarios) y sus cifras se apartan de las de las oleadas vecinas en muchas preguntas. «Qué está cambiando» solo compara oleadas de la misma empresa." })),

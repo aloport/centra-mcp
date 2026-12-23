@@ -6,6 +6,7 @@
 import { d3, el, $, state, f1, f2, fInt, getJSON, setTitle, cssVar } from "../lib/core.js";
 import { figure, profileName, AGE, SEX, EDU } from "../lib/pictos.js";
 import { itemTitle, itemSub, itemPeriod } from "../lib/provcontrasts.js";
+import { saldoWordsById } from "../lib/saldo.js";
 import { moreInfo } from "../lib/ui.js";
 import { showTip, hideTip } from "../lib/tooltip.js";
 
@@ -72,6 +73,12 @@ function combine(item, cells, sel) {
   return { v: sv / sw, se: Math.sqrt(sse), n };
 }
 
+// How much a topic counts: parties, government, politics, economy, problems
+// and identity in full; ideology a little less; recalled past vote less;
+// media and social networks much less (and at most one of them per list).
+const TOPIC = { partidos_simpatia: 1, partidos_intencion: 1, partidos_recuerdo: 0.6, lideres: 1, politica: 1, economia: 1, problemas: 1, ideologia: 0.85, identidad: 1, medios: 0.35 };
+const topicWeight = (it) => TOPIC[it.family] ?? 0.8;
+
 // What sets a profile apart: differences beyond sampling error (Benjamini-Hochberg over every answer) and of a reportable size.
 function standOut(perfil, sel) {
   const rows = [];
@@ -81,7 +88,7 @@ function standOut(perfil, sel) {
     const d = c.v - it.total;
     const z = d / (c.se || 1e-9);
     const p = 2 * (1 - normalCdf(Math.abs(z)));
-    rows.push({ it, v: c.v, n: c.n, d, p, rel: Math.abs(d) / MIN[it.unit] });
+    rows.push({ it, v: c.v, n: c.n, d, p, rel: Math.abs(d) / MIN[it.unit], score: (Math.abs(d) / MIN[it.unit]) * topicWeight(it) });
   }
   const sorted = rows.slice().sort((a, b) => a.p - b.p);
   const m = sorted.length;
@@ -93,16 +100,58 @@ function standOut(perfil, sel) {
   for (const r of rows) {
     if (!keep.has(r) || r.rel < 1) continue;
     const k = `${r.it.indicator}.${r.it.series}`;
-    if (!best.has(k) || best.get(k).rel < r.rel) best.set(k, r);
+    if (!best.has(k) || best.get(k).score < r.score) best.set(k, r);
   }
-  const out = [], perLabel = new Map();
-  for (const r of [...best.values()].sort((a, b) => b.rel - a.rel)) {
-    const l = itemTitle(r.it), n0 = perLabel.get(l) || 0;
-    if (n0 >= 2) continue;
+  const out = [], perLabel = new Map(), perInd = new Map();
+  let media = 0;
+  for (const r of [...best.values()].sort((a, b) => b.score - a.score)) {
+    const l = itemTitle(r.it), n0 = perLabel.get(l) || 0, i0 = perInd.get(r.it.indicator) || 0;
+    // At most two cards of one question (a battery of symbols counts as one) and of one answer.
+    if (n0 >= 2 || i0 >= 2) continue;
+    if (r.it.family === "medios") { if (media >= 1) continue; media++; }
     perLabel.set(l, n0 + 1);
+    perInd.set(r.it.indicator, i0 + 1);
     out.push(r);
   }
   return out;
+}
+
+// The portrait of a profile: the same key questions for every profile, with
+// Andalusia beside each figure and an arrow where the gap is clear.
+const PORTRAIT = [
+  { title: "Votaría en unas autonómicas", indicator: "intencion_voto", keys: ["pp", "psoe", "vox", "por_andalucia", "aa", "salf"], top: 3 },
+  { title: "Gestión de Juanma Moreno", indicator: "gestion_moreno", keys: ["saldo"] },
+  { title: "Su economía personal", indicator: "economia_personal_actual", keys: ["saldo"] },
+  { title: "Ideología (1 izquierda, 10 derecha)", indicator: "ideologia_media", keys: ["mean"] },
+  { title: "Primer problema de Andalucía", indicator: "problema_andalucia", keys: null, top: 2 },
+  { title: "Se siente andaluz", indicator: "sentimiento_pertenencia", keys: null, top: 1, prefer: /andaluz/ },
+];
+
+function portrait(perfil, sel) {
+  const tiles = [];
+  for (const p of PORTRAIT) {
+    const items = perfil.items.filter((it) => it.indicator === p.indicator && (!it.series || it.series === "main" || it.series === (perfil.items.find((x) => x.indicator === p.indicator) || {}).series));
+    if (!items.length) continue;
+    let rows = items.map((it) => ({ it, c: combine(it, perfil.cells, sel) })).filter((r) => r.c);
+    if (p.keys) rows = rows.filter((r) => p.keys.includes(r.it.key)).sort((a, b) => p.keys.indexOf(a.it.key) - p.keys.indexOf(b.it.key));
+    if (p.prefer) rows = rows.filter((r) => p.prefer.test(String(r.it.label).toLowerCase())).concat(rows.filter((r) => !p.prefer.test(String(r.it.label).toLowerCase())));
+    if (!p.keys || p.top) rows = rows.slice().sort((a, b) => (p.prefer ? 0 : b.c.v - a.c.v)).slice(0, p.top || 3);
+    if (!rows.length) continue;
+    const isSaldo = rows[0].it.key === "saldo";
+    tiles.push(el("a", { class: "pt-tile", href: `#/indicadores/${p.indicator}` },
+      el("span", { class: "pt-t", text: p.title }),
+      el("div", { class: "pt-rows" }, rows.map((r) => {
+        const fmt = fmtOf(r.it.unit);
+        const d = r.c.v - r.it.total, z = d / (r.c.se || 1e-9);
+        const clear = Math.abs(z) > 2.5 && Math.abs(d) >= MIN[r.it.unit];
+        const name = isSaldo ? saldoWordsById(r.it.indicator).short : r.it.key === "mean" ? "Media" : itemTitle(r.it);
+        return el("div", { class: "pt-row" },
+          el("span", { class: "pt-n", text: name }),
+          el("b", { class: `pt-v${clear ? (d > 0 ? " up" : " down") : ""}`, text: `${clear ? (d > 0 ? "\u25B2 " : "\u25BC ") : ""}${fmt(r.c.v)}` }),
+          el("span", { class: "pt-a", text: `Andalucía ${fmt(r.it.total)}` }));
+      }))));
+  }
+  return tiles.length ? el("div", { class: "pt-grid" }, tiles) : null;
 }
 
 function normalCdf(z) {
@@ -161,15 +210,19 @@ export async function renderProfiles(params, token) {
   const rows = standOut(data.perfil, sel);
   const anySel = sel.age || sel.sex || sel.uni;
   const nAll = combine(data.perfil.items[0], data.perfil.cells, sel);
-  const more = rows.filter((r) => r.d > 0).slice(0, 7), less = rows.filter((r) => r.d < 0).slice(0, 7);
+  const more = rows.filter((r) => r.d > 0).slice(0, 6), less = rows.filter((r) => r.d < 0).slice(0, 6);
   const result = el("div", { class: "pf-result" },
     el("div", { class: "pf-who" },
       figure({ age: sel.age, sex: sel.sex, uni: sel.uni, size: 120, title: profileName(sel) }),
       el("p", { class: "pf-name", text: anySel ? profileName(sel) : "Todos los andaluces" }),
       nAll ? el("p", { class: "pf-n", text: `${fInt(nAll.n)} entrevistas en las últimas oleadas` }) : null),
-    anySel ? el("div", { class: "pf-lists" },
+    anySel ? el("div", { class: "pf-body" },
+      el("h3", { class: "pf-h", text: "Retrato" }),
+      portrait(data.perfil, sel),
+      el("h3", { class: "pf-h", text: "Lo que más le distingue" }),
+      el("div", { class: "pf-lists" },
       el("div", {}, el("h3", { class: "pf-h up", text: "Más que el conjunto de Andalucía" }), more.length ? el("div", { class: "diff-list" }, more.map(diffRow)) : el("p", { class: "hint", text: "Nada destaca por encima." })),
-      el("div", {}, el("h3", { class: "pf-h down", text: "Menos que el conjunto de Andalucía" }), less.length ? el("div", { class: "diff-list" }, less.map(diffRow)) : el("p", { class: "hint", text: "Nada destaca por debajo." })))
+      el("div", {}, el("h3", { class: "pf-h down", text: "Menos que el conjunto de Andalucía" }), less.length ? el("div", { class: "diff-list" }, less.map(diffRow)) : el("p", { class: "hint", text: "Nada destaca por debajo." }))))
       : el("p", { class: "hint pf-empty", text: "Elige una edad, un sexo o unos estudios (o los tres) para ver en qué se distingue ese perfil del conjunto de Andalucía." }));
   const legend = el("p", { class: "pf-legend" }, el("span", { class: "lg-me" }), "este perfil", el("span", { class: "lg-all" }), "Andalucía");
   const dimsHost = el("div");

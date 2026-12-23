@@ -4,6 +4,7 @@
 // compared with the year before. A reviewed sentence in the spec wins.
 import { el, f1, getJSON, waveIndex } from "./core.js";
 import { formSpec } from "./colours.js";
+import { saldoWords } from "./saldo.js";
 
 let RESUMEN = null;
 export const loadResumen = async () => (RESUMEN = RESUMEN || (await getJSON("data/resumen.json").catch(() => ({}))));
@@ -20,7 +21,7 @@ const yearOf = (w) => {
   const x = waveIndex().get(w);
   return x ? x.date.getFullYear() : null;
 };
-const amount = (e) => (e.unit === "pct" ? `${f1(Math.abs(e.change))} puntos` : e.unit === "saldo" ? `${f1(Math.abs(e.change))} puntos de saldo` : `${f1(Math.abs(e.change))}`);
+const amount = (e) => (e.unit === "pct" ? `${f1(Math.abs(e.change))} puntos` : e.unit === "saldo" ? `${f1(Math.abs(e.change))} puntos` : `${f1(Math.abs(e.change))}`);
 const level = (v, unit) => (unit === "pct" ? `${f1(v)} %` : unit === "saldo" ? `${v > 0 ? "+" : ""}${f1(v)}` : f1(v));
 
 // The line the page leads with: the balance, the headline band, or the series mean.
@@ -40,11 +41,17 @@ export function takeaway(ind, seriesKey = null) {
   const key = mainKey(ind);
   const mine = all.filter((e) => (!sKey || e.series === sKey) && (!key || e.key === key));
   if (!mine.length) return null;
-  const largo = mine.find((e) => e.horizon === "largo");
-  const medio = mine.find((e) => e.horizon === "medio");
+  // Several answers (a party, a problem): the one that moves most clearly leads.
+  const MINC = { pct: 3, saldo: 6, media: 0.2, nota: 0.3 };
+  const strength = (e) => (e.verdict === "sube" || e.verdict === "baja" ? 100 : 0) + Math.abs(e.change || 0) / (MINC[e.unit] || 1);
+  const pick = (h) => mine.filter((e) => e.horizon === h).sort((a, b) => strength(b) - strength(a))[0];
+  const largo = pick("largo");
+  const medio = key ? mine.find((e) => e.horizon === "medio") : mine.filter((e) => e.horizon === "medio" && largo && e.key === largo.key)[0] || pick("medio");
   const skip = mine.find((e) => e.verdict === "sin_lectura");
-  const k0 = mine[0].key;
-  const subject = k0 === "saldo" ? "El saldo" : k0 === "mean" ? "La media" : `«${mine[0].label || ind.title}»`;
+  const lead = largo || medio || mine[0];
+  const k0 = lead.key;
+  const sw = saldoWords(ind);
+  const subject = k0 === "saldo" ? `La diferencia entre «${sw.pos}» y «${sw.neg}»` : k0 === "mean" ? "La media" : `«${lead.label || ind.title}»`;
   if (largo) {
     const since = yearOf(largo.from);
     const span = `su línea de tendencia va de ${level(largo.fit_from, largo.unit)} a ${level(largo.fit_to, largo.unit)}`;
@@ -60,6 +67,8 @@ export function takeaway(ind, seriesKey = null) {
       : medio.verdict === "estable" ? `${subject} se mantiene en el último año, igual que el anterior.` : `${subject} no se separa con claridad del año anterior.`;
     return { verdict: medio.verdict, text, horizon: "medio", entry: medio };
   }
+  // Without a main line (a list of answers), a note about minor answers says nothing.
+  if (!key) return null;
   if (skip && skip.reason === "no_se_pregunta") return { verdict: "sin_lectura", text: "Ya no se pregunta: la serie no llega al último año." };
   if (skip && skip.reason === "pocas_oleadas") return { verdict: "sin_lectura", text: "Todavía hay pocas oleadas para leer una tendencia." };
   return null;

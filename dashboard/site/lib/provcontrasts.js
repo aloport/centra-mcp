@@ -4,6 +4,7 @@
 import { el, f1, f2, cssVar, getJSON, waveIndex } from "./core.js";
 import { colourFor, PARTY_ORDER } from "./colours.js";
 import { provinceMap, PROVINCES } from "./map.js";
+import { saldoWordsById } from "./saldo.js";
 
 let PROV = null;
 export const loadProvincias = async () => (PROV = PROV || (await getJSON("data/provincias.json").catch(() => ({ items: [] }))));
@@ -15,13 +16,15 @@ const fmtOf = (unit) => (unit === "saldo" ? (v) => `${v > 0 ? "+" : v < 0 ? "−
 // The title of a map: the answer (Paro y empleo), the leader, or the question for a balance.
 const perSeries = (it) => it.series && it.series !== "main" && it.key === "mean";
 export function itemTitle(it) {
-  if (perSeries(it)) return it.series_label || it.series;
-  if (it.key === "saldo" || it.key === "mean") return it.title;
-  return it.label;
+  if (perSeries(it) && /lider|valoraci/i.test(it.title)) return it.series_label || it.series;
+  // A battery (the symbols, the two scales of identity): the item names the card.
+  const item = it.series && it.series !== "main" && it.series_label ? it.series_label : null;
+  if (it.key === "saldo" || it.key === "mean") return item ? `${it.title}: ${item}` : it.title;
+  return item ? `${it.label} (${item})` : it.label;
 }
 export function itemSub(it) {
   if (perSeries(it)) return `${it.title} · nota media de 1 a 10`;
-  if (it.key === "saldo") return "Saldo: respuestas favorables menos desfavorables";
+  if (it.key === "saldo") return `Diferencia en puntos: ${saldoWordsById(it.indicator).long}`;
   if (it.key === "mean") return it.unit === "nota" ? "Nota media de 1 a 10" : "Media";
   return it.title;
 }
@@ -67,6 +70,6 @@ export function contrastMap(host, it, { compact = false, selected = null, onPick
   else { lo = Math.max(0, Math.floor(lo)); hi = Math.ceil(hi); }
   if (hi <= lo) hi = lo + 1;
   const colour = PARTY_ORDER.includes(it.key) ? colourFor(it.key, 0, "party") : cssVar("--ord-pos-strong");
-  return provinceMap(host, { values, colour, mean, signed, domain: [lo, hi], title: itemTitle(it), unit: signed ? "saldo" : mean ? (it.unit === "nota" ? "nota de 1 a 10" : "media") : "% de entrevistados",
+  return provinceMap(host, { values, colour, mean, signed, domain: [lo, hi], title: itemTitle(it), unit: signed ? `${saldoWordsById(it.indicator).short}, en puntos` : mean ? (it.unit === "nota" ? "nota de 1 a 10" : "media") : "% de entrevistados",
     waveLabel: itemPeriod(it), exportName: `provincias_${it.indicator}_${it.key}`, compact, selected, onPick });
 }

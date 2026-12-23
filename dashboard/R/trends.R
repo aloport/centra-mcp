@@ -62,12 +62,17 @@ trend_targets <- function(ind, series_keys) {
 }
 
 build_trends <- function(ind_dir, indicators, waves, log, noise_factor = 4) {
-  bar <- waves[waves$series == "barometro" & waves$microdata, ]
+  # The CENTRA's Barómetros, and the CIS's barometers for the series that come
+  # from them (read on their own: one firm, their own latest wave).
+  bar <- waves[waves$series %in% c("barometro", "cis") & waves$microdata, ]
   day <- function(x) as.Date(substr(x, 1, 10))
   date_of <- stats::setNames(day(ifelse(is.na(bar$end) | !nzchar(bar$end), bar$start, bar$end)), bar$id)
   firm_of <- stats::setNames(bar$firm, bar$id)
-  latest <- max(date_of, na.rm = TRUE)
+  is_bar <- bar$series == "barometro"
+  latest <- max(date_of[is_bar], na.rm = TRUE)
+  latest_cis <- if (any(!is_bar)) max(date_of[!is_bar], na.rm = TRUE) else latest
   firm_dates <- date_of[firm_of == TREND_FIRM]
+  cis_from <- if (any(!is_bar)) min(date_of[!is_bar], na.rm = TRUE) else NA
   horizons <- list(
     medio = list(from = latest - 730, label = "Último año frente al anterior"),
     largo = list(from = min(firm_dates), label = paste("Desde", format(min(firm_dates), "%Y")))
@@ -99,8 +104,12 @@ build_trends <- function(ind_dir, indicators, waves, log, noise_factor = 4) {
       }))
       if (is.null(pts) || nrow(pts) < 5) { skip(ind, tg, "pocas_oleadas"); next }
       pts <- pts[order(pts$date), ]
+      # A CIS series is read on the CIS's waves and its own calendar.
+      cis_series <- all(pts$firm == "CIS")
+      sfirm <- if (cis_series) "CIS" else TREND_FIRM
+      slatest <- if (cis_series) latest_cis else latest
       # A question no longer asked: no reading of its present.
-      if (as.numeric(latest - max(pts$date)) > 365) { skip(ind, tg, "no_se_pregunta"); next }
+      if (as.numeric(slatest - max(pts$date)) > 365) { skip(ind, tg, "no_se_pregunta"); next }
       if (identical(tg$unit, "pct") && max(pts$v) < TREND_MIN_SHARE) next
       # The last change of question that affects this series starts it afresh.
       cut <- as.Date("1900-01-01")
@@ -109,11 +118,12 @@ build_trends <- function(ind_dir, indicators, waves, log, noise_factor = 4) {
         if (b$study %in% names(date_of) && ("*" %in% aff || tg$key %in% aff || tg$series %in% aff || identical(tg$key, "saldo"))) cut <- max(cut, date_of[[b$study]])
       }
       for (h in names(horizons)) {
-        use <- pts[pts$firm == TREND_FIRM & pts$date >= max(horizons[[h]]$from, cut), ]
+        h_from <- if (cis_series) (if (h == "medio") slatest - 730 else cis_from) else horizons[[h]]$from
+        use <- pts[pts$firm == sfirm & pts$date >= max(h_from, cut), ]
         if (h == "medio") {
           # The last twelve months against the twelve before: the mean of the
           # waves of each year, with the spread between waves as its error.
-          in_now <- use$date > latest - 365
+          in_now <- use$date > slatest - 365
           now <- use$v[in_now]
           before <- use$v[!in_now]
           if (length(now) < 2 || length(before) < 2) next
@@ -127,7 +137,7 @@ build_trends <- function(ind_dir, indicators, waves, log, noise_factor = 4) {
             horizon = h, indicator = ind$id, title = ind$title, family = ind$family_title %||% "", series = tg$series, key = tg$key,
             label = tg$label, unit = tg$unit, slope = NA, change = mean(now) - mean(before), before = round(mean(before), 2), now = round(mean(now), 2),
             p = tt$p.value, n = nrow(use), from = use$wave[1], to = use$wave[nrow(use)],
-            points = lapply(seq_len(nrow(pts)), function(i) list(pts$wave[i], round(pts$v[i], 2), round(pts$lo[i], 2), round(pts$hi[i], 2), pts$firm[i] == TREND_FIRM))
+            points = lapply(seq_len(nrow(pts)), function(i) list(pts$wave[i], round(pts$v[i], 2), round(pts$lo[i], 2), round(pts$hi[i], 2), pts$firm[i] == sfirm))
           )
           next
         }
@@ -141,7 +151,7 @@ build_trends <- function(ind_dir, indicators, waves, log, noise_factor = 4) {
           label = tg$label, unit = tg$unit, slope = slope, change = slope * max(t), p = mann_kendall_p(use$v), n = nrow(use),
           fit_from = round(intercept, 2), fit_to = round(intercept + slope * max(t), 2),
           from = use$wave[1], to = use$wave[nrow(use)],
-          points = lapply(seq_len(nrow(pts)), function(i) list(pts$wave[i], round(pts$v[i], 2), round(pts$lo[i], 2), round(pts$hi[i], 2), pts$firm[i] == TREND_FIRM))
+          points = lapply(seq_len(nrow(pts)), function(i) list(pts$wave[i], round(pts$v[i], 2), round(pts$lo[i], 2), round(pts$hi[i], 2), pts$firm[i] == sfirm))
         )
       }
     }

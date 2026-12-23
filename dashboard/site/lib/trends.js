@@ -2,10 +2,11 @@
 // long run, one card per series, each with its whole series drawn small.
 import { d3, el, f1, f2, fSigned1, fSigned2, waveIndex, waveMonth } from "./core.js";
 import { showTip, hideTip } from "./tooltip.js";
+import { saldoWordsById } from "./saldo.js";
 
 const val = (u) => (u === "pct" ? (v) => `${f1(v)} %` : u === "saldo" ? fSigned1 : f2);
 const chg = (u) => (u === "media" || u === "nota" ? fSigned2 : fSigned1);
-const what = (it) => (it.unit === "saldo" ? "Saldo de respuestas positivas menos negativas"
+const what = (it) => (it.unit === "saldo" ? `Diferencia: ${saldoWordsById(it.indicator).long}`
   : it.unit === "nota" ? "Valoración media, de 1 a 10" : it.unit === "media" ? "Media" : it.title);
 // A fitted share stays between 0 and 100, a balance between -100 and 100, a 1-10 rating within its scale.
 const clampV = (it, v) => (v == null ? v : it.unit === "pct" ? Math.max(0, Math.min(100, v)) : it.unit === "saldo" ? Math.max(-100, Math.min(100, v)) : it.unit === "nota" ? Math.max(0, Math.min(10, v)) : v);

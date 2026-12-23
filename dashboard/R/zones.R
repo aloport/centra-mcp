@@ -63,7 +63,7 @@ build_zones <- function(out, indicators, waves, log, months = 15, pool = 4, top 
         z <- (sv[3] - sv[1]) / sqrt(sse[3]^2 + sse[1]^2)
         rel <- abs(gap) / min_change[[unit]]
         if (2 * stats::pnorm(-abs(z)) >= 0.05 || rel < 1) next
-        score <- rel * same
+        score <- rel * same * topic_weight(ind)
         if (is.null(best) || score > best$score) {
           best <- list(id = paste(ind$id, s, k, sep = "."), indicator = ind$id, title = ind$title, family = ind$family %||% "",
             series = s, series_label = series_label(s), key = k, label = province_label(ind, k), unit = unit,
@@ -76,16 +76,7 @@ build_zones <- function(out, indicators, waves, log, months = 15, pool = 4, top 
       if (!is.null(best)) cand[[length(cand) + 1]] <- best
     }
   }
-  cand <- cand[order(-vapply(cand, `[[`, 0, "score"))]
-  seen <- list(); keep <- list()
-  for (x in cand) {
-    n_seen <- seen[[x$indicator]] %||% 0
-    if (n_seen >= 2) next
-    seen[[x$indicator]] <- n_seen + 1
-    x$score <- NULL
-    keep[[length(keep) + 1]] <- x
-    if (length(keep) >= top) break
-  }
+  keep <- cap_list(cand, top)
   log(sprintf("zones: %d answers where towns and big cities differ, %d kept", length(cand), length(keep)))
   list(latest = format(latest), sizes = ZONE_SIZES, provinces = I(PROV_KEYS), items = keep)
 }

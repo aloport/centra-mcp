@@ -47,7 +47,7 @@ export async function renderExplorer(id, token) {
   const balance = hasSaldo && params.get("medida") !== "respuestas" && (params.get("medida") === "saldo" || !params.get("ver"));
   const options = isMean
     ? [{ key: "mean", label: "Media", colour: colourFor("x", 0), points: pts((e) => e.v.mean) }]
-    : balance ? [{ key: "saldo", label: "Saldo", colour: cssVar("--ord-pos-strong"), points: pts((e) => e.v.saldo) }]
+    : balance ? [{ key: "saldo", label: "A favor \u2212 en contra", colour: cssVar("--ord-pos-strong"), points: pts((e) => e.v.saldo) }]
     : cats.map((c) => ({ ...c, points: pts((e) => e.v[c.key]) })).filter((o) => o.points.length);
   const memo = `exp:${entry.id}`;
   const wanted = (params.get("ver") || "").split(",").filter((k) => options.some((o) => o.key === k));
@@ -69,12 +69,12 @@ export async function renderExplorer(id, token) {
   if (hasSaldo) {
     const goM = (m) => { const p = new URLSearchParams(params); p.delete("ver"); m ? p.set("medida", m) : p.delete("medida"); location.hash = `#/explorador/${entry.id}${p.toString() ? `?${p}` : ""}`; };
     controls.append(el("div", { class: "control" }, "Medida", el("div", { class: "seg", role: "group", "aria-label": "Medida" },
-      el("button", { type: "button", "aria-pressed": balance ? "true" : "false", onclick: () => goM(null), text: "Saldo" }),
+      el("button", { type: "button", "aria-pressed": balance ? "true" : "false", onclick: () => goM(null), text: "A favor \u2212 en contra" }),
       el("button", { type: "button", "aria-pressed": balance ? "false" : "true", onclick: () => goM("respuestas"), text: "Respuestas" }))));
   }
   controls.append(eventsToggle(() => renderExplorer(id)));
   const word = (k) => { const c = cats.find((x) => x.key === k); return c ? c.label.toLowerCase() : k.replace(/_/g, " "); };
-  const saldoDef = balance ? el("p", { class: "saldo-def" }, el("strong", { text: "Saldo: " }),
+  const saldoDef = balance ? el("p", { class: "saldo-def" }, el("strong", { text: "A favor \u2212 en contra: " }),
     `% que responde ${(data.saldo.pos || []).map(word).join(" + ")}, menos % que responde ${(data.saldo.neg || []).map(word).join(" + ")}. Va de \u2212100 a +100; las demás respuestas cuentan como 0.`) : null;
   const curated = entry.curated && state.meta.indicators.find((i) => i.id === entry.curated);
   const bases = new Set(Object.values(data.waves).map((e) => e.base).filter(Boolean));
@@ -114,7 +114,7 @@ export async function renderExplorer(id, token) {
       lg.append(more);
     }
     chartHost.replaceChildren(...[lg, holder].filter(Boolean));
-    box = lineChart(holder, { series: shown, unit: isMean ? (scale ? `Media (escala ${scale.replace("-", " a ")})` : "media") : balance ? "Saldo, en puntos (de \u2212100 a +100)" : "% de entrevistados", mean: isMean, signed: balance, title: balance ? `${data.title}: saldo` : data.title, subtitle: "Pregunta agrupada automáticamente entre oleadas. Intervalos de confianza del 95\u00a0%.", exportName: entry.id });
+    box = lineChart(holder, { series: shown, unit: isMean ? (scale ? `Media (escala ${scale.replace("-", " a ")})` : "media") : balance ? "A favor \u2212 en contra, en puntos (de \u2212100 a +100)" : "% de entrevistados", mean: isMean, signed: balance, title: balance ? `${data.title}: saldo` : data.title, subtitle: "Pregunta agrupada automáticamente entre oleadas. Intervalos de confianza del 95\u00a0%.", exportName: entry.id });
   };
   const addActions = () => {
     tableAndCsv(actions, tableHost, shown || [], { mean: isMean, name: balance ? `${entry.id}_saldo` : entry.id, valueName: balance ? "saldo" : null });

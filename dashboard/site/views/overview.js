@@ -11,17 +11,18 @@ import { moversBlock } from "./changes.js";
 import { loadProvincias, contrastMap, itemTitle, itemSentence, itemHref, itemPeriod, chipLabels } from "../lib/provcontrasts.js";
 import { bigCard } from "../lib/minicards.js";
 import { themeIcon } from "../lib/themes-def.js";
+import { saldoParts } from "../lib/saldo.js";
 
 // The big series: the longest and richest questions, one per big topic,
 // each drawn small with its latest figure.
 const BIG = [
   { ind: "intencion_voto", title: "Intención de voto", top: 4, parties: true },
   { ind: "simpatia_partido", title: "Partido más cercano", top: 4, parties: true },
-  { ind: "gestion_moreno", title: "Gestión de Juanma Moreno", key: "saldo", unit: "saldo de buenas menos malas" },
+  { ind: "gestion_moreno", title: "Gestión de Juanma Moreno", key: "saldo", unit: "% buena − % mala, en puntos" },
   { ind: "valoracion_lideres", title: "Valoración de los líderes", rating: true, top: 4 },
   { ind: "problema_andalucia", title: "Principal problema de Andalucía", top: 3, exclude: ["ns", "nc", "otros", "ninguno", "ningun_problema"] },
-  { ind: "economia_personal_futuro", title: "Su economía dentro de un año", key: "saldo", unit: "saldo de mejor menos peor" },
-  { ind: "ingresos_hogar", title: "Cómo llega el hogar a fin de mes", key: "saldo", unit: "saldo de bien menos con dificultades" },
+  { ind: "economia_personal_futuro", title: "Su economía dentro de un año", key: "saldo", unit: "% mejor − % peor, en puntos" },
+  { ind: "ingresos_hogar", title: "Cómo llega el hogar a fin de mes", key: "saldo", unit: "% llega bien − % con dificultades, en puntos" },
   { ind: "ideologia_media", title: "Ideología media", key: "mean", unit: "de 1 (izquierda) a 10 (derecha)" },
 ];
 
@@ -38,7 +39,8 @@ async function heroStats(host, lw) {
   const a = top(iv, NEUTRAL);
   if (a) rows.push({ label: "Votaría al partido más citado", value: `${lab(iv.ind, a.k)} ${f1(a.v)}\u00a0%`, href: "#/indicadores/intencion_voto" });
   const g = last(gm);
-  if (g && g.e.v.saldo) rows.push({ label: "Gestión de Juanma Moreno", value: `saldo ${fSigned1(g.e.v.saldo[0])}`, href: "#/indicadores/gestion_moreno" });
+  const gp = g && saldoParts(gm.ind, g.e);
+  if (gp) rows.push({ label: "Gestión de Juanma Moreno", value: `${f1(gp.pos)}\u00a0% buena, ${f1(gp.neg)}\u00a0% mala`, href: "#/indicadores/gestion_moreno" });
   const p = top(pr, [...NEUTRAL, "ningun_problema"]);
   if (p) rows.push({ label: "Primer problema de Andalucía", value: `${lab(pr.ind, p.k)} ${f1(p.v)}\u00a0%`, href: "#/indicadores/problema_andalucia" });
   host.replaceChildren(...rows.map((r) => el("a", { class: "hs-row", href: r.href }, el("span", { class: "hs-l", text: r.label }), el("b", { class: "hs-v", text: r.value }))));
@@ -102,16 +104,16 @@ export async function renderOverview(token) {
   host.replaceChildren(
     el("section", { class: "hero" },
       el("div", { class: "hero-text" },
-        el("p", { class: "eyebrow", text: "Con los datos del Barómetro Andaluz (Fundación CENTRA)" }),
+        el("p", { class: "eyebrow", text: "Con los datos del Barómetro Andaluz (Fundación CENTRA) y del CIS" }),
         el("h2", { class: "hero-title" }, "Lo que piensa Andalucía, ", el("span", { class: "accent", text: "oleada a oleada" })),
-        el("p", { class: "lede", text: `La opinión de los andaluces desde 2019, en gráficos: ${bars_.length} Barómetros y ${fInt(d3.sum(meta.waves, (w) => w.n || 0))} entrevistas.` }),
+        el("p", { class: "lede", text: `La opinión de los andaluces desde 2019, en gráficos: ${bars_.length} Barómetros Andaluces${meta.waves.some((w) => w.series === "cis") ? `, ${meta.waves.filter((w) => w.series === "cis").length} barómetros del CIS` : ""} y ${fInt(d3.sum(meta.waves, (w) => w.n || 0))} entrevistas.` }),
         // The themes, each with its colour and icon: the way in from the first screen.
         el("nav", { class: "hero-themes", "aria-label": "Temas" }, meta.families.map((f) => {
           const n = f.indicators.filter((id) => (meta.indicators.find((i) => i.id === id) || {}).waves).length;
           return el("a", { class: "theme-chip", href: `#/temas/${f.id}`, style: `--tc:${f.colour || "var(--ink-3)"}` },
             themeIcon(f, 20), el("span", { class: "tc-t", text: f.title }), el("span", { class: "tc-n", text: `${n} ${n === 1 ? "serie" : "series"}` }));
         })),
-        el("p", { class: "hero-more" }, el("a", { href: "#/provincias", text: "Provincias" }), " · ", el("a", { href: "#/provincias?ver=zonas", text: "Pueblos y ciudades" }), " · ", el("a", { href: "#/perfiles", text: "Perfiles por edad, sexo y estudios" }))),
+        el("p", { class: "hero-more" }, el("a", { href: "#/provincias", text: "Territorio" }), " · ", el("a", { href: "#/provincias?ver=zonas", text: "Pueblos y ciudades" }), " · ", el("a", { href: "#/perfiles", text: "Perfiles por edad, sexo y estudios" }))),
       el("div", { class: "hero-latest" },
         waveTiles(bars_),
         el("p", { class: "eyebrow", text: "Última oleada" }),

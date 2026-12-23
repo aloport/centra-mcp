@@ -4,6 +4,7 @@
 import { d3, el, $, state, f1, f2, fInt, fSigned1, arr, loadInd, loadBy, waveIndex, waveName, fieldwork, download, setTitle, stale, familiesByContinuity } from "../lib/core.js";
 import { paint, paintForm, formSpec, ramp, colourFor, MAIN_PARTIES, NEUTRAL } from "../lib/colours.js";
 import { columnsChart, stackBars } from "../lib/composition.js";
+import { saldoWords, saldoExplainer } from "../lib/saldo.js";
 import { loadResumen, takeawayBlock } from "../lib/takeaway.js";
 import { cssVar } from "../lib/core.js";
 import { lineChart, panels } from "../lib/linechart.js";
@@ -111,6 +112,7 @@ export async function renderIndicator(id, params, token) {
   // identity scales), or one at a time with a selector (the eight symbols).
   const perSeries = rating || (ind.kind === "mean" && seriesKeys.length > 1);
   const seriesPick = !perSeries && seriesKeys.length > 1;
+  const twoSources = (ind.sources || []).length > 1;
   const sMain = seriesPick && seriesKeys.includes(params.get("serie")) ? params.get("serie") : seriesKeys[0];
   const pub = (k) => (data.published || {})[k] || null;
   const identity = ind.series_type === "identidad";
@@ -132,8 +134,12 @@ export async function renderIndicator(id, params, token) {
     options = [{ key: "mean", label: ind.title, colour: colourFor("x", 0), points: pointsFrom(data.series[sMain], "mean", "mean", pub(sMain)) }];
   } else if (headlineMode) {
     options = [{ key: fs.line.key, label: fs.line.label, colour: cssVar("--ord-pos-strong"), points: pointsFrom(data.series[sMain], fs.line.key, "valor") }];
+  } else if (balance && twoSources && !grouped) {
+    // One balance line per source, never joined.
+    options = ind.series.map((s, i) => ({ key: s.key, label: `${saldoWords(ind).short} · ${s.label}`, colour: i ? cssVar("--slot-2") : cssVar("--ord-pos-strong"), dashed: s.source === "cis",
+      points: pointsFrom(data.series[s.key], "saldo", "valor") })).filter((o) => o.points.length);
   } else if (balance) {
-    options = [{ key: "saldo", label: "Saldo", colour: cssVar("--ord-pos-strong"), points: pointsFrom(data.series[sMain], "saldo", "valor") }];
+    options = [{ key: "saldo", label: saldoWords(ind).short, colour: cssVar("--ord-pos-strong"), points: pointsFrom(data.series[sMain], "saldo", "valor") }];
   } else {
     options = cats.map((c) => ({ ...c, points: pointsFrom(data.series[sMain], c.key, measure === "menciones" ? "menciones" : "valor", pub(sMain)) }))
       .filter((o) => o.points.length);
@@ -163,6 +169,8 @@ export async function renderIndicator(id, params, token) {
     el("p", { class: "eyebrow", text: ind.family_title }),
     el("h2", { text: ind.title }),
     takeawayBlock(ind, sMain),
+    ind.source === "cis" ? el("p", { class: "source-line" }, el("span", { class: "src-tag cis", text: "CIS" }), "Barómetros mensuales del CIS: solo los entrevistados que viven en Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS.")
+      : twoSources ? el("p", { class: "source-line" }, el("span", { class: "src-tag", text: "2 fuentes" }), "Barómetro Andaluz (CENTRA) y barómetros mensuales del CIS (sus entrevistados de Andalucía). Cada fuente va en su propia línea: no se empalman, porque cambian la empresa, el modo de entrevista y a veces la pregunta.") : null,
     el("p", { class: "sub" },
       `${microWaves.length} oleadas${first && last ? `, de ${first.label} a ${last.label}` : ""}`),
     // The question: one line, the whole text on a click.
@@ -207,13 +215,13 @@ export async function renderIndicator(id, params, token) {
       el("button", { type: "button", "data-focus": "medida-know", "aria-pressed": measure === "know" ? "true" : "false", onclick: () => go({ medida: "know" }), text: "% que lo conoce" }))));
   }
   if (formas.length) {
-    const LABEL = { reparto: fs.type === "valorada" ? "Reparto y saldo" : "Reparto", saldo: "Saldo", respuestas: "Cada respuesta" };
+    const LABEL = { reparto: "Reparto", saldo: saldoWords(ind).short, respuestas: "Cada respuesta" };
     controls.prepend(el("div", { class: "control" }, "Ver como", el("div", { class: "seg", role: "group", "aria-label": "Ver como" },
       formas.map((f) => el("button", { type: "button", "data-focus": `forma-${f}`, "aria-pressed": forma === f ? "true" : "false",
         onclick: () => go({ forma: f === formas[0] ? null : f, medida: null, cat: null, ver: f === "respuestas" ? params.get("ver") : null }), text: LABEL[f] })))));
   } else if (ind.saldo) {
     controls.append(el("div", { class: "control" }, "Medida", el("div", { class: "seg", role: "group", "aria-label": "Medida" },
-      el("button", { type: "button", "data-focus": "medida-saldo", "aria-pressed": balance ? "true" : "false", onclick: () => go({ medida: null, cat: null, ver: null }), text: "Saldo" }),
+      el("button", { type: "button", "data-focus": "medida-saldo", "aria-pressed": balance ? "true" : "false", onclick: () => go({ medida: null, cat: null, ver: null }), text: saldoWords(ind).short }),
       el("button", { type: "button", "data-focus": "medida-respuestas", "aria-pressed": balance ? "false" : "true", onclick: () => go({ medida: "respuestas", cat: null }), text: "Respuestas" }))));
   }
   if (multiple) {
@@ -238,9 +246,16 @@ export async function renderIndicator(id, params, token) {
   let refreshActions = () => {};
   const latestHost = el("section", { class: "latest" });
   const notes = el("div", { class: "notes" });
-  const saldoDef = (balance || (reparto && fs && fs.type === "valorada")) ? el("p", { class: "saldo-def", title: "Va de \u2212100 (todos en el lado desfavorable) a +100 (todos en el favorable); las demás respuestas cuentan como 0." }, el("strong", { text: "Saldo = " }), saldoFormula(ind, cats)) : null;
+  // The balance explained with the last wave's figures: two shares, a subtraction, a result.
+  let saldoDef = null;
+  if (balance || (reparto && fs && fs.type === "valorada")) {
+    const byW = data.series[sMain] || {};
+    const ids = Object.keys(byW).filter((w) => waves.get(w) && byW[w] && byW[w].v && byW[w].v.saldo).sort((a, b) => waves.get(a).date - waves.get(b).date);
+    const lastW = ids[ids.length - 1];
+    saldoDef = saldoExplainer(ind, lastW ? byW[lastW] : null, lastW ? waves.get(lastW).label : "");
+  }
   panel.replaceChildren(head, controls, saldoDef, chartHost, actions, latestHost, notes);
-  const unit = rating ? (showMean ? "Valoración media (1 a 10)" : "% que lo conoce") : multiple && measure === "menciones" ? "% de las menciones" : balance ? "Saldo, en puntos (de \u2212100 a +100)" : ind.unit;
+  const unit = rating ? (showMean ? "Valoración media (1 a 10)" : "% que lo conoce") : multiple && measure === "menciones" ? "% de las menciones" : balance ? `${saldoWords(ind).short}, en puntos (de \u2212100 a +100)` : ind.unit;
   let box = null;
   let shown = [];
   const focusLabel = (options.find((o) => o.key === focus) || {}).label;
@@ -326,7 +341,7 @@ export async function renderIndicator(id, params, token) {
     // The whole of Andalusia, as a reference line in every panel.
     const total = { key: "andalucia", label: "Andalucía", colour: "var(--ink-3)", ref: true, points: pointsFrom(data.series[sKey], key, measure) };
     shown = items;
-    const label = balance ? "Saldo" : isMean && !perSeries ? ind.title : focusLabel;
+    const label = balance ? saldoWords(ind).short : isMean && !perSeries ? ind.title : focusLabel;
     if (!items.length) chartHost.append(el("p", { class: "hint", text: "Esta comparación no está disponible para este indicador." }));
     // The latest wave, group by group: the comparison at a glance; then every wave.
     const lastW = [...new Set(items.flatMap((it) => it.points.map((pt) => pt.wave)))].map((w) => waves.get(w)).filter(Boolean).sort((x1, x2) => x2.date - x1.date)[0];
@@ -438,7 +453,7 @@ function drawMap(host, { ind, data, options, focus, measure, showMean, balance, 
   const drawSeries = () => {
     const p = PROVINCES.find((x) => x.key === sel);
     seriesHead.textContent = p ? `${p.label} frente a Andalucía, oleada a oleada` : "Una provincia, oleada a oleada";
-    provinceSeries(seriesHost, { prov: sel, avail, valuesAt, totalAt, unit, mean: showMean, signed: balance, colour, breaks: arr(ind.breaks), title: `${ind.title}: ${balance ? "saldo" : label}` });
+    provinceSeries(seriesHost, { prov: sel, avail, valuesAt, totalAt, unit, mean: showMean, signed: balance, colour, breaks: arr(ind.breaks), title: `${ind.title}: ${balance ? saldoWords(ind).short.toLowerCase() : label}` });
   };
   const draw = () => {
     const w = avail[wi];
@@ -447,7 +462,7 @@ function drawMap(host, { ind, data, options, focus, measure, showMean, balance, 
     slider.value = wi;
     slider.setAttribute("aria-valuetext", wv.label);
     const vals = valuesAt(w);
-    const box = provinceMap(mapHost, { values: vals, colour, mean: showMean, signed: balance, domain, classes: !continuous, title: `${ind.title}: ${balance ? "saldo" : label}`, unit, waveLabel: waveName(wv), exportName: `${ind.id}_mapa_${w}`, selected: sel, onPick: pickProv });
+    const box = provinceMap(mapHost, { values: vals, colour, mean: showMean, signed: balance, domain, classes: !continuous, title: `${ind.title}: ${balance ? saldoWords(ind).short.toLowerCase() : label}`, unit, waveLabel: waveName(wv), exportName: `${ind.id}_mapa_${w}`, selected: sel, onPick: pickProv });
     setBox(box);
     const total = pick(byWave[w], key, measure);
     const rows = PROVINCES.map((p) => ({ ...p, x: vals[p.key] })).filter((r) => r.x).sort((a, b) => b.x.v[0] - a.x.v[0]);
@@ -456,7 +471,7 @@ function drawMap(host, { ind, data, options, focus, measure, showMean, balance, 
       el("p", { class: "map-total" }, el("span", { text: "Toda Andalucía" }), el("strong", { text: total ? fmt(total.v[0]) : "—" })),
       dotsHost,
       el("details", { class: "prov-table" }, el("summary", { text: "Ver las cifras en tabla" }), el("table", { class: "data compact" },
-        el("thead", {}, el("tr", {}, el("th", { text: "Provincia" }), el("th", { text: balance ? "Saldo" : showMean ? "Media" : "%" }), el("th", { text: "IC 95\u00a0%" }), el("th", { text: "n" }))),
+        el("thead", {}, el("tr", {}, el("th", { text: "Provincia" }), el("th", { text: balance ? saldoWords(ind).short : showMean ? "Media" : "%" }), el("th", { text: "IC 95\u00a0%" }), el("th", { text: "n" }))),
         el("tbody", {}, rows.map((r) => el("tr", {}, el("td", { text: r.label }), el("td", { text: fmt(r.x.v[0]) }),
           el("td", { text: r.x.v[1] === r.x.v[2] ? "—" : `${showMean ? f2(r.x.v[1]) : f1(r.x.v[1])}–${showMean ? f2(r.x.v[2]) : f1(r.x.v[2])}` }), el("td", { text: fInt(r.x.n) })))))),
       el("p", { class: "hint", text: continuous
@@ -515,7 +530,10 @@ function drawLatestShare(host, { ind, data, fs, sMain }) {
 
 function drawLatest(host, { ind, data, options, measure, showMean, rating, ordinal, perSeries = rating, sMain = null }) {
   const waves = waveIndex();
-  const lastId = [...arr(ind.waves)].filter((w) => waves.get(w)).sort((a, b) => waves.get(a).i - waves.get(b).i).pop();
+  // The last wave of the series shown (a second source has waves of its own).
+  const inSeries = (k) => Object.keys((data.series || {})[k] || {});
+  const pool = perSeries ? arr(ind.waves) : inSeries(sMain || (ind.series || [])[0].key);
+  const lastId = [...pool].filter((w) => waves.get(w)).sort((a, b) => waves.get(a).date - waves.get(b).date).pop();
   if (!lastId) return;
   let rows = [];
   let prevId = null;

@@ -95,7 +95,7 @@ build_profiles <- function(out, indicators, waves, log, months = 15, pool = 4, t
           dims[[di]]$cand[[length(dims[[di]]$cand) + 1]] <- c(base, list(
             groups = lapply(seq_along(g), function(i) list(key = d$groups[[i]]$key, v = round(v[i], 2), lo = round(v[i] - 1.96 * se[i], 2), hi = round(v[i] + 1.96 * se[i], 2), n = g[[i]][["n"]])),
             high = d$groups[[hi]]$key, low = d$groups[[lo]]$key, gap = round(gap, 2), rel = round(rel, 2), persist = round(persist, 2),
-            score = rel * (0.25 + persist)))
+            score = rel * (0.25 + persist) * topic_weight(ind)))
         }
         # The twelve profiles, for "elige un perfil".
         cv <- lapply(cells, function(ck) pool_group(lapply(use, function(uw) src$perfil[[s]][[uw]]$desg_perfil[[ck]]), k))
@@ -108,18 +108,8 @@ build_profiles <- function(out, indicators, waves, log, months = 15, pool = 4, t
     }
   }
   dims_out <- lapply(dims, function(d) {
-    cand <- d$cand
-    cand <- cand[order(-vapply(cand, `[[`, 0, "score"))]
-    seen <- list(); keep <- list()
-    for (x in cand) {
-      n_seen <- seen[[x$indicator]] %||% 0
-      if (n_seen >= 2) next
-      seen[[x$indicator]] <- n_seen + 1
-      x$score <- NULL
-      keep[[length(keep) + 1]] <- x
-      if (length(keep) >= top) break
-    }
-    log(sprintf("profiles %s: %d answers with a clear gap, %d kept", d$id, length(cand), length(keep)))
+    keep <- cap_list(d$cand, top)
+    log(sprintf("profiles %s: %d answers with a clear gap, %d kept", d$id, length(d$cand), length(keep)))
     list(id = d$id, title = d$title, groups = d$groups, items = keep)
   })
   log(sprintf("profiles: %d answers with the twelve profiles", length(perfil_items)))

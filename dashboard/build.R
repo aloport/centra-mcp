@@ -10,7 +10,7 @@
 
 suppressMessages(library(centramcp))
 ns <- asNamespace("centramcp")
-for (f in c("estimates.R", "indicators.R", "explorer.R", "changes.R", "trends.R", "provinces.R", "profiles.R", "zones.R")) source(file.path("dashboard", "R", f))
+for (f in c("estimates.R", "indicators.R", "cis.R", "explorer.R", "changes.R", "trends.R", "provinces.R", "profiles.R", "zones.R")) source(file.path("dashboard", "R", f))
 
 args <- commandArgs(trailingOnly = TRUE)
 final <- if (length(args)) args[1] else file.path("dashboard", "site", "data")
@@ -69,6 +69,13 @@ specs <- read_specs()
 published_only <- unique(unlist(lapply(specs, function(s) lapply(s$indicators, function(i) vapply(i$published_only %||% list(), function(p) p$study, "")))))
 waves$microdata <- !is.na(waves$n)
 waves <- waves[waves$microdata | waves$id %in% published_only, ]
+# The CIS barometers (Andalusian respondents), from their files or their cached estimates.
+cis_rows <- cis_waves()
+if (!is.null(cis_rows)) {
+  cis_rows$microdata <- TRUE
+  waves <- rbind(waves, cis_rows[, names(waves)])
+  log(sprintf("waves: %d CIS barometers, %s Andalusian interviews", nrow(cis_rows), format(sum(cis_rows$n), big.mark = ".", decimal.mark = ",")))
+}
 log(sprintf("waves: %d Barómetros and %d identity surveys with microdata, %s interviews", sum(waves$series == "barometro" & waves$microdata),
   sum(waves$series == "identidad" & waves$microdata), format(sum(waves$n, na.rm = TRUE), big.mark = ".", decimal.mark = ",")))
 
@@ -81,6 +88,7 @@ waves$weighting <- ifelse(waves$id %in% names(weight_maps(specs)), "reconstruida
 # ---------------------------------------------------------- curated indicators
 
 indicators <- build_indicators(specs, waves, out, log)
+cis_cache_write(log)
 checks <- attr(indicators, "checks")
 checks_total <- NULL
 if (!is.null(checks)) {
@@ -166,7 +174,7 @@ meta <- list(
   built_at = format(Sys.time(), "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"),
   source = paste(
     "Fundación Centro de Estudios Andaluces (CENTRA), Barómetro Andaluz. Cálculo propio a partir de los microdatos",
-    "publicados (Zenodo, CC BY-NC-ND 4.0) con centramcp."
+    "publicados (Zenodo, CC BY-NC-ND 4.0) con centramcp. Barómetros del CIS: entrevistados de Andalucía, cálculo propio a partir de los microdatos del CIS."
   ),
   waves = waves, families = families, breakdowns = breakdowns,
   indicators = Filter(function(i) !identical(i$family, "desgloses"), indicators),

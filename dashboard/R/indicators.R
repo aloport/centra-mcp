@@ -471,10 +471,16 @@ build_indicators <- function(specs, waves, out, log) {
   wording_log <- list()
   wave_data <- function(study) {
     if (is.null(cache[[study]])) {
-      ds <- load_study(study)
-      cache[[study]] <- list(ds = ds, sample = wave_sample(ds, maps[[study]]), groups = wave_groups(ds, study, breakdowns))
+      if (is_cis(study)) {
+        # A CIS barometer: its file if it is on this computer, otherwise its cached estimates.
+        ds <- cis_load(study)
+        cache[[study]] <- if (is.null(ds)) FALSE else list(ds = ds, sample = cis_sample(ds), groups = wave_groups(ds, study, breakdowns))
+      } else {
+        ds <- load_study(study)
+        cache[[study]] <- list(ds = ds, sample = wave_sample(ds, maps[[study]]), groups = wave_groups(ds, study, breakdowns))
+      }
     }
-    cache[[study]]
+    if (isFALSE(cache[[study]])) NULL else cache[[study]]
   }
   for (spec in specs) {
     for (ind in spec$indicators) {
@@ -486,15 +492,19 @@ build_indicators <- function(specs, waves, out, log) {
         for (wave in series$waves) {
           if (!wave$study %in% waves$id[waves$microdata]) next
           wd <- tryCatch(wave_data(wave$study), error = function(e) NULL)
-          if (is.null(wd)) {
+          if (is.null(wd) && is_cis(wave$study)) {
+            est <- cis_cache_get(wave$study, ind$id, series$key)
+          } else if (is.null(wd)) {
             log(sprintf("%s: could not load %s", ind$id, wave$study))
             next
+          } else {
+            groups <- if (identical(spec$id, "desgloses")) list() else wd$groups
+            est <- tryCatch(estimate_wave(ind, wave, wd$ds, wd$sample, groups, log), error = function(e) {
+              log(sprintf("%s %s: %s", ind$id, wave$study, conditionMessage(e)))
+              NULL
+            })
+            if (!is.null(est) && is_cis(wave$study)) cis_cache_put(wave$study, ind$id, series$key, est)
           }
-          groups <- if (identical(spec$id, "desgloses")) list() else wd$groups
-          est <- tryCatch(estimate_wave(ind, wave, wd$ds, wd$sample, groups, log), error = function(e) {
-            log(sprintf("%s %s: %s", ind$id, wave$study, conditionMessage(e)))
-            NULL
-          })
           if (!is.null(est)) res[[series$key]][[wave$study]] <- est
           # The verbatim wording of the questionnaire (curated in the package),
           # or the spec's when the study has none. A multiple-answer question
@@ -503,7 +513,7 @@ build_indicators <- function(specs, waves, out, log) {
           if (series$key == ind$series[[1]]$key || multi) {
             # [[ with exact matching: wave$variable would partially match variables.
             var <- wave[["variable", exact = TRUE]] %||% names(unlist(wave$variables))[1]
-            cw <- asNamespace("centramcp")$variable_wording(wave$study, var)
+            cw <- if (is_cis(wave$study)) list() else asNamespace("centramcp")$variable_wording(wave$study, var)
             text <- cw$question %||% wave$wording
             if (!is.null(text)) {
               entry <- list(variable = var, number = cw$code, text = text,

@@ -16,6 +16,20 @@ export const THEMES = [
 
 export const THEME_ALIAS = { partidos_simpatia: "partidos", partidos_intencion: "partidos", partidos_recuerdo: "partidos", lideres: "gobierno" };
 
+// Indicators with a second source (the CIS): the series are the sources.
+export function applySources(meta) {
+  for (const i of meta.indicators || []) {
+    const ss = i.series || [];
+    const cis = ss.filter((s) => s.source === "cis");
+    if (i.source === "cis" || (ss.length && cis.length === ss.length)) { i.source = "cis"; i.sources = ["cis"]; continue; }
+    if (cis.length && cis.length < ss.length) {
+      i.sources = ["centra", "cis"];
+      for (const s of ss) s.label = s.source === "cis" ? "CIS" : "Barómetro Andaluz (CENTRA)";
+      i.series_label = "Fuente";
+    } else i.sources = ["centra"];
+  }
+}
+
 // Rewrites meta.families as themes and gives each indicator its theme title.
 export function applyThemes(meta) {
   const fam = new Map(meta.families.map((f) => [f.id, f]));

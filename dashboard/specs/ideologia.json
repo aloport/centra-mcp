@@ -372,6 +372,553 @@
               ]
             }
           ]
+        },
+        {
+          "key": "cis",
+          "label": "CIS (andaluces del barómetro del CIS)",
+          "source": "cis",
+          "waves": [
+            {
+              "study": "cis-3413",
+              "variable": "ESCIDEOL",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "weight": "PESOCCAA",
+              "wording": "En general, cuando se habla de política se utilizan normalmente las expresiones izquierda y derecha. Situándonos en una escala que va del 1 al 10, en la que 1 significa 'lo más a la izquierda' y 10 […]",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3420",
+              "variable": "ESCIDEOL",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "weight": "PESOCCAA",
+              "wording": "En general, cuando se habla de política se utilizan normalmente las expresiones izquierda y derecha. Situándonos en una escala que va del 1 al 10, en la que 1 significa 'lo más a la izquierda' y 10 […]",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3423",
+              "variable": "ESCIDEOL",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "weight": "PESOCCAA",
+              "wording": "En general, cuando se habla de política se utilizan normalmente las expresiones izquierda y derecha. Situándonos en una escala que va del 1 al 10, en la que 1 significa 'lo más a la izquierda' y 10 […]",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3427",
+              "variable": "ESCIDEOL",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "weight": "PESOCCAA",
+              "wording": "En general, cuando se habla de política se utilizan normalmente las expresiones izquierda y derecha. Situándonos en una escala que va del 1 al 10, en la que 1 significa 'lo más a la izquierda' y 10 […]",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3431",
+              "variable": "ESCIDEOL",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "weight": "PESOCCAA",
+              "wording": "En general, cuando se habla de política se utilizan normalmente las expresiones izquierda y derecha. Situándonos en una escala que va del 1 al 10, en la que 1 significa 'lo más a la izquierda' y 10 […]",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3435",
+              "variable": "ESCIDEOL",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "weight": "PESOCCAA",
+              "wording": "En general, cuando se habla de política se utilizan normalmente las expresiones izquierda y derecha. Situándonos en una escala que va del 1 al 10, en la que 1 significa 'lo más a la izquierda' y 10 […]",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3441",
+              "variable": "ESCIDEOL",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "weight": "PESOCCAA",
+              "wording": "En general, cuando se habla de política se utilizan normalmente las expresiones izquierda y derecha. Situándonos en una escala que va del 1 al 10, en la que 1 significa 'lo más a la izquierda' y 10 […]",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3445",
+              "variable": "ESCIDEOL",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "weight": "PESOCCAA",
+              "wording": "En general, cuando se habla de política se utilizan normalmente las expresiones izquierda y derecha. Situándonos en una escala que va del 1 al 10, en la que 1 significa 'lo más a la izquierda' y 10 […]",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3450",
+              "variable": "ESCIDEOL",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "weight": "PESOCCAA",
+              "wording": "En general, cuando se habla de política se utilizan normalmente las expresiones izquierda y derecha. Situándonos en una escala que va del 1 al 10, en la que 1 significa 'lo más a la izquierda' y 10 […]",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3457",
+              "variable": "ESCIDEOL",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "weight": "PESOCCAA",
+              "wording": "En general, cuando se habla de política se utilizan normalmente las expresiones izquierda y derecha. Situándonos en una escala que va del 1 al 10, en la que 1 significa 'lo más a la izquierda' y 10 […]",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3463",
+              "variable": "ESCIDEOL",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "weight": "PESOCCAA",
+              "wording": "En general, cuando se habla de política se utilizan normalmente las expresiones izquierda y derecha. Situándonos en una escala que va del 1 al 10, en la que 1 significa 'lo más a la izquierda' y 10 […]",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3468",
+              "variable": "ESCIDEOL",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "weight": "PESOCCAA",
+              "wording": "En general, cuando se habla de política se utilizan normalmente las expresiones izquierda y derecha. Situándonos en una escala que va del 1 al 10, en la que 1 significa 'lo más a la izquierda' y 10 […]",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3474",
+              "variable": "ESCIDEOL",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "weight": "PESOCCAA",
+              "wording": "En general, cuando se habla de política se utilizan normalmente las expresiones izquierda y derecha. Situándonos en una escala que va del 1 al 10, en la que 1 significa 'lo más a la izquierda' y 10 […]",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3478",
+              "variable": "ESCIDEOL",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "weight": "PESOCCAA",
+              "wording": "En general, cuando se habla de política se utilizan normalmente las expresiones izquierda y derecha. Situándonos en una escala que va del 1 al 10, en la que 1 significa 'lo más a la izquierda' y 10 […]",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3485",
+              "variable": "ESCIDEOL",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "weight": "PESOCCAA",
+              "wording": "En general, cuando se habla de política se utilizan normalmente las expresiones izquierda y derecha. Situándonos en una escala que va del 1 al 10, en la que 1 significa 'lo más a la izquierda' y 10 […]",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3489",
+              "variable": "ESCIDEOL",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "weight": "PESOCCAA",
+              "wording": "En general, cuando se habla de política se utilizan normalmente las expresiones izquierda y derecha. Situándonos en una escala que va del 1 al 10, en la que 1 significa 'lo más a la izquierda' y 10 […]",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3492",
+              "variable": "ESCIDEOL",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "weight": "PESOCCAA",
+              "wording": "En general, cuando se habla de política se utilizan normalmente las expresiones izquierda y derecha. Situándonos en una escala que va del 1 al 10, en la que 1 significa 'lo más a la izquierda' y 10 […]",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3496",
+              "variable": "ESCIDEOL",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "weight": "PESOCCAA",
+              "wording": "En general, cuando se habla de política se utilizan normalmente las expresiones izquierda y derecha. Situándonos en una escala que va del 1 al 10, en la que 1 significa 'lo más a la izquierda' y 10 […]",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3502",
+              "variable": "ESCIDEOL",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "weight": "PESOCCAA",
+              "wording": "En general, cuando se habla de política se utilizan normalmente las expresiones izquierda y derecha. Situándonos en una escala que va del 1 al 10, en la que 1 significa 'lo más a la izquierda' y 10 […]",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3505",
+              "variable": "ESCIDEOL",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "weight": "PESOCCAA",
+              "wording": "En general, cuando se habla de política se utilizan normalmente las expresiones izquierda y derecha. Situándonos en una escala que va del 1 al 10, en la que 1 significa 'lo más a la izquierda' y 10 […]",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3510",
+              "variable": "ESCIDEOL",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "weight": "PESOCCAA",
+              "wording": "En general, cuando se habla de política se utilizan normalmente las expresiones izquierda y derecha. Situándonos en una escala que va del 1 al 10, en la que 1 significa 'lo más a la izquierda' y 10 […]",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3514",
+              "variable": "ESCIDEOL",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "weight": "PESOCCAA",
+              "wording": "En general, cuando se habla de política se utilizan normalmente las expresiones izquierda y derecha. Situándonos en una escala que va del 1 al 10, en la que 1 significa 'lo más a la izquierda' y 10 […]",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3517",
+              "variable": "ESCIDEOL",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "weight": "PESOCCAA",
+              "wording": "En general, cuando se habla de política se utilizan normalmente las expresiones izquierda y derecha. Situándonos en una escala que va del 1 al 10, en la que 1 significa 'lo más a la izquierda' y 10 […]",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3524",
+              "variable": "ESCIDEOL",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "weight": "PESOCCAA",
+              "wording": "En general, cuando se habla de política se utilizan normalmente las expresiones izquierda y derecha. Situándonos en una escala que va del 1 al 10, en la que 1 significa 'lo más a la izquierda' y 10 […]",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3528",
+              "variable": "ESCIDEOL",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "weight": "PESOCCAA",
+              "wording": "En general, cuando se habla de política se utilizan normalmente las expresiones izquierda y derecha. Situándonos en una escala que va del 1 al 10, en la que 1 significa 'lo más a la izquierda' y 10 […]",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3530",
+              "variable": "ESCIDEOL",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "weight": "PESOCCAA",
+              "wording": "En general, cuando se habla de política se utilizan normalmente las expresiones izquierda y derecha. Situándonos en una escala que va del 1 al 10, en la que 1 significa 'lo más a la izquierda' y 10 […]",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3536",
+              "variable": "ESCIDEOL",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "weight": "PESOCCAA",
+              "wording": "En general, cuando se habla de política se utilizan normalmente las expresiones izquierda y derecha. Situándonos en una escala que va del 1 al 10, en la que 1 significa 'lo más a la izquierda' y 10 […]",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3540",
+              "variable": "ESCIDEOL",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "weight": "PESOCCAA",
+              "wording": "En general, cuando se habla de política se utilizan normalmente las expresiones izquierda y derecha. Situándonos en una escala que va del 1 al 10, en la que 1 significa 'lo más a la izquierda' y 10 […]",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3544",
+              "variable": "ESCIDEOL",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "weight": "PESOCCAA",
+              "wording": "En general, cuando se habla de política se utilizan normalmente las expresiones izquierda y derecha. Situándonos en una escala que va del 1 al 10, en la que 1 significa 'lo más a la izquierda' y 10 […]",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3546",
+              "variable": "ESCIDEOL",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "weight": "PESOCCAA",
+              "wording": "En general, cuando se habla de política se utilizan normalmente las expresiones izquierda y derecha. Situándonos en una escala que va del 1 al 10, en la que 1 significa 'lo más a la izquierda' y 10 […]",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3557",
+              "variable": "ESCIDEOL",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "weight": "PESOCCAA",
+              "wording": "En general, cuando se habla de política se utilizan normalmente las expresiones izquierda y derecha. Situándonos en una escala que va del 1 al 10, en la que 1 significa 'lo más a la izquierda' y 10 […]",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3562",
+              "variable": "ESCIDEOL",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "weight": "PESOCCAA",
+              "wording": "En general, cuando se habla de política se utilizan normalmente las expresiones izquierda y derecha. Situándonos en una escala que va del 1 al 10, en la que 1 significa 'lo más a la izquierda' y 10 […]",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3567",
+              "variable": "ESCIDEOL",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "weight": "PESOCCAA",
+              "wording": "En general, cuando se habla de política se utilizan normalmente las expresiones izquierda y derecha. Situándonos en una escala que va del 1 al 10, en la que 1 significa 'lo más a la izquierda' y 10 […]",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3571",
+              "variable": "ESCIDEOL",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "weight": "PESOCCAA",
+              "wording": "En general, cuando se habla de política se utilizan normalmente las expresiones izquierda y derecha. Situándonos en una escala que va del 1 al 10, en la que 1 significa 'lo más a la izquierda' y 10 […]",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3577",
+              "variable": "ESCIDEOL",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "weight": "PESOCCAA",
+              "wording": "En general, cuando se habla de política se utilizan normalmente las expresiones izquierda y derecha. Situándonos en una escala que va del 1 al 10, en la que 1 significa 'lo más a la izquierda' y 10 […]",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3582",
+              "variable": "ESCIDEOL",
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "weight": "PESOCCAA",
+              "wording": "En general, cuando se habla de política se utilizan normalmente las expresiones izquierda y derecha. Situándonos en una escala que va del 1 al 10, en la que 1 significa 'lo más a la izquierda' y 10 […]",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            }
+          ]
         }
       ],
       "not_asked": [],
@@ -8315,6 +8862,635 @@
         "reviewed": "barometro-2025-03",
         "text": "No se puede decir que suba ni que baje: las subidas y bajadas siguen a cuántos universitarios hay en cada muestra. No se pregunta desde marzo de 2025."
       }
+    },
+    {
+      "id": "cis_religion",
+      "title": "Religiosidad (CIS)",
+      "kind": "categorical",
+      "unit": "% de entrevistados",
+      "source": "cis",
+      "question": "¿Cómo se define Ud. en materia religiosa: católico/a practicante, católico/a no practicante, creyente de otra religión, agnóstico/a, indiferente o no creyente, o ateo/a?",
+      "description": "Cómo se definen en materia religiosa los andaluces entrevistados en los barómetros mensuales del CIS.",
+      "categories": [
+        {
+          "key": "catolico_practicante",
+          "label": "Católico practicante"
+        },
+        {
+          "key": "catolico_no_practicante",
+          "label": "Católico no practicante"
+        },
+        {
+          "key": "otra_religion",
+          "label": "Creyente de otra religión"
+        },
+        {
+          "key": "agnostico",
+          "label": "Agnóstico"
+        },
+        {
+          "key": "indiferente",
+          "label": "Indiferente, no creyente"
+        },
+        {
+          "key": "ateo",
+          "label": "Ateo"
+        },
+        {
+          "key": "nc",
+          "label": "No contesta"
+        }
+      ],
+      "series": [
+        {
+          "key": "main",
+          "label": "Andalucía (CIS)",
+          "source": "cis",
+          "waves": [
+            {
+              "study": "cis-3413",
+              "variable": "RELIGION",
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "weight": "PESOCCAA",
+              "wording": "¿Cómo se define Ud. en materia religiosa: católico/a practicante, católico/a no practicante, creyente de otra religión, agnóstico/a, indiferente o no creyente, o ateo/a?",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3420",
+              "variable": "RELIGION",
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "weight": "PESOCCAA",
+              "wording": "¿Cómo se define Ud. en materia religiosa: católico/a practicante, católico/a no practicante, creyente de otra religión, agnóstico/a, indiferente o no creyente, o ateo/a?",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3423",
+              "variable": "RELIGION",
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "weight": "PESOCCAA",
+              "wording": "¿Cómo se define Ud. en materia religiosa: católico/a practicante, católico/a no practicante, creyente de otra religión, agnóstico/a, indiferente o no creyente, o ateo/a?",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3427",
+              "variable": "RELIGION",
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "weight": "PESOCCAA",
+              "wording": "¿Cómo se define Ud. en materia religiosa: católico/a practicante, católico/a no practicante, creyente de otra religión, agnóstico/a, indiferente o no creyente, o ateo/a?",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3431",
+              "variable": "RELIGION",
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "weight": "PESOCCAA",
+              "wording": "¿Cómo se define Ud. en materia religiosa: católico/a practicante, católico/a no practicante, creyente de otra religión, agnóstico/a, indiferente o no creyente, o ateo/a?",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3435",
+              "variable": "RELIGION",
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "weight": "PESOCCAA",
+              "wording": "¿Cómo se define Ud. en materia religiosa: católico/a practicante, católico/a no practicante, creyente de otra religión, agnóstico/a, indiferente o no creyente, o ateo/a?",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3441",
+              "variable": "RELIGION",
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "weight": "PESOCCAA",
+              "wording": "¿Cómo se define Ud. en materia religiosa: católico/a practicante, católico/a no practicante, creyente de otra religión, agnóstico/a, indiferente o no creyente, o ateo/a?",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3445",
+              "variable": "RELIGION",
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "weight": "PESOCCAA",
+              "wording": "¿Cómo se define Ud. en materia religiosa: católico/a practicante, católico/a no practicante, creyente de otra religión, agnóstico/a, indiferente o no creyente, o ateo/a?",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3450",
+              "variable": "RELIGION",
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "weight": "PESOCCAA",
+              "wording": "¿Cómo se define Ud. en materia religiosa: católico/a practicante, católico/a no practicante, creyente de otra religión, agnóstico/a, indiferente o no creyente, o ateo/a?",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3457",
+              "variable": "RELIGION",
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "weight": "PESOCCAA",
+              "wording": "¿Cómo se define Ud. en materia religiosa: católico/a practicante, católico/a no practicante, creyente de otra religión, agnóstico/a, indiferente o no creyente, o ateo/a?",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3463",
+              "variable": "RELIGION",
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "weight": "PESOCCAA",
+              "wording": "¿Cómo se define Ud. en materia religiosa: católico/a practicante, católico/a no practicante, creyente de otra religión, agnóstico/a, indiferente o no creyente, o ateo/a?",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3468",
+              "variable": "RELIGION",
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "weight": "PESOCCAA",
+              "wording": "¿Cómo se define Ud. en materia religiosa: católico/a practicante, católico/a no practicante, creyente de otra religión, agnóstico/a, indiferente o no creyente, o ateo/a?",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3474",
+              "variable": "RELIGION",
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "weight": "PESOCCAA",
+              "wording": "¿Cómo se define Ud. en materia religiosa: católico/a practicante, católico/a no practicante, creyente de otra religión, agnóstico/a, indiferente o no creyente, o ateo/a?",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3478",
+              "variable": "RELIGION",
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "weight": "PESOCCAA",
+              "wording": "¿Cómo se define Ud. en materia religiosa: católico/a practicante, católico/a no practicante, creyente de otra religión, agnóstico/a, indiferente o no creyente, o ateo/a?",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3485",
+              "variable": "RELIGION",
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "weight": "PESOCCAA",
+              "wording": "¿Cómo se define Ud. en materia religiosa: católico/a practicante, católico/a no practicante, creyente de otra religión, agnóstico/a, indiferente o no creyente, o ateo/a?",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3489",
+              "variable": "RELIGION",
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "weight": "PESOCCAA",
+              "wording": "¿Cómo se define Ud. en materia religiosa: católico/a practicante, católico/a no practicante, creyente de otra religión, agnóstico/a, indiferente o no creyente, o ateo/a?",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3492",
+              "variable": "RELIGION",
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "weight": "PESOCCAA",
+              "wording": "¿Cómo se define Ud. en materia religiosa: católico/a practicante, católico/a no practicante, creyente de otra religión, agnóstico/a, indiferente o no creyente, o ateo/a?",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3496",
+              "variable": "RELIGION",
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "weight": "PESOCCAA",
+              "wording": "¿Cómo se define Ud. en materia religiosa: católico/a practicante, católico/a no practicante, creyente de otra religión, agnóstico/a, indiferente o no creyente, o ateo/a?",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3502",
+              "variable": "RELIGION",
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "weight": "PESOCCAA",
+              "wording": "¿Cómo se define Ud. en materia religiosa: católico/a practicante, católico/a no practicante, creyente de otra religión, agnóstico/a, indiferente o no creyente, o ateo/a?",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3505",
+              "variable": "RELIGION",
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "weight": "PESOCCAA",
+              "wording": "¿Cómo se define Ud. en materia religiosa: católico/a practicante, católico/a no practicante, creyente de otra religión, agnóstico/a, indiferente o no creyente, o ateo/a?",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3510",
+              "variable": "RELIGION",
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "weight": "PESOCCAA",
+              "wording": "¿Cómo se define Ud. en materia religiosa: católico/a practicante, católico/a no practicante, creyente de otra religión, agnóstico/a, indiferente o no creyente, o ateo/a?",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3514",
+              "variable": "RELIGION",
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "weight": "PESOCCAA",
+              "wording": "¿Cómo se define Ud. en materia religiosa: católico/a practicante, católico/a no practicante, creyente de otra religión, agnóstico/a, indiferente o no creyente, o ateo/a?",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3517",
+              "variable": "RELIGION",
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "weight": "PESOCCAA",
+              "wording": "¿Cómo se define Ud. en materia religiosa: católico/a practicante, católico/a no practicante, creyente de otra religión, agnóstico/a, indiferente o no creyente, o ateo/a?",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3524",
+              "variable": "RELIGION",
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "weight": "PESOCCAA",
+              "wording": "¿Cómo se define Ud. en materia religiosa: católico/a practicante, católico/a no practicante, creyente de otra religión, agnóstico/a, indiferente o no creyente, o ateo/a?",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3528",
+              "variable": "RELIGION",
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "weight": "PESOCCAA",
+              "wording": "¿Cómo se define Ud. en materia religiosa: católico/a practicante, católico/a no practicante, creyente de otra religión, agnóstico/a, indiferente o no creyente, o ateo/a?",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3530",
+              "variable": "RELIGION",
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "weight": "PESOCCAA",
+              "wording": "¿Cómo se define Ud. en materia religiosa: católico/a practicante, católico/a no practicante, creyente de otra religión, agnóstico/a, indiferente o no creyente, o ateo/a?",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3536",
+              "variable": "RELIGION",
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "weight": "PESOCCAA",
+              "wording": "¿Cómo se define Ud. en materia religiosa: católico/a practicante, católico/a no practicante, creyente de otra religión, agnóstico/a, indiferente o no creyente, o ateo/a?",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3540",
+              "variable": "RELIGION",
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "weight": "PESOCCAA",
+              "wording": "¿Cómo se define Ud. en materia religiosa: católico/a practicante, católico/a no practicante, creyente de otra religión, agnóstico/a, indiferente o no creyente, o ateo/a?",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3544",
+              "variable": "RELIGION",
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "weight": "PESOCCAA",
+              "wording": "¿Cómo se define Ud. en materia religiosa: católico/a practicante, católico/a no practicante, creyente de otra religión, agnóstico/a, indiferente o no creyente, o ateo/a?",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3546",
+              "variable": "RELIGION",
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "weight": "PESOCCAA",
+              "wording": "¿Cómo se define Ud. en materia religiosa: católico/a practicante, católico/a no practicante, creyente de otra religión, agnóstico/a, indiferente o no creyente, o ateo/a?",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3557",
+              "variable": "RELIGION",
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "weight": "PESOCCAA",
+              "wording": "¿Cómo se define Ud. en materia religiosa: católico/a practicante, católico/a no practicante, creyente de otra religión, agnóstico/a, indiferente o no creyente, o ateo/a?",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3562",
+              "variable": "RELIGION",
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "weight": "PESOCCAA",
+              "wording": "¿Cómo se define Ud. en materia religiosa: católico/a practicante, católico/a no practicante, creyente de otra religión, agnóstico/a, indiferente o no creyente, o ateo/a?",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3567",
+              "variable": "RELIGION",
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "weight": "PESOCCAA",
+              "wording": "¿Cómo se define Ud. en materia religiosa: católico/a practicante, católico/a no practicante, creyente de otra religión, agnóstico/a, indiferente o no creyente, o ateo/a?",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3571",
+              "variable": "RELIGION",
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "weight": "PESOCCAA",
+              "wording": "¿Cómo se define Ud. en materia religiosa: católico/a practicante, católico/a no practicante, creyente de otra religión, agnóstico/a, indiferente o no creyente, o ateo/a?",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3577",
+              "variable": "RELIGION",
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "weight": "PESOCCAA",
+              "wording": "¿Cómo se define Ud. en materia religiosa: católico/a practicante, católico/a no practicante, creyente de otra religión, agnóstico/a, indiferente o no creyente, o ateo/a?",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            },
+            {
+              "study": "cis-3582",
+              "variable": "RELIGION",
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "weight": "PESOCCAA",
+              "wording": "¿Cómo se define Ud. en materia religiosa: católico/a practicante, católico/a no practicante, creyente de otra religión, agnóstico/a, indiferente o no creyente, o ateo/a?",
+              "note": "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+            }
+          ]
+        }
+      ],
+      "not_asked": [],
+      "breaks": [],
+      "caveats": [
+        "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
+      ]
     }
   ]
 }

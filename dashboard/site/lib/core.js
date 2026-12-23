@@ -154,10 +154,15 @@ export function fieldwork(w) {
 const MONTHS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
 export function waveMonth(w) {
   const m = /^barometro-(\d{4})-(\d{2})$/.exec(w.id || "");
-  return m ? `${MONTHS[+m[2] - 1]} de ${m[1]}` : fMonthYear(w.date);
+  if (m) return `${MONTHS[+m[2] - 1]} de ${m[1]}`;
+  // A CIS barometer is named by its month ("jul 2023"), which may start the last days of the month before.
+  const c = w.series === "cis" && /^([a-z]{3}) (\d{4})$/.exec(w.label || "");
+  const SHORT = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+  if (c && SHORT.includes(c[1])) return `${MONTHS[SHORT.indexOf(c[1])]} de ${c[2]}`;
+  return fMonthYear(w.date);
 }
 // The label of a wave in running text: "Barómetro de septiembre de 2026".
-export const waveName = (w) => (w.series === "barometro" ? `Barómetro de ${waveMonth(w)}` : `Identidad de Andalucía ${w.date.getFullYear()}`);
+export const waveName = (w) => (w.series === "barometro" ? `Barómetro de ${waveMonth(w)}` : w.series === "cis" ? `Barómetro del CIS de ${waveMonth(w)}` : `Identidad de Andalucía ${w.date.getFullYear()}`);
 
 export function download(name, content, type) {
   const blob = content instanceof Blob ? content : new Blob([content], { type });

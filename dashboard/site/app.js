@@ -2,7 +2,7 @@
 // Reads data/meta.json and, on demand, data/ind/<id>.json and data/explorer/<id>.json,
 // all built by dashboard/build.R from the CENTRA's microdata with centramcp, and
 // the static assets in assets/ (provinces, election dates).
-import { applyThemes } from "./lib/themes-def.js";
+import { applyThemes, applySources } from "./lib/themes-def.js";
 import { $, $$, el, state, arr, getJSON, loadAssets, fInt } from "./lib/core.js";
 import { hideTip } from "./lib/tooltip.js";
 import { setupPalette, openPalette } from "./lib/palette.js";
@@ -86,6 +86,7 @@ function setupTheme() {
 function normaliseMeta(m) {
   m.families = arr(m.families);
   for (const f of m.families) f.indicators = arr(f.indicators);
+  applySources(m);
   applyThemes(m);
   m.indicators = arr(m.indicators);
   const order = new Map(arr(m.waves).map((w, k) => [w.id, k]));

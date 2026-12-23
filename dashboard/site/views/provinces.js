@@ -16,11 +16,58 @@ const GEO = ["huelva", "sevilla", "cordoba", "jaen", "cadiz", "malaga", "granada
 
 // Towns, middle-sized towns and big cities in each province: three maps on one
 // scale and a row per province with its three zones.
+// Every answer at once: towns, middle-sized towns and big cities of all
+// Andalusia, each with its little drawing, on one line per answer.
+function zoneOverview(host, items) {
+  const grid = el("div", { class: "pf-grid zone-grid" });
+  host.replaceChildren(
+    el("p", { class: "sub", text: "Las preguntas en las que más se separan los pueblos de las grandes ciudades, de la diferencia más grande y estable a la menor. Pulsa una para verla provincia a provincia." }),
+    el("ul", { class: "zone-key" }, SIZES.map((sz) => el("li", {}, place(sz, { size: 20 }), SIZE_LONG[sz]))),
+    grid);
+  items.forEach((it, k) => {
+    const fmt = fmtOf(it.unit);
+    const rows = el("div", { class: "pf-card-rows" });
+    const provs = PROVINCES.map((p) => p.key).filter((p) => it.cells[`${p}.grande`] && it.cells[`${p}.pueblo`]);
+    const same = provs.filter((p) => Math.sign(it.cells[`${p}.grande`][0] - it.cells[`${p}.pueblo`][0]) === Math.sign(it.gap)).length;
+    const card = el("a", { class: "pf-card", href: `#/provincias?ver=zonas&z=${k}` },
+      el("h3", { text: itemTitle(it) }), el("p", { class: "sub", text: itemSub(it) }), rows,
+      el("p", { class: "prov-sentence", text: `${it.gap > 0 ? "Más alto en las grandes ciudades" : "Más alto en los pueblos"}, en ${same} de ${provs.length} provincias.` }),
+      el("p", { class: "prov-period", text: `Ver provincia a provincia \u2192` }));
+    grid.append(card);
+    // Three rows with the place drawings, a dot at each value, Andalusia dashed.
+    const vals = it.sizes.flatMap((x) => [x.lo, x.hi]).concat([it.total]);
+    let lo = d3.min(vals), hi = d3.max(vals);
+    if (it.unit === "pct") lo = Math.max(0, lo - (hi - lo) * 0.25);
+    const pad = (hi - lo) * 0.08 || 1;
+    const width = Math.max(220, rows.clientWidth || 300), rowH = 38, labW = 138, valW = 58;
+    const x = d3.scaleLinear().domain([lo - pad, hi + pad]).range([labW, width - valW]);
+    const svg = d3.create("svg").attr("viewBox", `0 0 ${width} ${3 * rowH + 16}`).attr("width", width).attr("height", 3 * rowH + 16).attr("class", "group-rows")
+      .attr("role", "img").attr("aria-label", it.sizes.map((x0) => `${SIZE[x0.key]}: ${fmt(x0.v)}`).join(", ") + `. Andalucía: ${fmt(it.total)}`);
+    svg.append("line").attr("class", "gr-total").attr("x1", x(it.total)).attr("x2", x(it.total)).attr("y1", 2).attr("y2", 3 * rowH + 2);
+    svg.append("text").attr("class", "gr-total-l").attr("x", x(it.total)).attr("y", 3 * rowH + 13).attr("text-anchor", "middle").text(`Andalucía ${fmt(it.total)}`);
+    SIZES.forEach((sz, i) => {
+      const g = it.sizes.find((x0) => x0.key === sz);
+      if (!g) return;
+      const y = i * rowH + rowH / 2;
+      const ic = place(sz, { size: 26 });
+      ic.setAttribute("x", 0); ic.setAttribute("y", y - 13);
+      svg.node().append(ic);
+      svg.append("text").attr("class", "gr-lab").attr("x", 32).attr("y", y).attr("dy", "0.35em").text(SIZE[sz]);
+      svg.append("line").attr("class", "gr-track").attr("x1", x.range()[0]).attr("x2", x.range()[1]).attr("y1", y).attr("y2", y);
+      svg.append("line").attr("class", "gr-ci").attr("x1", x(g.lo)).attr("x2", x(g.hi)).attr("y1", y).attr("y2", y);
+      svg.append("circle").attr("class", "gr-dot").attr("cx", x(g.v)).attr("cy", y).attr("r", 6.5);
+      svg.append("text").attr("class", "gr-val").attr("x", width - 2).attr("y", y).attr("dy", "0.35em").attr("text-anchor", "end").text(fmt(g.v));
+    });
+    rows.replaceChildren(svg.node());
+  });
+}
+
 async function renderZones(host, params, token) {
   const z = await loadZonas();
   if (token != null && token !== state.routeToken) return;
   const items = ((z && z.items) || []).slice(0, 12);
   if (!items.length) { host.replaceChildren(el("p", { class: "hint", text: "Las zonas todavía no están disponibles." })); return; }
+  if (params.get("z") == null) { zoneOverview(host, items); return; }
   const k = Math.min(items.length - 1, Math.max(0, parseInt(params.get("z") || "0", 10) || 0));
   const it = items[k];
   const fmt = fmtOf(it.unit);
@@ -39,7 +86,7 @@ async function renderZones(host, params, token) {
   const same = provs.filter((p) => Math.sign(cell(p, "grande")[0] - cell(p, "pueblo")[0]) === Math.sign(it.gap)).length;
   const maps = el("div", { class: "zone-maps" });
   host.replaceChildren(
-    el("p", { class: "sub", text: "Las respuestas en las que más difieren los pueblos y las grandes ciudades dentro de cada provincia, en el último año y medio." }),
+    el("p", { class: "back" }, el("a", { href: "#/provincias?ver=zonas", text: "\u2190 Todas las preguntas" })),
     chips,
     el("h3", { class: "zone-title", text: `${itemTitle(it)}` }),
     el("p", { class: "sub zone-sub", text: itemSub(it) }),
@@ -54,7 +101,7 @@ async function renderZones(host, params, token) {
     maps.append(el("figure", { class: "zone-map" }, el("figcaption", {}, place(sz, { size: 22 }), SIZE_LONG[sz]), mh));
     const values = {};
     for (const p of PROVINCES) { const c = cell(p.key, sz); if (c) values[p.key] = { v: [c[0], c[0] - 1.96 * c[1], c[0] + 1.96 * c[1]], n: c[2] }; }
-    provinceMap(mh, { values, colour, mean, signed, domain: [lo, hi], title: `${itemTitle(it)} · ${SIZE[sz]}`, unit: signed ? "saldo" : mean ? "media" : "%", waveLabel: itemPeriod(it), compact: true,
+    provinceMap(mh, { values, colour, mean, signed, domain: [lo, hi], title: `${itemTitle(it)} · ${SIZE[sz]}`, unit: signed ? "puntos" : mean ? "media" : "%", waveLabel: itemPeriod(it), compact: true,
       onPick: (p) => { location.hash = `#/provincias/${p}`; } });
   }
   // One row per province: its three zones on one line.
@@ -87,7 +134,7 @@ async function renderZones(host, params, token) {
 
 
 export async function renderProvinces(id, params, token) {
-  setTitle("Provincias");
+  setTitle("Territorio");
   const host = $("#provinces");
   const zonas = params && params.get("ver") === "zonas";
   const tabs = el("div", { class: "seg prov-tabs", role: "group", "aria-label": "Qué comparar" },
@@ -95,7 +142,7 @@ export async function renderProvinces(id, params, token) {
     el("button", { type: "button", "aria-pressed": zonas ? "true" : "false", onclick: () => { location.hash = "#/provincias?ver=zonas"; }, text: "Pueblos y ciudades" }));
   if (zonas) {
     const zh = el("div");
-    host.replaceChildren(el("section", { class: "block" }, el("h2", { text: "Pueblos y ciudades, provincia a provincia" }), tabs, zh,
+    host.replaceChildren(el("section", { class: "block" }, el("h2", { text: "Pueblos y ciudades" }), tabs, zh,
       moreInfo("Cómo se calcula", el("p", { text: "Cada provincia se parte en tres zonas por el tamaño del municipio del entrevistado: pueblos de menos de 20.000 habitantes, ciudades de 20.000 a 100.000 y ciudades de más de 100.000. Se juntan las cuatro últimas oleadas de cada pregunta dentro del último año y medio, y se omiten las zonas con menos de 150 entrevistas. El orden de la lista combina el tamaño de la diferencia entre pueblos y grandes ciudades y en cuántas provincias va en la misma dirección." }),
         el("p", { text: "El Barómetro no identifica el municipio: dentro de cada zona no se puede bajar más." }))));
     await renderZones(zh, params, token);

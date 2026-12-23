@@ -11,6 +11,37 @@
 PROV_KEYS <- c("almeria", "cadiz", "cordoba", "granada", "huelva", "jaen", "malaga", "sevilla")
 PROV_NEUTRAL <- c("otros", "ninguno", "blanco", "nulo", "no_votaria", "no_voto", "no_edad", "ns", "nc", "no_procede", "ns_nc", "know")
 
+# How much a topic counts when ranking "the most important differences":
+# parties, government, politics, economy, problems and identity in full;
+# ideology and religiosity a little less; recalled past vote less (in age it is
+# partly mechanical); media and social networks much less. Lists keep at most
+# MEDIA_CAP items about media.
+TOPIC_WEIGHT <- c(partidos_simpatia = 1, partidos_intencion = 1, partidos_recuerdo = 0.6, lideres = 1, politica = 1, economia = 1,
+  problemas = 1, ideologia = 0.85, identidad = 1, medios = 0.35)
+MEDIA_CAP <- 2
+topic_weight <- function(ind) {
+  w <- TOPIC_WEIGHT[ind$family %||% ""]
+  if (is.na(w)) 0.8 else unname(w)
+}
+# The best of each list, with at most two series of one indicator and MEDIA_CAP about media.
+cap_list <- function(cand, top, per_indicator = 2) {
+  cand <- cand[order(-vapply(cand, `[[`, 0, "score"))]
+  seen <- list(); keep <- list(); media <- 0
+  for (x in cand) {
+    n_seen <- seen[[x$indicator]] %||% 0
+    if (n_seen >= per_indicator) next
+    if (identical(x$family, "medios")) {
+      if (media >= MEDIA_CAP) next
+      media <- media + 1
+    }
+    seen[[x$indicator]] <- n_seen + 1
+    x$score <- NULL
+    keep[[length(keep) + 1]] <- x
+    if (length(keep) >= top) break
+  }
+  keep
+}
+
 province_keys <- function(ind) {
   form <- ind$form %||% list()
   if (!is.null(form$headline)) return(c(if (!is.null(ind$saldo)) "saldo", paste0("b_", form$headline)))
@@ -93,7 +124,7 @@ build_provinces <- function(ind_dir, indicators, waves, log, months = 15, top = 
         cors <- if (length(use) > 1) { cm <- suppressWarnings(stats::cor(mat, method = "spearman")); cm[upper.tri(cm)] } else NA_real_
         persist <- if (any(!is.na(cors))) round(mean(cors, na.rm = TRUE), 2) else NA_real_
         distinct <- sum(cls != 0)
-        score <- if (rel < 1.5) -1 else distinct + rel * (0.5 + max(0, persist %||% 0, na.rm = TRUE))
+        score <- if (rel < 1.5) -1 else (distinct + rel * (0.5 + max(0, persist %||% 0, na.rm = TRUE))) * topic_weight(ind)
         # An order that does not repeat, with few provinces apart, is noise of the sample.
         if (!is.na(persist) && persist < 0.15 && distinct < 3) score <- -1
         if (is.null(best) || score > best$score) {
@@ -110,18 +141,7 @@ build_provinces <- function(ind_dir, indicators, waves, log, months = 15, top = 
     }
   }
   if (!length(cand)) return(list(latest = format(latest), items = list()))
-  cand <- cand[order(-vapply(cand, `[[`, 0, "score"))]
-  # At most two series of one indicator (the leaders would fill the list otherwise).
-  seen <- list()
-  keep <- list()
-  for (x in cand) {
-    n_seen <- seen[[x$indicator]] %||% 0
-    if (n_seen >= 2) next
-    seen[[x$indicator]] <- n_seen + 1
-    x$score <- NULL
-    keep[[length(keep) + 1]] <- x
-    if (length(keep) >= top) break
-  }
+  keep <- cap_list(cand, top)
   log(sprintf("provinces: %d answers with a clear provincial pattern in the last %d months, %d kept", length(cand), months, length(keep)))
   list(latest = format(latest), months = months, items = keep)
 }

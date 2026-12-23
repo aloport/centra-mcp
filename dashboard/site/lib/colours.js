@@ -1,6 +1,7 @@
 // Colours: parties keep their validated colour everywhere; other answers take
 // the categorical slots in a fixed order; non-answers are greys.
 import { cssVar, d3 } from "./core.js";
+import { saldoWords } from "./saldo.js";
 
 // Party keys in the order validated for colour-blind separation (light and dark).
 export const PARTY_ORDER = ["pp", "psoe", "por_andalucia", "vox", "aa", "aa_coalicion", "cs", "salf", "podemos", "sumar", "iu", "pacma"];
@@ -118,7 +119,7 @@ export function formSpec(ind) {
       ...mid.map((k) => ({ key: k, label: lab(k), colour: cssVar("--neutral-3") })),
       ...pos.map((k, i) => ({ key: k, label: lab(k), colour: tone(pos, i, "--ord-pos-strong", "--ord-pos") })),
     ];
-    return { type: "valorada", segs, diverging: { pos, neg, mid }, line: { key: "saldo", label: "Saldo" }, rest: null };
+    return { type: "valorada", segs, diverging: { pos, neg, mid }, line: { key: "saldo", label: saldoWords(ind).short }, rest: null };
   }
   if (["intensidad", "bipolar", "escala_numerica"].includes(f.type)) {
     const bands = arr(f.bands);
