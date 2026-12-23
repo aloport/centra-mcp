@@ -691,3 +691,5 @@ details.prov-table summary { cursor: pointer; color: var(--ink-2); }
 .chart.prov-grid .pg-val.on-dark { fill: #fbf8f2; }
 .chart.prov-grid .pg-current { fill: none; stroke: var(--albero); stroke-width: 2.5; pointer-events: none; }
 .prov-prompt { padding: 18px; border: 1px dashed var(--axis); border-radius: 10px; text-align: center; }
+:root[data-theme="dark"] .chart.prov-grid .pg-val.on-dark { fill: #0b1222; font-weight: 600; }
+@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .chart.prov-grid .pg-val.on-dark { fill: #0b1222; font-weight: 600; } }
