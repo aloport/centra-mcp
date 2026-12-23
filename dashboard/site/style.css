@@ -653,3 +653,41 @@ h2, .hero-title, .hero-latest .big { font-family: var(--display); font-weight: 6
 .wave-tiles .wt.last .st { fill: #fbf8f2; opacity: 1; }
 .wave-tiles a:hover .wt rect:first-of-type { filter: brightness(1.15); }
 .tiles-cap { font-size: 12.5px; color: var(--ink-2); margin: 6px 0 0; }
+.saldo-def { font-size: 13.5px; color: var(--ink-2); margin: -2px 0 10px; max-width: 90ch; }
+.saldo-def strong { color: var(--ink); }
+.side li a { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.side li a .nw { flex: none; font-size: 11.5px; font-variant-numeric: tabular-nums; color: var(--ink-3); }
+.side li a[aria-current="true"] .nw { color: var(--surface); opacity: .75; }
+
+/* ------------------------------------------------------------- provinces */
+.chart.map .prov.sel, .chart.map .sel-outline { fill: none; stroke: var(--ink); stroke-width: 2.6; pointer-events: none; }
+.chart.map .prov[tabindex] { cursor: pointer; }
+.chart.prov-dots .hit { fill: transparent; }
+.chart.prov-dots .pd { cursor: pointer; outline: none; }
+.chart.prov-dots .pd:hover .hit, .chart.prov-dots .pd:focus .hit { fill: var(--hover); }
+.chart.prov-dots .pd.selected .hit { fill: color-mix(in srgb, var(--albero) 16%, transparent); }
+.chart.prov-dots .pd-label { fill: var(--ink); font-size: 12.5px; }
+.chart.prov-dots .pd.selected .pd-label { font-weight: 700; }
+.chart.prov-dots .pd-ci { stroke-width: 3; stroke-linecap: round; opacity: .55; }
+.chart.prov-dots .pd-dot { stroke: var(--surface); stroke-width: 1.5; }
+.chart.prov-dots .pd-val { fill: var(--ink); font-weight: 600; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.chart.prov-dots .pd-n, .chart.prov-dots .pd-head { fill: var(--ink-3); font-size: 11px; font-variant-numeric: tabular-nums; }
+.chart.prov-dots .pd-total { stroke: var(--ink-2); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.chart.prov-dots .pd-total-label { fill: var(--ink-2); font-size: 11px; font-weight: 600; }
+details.prov-table { margin: 6px 0 10px; font-size: 13px; }
+details.prov-table summary { cursor: pointer; color: var(--ink-2); }
+.prov-sec { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--hair); }
+.prov-head { font-family: var(--display); font-weight: 600; font-size: 19px; margin: 0 0 4px; }
+.chart.prov-grid { overflow-x: auto; }
+.chart.prov-grid svg { width: auto; max-width: none; }
+.chart.prov-grid .pg-row { fill: var(--ink); font-size: 12.5px; cursor: pointer; }
+.chart.prov-grid .pg-row.total { font-weight: 700; cursor: default; }
+.chart.prov-grid .pg-row.selected { font-weight: 700; fill: var(--azulejo); }
+.chart.prov-grid .pg-yr { fill: var(--ink-2); font-size: 11px; font-weight: 600; }
+.chart.prov-grid .pg-mo { fill: var(--ink-3); font-size: 9.5px; }
+.chart.prov-grid .pg-cell { cursor: pointer; }
+.chart.prov-grid .pg-cell:hover rect { stroke: var(--ink); stroke-width: 1.5; }
+.chart.prov-grid .pg-val { fill: var(--ink); font-size: 10px; font-variant-numeric: tabular-nums; pointer-events: none; }
+.chart.prov-grid .pg-val.on-dark { fill: #fbf8f2; }
+.chart.prov-grid .pg-current { fill: none; stroke: var(--albero); stroke-width: 2.5; pointer-events: none; }
+.prov-prompt { padding: 18px; border: 1px dashed var(--axis); border-radius: 10px; text-align: center; }

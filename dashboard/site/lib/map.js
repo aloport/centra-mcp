@@ -11,7 +11,13 @@ export const PROVINCES = [
 ];
 
 // values: {province: {v: [p, lo, hi], n}} for the wave shown; domain: [min, max] over all waves.
-export function provinceMap(host, { values, colour, mean = false, signed = false, domain, title = "", unit = "", waveLabel = "", exportName = "mapa", classes = false }) {
+// The colours of the three classes (above, not distinguishable, below the rest of Andalusia).
+export function classPalette(colour, signed) {
+  const scale = signed ? divergingRamp() : ramp(colour);
+  return (c) => (signed ? (c > 0 ? cssVar("--ord-pos-strong") : c < 0 ? cssVar("--ord-neg-strong") : scale(0.5)) : c > 0 ? scale(1) : c < 0 ? scale(0.02) : scale(0.38));
+}
+
+export function provinceMap(host, { values, colour, mean = false, signed = false, domain, title = "", unit = "", waveLabel = "", exportName = "mapa", classes = false, selected = null, onPick = null }) {
   const geo = state.geo;
   if (!geo) {
     host.replaceChildren(el("p", { class: "hint", text: "No se ha podido cargar el mapa de provincias." }));
@@ -54,9 +60,15 @@ export function provinceMap(host, { values, colour, mean = false, signed = false
     };
     p.on("pointermove", (ev) => tipFor(ev.clientX, ev.clientY)).on("pointerleave", hideTip)
       .on("focus", function () { const r = this.getBoundingClientRect(); tipFor(r.right, r.top); }).on("blur", hideTip);
+    if (onPick) {
+      p.on("click", () => onPick(key)).on("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); onPick(key); } });
+      p.attr("aria-label", `${v == null ? `${name}: sin datos` : `${name}: ${fmt(v)}`}. Pulsa para ver su serie`);
+    }
   }
   // Borders drawn once over the fills.
   g.append("path").attr("class", "borders").attr("d", provinces.features.map((f) => path(f)).join(" "));
+  const sel = provinces.features.find((f) => f.properties.key === selected);
+  if (sel) g.append("path").attr("class", "sel-outline").attr("d", path(sel));
 
   // Labels: the province and its figure, with a halo in the surface colour.
   const lab = svg.append("g").attr("class", "map-labels");

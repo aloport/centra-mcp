@@ -80,10 +80,55 @@ group_questions <- function(table, min_waves = 3) {
 }
 
 # Answers of one wave, aligned by label.
+# Spellings of one answer that change between waves.
+ANSWER_ALIASES <- c(
+  positivo = "positiva", negativo = "negativa", ni_positivo_ni_negativo = "ni_positiva_ni_negativa",
+  muy_positivo = "muy_positiva", muy_negativo = "muy_negativa",
+  twitter = "x_twitter", x = "x_twitter", x_antes_twitter = "x_twitter", x_antestwitter = "x_twitter", x_twitter_antes = "x_twitter",
+  tik_tok = "tiktok", podcasts = "podcast", you_tube = "youtube", linkdin = "linkedin",
+  otra = "otros", otras = "otros", otro = "otros", otra_cual = "otros", otro_cual = "otros", otros_cual = "otros", otro_anotar = "otros",
+  otros_partidos = "otros", otros_partidos_cual = "otros", anotar_otros_partidos = "otros", otro_partido = "otros", otra_situacion = "otros",
+  no_sabe = "ns", no_contesta = "nc", no_sabe_no_contesta = "ns_nc"
+)
+# Party names, applied only when an answer list has three or more of them.
+PARTY_PATTERNS <- c(
+  pp = "^(pp|p_p|partido_popular|partido_popular_pp)$",
+  psoe = "^(psoe|psoe_a|partido_socialista|partidos?_socialista_obrero_espanol(_psoe)?|partido_socialista_obrero_espanol_psoe_a)$",
+  vox = "^vox$", cs = "^(cs|c_s|ciudadanos|cidadanos)$", podemos = "^podemos$",
+  iu = "^(iu|izquierda_unida|izda_unida)$", aa = "^adelante_andalucia", por_andalucia = "^por_andalucia",
+  sumar = "^(sumar|movimiento_sumar)$", pacma = "^pacma$", salf = "^(se_acabo_la_fiesta|salf)", mas_pais = "^mas_pais$",
+  blanco = "^(en_blanco|blanco|voto_en_blanco)$", nulo = "^(nulo|voto_nulo)$", no_votaria = "^(no_votaria|no_votare|no_iria_a_votar)$"
+)
+CANON_LABELS <- c(ns = "No sabe", nc = "No contesta", ns_nc = "No sabe / no contesta", otros = "Otros", x_twitter = "X (Twitter)",
+  tiktok = "TikTok", youtube = "YouTube", podcast = "Pódcast", pp = "PP", psoe = "PSOE", vox = "Vox", cs = "Ciudadanos",
+  podemos = "Podemos", iu = "IU", aa = "Adelante Andalucía", por_andalucia = "Por Andalucía", sumar = "Sumar", pacma = "PACMA",
+  salf = "Se Acabó La Fiesta", mas_pais = "Más País", blanco = "En blanco", nulo = "Nulo", no_votaria = "No votaría")
+
 answer_key <- function(labels) {
   ns <- asNamespace("centramcp")
+  labels <- gsub("<[^>]+>", "", labels)
   k <- ns$normalise_text(ns$canonical_answer_label(labels))
-  gsub("[^a-z0-9]+", "_", gsub("\\*", "", k))
+  # "Muy buena " and "Muy buena" are one answer: no leading or trailing "_".
+  k <- gsub("^_+|_+$", "", gsub("[^a-z0-9]+", "_", gsub("\\*", "", k)))
+  # Mention flags coded "+" and "-" (June 2020).
+  k[trimws(labels) == "+"] <- "si"
+  k[trimws(labels) %in% c("-", "_")] <- ""
+  hit <- k %in% names(ANSWER_ALIASES)
+  k[hit] <- ANSWER_ALIASES[k[hit]]
+  party <- vapply(k, function(x) { m <- names(PARTY_PATTERNS)[vapply(PARTY_PATTERNS, function(p) grepl(p, x), logical(1))]; if (length(m)) m[1] else NA_character_ }, "")
+  if (sum(!is.na(party)) >= 3) k[!is.na(party)] <- party[!is.na(party)]
+  unname(k)
+}
+
+# Answers that mean "not mentioned" in a mention flag.
+NOT_MENTIONED <- c("", "no", "no_seleccionado", "no_mencionado", "no_marcado", "no_citado", "no_senalado", "no_lo_menciona", "no_menciona", "no_elegido")
+# A 0-10 (or 1-10) scale whose points carry labels ("0 Nada en absoluto", "1", ...): the number of each code, or NULL.
+scale_points <- function(labs) {
+  num <- suppressWarnings(as.integer(sub("^\\s*([0-9]{1,2})([^0-9].*)?$", "\\1", labs)))
+  num[!grepl("^\\s*[0-9]{1,2}([^0-9]|$)", labs)] <- NA
+  ok <- !is.na(num) & num >= 0 & num <= 10
+  if (sum(ok) < 6 || anyDuplicated(num[ok])) return(NULL)
+  stats::setNames(num[ok], names(labs)[ok])
 }
 
 # A variable name without dots, underscores and spaces, in capitals: P.C.4 and PC4 are the same code.
@@ -104,6 +149,8 @@ build_explorer <- function(table, waves, out, log, weight_maps = list(), curated
     res <- list()
     cats <- list()
     kinds <- character()
+    saldo_split <- NULL
+    flag_mention <- FALSE
     for (i in seq_len(nrow(rows))) {
       st <- rows$study[i]
       var <- rows$variable[i]
@@ -127,18 +174,60 @@ build_explorer <- function(table, waves, out, log, weight_maps = list(), curated
         entry$kind <- "mean"
         entry$n <- m$n
         entry$v <- list(mean = round(c(m$m, m$lo, m$hi), 3))
+      } else if (!is.null(pts <- scale_points(answers))) {
+        # A scale whose points carry labels: its mean, from the number of each point.
+        x <- ifelse(asked & as.character(v) %in% names(pts), unname(pts[as.character(v)]), NA)
+        m <- mean_ci(x, rep(TRUE, length(v)), sample)
+        if (is.null(m)) next
+        entry$kind <- "mean"
+        entry$n <- m$n
+        entry$v <- list(mean = round(c(m$m, m$lo, m$hi), 3))
+        entry$scale <- paste0(min(pts), "-", max(pts))
       } else {
         if (length(labs) > 40) next
         keys <- answer_key(labs)
-        for (j in seq_along(labs)) if (is.null(cats[[keys[j]]])) cats[[keys[j]]] <- unname(labs[j])
+        for (j in seq_along(labs)) if (is.null(cats[[keys[j]]])) cats[[keys[j]]] <- trimws(gsub("<[^>]+>", "", unname(labs[j])))
         base <- asked & !is.na(v) & as.character(v) %in% names(labs)
-        # One answer only (a flag of a multiple-answer question): the share of
-        # all who were asked, counting unlabeled codes as not mentioned, or of
-        # the whole sample when the file leaves non-mentions empty.
-        if (length(answers) == 1) {
-          others <- asked & !is.na(v) & !v %in% as.numeric(names(labs))
-          base <- if (any(others)) asked & !is.na(v) else rep(TRUE, length(v))
-          entry$base <- if (any(others)) "preguntados" else "todos"
+        akeys <- answer_key(answers)
+        positive <- names(answers)[!akeys %in% NOT_MENTIONED]
+        flag <- length(positive) == 1 && length(answers) <= 2
+        if (!flag) {
+          # An item named like a non-answer ("No sabe" in a list of media): its
+          # own label is the mention.
+          positive <- names(labs)[!keys %in% NOT_MENTIONED]
+          flag <- length(positive) == 1 && length(labs) <= 2
+        }
+        # A mention flag (one answer, perhaps with its "no"): one line, the share
+        # who give it. The base is everyone with a code when the file codes the
+        # non-mentions; when it leaves them empty, everyone who answered some item
+        # of the same battery (variables P_1, P_2, ...), or the whole sample.
+        if (flag) {
+          pc <- as.numeric(positive)
+          if (any(asked & !is.na(v) & v != pc)) {
+            base <- asked & !is.na(v)
+            entry$base <- "preguntados"
+          } else {
+            stem <- sub("_[0-9]+$", "", var)
+            sibs <- if (stem != var) ds$variables[startsWith(ds$variables, paste0(stem, "_")) & grepl("_[0-9]+$", ds$variables)] else character()
+            if (length(sibs) > 1) {
+              base <- Reduce(`|`, lapply(sibs, function(sv) { x <- ns$codes_of(ns$ds_col(ds, sv)); !is.na(x) }))
+              entry$base <- "bateria"
+            } else {
+              base <- rep(TRUE, length(v))
+              entry$base <- "todos"
+            }
+          }
+          s <- share(!is.na(v) & v == pc, base, sample)
+          if (is.null(s)) next
+          if (!identical(keys[names(labs) == positive][1], "si")) flag_mention <- TRUE
+          cats[["si"]] <- "Sí"
+          entry$kind <- "categorical"
+          entry$n <- s$n
+          entry$v <- list(si = round(c(s$p, s$lo, s$hi), 2))
+          entry$flag <- TRUE
+          kinds <- c(kinds, entry$kind)
+          res[[st]] <- entry
+          next
         }
         vals <- list()
         n <- NULL
@@ -151,6 +240,20 @@ build_explorer <- function(table, waves, out, log, weight_maps = list(), curated
           n <- s$n
         }
         if (is.null(n)) next
+        # An ordered scale (muy buena ... muy mala, positiva ... negativa): its
+        # balance, as for the curated indicators: +100 for the favourable
+        # answers, -100 for the unfavourable ones, 0 for the rest of the base.
+        split <- ordinal_split(unique(answer_key(answers)))
+        if (!is.null(split) && length(split$pos) && length(split$neg)) {
+          pos_codes <- as.numeric(names(labs)[keys %in% split$pos])
+          neg_codes <- as.numeric(names(labs)[keys %in% split$neg])
+          x <- ifelse(base, ifelse(v %in% pos_codes, 100, ifelse(v %in% neg_codes, -100, 0)), NA)
+          sm <- mean_ci(x, rep(TRUE, length(v)), sample)
+          if (!is.null(sm)) {
+            vals$saldo <- round(c(sm$m, sm$lo, sm$hi), 2)
+            saldo_split <- split
+          }
+        }
         entry$kind <- "categorical"
         entry$n <- n
         entry$v <- vals
@@ -170,13 +273,17 @@ build_explorer <- function(table, waves, out, log, weight_maps = list(), curated
     if (kind == "categorical") {
       newest_keys <- names(res[[length(res)]]$v)
       order_keys <- unique(c(newest_keys, names(cats)))
-      order_keys <- order_keys[order_keys %in% unique(unlist(lapply(res, function(e) names(e$v))))]
+      order_keys <- order_keys[order_keys %in% unique(unlist(lapply(res, function(e) names(e$v)))) & order_keys != "saldo"]
+      if (flag_mention && !is.null(cats[["si"]])) cats[["si"]] <- "Lo menciona"
+      for (k in intersect(names(cats), names(CANON_LABELS))) cats[[k]] <- unname(CANON_LABELS[k])
       cats <- lapply(order_keys, function(k) list(key = k, label = cats[[k]]))
     } else {
       cats <- list()
     }
     title <- clean_label(newest$label)
-    jsonlite::write_json(list(id = id, title = title, kind = kind, categories = cats, waves = res),
+    has_saldo <- kind == "categorical" && !is.null(saldo_split) && sum(vapply(res, function(e) !is.null(e$v$saldo), logical(1))) >= 3
+    saldo_out <- if (has_saldo) list(pos = I(saldo_split$pos), neg = I(saldo_split$neg))
+    jsonlite::write_json(list(id = id, title = title, kind = kind, categories = cats, waves = res, saldo = saldo_out),
       file.path(out, "explorer", paste0(id, ".json")), auto_unbox = TRUE, digits = NA, null = "null")
     # The curated indicator that measures the same question, if any: one of
     # its waves uses one of this group's variables in the same study.
@@ -185,6 +292,7 @@ build_explorer <- function(table, waves, out, log, weight_maps = list(), curated
       id = id, title = title, kind = kind, variables = I(unique(rows$variable)), waves = I(names(res)),
       wording = if (nzchar(newest$wording)) newest$wording,
       curated = if (length(same)) same[1],
+      saldo = has_saldo,
       classification = grepl("^(sexo|edad|provincia|tamano de habitat|tamano del? municipio|habitat|nivel de estudios|estudios)\\b", ns$normalise_text(title))
     )
   }

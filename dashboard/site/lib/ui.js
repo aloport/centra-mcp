@@ -27,7 +27,7 @@ export function legend(items, visible, onToggle) {
 }
 
 // "Ver tabla" and "Descargar CSV" for the series shown; the table goes in tableHost.
-export function tableAndCsv(actions, tableHost, series, { mean, name }) {
+export function tableAndCsv(actions, tableHost, series, { mean, name, valueName = null }) {
   const waves = [...waveIndex().values()].sort((a, b) => a.i - b.i);
   const fmt = (p) => {
     if (!p) return "—";
@@ -44,7 +44,7 @@ export function tableAndCsv(actions, tableHost, series, { mean, name }) {
   const wrap = el("div", { class: "tablewrap", hidden: true }, table);
   tableHost.replaceChildren(wrap);
   const csv = () => {
-    const head = ["oleada", "estudio", "serie", mean ? "media" : "porcentaje", "ic95_inf", "ic95_sup", "n", "fuente"];
+    const head = ["oleada", "estudio", "serie", valueName || (mean ? "media" : "porcentaje"), "ic95_inf", "ic95_sup", "n", "fuente"];
     const lines = [head.join(",")];
     for (const s of series) for (const p of s.points.slice().sort((a, b) => a.date - b.date)) {
       const w = waveIndex().get(p.wave);

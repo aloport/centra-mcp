@@ -85,9 +85,13 @@ ORDINAL_SCALES <- list(
   list("muy", "bastante", "ni_mucho_ni_poco", "poco", "nada"),
   list("muy_identificado", "identificado", "ni_mucho_ni_poco", "poco_identificado", "nada_identificado"),
   list("confortable", "llega", "dificultades", "muchas_dificultades"),
-  list("nada_probable", "poco_probable", "probable", "bastante_probable", "muy_probable")
+  list("nada_probable", "poco_probable", "probable", "bastante_probable", "muy_probable"),
+  # Bipolar identity scales: the balance is the Andalusian (or provincial)
+  # side minus the other side.
+  list("solo_andaluz", "mas_andaluz", "tan_andaluz_como_espanol", "mas_espanol", "solo_espanol"),
+  list("solo_provincia", "mas_provincia", "tan_provincia_como_andaluz", "mas_andaluz_que_provincia", "solo_andaluz")
 )
-SCALE_MIDDLE <- c("ni_buena_ni_mala", "regular", "ni_mejor_ni_peor", "igual", "ni_positiva_ni_negativa", "ni_bien_ni_mal", "ni_mucho_ni_poco", "probable")
+SCALE_MIDDLE <- c("ni_buena_ni_mala", "regular", "ni_mejor_ni_peor", "igual", "ni_positiva_ni_negativa", "ni_bien_ni_mal", "ni_mucho_ni_poco", "probable", "tan_andaluz_como_espanol", "tan_provincia_como_andaluz")
 NON_ANSWERS <- c("otros", "ninguno", "blanco", "nulo", "no_votaria", "no_voto", "no_edad", "ns", "nc", "no_procede", "ns_nc")
 
 # The favourable and unfavourable answers of an ordered scale, or NULL: the

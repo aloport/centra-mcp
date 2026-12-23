@@ -204,3 +204,16 @@ export function tidyLabel(label) {
     return k === 0 ? low.charAt(0).toUpperCase() + low.slice(1) : low;
   }).join("");
 }
+
+// Indicators in order of continuity: topics by their longest series and, within
+// each topic, the indicators asked in more waves first.
+export function familiesByContinuity() {
+  const m = state.meta;
+  const byId = new Map(m.indicators.map((i) => [i.id, i]));
+  const n = (i) => (i.waves || []).length;
+  return m.families.map((f, k) => {
+    const items = f.indicators.map((id) => byId.get(id)).filter((i) => i && n(i))
+      .map((i, j) => ({ i, j })).sort((a, b) => n(b.i) - n(a.i) || a.j - b.j).map((x) => x.i);
+    return { f, k, items, max: items.length ? n(items[0]) : 0 };
+  }).filter((g) => g.items.length).sort((a, b) => b.max - a.max || a.k - b.k);
+}

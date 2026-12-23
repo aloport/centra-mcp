@@ -1,7 +1,7 @@
 // The front page: the last Barómetro at a glance, what moved beyond sampling
 // error since the wave before, the long series of vote intention with the
 // elections, the map of provinces, and the way into every topic.
-import { d3, el, $, state, f1, f2, fInt, fSigned1, fSigned2, fMonthYear, waveMonth, arr, loadInd, loadBy, waveIndex, waveName, fieldwork, barometers, setTitle } from "../lib/core.js";
+import { d3, el, $, state, f1, f2, fInt, fSigned1, fSigned2, fMonthYear, waveMonth, arr, loadInd, loadBy, waveIndex, waveName, fieldwork, barometers, setTitle, familiesByContinuity } from "../lib/core.js";
 import { paint, colourFor, NEUTRAL, MAIN_PARTIES } from "../lib/colours.js";
 import { bars } from "../lib/bars.js";
 import { leaderScatter } from "../lib/scatter.js";
@@ -117,8 +117,9 @@ async function mapTeaser(host) {
     el("h2", { text: `${s.label}, provincia a provincia` }),
     el("p", { class: "sub", text: `Valoración media de 1 a 10 en el Barómetro de ${waveMonth(waves.get(last))}. El color marca las provincias que se separan del resto de Andalucía más de lo que explica el error de muestreo (con corrección por las ocho comparaciones).` }),
     holder,
-    el("a", { class: "more", href: `#/indicadores/valoracion_lideres?vista=mapa&cat=${s.key}`, text: "Ver el mapa de cada oleada" }));
-  provinceMap(holder, { values, colour: colourFor(s.party || "pp", 0, "party"), mean: true, classes: true, domain: mapDomain(all, true), title: `Valoración de ${s.label}`, unit: "media de 1 a 10", waveLabel: waveName(waves.get(last)) });
+    el("a", { class: "more", href: `#/indicadores/valoracion_lideres?vista=mapa&cat=${s.key}`, text: "Explorar las provincias en cada oleada (o pulsa una provincia)" }));
+  provinceMap(holder, { values, colour: colourFor(s.party || "pp", 0, "party"), mean: true, classes: true, domain: mapDomain(all, true), title: `Valoración de ${s.label}`, unit: "media de 1 a 10", waveLabel: waveName(waves.get(last)),
+    onPick: (k) => { location.hash = `#/indicadores/valoracion_lideres?vista=mapa&cat=${s.key}&prov=${k}`; } });
 }
 
 function topics(host) {
@@ -126,12 +127,10 @@ function topics(host) {
   const byId = new Map(meta.indicators.map((i) => [i.id, i]));
   host.replaceChildren(
     el("h2", { text: "Explora por temas" }),
-    el("div", { class: "topic-grid" }, meta.families.map((f) => {
-      const items = f.indicators.map((id) => byId.get(id)).filter((i) => i && i.waves && i.waves.length);
-      if (!items.length) return null;
+    el("div", { class: "topic-grid" }, familiesByContinuity().map(({ f, items, max }) => {
       return el("a", { class: "topic", href: `#/indicadores/${items[0].id}` },
         el("span", { class: "t", text: f.title }),
-        el("span", { class: "n", text: `${items.length} ${items.length === 1 ? "indicador" : "indicadores"}` }),
+        el("span", { class: "n", text: `${items.length} ${items.length === 1 ? "indicador" : "indicadores"} · hasta ${max} oleadas` }),
         el("span", { class: "list", text: items.slice(0, 4).map((i) => i.title).join(" · ") + (items.length > 4 ? " …" : "") }));
     }),
     el("a", { class: "topic alt", href: "#/explorador" }, el("span", { class: "t", text: "Todas las preguntas repetidas" }), el("span", { class: "n", text: `${meta.explorer.length} preguntas en tres o más Barómetros` }), el("span", { class: "list", text: "Agrupadas automáticamente, con la redacción de cada oleada." })),

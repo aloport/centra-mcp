@@ -1,6 +1,6 @@
 // Every question asked in three or more Barómetros, grouped automatically,
 // and the matrix of which question was asked when.
-import { d3, el, $, state, fold, loadExp, waveIndex, barometers, setTitle, batteryTitle, tidyLabel } from "../lib/core.js";
+import { d3, el, $, state, fold, loadExp, waveIndex, barometers, setTitle, batteryTitle, tidyLabel, cssVar } from "../lib/core.js";
 import { paint, MAIN_PARTIES, NEUTRAL, colourFor } from "../lib/colours.js";
 import { lineChart } from "../lib/linechart.js";
 import { wordingBlock } from "../lib/wording.js";
@@ -41,11 +41,15 @@ export async function renderExplorer(id, token) {
     const v = pickV(e);
     return v ? { wave: w, date: waves.get(w).date, v: v[0], lo: v[1], hi: v[2], n: e.n } : null;
   }).filter(Boolean);
+  const params = new URLSearchParams((location.hash.split("?")[1]) || "");
+  // Graduated answers: one line, their balance, unless the answers are asked for.
+  const hasSaldo = !isMean && !!data.saldo && Object.values(data.waves).filter((e) => e.v && e.v.saldo).length >= 3;
+  const balance = hasSaldo && params.get("medida") !== "respuestas" && (params.get("medida") === "saldo" || !params.get("ver"));
   const options = isMean
     ? [{ key: "mean", label: "Media", colour: colourFor("x", 0), points: pts((e) => e.v.mean) }]
+    : balance ? [{ key: "saldo", label: "Saldo", colour: cssVar("--ord-pos-strong"), points: pts((e) => e.v.saldo) }]
     : cats.map((c) => ({ ...c, points: pts((e) => e.v[c.key]) })).filter((o) => o.points.length);
   const memo = `exp:${entry.id}`;
-  const params = new URLSearchParams((location.hash.split("?")[1]) || "");
   const wanted = (params.get("ver") || "").split(",").filter((k) => options.some((o) => o.key === k));
   if (wanted.length) state.visible.set(memo, new Set(wanted));
   if (!state.visible.has(memo)) {
@@ -61,9 +65,24 @@ export async function renderExplorer(id, token) {
   const notes = el("div", { class: "notes" });
   const ordered = Object.keys(data.waves).filter((w) => waves.get(w)).sort((a, b) => waves.get(a).i - waves.get(b).i);
   const newest = data.waves[ordered[ordered.length - 1]];
-  const controls = el("div", { class: "controls" }, eventsToggle(() => renderExplorer(id)));
+  const controls = el("div", { class: "controls" });
+  if (hasSaldo) {
+    const goM = (m) => { const p = new URLSearchParams(params); p.delete("ver"); m ? p.set("medida", m) : p.delete("medida"); location.hash = `#/explorador/${entry.id}${p.toString() ? `?${p}` : ""}`; };
+    controls.append(el("div", { class: "control" }, "Medida", el("div", { class: "seg", role: "group", "aria-label": "Medida" },
+      el("button", { type: "button", "aria-pressed": balance ? "true" : "false", onclick: () => goM(null), text: "Saldo" }),
+      el("button", { type: "button", "aria-pressed": balance ? "false" : "true", onclick: () => goM("respuestas"), text: "Respuestas" }))));
+  }
+  controls.append(eventsToggle(() => renderExplorer(id)));
+  const word = (k) => { const c = cats.find((x) => x.key === k); return c ? c.label.toLowerCase() : k.replace(/_/g, " "); };
+  const saldoDef = balance ? el("p", { class: "saldo-def" }, el("strong", { text: "Saldo: " }),
+    `% que responde ${(data.saldo.pos || []).map(word).join(" + ")}, menos % que responde ${(data.saldo.neg || []).map(word).join(" + ")}. Va de \u2212100 a +100; las demás respuestas cuentan como 0.`) : null;
   const curated = entry.curated && state.meta.indicators.find((i) => i.id === entry.curated);
-  const flagBase = Object.values(data.waves).some((e) => e.base === "todos") ? "Porcentaje sobre todos los entrevistados de cada oleada: el fichero no distingue a quien no se le preguntó." : Object.values(data.waves).some((e) => e.base === "preguntados") ? "Porcentaje sobre quienes respondieron a la pregunta." : null;
+  const bases = new Set(Object.values(data.waves).map((e) => e.base).filter(Boolean));
+  const isFlag = Object.values(data.waves).some((e) => e.flag);
+  const flagBase = isFlag
+    ? `Una sola línea: el porcentaje que da esta respuesta. ${bases.has("bateria") ? "En las oleadas cuyo fichero deja vacías las no menciones, la base es quien respondió a alguna opción de la misma pregunta; en las demás, quien tiene un código en esta." : bases.has("todos") ? "Cuando el fichero deja vacías las no menciones, la base es toda la muestra." : "La base es quien respondió a la pregunta."}`
+    : bases.has("todos") ? "Porcentaje sobre todos los entrevistados de cada oleada: el fichero no distingue a quien no se le preguntó." : bases.has("preguntados") ? "Porcentaje sobre quienes respondieron a la pregunta." : null;
+  const scale = (Object.values(data.waves).find((e) => e.scale) || {}).scale;
   panel.replaceChildren(...[
     el("p", { class: "eyebrow", text: "Pregunta repetida, agrupada automáticamente" }),
     (() => { const bt = batteryTitle(entry); return bt.item ? el("h2", {}, el("span", { class: "item-head", text: `${bt.item}. ` }), el("span", { class: "q-head", text: bt.question })) : el("h2", { text: data.title }); })(),
@@ -71,7 +90,7 @@ export async function renderExplorer(id, token) {
     el("p", { class: "sub", text: `${ordered.length} oleadas, de ${waves.get(ordered[0]).label} a ${waves.get(ordered[ordered.length - 1]).label}` }),
     newest && newest.wording ? el("p", { class: "question" }, el("span", { class: "tag", text: "Pregunta, en la última oleada" }), newest.wording) : null,
     flagBase ? el("p", { class: "hint", text: flagBase }) : null,
-    controls, chartHost, actions, tableHost, notes].filter(Boolean));
+    controls, saldoDef, chartHost, actions, tableHost, notes].filter(Boolean));
   let box = null;
   let shown;
   let showAll = false;
@@ -84,6 +103,7 @@ export async function renderExplorer(id, token) {
       visible.has(k) ? visible.delete(k) : visible.add(k);
       const p = new URLSearchParams((location.hash.split("?")[1]) || "");
       p.set("ver", [...visible].join(","));
+      if (hasSaldo) p.set("medida", "respuestas");
       history.replaceState(null, "", `#/explorador/${entry.id}?${p}`);
       draw(); tableHost.replaceChildren(); actions.replaceChildren(); addActions();
       const chip = chartHost.querySelector(`.chip[data-key="${CSS.escape(k)}"]`);
@@ -95,10 +115,10 @@ export async function renderExplorer(id, token) {
       lg.append(more);
     }
     chartHost.replaceChildren(...[lg, holder].filter(Boolean));
-    box = lineChart(holder, { series: shown, unit: isMean ? "media" : "% de entrevistados", mean: isMean, title: data.title, subtitle: "Pregunta agrupada automáticamente entre oleadas. Intervalos de confianza del 95\u00a0%.", exportName: entry.id });
+    box = lineChart(holder, { series: shown, unit: isMean ? (scale ? `Media (escala ${scale.replace("-", " a ")})` : "media") : balance ? "Saldo, en puntos (de \u2212100 a +100)" : "% de entrevistados", mean: isMean, signed: balance, title: balance ? `${data.title}: saldo` : data.title, subtitle: "Pregunta agrupada automáticamente entre oleadas. Intervalos de confianza del 95\u00a0%.", exportName: entry.id });
   };
   const addActions = () => {
-    tableAndCsv(actions, tableHost, shown || [], { mean: isMean, name: entry.id });
+    tableAndCsv(actions, tableHost, shown || [], { mean: isMean, name: balance ? `${entry.id}_saldo` : entry.id, valueName: balance ? "saldo" : null });
     actions.append(...exportButtons(() => box, () => EXPORT_SOURCE), copyLinkButton());
   };
   draw();

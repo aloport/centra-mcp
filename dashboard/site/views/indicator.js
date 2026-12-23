@@ -1,11 +1,12 @@
 // One curated indicator: its series over the waves, by group, on the map of
 // provinces, the last wave against the one before, how it was asked, and how
 // it was checked against the CENTRA's published tables.
-import { d3, el, $, state, f1, f2, fInt, fSigned1, arr, loadInd, loadBy, waveIndex, waveName, fieldwork, download, setTitle, stale } from "../lib/core.js";
+import { d3, el, $, state, f1, f2, fInt, fSigned1, arr, loadInd, loadBy, waveIndex, waveName, fieldwork, download, setTitle, stale, familiesByContinuity } from "../lib/core.js";
 import { paint, colourFor, MAIN_PARTIES, NEUTRAL } from "../lib/colours.js";
 import { cssVar } from "../lib/core.js";
 import { lineChart, panels } from "../lib/linechart.js";
 import { provinceMap, PROVINCES, mapDomain } from "../lib/map.js";
+import { provinceDots, provinceGrid, provinceSeries } from "../lib/provinces.js";
 import { latestDots } from "../lib/dots.js";
 import { leaderScatter } from "../lib/scatter.js";
 import { wordingBlock } from "../lib/wording.js";
@@ -18,13 +19,13 @@ const STATUS = {
 
 export function indicatorList(current) {
   const host = $("#ind-list");
-  const byId = new Map(state.meta.indicators.map((i) => [i.id, i]));
-  const groups = state.meta.families.map((f) => ({ f, items: f.indicators.map((id) => byId.get(id)).filter((i) => i && i.waves && i.waves.length) })).filter((g) => g.items.length);
+  const groups = familiesByContinuity();
   // On small screens the list becomes a select, so that the chart comes first.
   const select = el("select", { class: "ind-select", "aria-label": "Indicador", onchange: (e) => { location.hash = `#/indicadores/${e.target.value}`; } },
     groups.map((g) => el("optgroup", { label: g.f.title }, g.items.map((i) => el("option", { value: i.id, selected: i.id === current, text: i.title })))));
   host.replaceChildren(el("label", { class: "ind-select-wrap" }, el("span", { text: "Indicador" }), select), ...groups.flatMap((g) => [el("h3", { text: g.f.title }),
-    el("ul", {}, g.items.map((i) => el("li", {}, el("a", { href: `#/indicadores/${i.id}`, "aria-current": i.id === current ? "true" : null, text: i.title }))))]));
+    el("ul", {}, g.items.map((i) => el("li", {}, el("a", { href: `#/indicadores/${i.id}`, "aria-current": i.id === current ? "true" : null, title: `${i.title}: ${i.waves.length} oleadas` },
+      el("span", { class: "it", text: i.title }), el("span", { class: "nw", "aria-label": `${i.waves.length} oleadas`, text: i.waves.length })))))]));
   const cur = host.querySelector('[aria-current="true"]');
   if (cur && cur.scrollIntoViewIfNeeded) cur.scrollIntoViewIfNeeded(false);
 }
@@ -54,10 +55,19 @@ function pointsFrom(byWave, key, measure, published) {
   return out;
 }
 
+// The balance in words: the favourable answers minus the unfavourable ones.
+function saldoFormula(ind, cats) {
+  const label = (k) => { const c = (cats || []).find((x) => x.key === k) || (ind.categories || []).find((x) => x.key === k); return c ? c.label.toLowerCase() : k; };
+  const side = (keys) => keys.map(label).join(" + ");
+  const pos = arr(ind.saldo.pos), neg = arr(ind.saldo.neg);
+  return `% que responde ${side(pos)}, menos % que responde ${side(neg)}`;
+}
+
 export async function renderIndicator(id, params, token) {
   params = new URLSearchParams(params);
   const meta = state.meta;
-  const fallback = meta.indicators.find((i) => i.id === "intencion_voto") || meta.indicators.find((i) => i.waves && i.waves.length);
+  // Without an id, the indicator with the longest series.
+  const fallback = (familiesByContinuity()[0] || { items: [] }).items[0] || meta.indicators.find((i) => i.waves && i.waves.length);
   const ind = meta.indicators.find((i) => i.id === id) || fallback;
   if (!ind) { $("#ind-panel").replaceChildren(el("p", { text: "No hay indicadores." })); return; }
   const unknown = id && ind.id !== id;
@@ -74,7 +84,10 @@ export async function renderIndicator(id, params, token) {
   const groupsOk = ind.breakdown !== false && ind.groups !== false;
   const breakdown = bks.some((b) => b.id === params.get("desglose")) && groupsOk ? params.get("desglose") : "total";
   const layout = breakdown !== "total" ? "lineas" : params.get("vista") || (ind.kind === "rating" ? "conocer" : "lineas");
-  const balance = !!ind.saldo && params.get("medida") === "saldo";
+  // Graduated answers (muy buena ... muy mala, positiva ... negativa) are shown
+  // as one line, their balance; "Respuestas" shows each answer.
+  // A link to one answer (?ver= or ?cat=) opens the answers.
+  const balance = !!ind.saldo && params.get("medida") !== "respuestas" && (params.get("medida") === "saldo" || !(params.get("ver") || params.get("cat")));
   const measure = rating ? (params.get("medida") === "know" ? "know" : "mean") : multiple && params.get("medida") === "menciones" ? "menciones" : "valor";
   const showMean = isMean && measure !== "know";
   const cats = isMean ? [] : paint(ind.categories || []);
@@ -141,7 +154,7 @@ export async function renderIndicator(id, params, token) {
     ind.question ? el("p", { class: "question" }, el("span", { class: "tag", text: "Pregunta, en la última oleada" }), ind.question) : null,
     // An unstable middle option, flagged by the audit: said before the chart.
     ind.middle && ind.middle.note ? el("div", { class: "warn-box", role: "note" }, el("strong", { text: "Opción intermedia inestable. " }), ind.middle.note,
-      ind.saldo ? [" ", el("a", { href: `#/indicadores/${ind.id}?medida=saldo`, text: "Ver el saldo" }), ", que depende menos de ella."] : null) : null);
+      ind.saldo ? [" ", el("a", { href: `#/indicadores/${ind.id}?medida=respuestas`, text: "Ver las respuestas una a una" }), "."] : null) : null);
 
   const controls = el("div", { class: "controls" });
   if (seriesPick) {
@@ -149,7 +162,8 @@ export async function renderIndicator(id, params, token) {
       el("select", { "data-focus": "serie", onchange: (e) => go({ serie: e.target.value, ver: null }) }, (ind.series || []).map((x) => el("option", { value: x.key, selected: x.key === sMain, text: x.label })))));
   }
   const go = (patch) => {
-    const p = new URLSearchParams(params);
+    // From the address as it is now: the map keeps its wave and province there.
+    const p = new URLSearchParams((location.hash.split("?")[1]) || params.toString());
     for (const [k, v] of Object.entries(patch)) (v == null ? p.delete(k) : p.set(k, v));
     location.hash = `#/indicadores/${ind.id}${p.toString() ? `?${p}` : ""}`;
   };
@@ -174,8 +188,8 @@ export async function renderIndicator(id, params, token) {
   }
   if (ind.saldo) {
     controls.append(el("div", { class: "control" }, "Medida", el("div", { class: "seg", role: "group", "aria-label": "Medida" },
-      el("button", { type: "button", "data-focus": "medida-respuestas", "aria-pressed": balance ? "false" : "true", onclick: () => go({ medida: null, cat: null }), text: "Respuestas" }),
-      el("button", { type: "button", "data-focus": "medida-saldo", "aria-pressed": balance ? "true" : "false", onclick: () => go({ medida: "saldo", cat: null }), text: "Saldo" }))));
+      el("button", { type: "button", "data-focus": "medida-saldo", "aria-pressed": balance ? "true" : "false", onclick: () => go({ medida: null, cat: null, ver: null }), text: "Saldo" }),
+      el("button", { type: "button", "data-focus": "medida-respuestas", "aria-pressed": balance ? "false" : "true", onclick: () => go({ medida: "respuestas", cat: null }), text: "Respuestas" }))));
   }
   if (multiple) {
     controls.append(el("div", { class: "control" }, "Base", el("div", { class: "seg", role: "group", "aria-label": "Base" },
@@ -199,8 +213,9 @@ export async function renderIndicator(id, params, token) {
   let refreshActions = () => {};
   const latestHost = el("section", { class: "latest" });
   const notes = el("div", { class: "notes" });
-  panel.replaceChildren(head, controls, chartHost, actions, latestHost, notes);
-  const unit = rating ? (showMean ? "Valoración media (1 a 10)" : "% que lo conoce") : multiple && measure === "menciones" ? "% de las menciones" : balance ? "Saldo en puntos: % favorable menos % desfavorable" : ind.unit;
+  const saldoDef = balance ? el("p", { class: "saldo-def" }, el("strong", { text: "Saldo: " }), saldoFormula(ind, cats), ". Va de \u2212100 (todos en el lado desfavorable) a +100 (todos en el favorable); las demás respuestas cuentan como 0.") : null;
+  panel.replaceChildren(head, controls, saldoDef, chartHost, actions, latestHost, notes);
+  const unit = rating ? (showMean ? "Valoración media (1 a 10)" : "% que lo conoce") : multiple && measure === "menciones" ? "% de las menciones" : balance ? "Saldo, en puntos (de \u2212100 a +100)" : ind.unit;
   let box = null;
   let shown = [];
   const focusLabel = (options.find((o) => o.key === focus) || {}).label;
@@ -262,7 +277,7 @@ export async function renderIndicator(id, params, token) {
 
   refreshActions = () => {
     actions.replaceChildren();
-    tableAndCsv(actions, tableHost, shown, { mean: showMean, name: ind.id });
+    tableAndCsv(actions, tableHost, shown, { mean: showMean, name: balance ? `${ind.id}_saldo` : ind.id, valueName: balance ? "saldo" : null });
     actions.append(el("button", { type: "button", onclick: () => fullCsv(ind, data), text: "CSV completo" }),
       ...(box ? exportButtons(() => box, () => `${sourceText(identity, hasPublished)} aloport.github.io/centra-mcp`) : []), copyLinkButton());
   };
@@ -329,6 +344,24 @@ function drawMap(host, { ind, data, options, focus, measure, showMean, balance, 
   const colourMode = el("div", { class: "control" }, "Color", el("div", { class: "seg", role: "group", "aria-label": "Color del mapa" },
     el("button", { type: "button", "data-focus": "color-diferencias", "aria-pressed": continuous ? "false" : "true", onclick: () => go({ color: null }), text: "Diferencias" }),
     el("button", { type: "button", "data-focus": "color-escala", "aria-pressed": continuous ? "true" : "false", onclick: () => go({ color: "escala" }), text: "Escala continua" })));
+  // A province picked on the map, the dots or the grid: its series below.
+  let sel = PROVINCES.some((p) => p.key === params.get("prov")) ? params.get("prov") : null;
+  const fmt = balance ? fSigned1 : showMean ? f2 : (v) => `${f1(v)}\u00a0%`;
+  const totalAt = (w) => { const t = pick(byWave[w], key, measure); return t ? { v: t.v, n: t.n } : null; };
+  const dotsHost = el("div"), gridHost = el("div"), seriesHost = el("div", { class: "prov-series" });
+  const seriesHead = el("h3", { class: "prov-head" });
+  const pickProv = (k) => {
+    sel = sel === k ? null : k;
+    draw();
+    drawSeries();
+    remember();
+    if (sel) seriesHost.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  };
+  const drawSeries = () => {
+    const p = PROVINCES.find((x) => x.key === sel);
+    seriesHead.textContent = p ? `${p.label} frente a Andalucía, oleada a oleada` : "Una provincia, oleada a oleada";
+    provinceSeries(seriesHost, { prov: sel, avail, valuesAt, totalAt, unit, mean: showMean, signed: balance, colour, breaks: arr(ind.breaks), title: `${ind.title}: ${balance ? "saldo" : label}` });
+  };
   const draw = () => {
     const w = avail[wi];
     const wv = waves.get(w);
@@ -336,30 +369,37 @@ function drawMap(host, { ind, data, options, focus, measure, showMean, balance, 
     slider.value = wi;
     slider.setAttribute("aria-valuetext", wv.label);
     const vals = valuesAt(w);
-    const box = provinceMap(mapHost, { values: vals, colour, mean: showMean, signed: balance, domain, classes: !continuous, title: `${ind.title}: ${balance ? "saldo" : label}`, unit, waveLabel: waveName(wv), exportName: `${ind.id}_mapa_${w}` });
+    const box = provinceMap(mapHost, { values: vals, colour, mean: showMean, signed: balance, domain, classes: !continuous, title: `${ind.title}: ${balance ? "saldo" : label}`, unit, waveLabel: waveName(wv), exportName: `${ind.id}_mapa_${w}`, selected: sel, onPick: pickProv });
     setBox(box);
     const total = pick(byWave[w], key, measure);
-    const fmt = balance ? fSigned1 : showMean ? f2 : (v) => `${f1(v)}\u00a0%`;
     const rows = PROVINCES.map((p) => ({ ...p, x: vals[p.key] })).filter((r) => r.x).sort((a, b) => b.x.v[0] - a.x.v[0]);
+    provinceGrid(gridHost, { avail, valuesAt, totalAt, fmt, colour, signed: balance, wave: w, selected: sel, onWave: (ww) => { wi = avail.indexOf(ww); draw(); remember(); }, onPick: pickProv });
     side.replaceChildren(
       el("p", { class: "map-total" }, el("span", { text: "Toda Andalucía" }), el("strong", { text: total ? fmt(total.v[0]) : "—" })),
-      el("table", { class: "data compact" },
+      dotsHost,
+      el("details", { class: "prov-table" }, el("summary", { text: "Ver las cifras en tabla" }), el("table", { class: "data compact" },
         el("thead", {}, el("tr", {}, el("th", { text: "Provincia" }), el("th", { text: balance ? "Saldo" : showMean ? "Media" : "%" }), el("th", { text: "IC 95\u00a0%" }), el("th", { text: "n" }))),
         el("tbody", {}, rows.map((r) => el("tr", {}, el("td", { text: r.label }), el("td", { text: fmt(r.x.v[0]) }),
-          el("td", { text: r.x.v[1] === r.x.v[2] ? "—" : `${showMean ? f2(r.x.v[1]) : f1(r.x.v[1])}–${showMean ? f2(r.x.v[2]) : f1(r.x.v[2])}` }), el("td", { text: fInt(r.x.n) }))))),
+          el("td", { text: r.x.v[1] === r.x.v[2] ? "—" : `${showMean ? f2(r.x.v[1]) : f1(r.x.v[1])}–${showMean ? f2(r.x.v[2]) : f1(r.x.v[2])}` }), el("td", { text: fInt(r.x.n) })))))),
       el("p", { class: "hint", text: continuous
         ? `Cada provincia tiene unos cientos de entrevistas por oleada (su número está en la tabla): los intervalos son anchos y las diferencias pequeñas entre provincias no son significativas. La escala de color es la misma en todas las oleadas${domain.clampedLo || domain.clampedHi ? "; las cifras fuera de ella toman el color del extremo" : ""}.`
         : "Cada provincia se compara con el resto de Andalucía en la misma oleada. El color solo marca las diferencias que superan el error de muestreo con la corrección de Holm por las ocho comparaciones; las cifras de cada provincia, con su intervalo y su número de entrevistas, están en la tabla. Las provincias con menos de 50 entrevistas en la oleada quedan sin dato." }),
-      breakdownCaveats("desg_provincia"));
+      breakdownCaveats("desg_provincia", false));
+    provinceDots(dotsHost, { values: vals, total, fmt, colour, signed: balance, selected: sel, onPick: pickProv, unit });
   };
   // The wave goes in the address without re-rendering the page.
-  const remember = () => { const p = new URLSearchParams(params); p.set("ola", avail[wi]); history.replaceState(null, "", `#/indicadores/${ind.id}?${p}`); };
+  const remember = () => { const p = new URLSearchParams(params); p.set("ola", avail[wi]); sel ? p.set("prov", sel) : p.delete("prov"); history.replaceState(null, "", `#/indicadores/${ind.id}?${p}`); };
   slider.addEventListener("input", () => { wi = +slider.value; draw(); remember(); });
   const step = (k) => el("button", { type: "button", class: "step", "aria-label": k < 0 ? "Oleada anterior" : "Oleada siguiente", text: k < 0 ? "‹" : "›",
     onclick: () => { wi = Math.max(0, Math.min(avail.length - 1, wi + k)); draw(); remember(); } });
   wrap.append(el("div", { class: "map-main" }, colourMode, mapHost, el("div", { class: "slider" }, step(-1), slider, step(1), waveOut)), side);
-  host.replaceChildren(wrap);
+  host.replaceChildren(wrap,
+    el("section", { class: "prov-sec" }, el("h3", { class: "prov-head", text: "Todas las oleadas, provincia a provincia" }),
+      el("p", { class: "hint", text: "Cada casilla es una provincia en una oleada, con el mismo color que el mapa: por encima, por debajo o sin diferencia clara con el resto de Andalucía. Pulsa una casilla para ver ese mapa y la serie de esa provincia." }),
+      gridHost),
+    el("section", { class: "prov-sec" }, seriesHead, seriesHost));
   draw();
+  drawSeries();
   // The table view lists the provinces over the waves for the answer shown.
   return PROVINCES.map((p, i) => ({ key: p.key, label: p.label, colour: colourFor(p.key, i),
     points: avail.map((w) => { const x = valuesAt(w)[p.key]; const wv = waves.get(w); return x ? { wave: w, date: wv.date, v: x.v[0], lo: x.v[1], hi: x.v[2], n: x.n } : null; }).filter(Boolean) }));
@@ -446,11 +486,11 @@ function checksBlock(ind, data, options) {
 }
 
 // What to know about a breakdown (the province subsamples), shown with it.
-function breakdownCaveats(id) {
+function breakdownCaveats(id, open = true) {
   const b = (state.meta.breakdowns || []).find((x) => x.id === id);
   const cv = b ? arr(b.caveats) : [];
   if (!cv.length) return null;
-  return el("details", { class: "bk-caveats", open: true }, el("summary", { text: `Sobre el desglose por ${b.title.toLowerCase()}` }), el("ul", {}, cv.map((c) => el("li", { text: c }))));
+  return el("details", { class: "bk-caveats", open }, el("summary", { text: `Sobre el desglose por ${b.title.toLowerCase()}` }), el("ul", {}, cv.map((c) => el("li", { text: c }))));
 }
 
 // Leaders in one wave: known by how many, rated how, and where they came from.
