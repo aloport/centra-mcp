@@ -2,8 +2,483 @@
   "id": "desgloses",
   "family": "Variables de desglose",
   "title": "Variables para desglosar los indicadores",
-  "description": "Sexo, edad, provincia, tamaño de municipio, nivel de estudios y autoubicación ideológica de los entrevistados, armonizados en las 28 oleadas para cruzar con ellos el resto de indicadores.",
+  "description": "Partido más cercano, sexo, edad, provincia, tamaño de municipio, nivel de estudios y autoubicación ideológica de los entrevistados, armonizados en las 28 oleadas para cruzar con ellos el resto de indicadores.",
   "indicators": [
+    {
+      "id": "desg_partido",
+      "title": "Partido más cercano",
+      "kind": "categorical",
+      "unit": "% de entrevistados",
+      "question": "¿Podría decirme por qué partido siente usted más simpatía o considera más cercano a sus propias ideas? (RESPUESTA ESPONTÁNEA)",
+      "categories": [
+        {
+          "key": "pp",
+          "label": "Cercanos al PP"
+        },
+        {
+          "key": "psoe",
+          "label": "Cercanos al PSOE"
+        },
+        {
+          "key": "vox",
+          "label": "Cercanos a Vox"
+        },
+        {
+          "key": "izquierda",
+          "label": "Cercanos a la izquierda del PSOE"
+        },
+        {
+          "key": "aa",
+          "label": "Cercanos a Adelante Andalucía"
+        },
+        {
+          "key": "cs",
+          "label": "Cercanos a Ciudadanos"
+        },
+        {
+          "key": "ninguno",
+          "label": "Ningún partido"
+        }
+      ],
+      "not_asked": [],
+      "breaks": [],
+      "caveats": [
+        "Los grupos se forman con la pregunta de simpatía: el partido por el que cada persona siente más simpatía o que considera más cercano a sus ideas. Quedan fuera los partidos pequeños y quienes no saben o no contestan.",
+        "«La izquierda del PSOE» reúne a Por Andalucía, Podemos, IU y Sumar, que cambian de nombre entre oleadas (la coalición Adelante Andalucía de 2018 incluida). «Adelante Andalucía» es el partido andalucista desde 2021. Ciudadanos solo tiene grupo mientras lo nombran suficientes entrevistados."
+      ],
+      "series": [
+        {
+          "key": "main",
+          "label": "Partido más cercano",
+          "waves": [
+            {
+              "study": "barometro-2019-06",
+              "variable": "P2005",
+              "weight": null,
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "izquierda",
+                "4": "cs",
+                "5": "vox",
+                "7": "ninguno"
+              },
+              "note": "El fichero y la tabla publicada etiquetan el código 7 como «Todos», pero el cuestionario lo define como «Ninguno (NO LEER)» y no hay ninguna otra categoría «Ninguno»: se trata como Ninguno (quienes lo eligen dicen sobre todo que no votarían, no saben o votarían nulo o en blanco). Adelante Andalucía es aquí la coalición de 2018 (Podemos, IU y otros). El fichero no tiene ponderación y la tabla publicada tampoco pondera, aunque la muestra no es proporcional por provincia."
+            },
+            {
+              "study": "barometro-2019-12",
+              "variable": "P2005R",
+              "weight": null,
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "izquierda",
+                "4": "cs",
+                "5": "vox",
+                "12": "ninguno"
+              },
+              "note": "Solo existe la variable recodificada (P2005R). Adelante Andalucía es aquí la coalición de 2018. La tabla publicada está ponderada por provincia (la ficha técnica lo indica y su total es 2.626 casos ponderados) y el fichero no trae la variable de ponderación: se aplican los coeficientes por provincia reconstruidos (véase «Método y fuentes»). «Otros partidos» suma: Más Pais [9] 0,3; AxSI [10] 0,2; Otros partidos [11] 0,4."
+            },
+            {
+              "study": "barometro-2020-06",
+              "variable": "P2005R",
+              "weight": "Coefpond",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "aa",
+                "4": "izquierda",
+                "5": "cs",
+                "6": "vox",
+                "11": "izquierda",
+                "97": "ninguno"
+              },
+              "note": "Solo existe la variable recodificada (P2005R). Ponderado con Coefpond, como la tabla publicada. Etiqueta de Adelante Andalucía en disputa: la coalición se estaba rompiendo y Podemos e IU ya se codifican aparte. «Otros partidos» suma: Los Verdes [13] 0,1; Más País [16] 0,1; Equo [17] 0,0; Otros [18] 0,6. Códigos sin ningún caso, también en «Otros partidos»: Partidos Izquierda [14]; Partidos derecha [15]."
+            },
+            {
+              "study": "barometro-2020-09",
+              "variable": "P2005",
+              "weight": "Coefpond",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "aa",
+                "4": "izquierda",
+                "5": "cs",
+                "6": "vox",
+                "8": "ninguno",
+                "11": "izquierda"
+              },
+              "note": "Etiqueta de Adelante Andalucía en disputa: la coalición se estaba rompiendo y Podemos e IU se codifican aparte. Códigos sin ningún caso, también en «Otros partidos»: Los Verdes [13]; Partidos de Izquierdas [14]; Partidos de Derechas [15]; Equo [17]; Cs+PP [18]; Más País [19]."
+            },
+            {
+              "study": "barometro-2020-12",
+              "variable": "P2005",
+              "weight": "C_PESOS",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "aa",
+                "4": "izquierda",
+                "5": "cs",
+                "6": "vox",
+                "8": "ninguno",
+                "11": "izquierda"
+              },
+              "note": "Etiqueta de Adelante Andalucía en disputa: la coalición se estaba rompiendo y Podemos e IU se codifican aparte. Códigos sin ningún caso, también en «Otros partidos»: Los Verdes [13]; Partidos Izquierda [14]; Partidos derecha [15]; Equo [17]; Ciudadanos+ PP [18]; MAS PAIS [19]; Quien lo haga bien [21]."
+            },
+            {
+              "study": "barometro-2021-03",
+              "variable": "P2005rec",
+              "weight": "C_PESOS",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "aa",
+                "4": "izquierda",
+                "5": "cs",
+                "6": "vox",
+                "8": "ninguno",
+                "9": "izquierda"
+              },
+              "note": "Solo existe la variable recodificada (P2005rec). Desde esta oleada Adelante Andalucía es el partido de Teresa Rodríguez (el fichero dice «Adelante Andalucía / Andalucía no se Rinde»)."
+            },
+            {
+              "study": "barometro-2021-06",
+              "variable": "P2005",
+              "weight": "C_PESOS",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "aa",
+                "4": "izquierda",
+                "5": "cs",
+                "6": "vox",
+                "8": "ninguno",
+                "9": "izquierda"
+              },
+              "note": "El cuestionario numera 7=IU, 8=PACMA, 9=Ninguno, 10=Otros, pero el fichero usa 7=Otros, 8=Ninguno, 9=IU, 10=PACMA; se sigue el fichero, que coincide con la tabla publicada."
+            },
+            {
+              "study": "barometro-2021-09",
+              "variable": "P2005",
+              "weight": "Peso",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "aa",
+                "4": "izquierda",
+                "5": "cs",
+                "6": "vox",
+                "7": "izquierda",
+                "12": "ninguno"
+              },
+              "note": "El cuestionario incluye Más País (9), pero el fichero no tiene ese código; el cuestionario numera 10=Otros y 11=Ninguno, el fichero 11=Otros y 12=Ninguno. Se sigue el fichero, que coincide con la tabla publicada."
+            },
+            {
+              "study": "barometro-2021-12",
+              "variable": "P2005",
+              "weight": "PESO",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "aa",
+                "4": "izquierda",
+                "5": "cs",
+                "6": "vox",
+                "7": "izquierda",
+                "11": "ninguno"
+              },
+              "note": "«Otros partidos» suma: Andaluces Levantaos [9] 0,8; Otros partidos [10] 1,0."
+            },
+            {
+              "study": "barometro-2022-03",
+              "variable": "P2005",
+              "weight": "C_PESOS",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "aa",
+                "4": "izquierda",
+                "5": "cs",
+                "6": "vox",
+                "7": "izquierda",
+                "11": "ninguno"
+              },
+              "note": "Última oleada con Podemos e IU como categorías propias. «Otros partidos» suma: Andaluces Levantaos [9] 0,1; Otros [10] 0,9."
+            },
+            {
+              "study": "barometro-2022-06",
+              "variable": "P2005",
+              "weight": "C_PESOS",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "izquierda",
+                "5": "aa",
+                "6": "cs",
+                "8": "ninguno"
+              },
+              "note": "Primera oleada con Por Andalucía; Podemos e IU dejan de codificarse aparte. PACMA no tiene código propio (queda en Otros partidos) hasta junio de 2024."
+            },
+            {
+              "study": "barometro-2022-09",
+              "variable": "P2005",
+              "weight": "Peso",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "izquierda",
+                "5": "aa",
+                "6": "cs",
+                "8": "ninguno"
+              }
+            },
+            {
+              "study": "barometro-2022-12",
+              "variable": "P2005",
+              "weight": "PESO",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "izquierda",
+                "5": "aa",
+                "6": "cs",
+                "8": "ninguno"
+              }
+            },
+            {
+              "study": "barometro-2023-03",
+              "variable": "P2005",
+              "weight": "PESO",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "izquierda",
+                "5": "aa",
+                "6": "cs",
+                "8": "ninguno"
+              }
+            },
+            {
+              "study": "barometro-2023-06",
+              "variable": "P2005",
+              "weight": "Peso",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "izquierda",
+                "5": "aa",
+                "6": "cs",
+                "7": "izquierda",
+                "9": "ninguno"
+              },
+              "note": "Por Andalucía y Sumar se codifican por separado."
+            },
+            {
+              "study": "barometro-2023-09",
+              "variable": "P2005",
+              "weight": "PESO",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "izquierda",
+                "5": "aa",
+                "6": "cs",
+                "8": "ninguno"
+              },
+              "note": "El fichero etiqueta el código 4 «Por Andalucía/Sumar»; el cuestionario y la tabla publicada lo llaman «Sumar» (coalición de partidos de Sumar). Se muestra como Por Andalucía."
+            },
+            {
+              "study": "barometro-2023-12",
+              "variable": "P2005",
+              "weight": "PESO",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "izquierda",
+                "5": "aa",
+                "6": "cs",
+                "8": "ninguno"
+              },
+              "note": "El fichero, el cuestionario y la tabla publicada llaman al código 4 «Sumar» (coalición de partidos de Sumar): es la misma categoría que antes y después aparece como «Por Andalucía/Sumar»."
+            },
+            {
+              "study": "barometro-2024-03",
+              "variable": "P2005",
+              "weight": "PESO",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "izquierda",
+                "5": "aa",
+                "6": "cs",
+                "8": "ninguno"
+              },
+              "note": "El fichero, el cuestionario y la tabla publicada llaman al código 4 «Sumar» (coalición de partidos de Sumar): es la misma categoría que antes y después aparece como «Por Andalucía/Sumar»."
+            },
+            {
+              "study": "barometro-2024-06",
+              "variable": "P2005",
+              "weight": "PESO",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "izquierda",
+                "5": "aa",
+                "6": "cs",
+                "10": "ninguno"
+              },
+              "note": "Vuelve la etiqueta «Por Andalucía/Sumar». Se Acabó La Fiesta y PACMA tienen código propio."
+            },
+            {
+              "study": "barometro-2024-09",
+              "variable": "P2005",
+              "weight": "PESO",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "izquierda",
+                "5": "aa",
+                "6": "cs",
+                "10": "ninguno"
+              },
+              "note": "El cuestionario incluye Podemos (5) y numera los partidos de otra manera, pero el fichero no tiene código de Podemos; se sigue el fichero, que coincide con la tabla publicada."
+            },
+            {
+              "study": "barometro-2024-12",
+              "variable": "P2005",
+              "weight": "PESO",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "izquierda",
+                "5": "aa",
+                "6": "cs",
+                "10": "ninguno"
+              },
+              "note": "El cuestionario incluye Podemos (5) y «Todos» (11), pero el fichero no tiene esos códigos; se sigue el fichero, que coincide con la tabla publicada."
+            },
+            {
+              "study": "barometro-2025-03",
+              "variable": "P2005",
+              "weight": "PESO",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "izquierda",
+                "5": "aa",
+                "6": "cs",
+                "10": "ninguno"
+              },
+              "note": "El cuestionario incluye Podemos (5), pero el fichero no tiene código de Podemos; se sigue el fichero, que coincide con la tabla publicada."
+            },
+            {
+              "study": "barometro-2025-06",
+              "variable": "P2005",
+              "weight": null,
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "izquierda",
+                "5": "aa",
+                "6": "cs",
+                "10": "ninguno"
+              },
+              "note": "El cuestionario incluye Podemos (5), pero el fichero no tiene código de Podemos; se sigue el fichero. El fichero no tiene ponderación y la tabla publicada coincide con las cifras sin ponderar."
+            },
+            {
+              "study": "barometro-2025-09",
+              "variable": "P2005",
+              "weight": "PESO",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "izquierda",
+                "5": "aa",
+                "6": "cs",
+                "10": "ninguno"
+              },
+              "note": "El cuestionario incluye Podemos (5), pero el fichero no tiene código de Podemos; se sigue el fichero, que coincide con la tabla publicada."
+            },
+            {
+              "study": "barometro-2025-12",
+              "variable": "P2005",
+              "weight": "PESO",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "izquierda",
+                "5": "aa",
+                "6": "cs",
+                "10": "ninguno"
+              },
+              "note": "El cuestionario incluye Podemos (5), pero el fichero no tiene código de Podemos; se sigue el fichero, que coincide con la tabla publicada."
+            },
+            {
+              "study": "barometro-2026-03",
+              "variable": "P2005",
+              "weight": "Peso",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "izquierda",
+                "5": "aa",
+                "6": "cs",
+                "10": "ninguno"
+              },
+              "note": "La etiqueta vuelve a ser solo «Por Andalucía» (coalición de partidos de Por Andalucía)."
+            },
+            {
+              "study": "barometro-2026-06",
+              "variable": "P2005",
+              "weight": "Peso",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "izquierda",
+                "5": "aa",
+                "6": "cs",
+                "9": "ninguno"
+              },
+              "note": "PACMA no tiene código propio en esta oleada (queda en Otros partidos)."
+            },
+            {
+              "study": "barometro-2026-09",
+              "variable": "P2005",
+              "weight": "Peso",
+              "map": {
+                "1": "pp",
+                "2": "psoe",
+                "3": "vox",
+                "4": "izquierda",
+                "5": "aa",
+                "6": "cs",
+                "10": "ninguno"
+              },
+              "note": "PACMA vuelve a tener código propio."
+            }
+          ]
+        }
+      ]
+    },
     {
       "id": "desg_sexo",
       "title": "Sexo",

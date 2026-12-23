@@ -1,0 +1,52 @@
+// The topics: every big theme of the Barómetro with its series drawn small,
+// longest first, and what is changing in it.
+import { el, $, state, arr, getJSON, setTitle, familiesByContinuity } from "../lib/core.js";
+import { bigCard, autoCfg } from "../lib/minicards.js";
+import { trendBoard } from "../lib/trends.js";
+
+let TRENDS = null;
+const loadTrends = async () => (TRENDS = TRENDS || (await getJSON("data/tendencias.json").catch(() => null)));
+
+const grid = (items) => {
+  const host = el("div", { class: "big-grid" }, items.map(() => el("article", { class: "big-card loading" })));
+  items.forEach((ind, k) => bigCard(host.children[k], autoCfg(ind)).then(() => host.children[k] && host.children[k].classList.remove("loading")).catch((e) => console.error(e)));
+  return host;
+};
+
+export async function renderThemes(id, token) {
+  const host = $("#themes");
+  const groups = familiesByContinuity();
+  const g = groups.find((x) => x.f.id === id);
+  if (!g) {
+    setTitle("Temas");
+    host.replaceChildren(
+      el("section", { class: "block" }, el("h2", { text: "Temas" }),
+        el("p", { class: "sub", text: "Cada gran tema del Barómetro con sus series más largas. Pulsa una para verla entera o entra en el tema." })),
+      ...groups.map((x) => el("section", { class: "block theme-block" },
+        el("div", { class: "section-head" },
+          el("div", {}, el("h2", {}, el("a", { href: `#/temas/${x.f.id}`, text: x.f.title })),
+            el("p", { class: "sub", text: `${x.items.length} ${x.items.length === 1 ? "serie" : "series"} · hasta ${x.max} oleadas` })),
+          el("a", { class: "more", href: `#/temas/${x.f.id}`, text: "Todo el tema" })),
+        grid(x.items.slice(0, 4)))));
+    return;
+  }
+  setTitle(g.f.title, "Temas");
+  const trendsHost = el("div");
+  const others = groups.filter((x) => x.f.id !== g.f.id);
+  host.replaceChildren(
+    el("section", { class: "block" },
+      el("p", { class: "eyebrow" }, el("a", { href: "#/temas", text: "Temas" })),
+      el("h2", { text: g.f.title }),
+      g.f.description ? el("p", { class: "sub", text: g.f.description }) : null,
+      grid(g.items)),
+    el("section", { class: "block", id: "theme-trends" }, el("h2", { text: `Qué está cambiando en ${g.f.title.toLowerCase()}` }),
+      el("p", { class: "sub", text: "Lo que más sube y baja en el último año frente al anterior." }), trendsHost),
+    el("nav", { class: "theme-nav", "aria-label": "Otros temas" }, others.map((x) => el("a", { class: "chip-link", href: `#/temas/${x.f.id}`, text: x.f.title }))));
+  const tr = await loadTrends();
+  if (token != null && token !== state.routeToken) return;
+  const ids = new Set(g.items.map((i) => i.id));
+  const h = tr && arr(tr.horizons).find((x) => x.id === "medio");
+  const items = h ? arr(h.items).filter((it) => ids.has(it.indicator)) : [];
+  if (!items.length) { $("#theme-trends").remove(); return; }
+  trendBoard(trendsHost, { ...h, items }, tr.latest, { limit: 3 });
+}

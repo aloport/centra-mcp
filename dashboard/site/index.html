@@ -16,8 +16,8 @@
 <meta property="og:locale" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#16233d">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f4e8c'/%3E%3Cg fill='%23fbf8f2'%3E%3Crect x='9' y='9' width='14' height='14'/%3E%3Crect x='9' y='9' width='14' height='14' transform='rotate(45 16 16)'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='3.1' fill='%23c9922e'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#007a3d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23007a3d'/%3E%3Cpath d='M10.4 27V16.6A6.2 6.2 0 1 1 21.6 16.6V27' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M8.6 16.8h4.6M18.8 16.8h4.6' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='8.2' r='1.6' fill='%23f2c14e'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/FiraSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/FiraSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
@@ -29,13 +29,13 @@
 <header class="top">
   <div class="wrap bar">
     <a class="brand" href="#/" aria-label="Barómetro Andaluz en series, portada">
-      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect class="tile" width="32" height="32" rx="7"/><rect class="star" x="9" y="9" width="14" height="14"/><rect class="star" x="9" y="9" width="14" height="14" transform="rotate(45 16 16)"/><circle class="eye" cx="16" cy="16" r="3.1"/></svg>
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect class="tile" width="32" height="32" rx="7"/><path class="arch" d="M10.4 27V16.6A6.2 6.2 0 1 1 21.6 16.6V27"/><path class="cap" d="M8.4 16.8h4.2M19.4 16.8h4.2"/><circle class="key" cx="16" cy="7.6" r="1.6"/></svg>
       <span class="brand-text"><span class="brand-name">Barómetro Andaluz en series</span>
       <span class="brand-tag">independiente · no oficial</span></span>
     </a>
     <nav class="tabs" aria-label="Secciones">
       <a href="#/" data-view="portada">Portada</a>
-      <a href="#/indicadores" data-view="indicadores">Indicadores</a>
+      <a href="#/temas" data-view="temas">Temas</a>
       <a href="#/cambios" data-view="cambios">Qué está cambiando</a>
       <a href="#/explorador" data-view="explorador">Preguntas</a>
       <a href="#/cobertura" data-view="cobertura">Cobertura</a>
@@ -52,6 +52,10 @@
 <main class="wrap" id="main" tabindex="-1">
   <section id="view-portada" class="view view-wide" hidden>
     <div id="overview"></div>
+  </section>
+
+  <section id="view-temas" class="view view-wide" hidden>
+    <div id="themes"></div>
   </section>
 
   <section id="view-indicadores" class="view" hidden>
@@ -100,7 +104,7 @@
 
 <footer class="foot">
   <div class="wrap">
-    <p class="foot-brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect class="tile" width="32" height="32" rx="7"/><rect class="star" x="9" y="9" width="14" height="14"/><rect class="star" x="9" y="9" width="14" height="14" transform="rotate(45 16 16)"/><circle class="eye" cx="16" cy="16" r="3.1"/></svg>Barómetro Andaluz en series</p>
+    <p class="foot-brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect class="tile" width="32" height="32" rx="7"/><path class="arch" d="M10.4 27V16.6A6.2 6.2 0 1 1 21.6 16.6V27"/><path class="cap" d="M8.4 16.8h4.2M19.4 16.8h4.2"/><circle class="key" cx="16" cy="7.6" r="1.6"/></svg>Barómetro Andaluz en series</p>
     <p id="foot-stats"></p>
     <p id="source-line"></p>
     <p>Proyecto independiente de Alberto López Ortega, hecho con <a href="https://github.com/aloport/centra-mcp">centra-mcp</a> a partir de <a href="https://github.com/jordi-munoz/cis-mcp">cis-mcp</a> de Jordi Muñoz. No está afiliado al CENTRA ni a la Junta de Andalucía, y estas no son cifras oficiales del CENTRA. <a href="#/metodo">Método y cita</a></p>

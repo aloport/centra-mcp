@@ -11,8 +11,9 @@ import { renderExplorer, explorerList, renderCoverage } from "./views/explorer.j
 import { renderWaves } from "./views/waves.js";
 import { renderMethod } from "./views/method.js";
 import { renderChanges } from "./views/changes.js";
+import { renderThemes } from "./views/themes.js";
 
-const VIEWS = ["portada", "indicadores", "cambios", "explorador", "cobertura", "oleadas", "metodo"];
+const VIEWS = ["portada", "temas", "indicadores", "cambios", "explorador", "cobertura", "oleadas", "metodo"];
 
 let lastPath = null;
 async function route() {
@@ -29,14 +30,17 @@ async function route() {
   if (!view || !VIEWS.includes(view)) view = "portada";
   const params = new URLSearchParams(query || "");
   for (const s of $$(".view")) s.hidden = s.id !== `view-${view}`;
+  // An indicator lives inside a topic: the "Temas" tab stays lit.
+  const tab = view === "indicadores" ? "temas" : view;
   for (const a of $$(".tabs a")) {
-    if (a.dataset.view === view) a.setAttribute("aria-current", "page");
+    if (a.dataset.view === tab) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
   }
   const err = $("#load-error");
   if (err) err.remove();
   try {
     if (view === "portada") await renderOverview(token);
+    else if (view === "temas") await renderThemes(id, token);
     else if (view === "indicadores") await renderIndicator(id, params, token);
     else if (view === "cambios") await renderChanges(token);
     else if (view === "explorador") await renderExplorer(id, token);

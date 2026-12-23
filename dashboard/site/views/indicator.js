@@ -6,7 +6,7 @@ import { paint, colourFor, MAIN_PARTIES, NEUTRAL } from "../lib/colours.js";
 import { cssVar } from "../lib/core.js";
 import { lineChart, panels } from "../lib/linechart.js";
 import { provinceMap, PROVINCES, mapDomain } from "../lib/map.js";
-import { provinceDots, provinceGrid, provinceSeries } from "../lib/provinces.js";
+import { provinceDots, provinceGrid, provinceSeries, groupDots } from "../lib/provinces.js";
 import { latestDots } from "../lib/dots.js";
 import { leaderScatter } from "../lib/scatter.js";
 import { wordingBlock } from "../lib/wording.js";
@@ -171,10 +171,14 @@ export async function renderIndicator(id, params, token) {
   };
   const isMap = layout === "mapa" && groupsOk;
   if (groupsOk && bks.length && !isMap) {
-    controls.append(el("label", { class: "control" }, "Desglose",
-      el("select", { "data-focus": "desglose", onchange: (e) => go({ desglose: e.target.value === "total" ? null : e.target.value, vista: null }) },
-        el("option", { value: "total", selected: breakdown === "total", text: "Toda Andalucía" }),
-        bks.map((b) => el("option", { value: b.id, selected: breakdown === b.id, text: b.title.replace(/^Desglose:?\s*/i, "") })))));
+    // Compare by party, sex, age, education...: one button each.
+    const SHORT = { desg_partido: "Partido", desg_sexo: "Sexo", desg_edad: "Edad", desg_estudios: "Estudios", desg_ideologia: "Ideología", desg_provincia: "Provincia", desg_habitat: "Municipio" };
+    const ORDER = ["desg_partido", "desg_sexo", "desg_edad", "desg_estudios", "desg_ideologia", "desg_provincia", "desg_habitat"];
+    const bksOrdered = bks.slice().sort((x, y) => (ORDER.indexOf(x.id) + 99) % 99 - (ORDER.indexOf(y.id) + 99) % 99);
+    controls.append(el("div", { class: "control compare" }, "Comparar por", el("div", { class: "seg wrap", role: "group", "aria-label": "Comparar por" },
+      el("button", { type: "button", "data-focus": "desglose-total", "aria-pressed": breakdown === "total" ? "true" : "false", onclick: () => go({ desglose: null, vista: null }), text: "Total" }),
+      bksOrdered.map((bk) => el("button", { type: "button", "data-focus": `desglose-${bk.id}`, "aria-pressed": breakdown === bk.id ? "true" : "false",
+        onclick: () => go({ desglose: bk.id, vista: null }), text: SHORT[bk.id] || bk.title })))));
   }
   let focus = params.get("cat");
   const needsFocus = (breakdown !== "total" || isMap) && options.length > 1;
@@ -259,7 +263,9 @@ export async function renderIndicator(id, params, token) {
     // Provinces in a 4 x 2 grid that follows the map: west to east, north then south.
     const GEO = ["huelva", "sevilla", "cordoba", "jaen", "cadiz", "malaga", "granada", "almeria"];
     const ordered = breakdown === "desg_provincia" ? groups.slice().sort((a, c) => GEO.indexOf(a.key) - GEO.indexOf(c.key)) : groups;
-    const items = ordered.filter((gr) => !NEUTRAL.includes(gr.key)).map((gr) => ({ key: gr.key, label: gr.label, colour: many ? answerColour : colourFor(`group-${gr.key}`, slot++),
+    const partyGroups = breakdown === "desg_partido";
+    const items = ordered.filter((gr) => !NEUTRAL.includes(gr.key) || (partyGroups && gr.key === "ninguno")).map((gr) => ({ key: gr.key, label: gr.label,
+      colour: partyGroups ? (gr.key === "ninguno" ? cssVar("--neutral-2") : colourFor(gr.key, slot++, "party")) : many ? answerColour : colourFor(`group-${gr.key}`, slot++),
       points: pointsFrom(Object.fromEntries(Object.entries(data.series[sKey] || {}).map(([w, e]) => [w, e.by && e.by[breakdown] && e.by[breakdown][gr.key]]).filter(([, e]) => e && e.n >= 50)), key, measure) }))
       .filter((it) => it.points.length >= 3);
     for (const it of items) for (const pt of it.points) if (pt.n != null && pt.n < 100) pt.small = true;
@@ -267,7 +273,19 @@ export async function renderIndicator(id, params, token) {
     const total = { key: "andalucia", label: "Andalucía", colour: "var(--ink-3)", ref: true, points: pointsFrom(data.series[sKey], key, measure) };
     shown = items;
     const label = balance ? "Saldo" : isMean && !perSeries ? ind.title : focusLabel;
-    chartHost.append(el("p", { class: "hint", text: items.length ? `${label}, por ${b ? b.title.toLowerCase() : breakdown}.` : "Este desglose no está disponible para este indicador." }));
+    if (!items.length) chartHost.append(el("p", { class: "hint", text: "Esta comparación no está disponible para este indicador." }));
+    // The latest wave, group by group: the comparison at a glance; then every wave.
+    const lastW = [...new Set(items.flatMap((it) => it.points.map((pt) => pt.wave)))].map((w) => waves.get(w)).filter(Boolean).sort((x1, x2) => x2.date - x1.date)[0];
+    if (lastW) {
+      const fmtV = balance ? fSigned1 : showMean ? f2 : (v) => `${f1(v)}\u00a0%`;
+      const rows = items.map((it) => { const pt = it.points.find((q) => q.wave === lastW.id); return pt ? { key: it.key, label: it.label, colour: it.colour, v: [pt.v, pt.lo ?? pt.v, pt.hi ?? pt.v], n: pt.n } : null; })
+        .filter(Boolean).sort((r1, r2) => r2.v[0] - r1.v[0]);
+      const tp = total.points.find((q) => q.wave === lastW.id);
+      const dotsHost = el("div", { class: "group-dots-host" });
+      chartHost.append(el("h3", { class: "prov-head", text: `${label} en ${waveName(lastW).replace(/^Barómetro de /, "")}, por ${b ? b.title.toLowerCase() : ""}` }), dotsHost,
+        el("h3", { class: "prov-head", text: "Oleada a oleada" }));
+      groupDots(dotsHost, { rows, total: tp ? { v: [tp.v, tp.lo, tp.hi] } : null, fmt: fmtV, unit, wave: waveName(lastW) });
+    }
     const holder = el("div");
     chartHost.append(holder);
     if (breakdown === "desg_provincia") chartHost.append(breakdownCaveats("desg_provincia"));

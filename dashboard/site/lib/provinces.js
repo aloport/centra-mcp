@@ -111,3 +111,39 @@ export function provinceSeries(host, { prov, avail, valuesAt, totalAt, unit, mea
   host.replaceChildren(holder);
   return lineChart(holder, { series, unit, mean, signed, breaks, height: 320, title: `${title}: ${p.label} frente a Andalucía`, exportName: `serie_${prov}` });
 }
+
+// The groups of a breakdown in one wave, as dots with their intervals, and
+// the whole of Andalusia as a reference line.
+export function groupDots(host, { rows, total, fmt, unit, wave }) {
+  if (!rows.length) { host.remove(); return; }
+  const width = Math.max(300, host.clientWidth || 700);
+  const narrow = width < 560;
+  const rowH = 30, m = { t: 26, r: 70, b: 24, l: narrow ? 120 : 230 };
+  const ih = rows.length * rowH, height = ih + m.t + m.b, iw = width - m.l - m.r;
+  const lo = d3.min(rows, (r) => r.v[1]), hi = d3.max(rows, (r) => r.v[2]);
+  const vals = total ? [lo, hi, total.v[0]] : [lo, hi];
+  const pad = (d3.max(vals) - d3.min(vals)) * 0.08 || 1;
+  const x = d3.scaleLinear().domain([d3.min(vals) - pad, d3.max(vals) + pad]).nice().range([0, iw]);
+  const svg = d3.create("svg").attr("viewBox", `0 0 ${width} ${height}`).attr("width", width).attr("height", height)
+    .attr("role", "img").attr("aria-label", `${wave}: ${rows.map((r) => `${r.label} ${fmt(r.v[0])}`).join(", ")}`);
+  const g = svg.append("g").attr("transform", `translate(${m.l},${m.t})`);
+  g.append("g").attr("class", "grid").selectAll("line").data(x.ticks(5)).join("line").attr("x1", (d) => x(d)).attr("x2", (d) => x(d)).attr("y1", 0).attr("y2", ih);
+  g.append("g").attr("class", "axis x").attr("transform", `translate(0,${ih})`).call(d3.axisBottom(x).ticks(5).tickSizeOuter(0)).call((a) => a.select(".domain").remove());
+  if (total) {
+    g.append("line").attr("class", "pd-total").attr("x1", x(total.v[0])).attr("x2", x(total.v[0])).attr("y1", -6).attr("y2", ih);
+    g.append("text").attr("class", "pd-total-label").attr("x", x(total.v[0])).attr("y", -10).attr("text-anchor", "middle").text(`Andalucía ${fmt(total.v[0])}`);
+  }
+  const row = g.selectAll("g.gd").data(rows).join("g").attr("class", "gd").attr("transform", (_, i) => `translate(0,${i * rowH + rowH / 2})`)
+    .on("pointermove", (ev, r) => showTip(ev.clientX, ev.clientY, r.label, wave, [{ colour: r.colour, value: fmt(r.v[0]), label: unit,
+      ci: `Margen de error: ${fmt(r.v[1])} a ${fmt(r.v[2])}${r.n ? ` · ${fInt(r.n)} entrevistas` : ""}` }]))
+    .on("pointerleave", hideTip);
+  row.append("rect").attr("class", "hit").attr("x", -m.l).attr("y", -rowH / 2).attr("width", width).attr("height", rowH);
+  const fit = Math.floor((m.l - 14) / 6.6);
+  row.append("text").attr("class", "pd-label").attr("x", -10).attr("dy", "0.35em").attr("text-anchor", "end").text((r) => (r.label.length > fit ? `${r.label.slice(0, fit - 1)}…` : r.label));
+  row.append("line").attr("class", "pd-ci").attr("x1", (r) => x(r.v[1])).attr("x2", (r) => x(r.v[2])).attr("stroke", (r) => r.colour);
+  row.append("circle").attr("class", "pd-dot").attr("cx", (r) => x(r.v[0])).attr("r", 7).attr("fill", (r) => r.colour);
+  row.append("text").attr("class", "pd-val").attr("x", iw + 10).attr("dy", "0.35em").text((r) => fmt(r.v[0]));
+  const chart = el("div", { class: "chart prov-dots group-dots" });
+  chart.append(svg.node());
+  host.replaceChildren(chart);
+}
