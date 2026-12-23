@@ -3,6 +3,7 @@
 // wave they are compared with; and, on their own page, every comparison.
 import { d3, el, $, state, f1, f2, fInt, fSigned1, fSigned2, fMonthYear, waveMonth, arr, getJSON, waveIndex, waveName, download, setTitle } from "../lib/core.js";
 import { colourFor, paint } from "../lib/colours.js";
+import { waffle, reasonBars, noiseHistogram, forest, changeCards, isSig } from "../lib/explain.js";
 
 let ALL = null;
 const loadAll = async () => (ALL = ALL || (await getJSON("data/cambios.json")));
@@ -120,22 +121,43 @@ export async function renderChanges(token) {
     for (const c of comps) lines.push([c.indicator, q(c.title), c.series, c.key, q(c.label), c.prev, c.before, c.now, c.diff, c.lo, c.hi, c.p, c.q_bh ?? "", c.p_holm ?? "", c.kept ? "sí" : "no", q(c.reason || ""), c.checked ? "sí" : "no"].join(","));
     download(`cambios_${ch.latest}.csv`, `﻿${lines.join("\n")}`, "text/csv;charset=utf-8");
   };
+  const noise = state.meta.noise;
+  const f = ch.noise || (noise && noise.factor);
+  const verdict = sig.length === 0 ? "Ningún cambio supera la prueba" : sig.length === 1 ? "Un cambio supera la prueba" : `${fInt(sig.length)} cambios superan la prueba`;
+  const cardsHost = el("div", { class: "chg-cards" });
+  const waffleHost = el("div"), reasonsHost = el("div"), noiseHost = el("div");
+  const forestShares = el("div"), forestMeans = el("div");
+  const shares = kept.filter((c) => !c.mean), means = kept.filter((c) => c.mean);
   host.replaceChildren(
     el("h2", { text: `Qué se ha movido en el Barómetro de ${waveMonth(lw)}` }),
-    el("p", { class: "lede-sm", text: `Se comparan ${fInt(kept.length)} cifras del Barómetro de ${waveMonth(lw)} con la oleada anterior que hizo la misma pregunta. Antes de mirar los datos se dejaron fuera ${fInt(excluded.length)} comparaciones, por los motivos que se listan abajo.` }),
-    state.meta.noise ? el("p", { class: "lede-sm", text: `Las cifras del Barómetro se mueven de una oleada a la siguiente mucho más de lo que explica el error de muestreo, también con la misma empresa de campo y la misma pregunta: en ${fInt(state.meta.noise.n)} cambios entre oleadas consecutivas, la dispersión es ${f1(state.meta.noise.factor)} veces la que daría el muestreo, y el ${f1(100 * state.meta.noise.beyond)}\u00a0% de esos cambios supera su margen de error. Por eso cada cambio se contrasta con esa variación habitual: su error típico se multiplica por ${f1(ch.noise || state.meta.noise.factor)}. Con tantas comparaciones, alguna diferencia aparecería por azar: la corrección de Benjamini-Hochberg limita al 5\u00a0% la proporción esperada de falsas alarmas. ${sig.length === 0 ? "Ningún cambio supera la prueba" : sig.length === 1 ? "1 cambio supera la prueba" : `${fInt(sig.length)} cambios superan la prueba`}${ch.n_holm != null && sig.length > 0 ? ` (${ch.n_holm === sig.length ? (sig.length === 1 ? "también" : "todos también") : `${fInt(ch.n_holm)} también`} la de Holm, más estricta)` : ""}; solo con el error de muestreo ${(ch.n_sig_sampling ?? 0) === 1 ? "sería 1" : `serían ${fInt(ch.n_sig_sampling ?? 0)}`}.` }) : null,
-    ...arr(ch.blocks).map((b) => {
-      const pw = waves.get(b.prev);
-      return el("section", { class: "mover-block" },
-        el("h3", { text: `Frente al ${pw ? waveName(pw) : b.prev}` }),
-        b.context ? el("p", { class: "hint context", text: b.context }) : null,
-        intervalRows(arr(b.items), { spans: spansOf(arr(ch.blocks).flatMap((x) => arr(x.items))) }));
-    }),
-    el("details", { class: "fold" }, el("summary", { text: `Sin cambios mayores que el error de muestreo (${fInt(notSig.length)})` }),
-      el("ul", { class: "plain" }, notSig.sort((a, b) => a.title.localeCompare(b.title)).map((c) => el("li", {}, el("a", { href: link(c) }, `${c.title}: ${c.label}`), ` · ${isMean(c) ? f2(c.before) : f1(c.before)} → ${isMean(c) ? f2(c.now) : f1(c.now)} (${isMean(c) ? fSigned2(c.diff) : fSigned1(c.diff)}; IC 95\u00a0%: ${isMean(c) ? fSigned2(c.lo) : fSigned1(c.lo)} a ${isMean(c) ? fSigned2(c.hi) : fSigned1(c.hi)})`)))),
-    el("details", { class: "fold" }, el("summary", { text: `Comparaciones excluidas de antemano (${fInt(excluded.length)})` }),
+    el("p", { class: "lede-sm", text: `${verdict} de las ${fInt(kept.length)} cifras que se comparan con la oleada anterior que hizo la misma pregunta${ch.n_holm != null && sig.length > 0 ? ` (${ch.n_holm === sig.length ? (sig.length === 1 ? "también" : "todos también") : `${fInt(ch.n_holm)} también`} la corrección de Holm, más estricta)` : ""}. Solo con el error de muestreo ${(ch.n_sig_sampling ?? 0) === 1 ? "lo superaría 1" : `lo superarían ${fInt(ch.n_sig_sampling ?? 0)}`}: la prueba descuenta lo que las cifras suelen moverse de una oleada a otra.` }),
+    sig.length ? el("section", { class: "x-sec" }, el("h3", { text: sig.length === 1 ? "El cambio" : "Los cambios" }), cardsHost) : null,
+    el("section", { class: "x-sec" },
+      el("h3", { text: `Las ${fInt(comps.length)} comparaciones posibles` }),
+      el("p", { class: "sub", text: `Cada cuadro es una cifra del Barómetro de ${waveMonth(lw)} que tiene con qué compararse. Antes de mirar los datos se dejaron fuera ${fInt(excluded.length)}; las ${fInt(kept.length)} restantes se contrastan con la variación habitual y se corrigen por comparaciones múltiples (Benjamini-Hochberg, 5\u00a0%). Pasa el ratón por un cuadro para ver su cifra.` }),
+      waffleHost),
+    el("section", { class: "x-sec" },
+      el("h3", { text: `Por qué se dejaron fuera ${fInt(excluded.length)}` }),
+      reasonsHost),
+    noise ? el("section", { class: "x-sec" },
+      el("h3", { text: "Por qué la prueba es exigente" }),
+      el("p", { class: "sub", text: `Las cifras del Barómetro se mueven de una oleada a la siguiente mucho más de lo que explica el error de muestreo, también con la misma empresa de campo y la misma pregunta. Por eso el error típico de cada cambio se multiplica por ${f1(f)}, la dispersión que se observa.` }),
+      noiseHost) : null,
+    el("section", { class: "x-sec" },
+      el("h3", { text: `Las ${fInt(kept.length)} cifras comparadas` }),
+      el("p", { class: "sub", text: "El punto es el cambio; la línea fina, su intervalo del 95\u00a0% con la variación habitual entre oleadas, y la gruesa, solo con el error de muestreo. En color, los que superan la prueba. Pulsa una fila para ver su serie." }),
+      forestShares, forestMeans),
+    el("div", { class: "actions" }, el("button", { type: "button", onclick: csv, text: "Descargar todas las comparaciones (CSV)" })),
+    el("details", { class: "fold" }, el("summary", { text: `Las ${fInt(kept.length)} cifras comparadas, en lista` }),
+      el("ul", { class: "plain" }, kept.slice().sort((a, b) => a.title.localeCompare(b.title)).map((c) => el("li", {}, el("a", { href: link(c) }, `${c.title}: ${c.label}`), ` · ${isMean(c) ? f2(c.before) : f1(c.before)} → ${isMean(c) ? f2(c.now) : f1(c.now)} (${isMean(c) ? fSigned2(c.diff) : fSigned1(c.diff)})${isSig(c) ? " · supera la prueba" : ""}`)))),
+    el("details", { class: "fold" }, el("summary", { text: `Las ${fInt(excluded.length)} excluidas, por motivo` }),
       [...byReason].sort((a, b) => b[1].length - a[1].length).map(([reason, list]) => el("div", { class: "reason" },
         el("h4", { text: `${reason[0].toUpperCase()}${reason.slice(1)} (${fInt(list.length)})` }),
-        el("p", { class: "hint", text: [...new Set(list.map((c) => c.title))].join(" · ") })))),
-    el("div", { class: "actions" }, el("button", { type: "button", onclick: csv, text: "Descargar todas las comparaciones (CSV)" })));
+        el("p", { class: "hint", text: [...new Set(list.map((c) => c.title))].join(" · ") })))));
+  waffle(waffleHost, comps, { link });
+  reasonBars(reasonsHost, excluded);
+  if (noise) noiseHistogram(noiseHost, noise);
+  forest(forestShares, shares, { link });
+  forest(forestMeans, means, { link, mean: true });
+  if (sig.length) await changeCards(cardsHost, sig, { link, latest: waveMonth(lw) });
 }

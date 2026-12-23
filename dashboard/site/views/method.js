@@ -1,5 +1,6 @@
 // How the figures are made, how they were checked, and how to cite them.
 import { d3, el, $, state, fInt, fDay, fDayLong, waveIndex, setTitle } from "../lib/core.js";
+import { noiseHistogram, firmEducation, provinceCharts } from "../lib/explain.js";
 
 function checksBar(c) {
   const parts = [
@@ -52,10 +53,14 @@ export function renderMethod() {
     el("p", { text: "El saldo de una escala ordenada (valoraciones buenas menos malas, mejor menos peor) es la media de una variable que vale +100, −100 o 0 para cada persona, con su error típico calculado igual que el de las demás medias." }),
     el("h3", { text: "Empresas de campo y variación entre oleadas" }),
     el("p", { text: "El CENTRA ha encargado el trabajo de campo a varias empresas: Asé-Psiké (junio de 2019), Nexo (diciembre de 2019), Invest Group (de junio de 2020 a marzo de 2021, marzo y junio de 2022, marzo de 2023 y marzo de 2025), Dialoga (marzo de 2024) y COTESA (las demás). La página de las oleadas da la empresa de cada una." }),
+    el("div", { id: "firm-edu", class: "fig" }),
     el("p", { text: "Las oleadas de Invest Group tienen otra composición por estudios. En marzo de 2022, junio de 2022, marzo de 2023 y marzo de 2025 los universitarios son entre el 25,5 % y el 27,1 % de la muestra, y quienes tienen estudios básicos entre el 30,4 % y el 33,6 %; en las demás oleadas desde septiembre de 2022, entre el 35,5 % y el 50,4 % y entre el 14,3 % y el 25,5 %. De junio de 2020 a marzo de 2021 los universitarios son entre el 26,3 % y el 28,6 %. Las tablas del CENTRA dan las mismas cifras, las fichas técnicas describen el mismo diseño y la ponderación, solo por provincia, no corrige los estudios. En esas oleadas varios indicadores se apartan a la vez de las oleadas de alrededor (la escala ideológica, los medios por los que se informa, el conocimiento de los líderes, el paro como principal problema) y las provincias se separan mucho más. Los cambios entre esas oleadas y las de alrededor comparan muestras de distinta composición." }),
     m.noise ? el("p", { text: `Incluso entre oleadas consecutivas de la misma empresa y con la misma pregunta, las cifras cambian mucho más de lo que explica el error de muestreo: en ${fInt(m.noise.n)} cambios, su dispersión es ${String(m.noise.factor).replace(".", ",")} veces la del muestreo, y el ${String(Math.round(1000 * m.noise.beyond) / 10).replace(".", ",")}\u00a0% supera su margen de error del 95\u00a0%. Parte será cambio real de opinión, pero la mayoría parece venir de cómo se hace cada oleada. Los intervalos de los gráficos solo recogen el error de muestreo, así que subestiman la incertidumbre de una comparación entre oleadas. «Qué se ha movido» contrasta cada cambio con esa variación habitual y solo compara oleadas de la misma empresa.` }) : null,
+    m.noise ? el("div", { id: "noise-hist", class: "fig" }) : null,
     el("h3", { text: "Provincias" }),
     el("p", { text: "Cada provincia tiene unos cientos de entrevistas por oleada (entre unas 200 y 900, según la provincia y la oleada). En los mapas, cada provincia se compara con el resto de Andalucía en la misma oleada (son estratos distintos de la muestra, así que las dos estimaciones son independientes) y el color solo marca las diferencias que superan el error de muestreo con la corrección de Holm por las ocho comparaciones. La escala continua está disponible como opción. En marzo de 2022, junio de 2022, marzo de 2023 y marzo de 2025 la submuestra de Almería se aleja mucho de sus demás oleadas; se señala en cada desglose por provincia." }),
+    el("div", { id: "prov-n", class: "fig" }),
+    el("div", { id: "prov-alm", class: "fig" }),
     el("h3", { text: "Comprobación con las tablas publicadas" }),
     el("p", { text: `Los indicadores se han comparado con las tablas de frecuencias que publica el CENTRA, en cada oleada en que las publica: ${fInt(c.n || 0)} cifras en total. De las ${fInt(comparable)} que el panel muestra en la misma base, ${fInt(c.reproducida || 0)} coinciden con una décima de margen (cuatro décimas en una cifra que suma ocho filas redondeadas de la tabla). Las diferencias documentadas tienen una causa anotada en cada indicador (por ejemplo, una tabla publicada que suma dos categorías o que desplaza una fila). Otras ${fInt((c.no_mostrada || 0) + (c.otra_base || 0))} cifras publicadas miden algo que el panel no muestra, como la distribución de las puntuaciones de los líderes.` }),
     checksBar(c),
@@ -74,4 +79,7 @@ export function renderMethod() {
     el("p", {}, "Todo el cálculo es reproducible con ", el("a", { href: "https://github.com/aloport/centra-mcp", text: "centra-mcp" }), " (", el("code", { text: "dashboard/build.R" }), "), un paquete de R que también funciona como servidor MCP para consultar estas encuestas desde un asistente de IA. El panel se reconstruye cada semana, de modo que recoge cada Barómetro (trimestral) poco después de que el CENTRA lo publique. El mapa usa los límites provinciales de ", el("span", { id: "geo-credit", text: "la fuente indicada en el repositorio" }), "."),
     el("p", { class: "hint", text: `Datos generados el ${fDayLong(new Date(m.built_at))}.` }));
   if (state.geo && state.geo.attribution) $("#geo-credit").textContent = state.geo.attribution;
+  if (m.noise && $("#noise-hist")) noiseHistogram($("#noise-hist"), m.noise, { height: 260 });
+  firmEducation($("#firm-edu")).catch((e) => console.error(e));
+  provinceCharts($("#prov-n"), $("#prov-alm")).catch((e) => console.error(e));
 }

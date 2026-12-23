@@ -62,13 +62,14 @@ export function renderWaves() {
   const chart = el("div", { class: "chart timeline" });
   chart.append(svg.node());
 
+  const maxN = d3.max(waves, (w) => w.n || 0) || 1;
   const table = el("table", { class: "data waves-table" },
     el("thead", {}, el("tr", {}, ["Oleada", "Trabajo de campo", "Empresa de campo", "Entrevistas", "Ponderación", "Datos y documentos"].map((h) => el("th", { scope: "col", text: h })))),
     el("tbody", {}, waves.slice().reverse().map((w) => el("tr", { id: `ola-${w.id}` },
       el("th", { scope: "row", text: w.series === "barometro" ? `Barómetro, ${w.label}` : w.label }),
       el("td", { text: w.startDate ? `${fDay(w.startDate)} – ${fDay(w.endDate || w.startDate)}` : "—" }),
       el("td", {}, w.firm ? [el("span", { class: `firm-sw firm-${firmKey(w.firm)}` }), w.firm] : "—"),
-      el("td", { text: w.n ? fInt(w.n) : "sin microdatos" }),
+      el("td", { class: "n-cell" }, w.n ? [el("span", { class: "n-bar", style: `width:${(100 * w.n / maxN).toFixed(1)}%` }), el("span", { class: "n-val", text: fInt(w.n) })] : "sin microdatos"),
       el("td", { text: WEIGHTING(w) }),
       el("td", { class: "links" },
         w.doi ? el("a", { href: `https://doi.org/${w.doi}`, text: "Microdatos (Zenodo)" }) : null,

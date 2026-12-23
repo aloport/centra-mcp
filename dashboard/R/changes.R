@@ -60,7 +60,13 @@ wave_noise <- function(changes, indicators, waves, log) {
   factor <- stats::mad(z, center = 0)
   log(sprintf("wave-to-wave noise: %d changes between consecutive Barómetros of the same firm; robust SD of z = %.2f; %.0f%% beyond 1.96",
     length(z), factor, 100 * mean(abs(z) > 1.96)))
-  list(factor = round(factor, 2), n = length(z), beyond = round(mean(abs(z) > 1.96), 3))
+  # The distribution of z, for the page that explains the factor: counts in
+  # half-unit bins from -10 to 10, and how many fall outside on each side.
+  breaks <- seq(-10, 10, by = 0.5)
+  inside <- z[z >= -10 & z < 10]
+  counts <- as.integer(table(cut(inside, breaks, right = FALSE)))
+  hist <- list(width = 0.5, from = -10, counts = counts, below = sum(z < -10), above = sum(z >= 10))
+  list(factor = round(factor, 2), n = length(z), beyond = round(mean(abs(z) > 1.96), 3), hist = hist)
 }
 
 build_changes <- function(changes, indicators, waves, checks, events, log, noise = NULL) {

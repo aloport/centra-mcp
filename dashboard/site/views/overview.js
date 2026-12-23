@@ -139,6 +139,23 @@ function topics(host) {
     el("a", { class: "topic alt", href: "#/oleadas" }, el("span", { class: "t", text: "Las oleadas" }), el("span", { class: "n", text: "Fechas, muestras y ponderación" }), el("span", { class: "list", text: "Con las elecciones en la misma cronología." }))));
 }
 
+// One tile per Barómetro, the latest in albero: the series at a glance.
+function waveTiles(list) {
+  const per = Math.ceil(list.length / 2), s = 17, gap = 5;
+  const w = per * (s + gap) - gap, h = 2 * (s + gap) - gap;
+  const svg = d3.create("svg").attr("viewBox", `0 0 ${w} ${h}`).attr("width", w).attr("height", h).attr("class", "wave-tiles")
+    .attr("role", "img").attr("aria-label", `${list.length} Barómetros, de ${list[0].label} a ${list[list.length - 1].label}`);
+  list.forEach((wv, i) => {
+    const last = i === list.length - 1;
+    const g = svg.append("a").attr("href", "#/oleadas").append("g").attr("transform", `translate(${(i % per) * (s + gap)},${Math.floor(i / per) * (s + gap)})`).attr("class", `wt${last ? " last" : ""}`);
+    g.append("title").text(`Barómetro de ${wv.label}${wv.n ? ` · ${fInt(wv.n)} entrevistas` : ""}`);
+    g.append("rect").attr("width", s).attr("height", s).attr("rx", 3);
+    g.append("rect").attr("class", "st").attr("x", s * 0.3).attr("y", s * 0.3).attr("width", s * 0.4).attr("height", s * 0.4);
+    g.append("rect").attr("class", "st").attr("x", s * 0.3).attr("y", s * 0.3).attr("width", s * 0.4).attr("height", s * 0.4).attr("transform", `rotate(45 ${s / 2} ${s / 2})`);
+  });
+  return el("div", { class: "tiles-wrap" }, svg.node(), el("p", { class: "tiles-cap", text: `${list.length} Barómetros desde ${list[0].label}` }));
+}
+
 export async function renderOverview(token) {
   setTitle("");
   const host = $("#overview");
@@ -156,10 +173,11 @@ export async function renderOverview(token) {
     el("section", { class: "hero" },
       el("div", { class: "hero-text" },
         el("p", { class: "eyebrow", text: "Panel independiente · Datos del Barómetro Andaluz (Fundación CENTRA)" }),
-        el("h2", { class: "hero-title", text: "Lo que piensa Andalucía, oleada a oleada" }),
+        el("h2", { class: "hero-title" }, "Lo que piensa Andalucía, ", el("span", { class: "accent", text: "oleada a oleada" })),
         el("p", { class: "lede", text: `Los ${bars_.length} Barómetros desde junio de 2019 y las encuestas anuales de Identidad de Andalucía, con cifras calculadas a partir de sus microdatos: ${fInt(d3.sum(meta.waves, (w) => w.n || 0))} entrevistas y ${meta.indicators.filter((i) => i.waves && i.waves.length).length} indicadores armonizados, cada uno con su error de muestreo y la redacción literal de cada pregunta, y los del Barómetro con desgloses por grupos y provincias.` }),
         el("p", { class: "trust" }, el("strong", { text: fInt(c.reproducida || 0) }), ` de ${fInt(comparable)} cifras de las tablas publicadas por el CENTRA reproducidas con una décima de margen. `, el("a", { href: "#/metodo", text: "Cómo se comprueba" }))),
       el("div", { class: "hero-latest" },
+        waveTiles(bars_),
         el("p", { class: "eyebrow", text: "Última oleada" }),
         el("p", { class: "big", text: lw.label }),
         el("p", { class: "sub", text: `Trabajo de campo: ${fieldwork(lw)}` }),

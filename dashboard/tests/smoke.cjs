@@ -30,6 +30,7 @@ const chrome = process.env.CHROME_PATH || ["/usr/bin/google-chrome", "/usr/bin/c
   if (!meta.checks || meta.checks.n < 3000) problems.push(`contract: ${meta.checks ? meta.checks.n : 0} checks`);
   if (meta.checks && meta.checks.reproducida / Math.max(1, meta.checks.reproducida + meta.checks.documentada + meta.checks.difiere) < 0.95) problems.push("contract: fewer than 95% of the published figures reproduced");
   if (arr(meta.explorer).length < 100) problems.push(`contract: only ${arr(meta.explorer).length} explorer questions`);
+  if (!meta.noise || !meta.noise.hist || arr(meta.noise.hist.counts).length !== 40) problems.push("contract: the noise histogram is missing");
 
   const routes = ["#/", "#/indicadores", "#/explorador", "#/cobertura", "#/oleadas", "#/metodo", "#/no-existe", "#/indicadores/no_existe",
     ...indicators.map((i) => `#/indicadores/${i.id}`),
