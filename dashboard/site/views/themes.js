@@ -3,7 +3,7 @@
 import { el, $, state, arr, getJSON, setTitle, familiesByContinuity } from "../lib/core.js";
 import { bigCard, autoCfg } from "../lib/minicards.js";
 import { trendBoard } from "../lib/trends.js";
-import { THEME_ALIAS } from "../lib/themes-def.js";
+import { THEME_ALIAS, themeIcon } from "../lib/themes-def.js";
 
 let TRENDS = null;
 const loadTrends = async () => (TRENDS = TRENDS || (await getJSON("data/tendencias.json").catch(() => null)));
@@ -24,9 +24,9 @@ export async function renderThemes(id, token) {
     host.replaceChildren(
       el("section", { class: "block" }, el("h2", { text: "Temas" }),
         el("p", { class: "sub", text: "Cada gran tema del Barómetro con sus series más largas. Pulsa una para verla entera o entra en el tema." })),
-      ...groups.map((x) => el("section", { class: "block theme-block" },
+      ...groups.map((x) => el("section", { class: "block theme-block", style: `--tc:${x.f.colour || "var(--ink-3)"}` },
         el("div", { class: "section-head" },
-          el("div", {}, el("h2", {}, el("a", { href: `#/temas/${x.f.id}`, text: x.f.title })),
+          el("div", {}, el("h2", {}, themeIcon(x.f, 22), el("a", { href: `#/temas/${x.f.id}`, text: x.f.title })),
             el("p", { class: "sub", text: `${x.items.length} ${x.items.length === 1 ? "serie" : "series"} · hasta ${x.max} oleadas` })),
           el("a", { class: "more", href: `#/temas/${x.f.id}`, text: "Todo el tema" })),
         grid(x.items.slice(0, 4)))));
@@ -36,14 +36,14 @@ export async function renderThemes(id, token) {
   const trendsHost = el("div");
   const others = groups.filter((x) => x.f.id !== g.f.id);
   host.replaceChildren(
-    el("section", { class: "block" },
+    el("section", { class: "block theme-block", style: `--tc:${g.f.colour || "var(--ink-3)"}` },
       el("p", { class: "eyebrow" }, el("a", { href: "#/temas", text: "Temas" })),
-      el("h2", { text: g.f.title }),
+      el("h2", {}, themeIcon(g.f, 24), g.f.title),
       g.f.description ? el("p", { class: "sub", text: g.f.description }) : null,
       grid(g.items)),
     el("section", { class: "block", id: "theme-trends" }, el("h2", { text: `Qué está cambiando en ${g.f.title.toLowerCase()}` }),
       el("p", { class: "sub", text: "Lo que más sube y baja en el último año frente al anterior." }), trendsHost),
-    el("nav", { class: "theme-nav", "aria-label": "Otros temas" }, others.map((x) => el("a", { class: "chip-link", href: `#/temas/${x.f.id}`, text: x.f.title }))));
+    el("nav", { class: "theme-nav", "aria-label": "Otros temas" }, others.map((x) => el("a", { class: "theme-chip small", href: `#/temas/${x.f.id}`, style: `--tc:${x.f.colour || "var(--ink-3)"}` }, themeIcon(x.f, 16), el("span", { class: "tc-t", text: x.f.title })))));
   const tr = await loadTrends();
   if (token != null && token !== state.routeToken) return;
   const ids = new Set(g.items.map((i) => i.id));

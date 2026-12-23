@@ -10,7 +10,7 @@
 
 suppressMessages(library(centramcp))
 ns <- asNamespace("centramcp")
-for (f in c("estimates.R", "indicators.R", "explorer.R", "changes.R", "trends.R", "provinces.R")) source(file.path("dashboard", "R", f))
+for (f in c("estimates.R", "indicators.R", "explorer.R", "changes.R", "trends.R", "provinces.R", "profiles.R", "zones.R")) source(file.path("dashboard", "R", f))
 
 args <- commandArgs(trailingOnly = TRUE)
 final <- if (length(args)) args[1] else file.path("dashboard", "site", "data")
@@ -128,6 +128,20 @@ provs <- tryCatch(build_provinces(file.path(out, "ind"), ind_json, waves, log), 
 })
 jsonlite::write_json(provs, file.path(out, "provincias.json"), auto_unbox = TRUE, digits = NA, null = "null")
 
+# ------------------------------------------- age, sex, university and profiles
+profs <- tryCatch(build_profiles(out, ind_json, waves, log), error = function(e) {
+  log(paste("profiles failed:", conditionMessage(e)))
+  list(latest = NA, dims = list(), perfil = list(cells = list(), items = list()))
+})
+jsonlite::write_json(profs, file.path(out, "perfiles.json"), auto_unbox = TRUE, digits = NA, null = "null")
+zones <- tryCatch(build_zones(out, ind_json, waves, log), error = function(e) {
+  log(paste("zones failed:", conditionMessage(e)))
+  list(latest = NA, items = list())
+})
+jsonlite::write_json(zones, file.path(out, "zonas.json"), auto_unbox = TRUE, digits = NA, null = "null")
+# The groups of profiles and zones are not published one wave at a time.
+unlink(file.path(out, "perfil"), recursive = TRUE)
+
 breakdowns <- lapply(Filter(function(i) identical(i$family, "desgloses"), indicators), function(i) {
   list(id = i$id, title = i$title, groups = i$categories, caveats = i$caveats)
 })
@@ -152,7 +166,7 @@ meta <- list(
   built_at = format(Sys.time(), "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"),
   source = paste(
     "Fundación Centro de Estudios Andaluces (CENTRA), Barómetro Andaluz. Cálculo propio a partir de los microdatos",
-    "publicados (Zenodo, CC BY-NC-ND 4.0) con centramcp; no son cifras oficiales del CENTRA."
+    "publicados (Zenodo, CC BY-NC-ND 4.0) con centramcp."
   ),
   waves = waves, families = families, breakdowns = breakdowns,
   indicators = Filter(function(i) !identical(i$family, "desgloses"), indicators),

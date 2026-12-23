@@ -33,6 +33,10 @@ const chrome = process.env.CHROME_PATH || ["/usr/bin/google-chrome", "/usr/bin/c
   if (!meta.noise || !meta.noise.hist || arr(meta.noise.hist.counts).length !== 40) problems.push("contract: the noise histogram is missing");
   const prov = await page.evaluate(async () => (await fetch("data/provincias.json")).json()).catch(() => null);
   if (!prov || arr(prov.items).length < 5) problems.push("contract: fewer than 5 province contrasts");
+  const perf = await page.evaluate(async () => (await fetch("data/perfiles.json")).json()).catch(() => null);
+  if (!perf || arr(perf.dims).length !== 3 || !perf.perfil || arr(perf.perfil.items).length < 30) problems.push("contract: the profiles are missing");
+  const zon = await page.evaluate(async () => (await fetch("data/zonas.json")).json()).catch(() => null);
+  if (!zon || arr(zon.items).length < 3) problems.push("contract: fewer than 3 town-size contrasts");
   if (indicators.filter((i) => i.form).length < 30) problems.push("contract: indicators without a form");
 
   const routes = ["#/", "#/indicadores", "#/explorador", "#/cobertura", "#/oleadas", "#/metodo", "#/no-existe", "#/indicadores/no_existe",
@@ -47,6 +51,8 @@ const chrome = process.env.CHROME_PATH || ["/usr/bin/google-chrome", "/usr/bin/c
     "#/indicadores/medios_informacion?medida=menciones", "#/indicadores/intencion_voto?vista=paneles",
     "#/indicadores/intencion_voto?desglose=desg_edad", "#/indicadores/ideologia_media?desglose=desg_ideologia",
     "#/temas", "#/temas/partidos", "#/temas/lideres", "#/temas/identidad", "#/provincias", "#/provincias/jaen", "#/provincias/almeria",
+    "#/perfiles", "#/perfiles?todos=1", "#/perfiles?edad=65_mas", "#/perfiles?edad=18_44&sexo=mujer&estudios=uni", "#/perfiles?sexo=hombre&estudios=no_uni",
+    "#/provincias?ver=zonas", "#/provincias?ver=zonas&z=2", "#/provincias?ver=zonas&z=5",
     "#/cambios", "#/cambios?plazo=largo", "#/cambios?plazo=corto",
     ...indicators.filter((i) => i.form && ["intensidad", "valorada", "bipolar", "escala_numerica"].includes(i.form.type)).slice(0, 12).map((i) => `#/indicadores/${i.id}?forma=respuestas`),
     "#/indicadores/religiosidad?desglose=desg_edad", "#/indicadores/gestion_moreno?forma=saldo&vista=mapa",

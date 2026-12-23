@@ -14,8 +14,9 @@ import { renderMethod } from "./views/method.js";
 import { renderChanges } from "./views/changes.js";
 import { renderThemes } from "./views/themes.js";
 import { renderProvinces } from "./views/provinces.js";
+import { renderProfiles } from "./views/profiles.js";
 
-const VIEWS = ["portada", "temas", "provincias", "indicadores", "cambios", "explorador", "cobertura", "oleadas", "metodo"];
+const VIEWS = ["portada", "temas", "provincias", "perfiles", "indicadores", "cambios", "explorador", "cobertura", "oleadas", "metodo"];
 
 let lastPath = null;
 async function route() {
@@ -43,7 +44,8 @@ async function route() {
   try {
     if (view === "portada") await renderOverview(token);
     else if (view === "temas") await renderThemes(id, token);
-    else if (view === "provincias") await renderProvinces(id, token);
+    else if (view === "provincias") await renderProvinces(id, params, token);
+    else if (view === "perfiles") await renderProfiles(params, token);
     else if (view === "indicadores") await renderIndicator(id, params, token);
     else if (view === "cambios") await renderChanges(token);
     else if (view === "explorador") await renderExplorer(id, token);

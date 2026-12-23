@@ -48,8 +48,34 @@ wave_groups <- function(ds, study, breakdowns) {
       out[[b$id]] <- unname(key)
     }
   }
+  # Groups for the profiles page only: three age bands, university or not, and
+  # their crossing with sex (twelve profiles). They are estimated like the
+  # other groups but written apart (PROFILE_ONLY), not in the breakdown files.
+  if (!is.null(out$desg_edad)) {
+    e <- out$desg_edad
+    out$desg_edad3 <- ifelse(e %in% c("18_29", "30_44", "18_44"), "18_44", ifelse(e %in% c("45_64", "65_mas"), e, NA_character_))
+  }
+  if (!is.null(out$desg_estudios)) {
+    s <- out$desg_estudios
+    out$desg_uni <- ifelse(s %in% "superiores", "uni", ifelse(s %in% c("basicos", "medios"), "no_uni", NA_character_))
+  }
+  if (!is.null(out$desg_edad3) && !is.null(out$desg_sexo) && !is.null(out$desg_uni)) {
+    ok <- !is.na(out$desg_edad3) & !is.na(out$desg_sexo) & !is.na(out$desg_uni)
+    out$desg_perfil <- ifelse(ok, paste(out$desg_edad3, out$desg_sexo, out$desg_uni, sep = "."), NA_character_)
+  }
+  # Zones within each province: towns under 20,000, towns of 20,000 to
+  # 100,000 and cities over 100,000 (24 zones).
+  if (!is.null(out$desg_provincia) && !is.null(out$desg_habitat)) {
+    h <- out$desg_habitat
+    h3 <- ifelse(h %in% c("hasta_10k", "10_20k"), "pueblo", ifelse(h %in% c("20_50k", "50_100k"), "media", ifelse(h %in% "mas_100k", "grande", NA_character_)))
+    ok <- !is.na(out$desg_provincia) & !is.na(h3)
+    out$desg_habitat3 <- h3
+    out$desg_zona <- ifelse(ok, paste(out$desg_provincia, h3, sep = "."), NA_character_)
+  }
   out
 }
+
+PROFILE_ONLY <- c("desg_edad3", "desg_uni", "desg_perfil", "desg_habitat3", "desg_zona")
 
 round_triplet <- function(x, digits) if (is.null(x)) NULL else round(c(x[[1]], x[[2]], x[[3]]), digits)
 
@@ -526,13 +552,18 @@ build_indicators <- function(specs, waves, out, log) {
       }
       # The groups go in a file of their own, read only when a breakdown or a
       # map is shown: they are most of the weight of an indicator.
-      by_groups <- lapply(res, function(s) lapply(s, function(e) e$by))
+      by_groups <- lapply(res, function(s) lapply(s, function(e) e$by[setdiff(names(e$by), PROFILE_ONLY)]))
+      by_profile <- lapply(res, function(s) lapply(s, function(e) e$by[intersect(names(e$by), PROFILE_ONLY)]))
       totals <- lapply(res, function(s) lapply(s, function(e) e[setdiff(names(e), "by")]))
       wording_log[[ind$id]] <- wording
       jsonlite::write_json(list(id = ind$id, series = totals, wording = wording, published = published, checks = ind_checks),
         file.path(out, "ind", paste0(ind$id, ".json")), auto_unbox = TRUE, digits = NA, null = "null")
       jsonlite::write_json(list(id = ind$id, series = by_groups),
         file.path(out, "ind", paste0(ind$id, ".by.json")), auto_unbox = TRUE, digits = NA, null = "null")
+      # Read by the profiles step and removed before the site is published.
+      dir.create(file.path(out, "perfil"), showWarnings = FALSE)
+      jsonlite::write_json(list(id = ind$id, series = by_profile),
+        file.path(out, "perfil", paste0(ind$id, ".json")), auto_unbox = TRUE, digits = NA, null = "null")
       with_data <- sort(unique(unlist(lapply(res, names))))
       index[[length(index) + 1]] <- list(
         id = ind$id, family = spec$id, family_title = spec$family, title = ind$title, kind = ind$kind, unit = ind$unit,
