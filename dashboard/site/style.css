@@ -460,7 +460,18 @@ ul.plain li { padding: 3px 0; border-bottom: 1px solid var(--hair); }
 .brand { gap: 10px; }
 .brand-name { font-weight: 700; }
 .brand-tag { font-size: 11px; font-weight: 600; letter-spacing: .03em; color: var(--ink-2); border: 1px solid var(--hair); border-radius: 999px; padding: 1px 8px; white-space: nowrap; }
-@media (max-width: 520px) { .brand-tag { font-size: 10px; padding: 0 6px; } .brand { flex-wrap: wrap; row-gap: 2px; } }
+@media (max-width: 520px) { .brand-tag { font-size: 10px; padding: 0 6px; } }
+/* The tag sits under the name, so brand, tabs and tools fit in one row on laptops. */
+.brand-text { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; line-height: 1.15; }
+.tabs { flex-wrap: nowrap; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+/* Between phones and laptops the tabs take their own row under the brand. */
+@media (max-width: 1140px) {
+  .top .bar { flex-wrap: wrap; gap: 6px 12px; padding-top: 8px; }
+  .tabs { order: 3; flex-basis: 100%; -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); }
+  .tabs a { padding: 8px 9px 10px; }
+  .tools { margin-left: auto; }
+  html { scroll-padding-top: 110px; }
+}
 /* On phones the tabs stay in one row that scrolls sideways, with a fade at the end. */
 @media (max-width: 900px) {
   .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); }
