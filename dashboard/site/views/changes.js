@@ -63,7 +63,7 @@ export function intervalRows(items, { compact = false, spans = null } = {}) {
       el("span", { class: "m-vals", text: `${fmt(it.before)} → ${fmt(it.now)}` }),
       svg.node(),
       el("span", { class: "m-diff", title: `IC 95\u00a0% con la variación habitual entre oleadas: ${sfmt(lo(it))} a ${sfmt(hi(it))}; solo con el error de muestreo: ${sfmt(it.lo)} a ${sfmt(it.hi)}${mean ? " (puntos de nota)" : " (puntos)"}`, text: sfmt(it.diff) }),
-      it.checked && !compact ? el("span", { class: "m-tag", title: `Las dos cifras (${wv ? wv.label : it.prev} y la última) coinciden con las tablas publicadas por el CENTRA`, text: "cifras comprobadas" }) : el("span", { class: "m-tag empty" }))));
+      el("span", { class: "m-tag empty" }))));
   }
   return list;
 }

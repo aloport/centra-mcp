@@ -91,8 +91,6 @@ export async function renderOverview(token) {
   const meta = state.meta;
   const bars_ = barometers();
   const lw = bars_[bars_.length - 1];
-  const c = meta.checks || {};
-  const comparable = (c.reproducida || 0) + (c.documentada || 0) + (c.difiere || 0);
   const moversHost = el("section", { class: "block" });
   const bigHost = el("div", { class: "big-grid" }, BIG.map(() => el("article", { class: "big-card loading" })));
   const mapHost = el("section", { class: "block map-teaser" });
@@ -102,8 +100,7 @@ export async function renderOverview(token) {
       el("div", { class: "hero-text" },
         el("p", { class: "eyebrow", text: "Con los datos del Barómetro Andaluz (Fundación CENTRA)" }),
         el("h2", { class: "hero-title" }, "Lo que piensa Andalucía, ", el("span", { class: "accent", text: "oleada a oleada" })),
-        el("p", { class: "lede", text: `La opinión de los andaluces desde 2019, en gráficos: ${bars_.length} Barómetros y ${fInt(d3.sum(meta.waves, (w) => w.n || 0))} entrevistas.` }),
-        el("p", { class: "trust" }, el("strong", { text: "Cifras comprobadas" }), " con las tablas del CENTRA. ", el("a", { href: "#/metodo", text: "Cómo" }))),
+        el("p", { class: "lede", text: `La opinión de los andaluces desde 2019, en gráficos: ${bars_.length} Barómetros y ${fInt(d3.sum(meta.waves, (w) => w.n || 0))} entrevistas.` })),
       el("div", { class: "hero-latest" },
         waveTiles(bars_),
         el("p", { class: "eyebrow", text: "Última oleada" }),

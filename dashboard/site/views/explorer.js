@@ -86,7 +86,7 @@ export async function renderExplorer(id, token) {
   panel.replaceChildren(...[
     el("p", { class: "eyebrow", text: "Pregunta repetida, agrupada automáticamente" }),
     (() => { const bt = batteryTitle(entry); return bt.item ? el("h2", {}, el("span", { class: "item-head", text: `${bt.item}. ` }), el("span", { class: "q-head", text: bt.question })) : el("h2", { text: data.title }); })(),
-    curated ? el("p", { class: "curated-link" }, "Versión revisada y comprobada: ", el("a", { href: `#/indicadores/${curated.id}`, text: curated.title })) : null,
+    curated ? el("p", { class: "curated-link" }, "Versión revisada: ", el("a", { href: `#/indicadores/${curated.id}`, text: curated.title })) : null,
     el("p", { class: "sub", text: `${ordered.length} oleadas, de ${waves.get(ordered[0]).label} a ${waves.get(ordered[ordered.length - 1]).label}` }),
     newest && newest.wording ? el("p", { class: "question" }, el("span", { class: "tag", text: "Pregunta, en la última oleada" }), newest.wording) : null,
     controls, saldoDef, chartHost, actions, tableHost, notes].filter(Boolean));

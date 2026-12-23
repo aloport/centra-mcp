@@ -158,17 +158,13 @@ export async function renderIndicator(id, params, token) {
 
   const microWaves = ind.waves.map((w) => waves.get(w)).filter(Boolean);
   const first = microWaves[0], last = microWaves[microWaves.length - 1];
-  const ck = ind.checks || {};
-  const comparable = (ck.reproducida || 0) + (ck.documentada || 0) + (ck.difiere || 0);
   const head = el("header", { class: "ind-head" },
     unknown ? el("p", { class: "error", role: "alert", text: `No hay ningún indicador «${id}». Se muestra ${ind.title}.` }) : null,
     el("p", { class: "eyebrow", text: ind.family_title }),
     el("h2", { text: ind.title }),
     takeawayBlock(ind, sMain),
     el("p", { class: "sub" },
-      `${microWaves.length} oleadas${first && last ? `, de ${first.label} a ${last.label}` : ""}`,
-      comparable ? el("a", { class: "badge ok", href: "#comprobacion", title: `${fInt(ck.reproducida)} de ${fInt(comparable)} cifras publicadas por el CENTRA coinciden`, onclick: (e) => { e.preventDefault(); const d = $("#comprobacion"); if (d) { const box = d.closest("details.more-info"); if (box) box.open = true; d.open = true; d.scrollIntoView({ behavior: "smooth" }); } },
-        text: `Comprobado con las tablas del CENTRA` }) : null),
+      `${microWaves.length} oleadas${first && last ? `, de ${first.label} a ${last.label}` : ""}`),
     // The question: one line, the whole text on a click.
     ind.question ? el("details", { class: "question-line" }, el("summary", {}, el("span", { class: "tag", text: "Pregunta: " }), ind.question.length > 120 ? `${ind.question.slice(0, 117).replace(/\s+\S*$/, "")}…` : ind.question),
       ind.question.length > 120 ? el("p", { text: ind.question }) : null) : null,
