@@ -169,7 +169,7 @@ export function download(name, content, type) {
 }
 
 export function setTitle(...parts) {
-  document.title = [...parts.filter(Boolean), "Barómetro Andaluz en series"].join(" · ");
+  document.title = [...parts.filter(Boolean), "Atlas Andaluz de Opinión"].join(" · ");
 }
 
 // Battery questions of the explorer share their question and differ in the

@@ -23,11 +23,11 @@ export function renderMethod() {
   const ids = waves.filter((w) => w.series === "identidad" && w.microdata !== false);
   const c = m.checks || {};
   const comparable = (c.reproducida || 0) + (c.documentada || 0) + (c.difiere || 0);
-  const cite = `López Ortega, Alberto (${new Date(m.built_at).getFullYear()}). Barómetro Andaluz en series [panel de datos], versión del ${fDayLong(new Date(`${m.built_at.slice(0, 10)}T12:00:00`))}. Datos: Fundación Centro de Estudios Andaluces (CENTRA), Barómetro Andaluz e Identidad de Andalucía, microdatos en Zenodo. https://aloport.github.io/centra-mcp/`;
+  const cite = `López Ortega, Alberto (${new Date(m.built_at).getFullYear()}). Atlas Andaluz de Opinión [panel de datos], versión del ${fDayLong(new Date(`${m.built_at.slice(0, 10)}T12:00:00`))}. Datos: Fundación Centro de Estudios Andaluces (CENTRA), Barómetro Andaluz e Identidad de Andalucía, microdatos en Zenodo. https://aloport.github.io/centra-mcp/`;
   const year = new Date(m.built_at).getFullYear();
   const bib = `@misc{lopezortega_barometro_series_${year},
   author = {López Ortega, Alberto},
-  title = {Barómetro Andaluz en series},
+  title = {Atlas Andaluz de Opinión},
   year = {${year}},
   howpublished = {Panel de datos, \\url{https://aloport.github.io/centra-mcp/}},
   note = {Datos: Fundación Centro de Estudios Andaluces (CENTRA), Barómetro Andaluz e Identidad de Andalucía. Versión de los datos: ${m.built_at.slice(0, 10)}}
