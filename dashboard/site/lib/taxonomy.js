@@ -33,12 +33,18 @@ export const THEMES_Q = [
     ["social", "Servicios sociales y cuidados", /servicios sociales|dependencia|cuidado|conciliacion|pension|mayores/],
     ["emergencias", "Emergencias y catástrofes", /emergencia|catastrofe|incendio|inundacion|dana|terremoto|proteccion civil/],
   ] },
+  { id: "vida", title: "Estilos de vida", subs: [
+    ["alimentacion", "Alimentación", /aliment|dieta|vegetarian|vegan|comida|carne|cocina|receta|complemento.*vitamin|alergia|intolerancia|gluten|lactosa/],
+    ["deporte", "Deporte y salud", /deport|ejercicio|pasear|andar|gimnasio|salud fisica|tabaco|fuma|alcohol/],
+    ["ocio", "Ocio y vacaciones", /vacacion|viaj|turism|ocio|tiempo libre|verano|playa|vuelta de vacaciones/],
+    ["consumo", "Consumo y hábitos", /compra|consum|habitos|ropa|tienda|comercio/],
+  ] },
   { id: "sociedad", title: "Sociedad y valores", subs: [
     ["inmigracion", "Inmigración y emigración", /inmigra|emigr|migrante|extranjer|refugiad|ceuta|pateras/],
-    ["bienestar", "Bienestar y expectativas", /optimis|pesimis|felicidad|feliz|satisfaccion con (su|la) vida|bienestar|soledad|futuro de (los|sus)|confianza en (la gente|los demas)/],
+    ["bienestar", "Bienestar y expectativas", /optimis|pesimis|felicidad|feliz|satisfaccion con (su|la) vida|bienestar|soledad|se siente (usted )?solo|acompanad|futuro de (los|sus)|confianza en (la gente|los demas)/],
     ["igualdad", "Igualdad y género", /igualdad|machis|feminis|violencia de genero|8 de marzo|mujeres|brecha/],
     ["religion", "Religión", /religio|catolic|iglesia|creyente|ateo|agnostic|misa|oficios religiosos|cofradia|semana santa/],
-    ["familia", "Familia y pareja", /familia|hijos|pareja|matrimonio|divorcio|emancipacion|natalidad/],
+    ["familia", "Familia y pareja", /realidad familiar|familia (numerosa|monoparental)|vida familiar|hijos|pareja|matrimonio|divorcio|emancipacion|natalidad|tareas domesticas|cuidado de los hijos/],
     ["jovenes", "Jóvenes", /joven|jovenes|juventud|adolescent|videojuego/],
     ["diversidad", "Diversidad sexual", /homosexual|lgtb|lgbt|gay|lesbiana|transexual|orientacion sexual/],
     ["seguridad", "Seguridad y convivencia", /seguridad ciudadana|delincuencia|inseguridad|convivencia|violencia|drogas/],
@@ -48,12 +54,6 @@ export const THEMES_Q = [
     ["simbolos", "Símbolos", /simbolo|bandera|himno|escudo|blas infante|28 de febrero|dia de andalucia/],
     ["imagen", "Orgullo e imagen de Andalucía", /orgullo|imagen de andalucia|acento|cliche|estereotip|andaluces (son|somos)|resto de espana/],
     ["cultura", "Cultura y tradiciones", /fiesta|feria|carnaval|tradicion|flamenco|romeria|cultura/],
-  ] },
-  { id: "vida", title: "Estilos de vida", subs: [
-    ["alimentacion", "Alimentación", /aliment|dieta|vegetarian|vegan|comida|carne|cocina|receta|complemento.*vitamin/],
-    ["deporte", "Deporte y salud", /deport|ejercicio|pasear|andar|gimnasio|salud fisica|tabaco|fuma|alcohol/],
-    ["ocio", "Ocio y vacaciones", /vacacion|viaj|turism|ocio|tiempo libre|verano|playa|vuelta de vacaciones/],
-    ["consumo", "Consumo y hábitos", /compra|consum|habitos|ropa|tienda|comercio/],
   ] },
   { id: "ambiente", title: "Medio ambiente y energía", subs: [
     ["clima", "Cambio climático", /cambio climatico|clima|calentamiento|calor|ola de calor/],
@@ -89,7 +89,9 @@ export const subTitle = (themeId, subId) => {
 };
 
 // Fieldwork records, not questions: left out of the lists and the search.
-export const isTechnical = (e) => /^(numero de registro|registro|coeficiente|ponderacion|peso|codigo postal|cuestionario|numero de cuestionario|entrevistador)\b/.test(fold(e.title || ""));
+// Also a lone residual option ("Otros", "Otro partido", "No sabe") without its question.
+export const isTechnical = (e) => /^(numero de registro|registro|coeficiente|ponderacion|peso|codigo postal|cuestionario|numero de cuestionario|entrevistador)\b/.test(fold(e.title || ""))
+  || /^(otros?|otras?|otro partido|no sabe|no contesta|ninguno|ninguna)( original)?\.?$/.test(fold(e.title || "").trim());
 
 // The theme and subtheme of a question (kept on the entry once found).
 export function classify(e) {

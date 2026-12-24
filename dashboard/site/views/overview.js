@@ -13,6 +13,14 @@ import { themeIcon } from "../lib/themes-def.js";
 
 // The big series: the longest and richest questions, one per big topic,
 // each drawn small with its latest figure.
+// The indices: several questions read as one, from 0 to 10.
+const INDICES = [
+  { ind: "indice_economia_personal", title: "Economía personal", key: "mean", unit: "índice de 0 a 10" },
+  { ind: "indice_economia_andaluza", title: "Economía andaluza", key: "mean", unit: "índice de 0 a 10" },
+  { ind: "indice_clima_politico", title: "Clima político andaluz", key: "mean", unit: "índice de 0 a 10" },
+  { ind: "indice_gobierno_andaluz", title: "Gobierno andaluz", key: "mean", unit: "índice de 0 a 10" },
+  { ind: "indice_identidad_andaluza", title: "Identidad andaluza", key: "mean", unit: "índice de 0 a 10" },
+];
 const BIG = [
   { ind: "intencion_voto", title: "Intención de voto", top: 4, parties: true },
   { ind: "simpatia_partido", title: "Partido más cercano", top: 4, parties: true },
@@ -90,14 +98,23 @@ export async function renderOverview(token) {
   const bars_ = barometers();
   const moversHost = el("section", { class: "block" });
   const bigHost = el("div", { class: "big-grid" }, BIG.map(() => el("article", { class: "big-card loading" })));
+  const idxCfg = INDICES.filter((c) => meta.indicators.some((i) => i.id === c.ind && (i.waves || []).length));
+  const idxHost = el("div", { class: "big-grid" }, idxCfg.map(() => el("article", { class: "big-card loading" })));
   const mapHost = el("section", { class: "block map-teaser" });
+  const piensaHost = el("section", { class: "block pz-portada" });
   const strip = sourceStrip();
   host.replaceChildren(
     el("section", { class: "hero" },
       el("div", { class: "hero-text" },
         el("p", { class: "eyebrow", text: "Con los datos del Barómetro Andaluz (Fundación CENTRA) y del CIS" }),
         el("h2", { class: "hero-title" }, "Lo que piensa Andalucía, ", el("span", { class: "accent", text: "oleada a oleada" })),
-        el("p", { class: "lede", text: `La opinión de los andaluces desde 2019, en gráficos: ${bars_.length} Barómetros Andaluces${meta.waves.some((w) => w.series === "cis") ? `, ${meta.waves.filter((w) => w.series === "cis").length} barómetros del CIS` : ""} y ${fInt(d3.sum(meta.waves, (w) => w.n || 0))} entrevistas.` }),
+        el("p", { class: "lede", text: (() => {
+          // From the first survey with microdata: the CIS's go back decades.
+          const used = meta.waves.filter((w) => w.microdata !== false && (w.start || w.end));
+          const y0 = d3.min(used, (w) => +(w.start || w.end).slice(0, 4)) || 2019;
+          const ncis = meta.waves.filter((w) => w.series === "cis").length;
+          return `La opinión de los andaluces desde ${y0}, en gráficos: ${bars_.length} Barómetros Andaluces${ncis ? `, ${ncis} encuestas del CIS` : ""} y ${fInt(d3.sum(meta.waves, (w) => w.n || 0))} entrevistas en Andalucía.`;
+        })() }),
         // The themes, each with its colour and icon: the way in from the first screen.
         el("nav", { class: "hero-themes", "aria-label": "Temas" }, meta.families.map((f) => {
           const n = f.indicators.filter((id) => (meta.indicators.find((i) => i.id === id) || {}).waves).length;
@@ -115,15 +132,23 @@ export async function renderOverview(token) {
             el("span", { text: `${w.label} · ${fInt(w.n)} ${r.key === "cis" ? "entrevistados en Andalucía" : "entrevistas"} · campo ${fieldwork(w)}` }));
         })),
         el("button", { type: "button", class: "search-cta", onclick: () => import("../lib/palette.js").then((m) => m.openPalette()) }, "Buscar un indicador o una pregunta", el("kbd", { text: "/" })))),
+    piensaHost,
     moversHost,
+    ...(idxCfg.length ? [el("section", { class: "block" },
+      el("div", { class: "section-head" }, el("div", {}, el("h2", { text: "Los índices" }),
+        el("p", { class: "sub", text: "Varias preguntas leídas como una, de 0 (el extremo peor) a 10 (el mejor), con el 5 en el medio." })),
+        el("a", { class: "more", href: "#/temas/indices", text: "Cómo se hacen" })),
+      idxHost)] : []),
     el("section", { class: "block" },
       el("h2", { text: "Las grandes series" }),
       el("p", { class: "sub", text: "Las preguntas que más se repiten, una por gran tema. Pulsa para verlas enteras." }),
       bigHost),
     mapHost);
+  import("./piensa.js").then((m) => m.agujasPortada(piensaHost)).catch((e) => console.error(e));
   moversBlock(moversHost, { horizon: "largo", limit: 4 });
   await Promise.all([
     ...BIG.map((cfg, k) => bigCard(bigHost.children[k], cfg).then(() => bigHost.children[k] && bigHost.children[k].classList.remove("loading")).catch((e) => console.error(e))),
+    ...idxCfg.map((cfg, k) => bigCard(idxHost.children[k], cfg).then(() => idxHost.children[k] && idxHost.children[k].classList.remove("loading")).catch((e) => console.error(e))),
     mapTeaser(mapHost).catch((e) => console.error(e)),
   ]);
 }

@@ -1,6 +1,8 @@
 // The themes of the site: the families of the specs grouped so that every
 // theme has several series. Old family ids stay valid as addresses.
 export const THEMES = [
+  { id: "indices", colour: "#334155", icon: "M4 19h16M6 16V9M10 16V5M14 16v-6M18 16V7", title: "Los índices", from: ["indices"],
+    description: "Varias preguntas leídas como una, de 0 a 10: la economía personal, la economía andaluza, el clima político, el Gobierno andaluz y la identidad andaluza." },
   { id: "partidos", colour: "#2a6fcb", icon: "M5 10h14v10H5zM8 4h8l-1.5 5h-5zM9 14h6", title: "Partidos y voto", from: ["partidos_simpatia", "partidos_intencion", "partidos_recuerdo"],
     description: "El partido que sienten más cercano, al que votarían mañana y al que dicen haber votado en las elecciones andaluzas." },
   { id: "gobierno", colour: "#7b52d6", icon: "M3 9l9-5 9 5M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18", title: "Gobierno y líderes", pick: ["gestion_moreno", "gestion_junta", "gestion_sanchez"], from: ["lideres"],

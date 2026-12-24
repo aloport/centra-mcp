@@ -61,6 +61,14 @@ export async function bigCard(host, cfg) {
     series = series.filter((s) => +s.points[s.points.length - 1].date === +lastDate).sort((a, b) => b.points[b.points.length - 1].v - a.points[a.points.length - 1].v).slice(0, cfg.top);
   } else if (cfg.key) {
     series = [{ label: ind.title, colour: cssVar("--azulejo"), points: pts(data.series[(ind.series || [])[0].key], cfg.key) }];
+  } else if (cfg.bands) {
+    // Blocs or big themes: one line each.
+    const BLOC = { derecha: "pp", izquierda: "psoe", andalucistas: "aa" };
+    const main = data.series[(ind.series || [])[0].key];
+    series = cfg.bands.map((b, i) => ({ label: b.label.replace(/\s*\(.*\)$/, ""), full: b.label, colour: BLOC[b.key] ? colourFor(BLOC[b.key], 0, "party") : colourFor(`band-${b.key}`, i), points: pts(main, `b_${b.key}`) }))
+      .filter((s) => s.points.length >= 3);
+    const lastDate = d3.max(series, (s) => s.points[s.points.length - 1].date);
+    series = series.filter((s) => +s.points[s.points.length - 1].date === +lastDate).sort((a, b) => b.points[b.points.length - 1].v - a.points[a.points.length - 1].v).slice(0, cfg.top || 4);
   } else {
     const main = data.series[(ind.series || [])[0].key];
     const cats = paint(ind.categories || []).filter((c) => !(cfg.exclude || NEUTRAL).includes(c.key) && !NEUTRAL.includes(c.key) && (!cfg.parties || MAIN_PARTIES.includes(c.key)));
@@ -89,5 +97,6 @@ export function autoCfg(ind) {
   const fs = formSpec(ind);
   if (fs && fs.line) return { ind: ind.id, key: fs.line.key, unit: `% ${fs.line.label.toLowerCase()}` };
   const keys = (ind.categories || []).map((c) => c.key);
+  if (ind.form && ind.form.band_kind && (ind.form.bands || []).length) return { ind: ind.id, top: 4, bands: ind.form.bands };
   return { ind: ind.id, top: 4, parties: keys.filter((k) => MAIN_PARTIES.includes(k)).length >= 3 };
 }

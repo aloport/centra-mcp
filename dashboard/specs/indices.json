@@ -1,0 +1,2159 @@
+{
+  "id": "indices",
+  "family": "Índices",
+  "title": "Índices que juntan varias preguntas",
+  "description": "Varias preguntas leídas como una: la economía personal, la economía andaluza, el clima político, el Gobierno andaluz y la identidad andaluza, cada una en un índice de 0 a 10.",
+  "indicators": [
+    {
+      "id": "indice_economia_personal",
+      "title": "Índice de la economía personal",
+      "kind": "mean",
+      "unit": "índice de 0 a 10",
+      "question": "Índice que junta «situación económica personal», «economía personal frente a hace un año», «economía personal dentro de un año». Cada respuesta vale de 0 (el extremo peor) a 10 (el mejor), con la respuesta intermedia en 5; la cifra es la media de las respuestas de cada persona.",
+      "description": "Cómo ven los andaluces su economía personal, en una cifra: cómo está ahora, si ha mejorado en el último año y si mejorará en el próximo.",
+      "components": [
+        "economia_personal_actual",
+        "economia_personal_pasado",
+        "economia_personal_futuro"
+      ],
+      "index_family": "economia",
+      "series": [
+        {
+          "key": "main",
+          "label": "Índice de la economía personal",
+          "waves": [
+            {
+              "study": "barometro-2019-12",
+              "variable": "P1012",
+              "components": [
+                {
+                  "variable": "P1012",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1013",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                },
+                {
+                  "variable": "P1013_1",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Situación económica personal»; «Economía personal frente a hace un año»; «Economía personal dentro de un año»."
+            },
+            {
+              "study": "barometro-2020-06",
+              "variable": "P1012",
+              "components": [
+                {
+                  "variable": "P1012",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1013",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                },
+                {
+                  "variable": "P1013_1",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Situación económica personal»; «Economía personal frente a hace un año»; «Economía personal dentro de un año»."
+            },
+            {
+              "study": "barometro-2021-06",
+              "variable": "P1012",
+              "components": [
+                {
+                  "variable": "P1012",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1013",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                },
+                {
+                  "variable": "P1013_1",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Situación económica personal»; «Economía personal frente a hace un año»; «Economía personal dentro de un año»."
+            },
+            {
+              "study": "barometro-2021-09",
+              "variable": "P1012",
+              "components": [
+                {
+                  "variable": "P1012",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1013",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                },
+                {
+                  "variable": "P1013_1",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Situación económica personal»; «Economía personal frente a hace un año»; «Economía personal dentro de un año»."
+            },
+            {
+              "study": "barometro-2021-12",
+              "variable": "P1012",
+              "components": [
+                {
+                  "variable": "P1012",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1013",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                },
+                {
+                  "variable": "P1013_1",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Situación económica personal»; «Economía personal frente a hace un año»; «Economía personal dentro de un año»."
+            },
+            {
+              "study": "barometro-2022-03",
+              "variable": "P1012",
+              "components": [
+                {
+                  "variable": "P1012",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1013",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                },
+                {
+                  "variable": "P1013_1",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Situación económica personal»; «Economía personal frente a hace un año»; «Economía personal dentro de un año»."
+            },
+            {
+              "study": "barometro-2022-06",
+              "variable": "P1012",
+              "components": [
+                {
+                  "variable": "P1012",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1013",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                },
+                {
+                  "variable": "P1013_1",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Situación económica personal»; «Economía personal frente a hace un año»; «Economía personal dentro de un año»."
+            },
+            {
+              "study": "barometro-2022-09",
+              "variable": "P1012",
+              "components": [
+                {
+                  "variable": "P1012",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1013",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                },
+                {
+                  "variable": "P1013_1",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Situación económica personal»; «Economía personal frente a hace un año»; «Economía personal dentro de un año»."
+            },
+            {
+              "study": "barometro-2022-12",
+              "variable": "P1012",
+              "components": [
+                {
+                  "variable": "P1012",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1013",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                },
+                {
+                  "variable": "P1013_1",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Situación económica personal»; «Economía personal frente a hace un año»; «Economía personal dentro de un año»."
+            },
+            {
+              "study": "barometro-2023-03",
+              "variable": "P1012",
+              "components": [
+                {
+                  "variable": "P1012",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1013",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                },
+                {
+                  "variable": "P1013_1",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Situación económica personal»; «Economía personal frente a hace un año»; «Economía personal dentro de un año»."
+            },
+            {
+              "study": "barometro-2023-06",
+              "variable": "P1012",
+              "components": [
+                {
+                  "variable": "P1012",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1013",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                },
+                {
+                  "variable": "P1013_1",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Situación económica personal»; «Economía personal frente a hace un año»; «Economía personal dentro de un año»."
+            },
+            {
+              "study": "barometro-2023-09",
+              "variable": "P1012",
+              "components": [
+                {
+                  "variable": "P1012",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1013",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                },
+                {
+                  "variable": "P1013_1",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Situación económica personal»; «Economía personal frente a hace un año»; «Economía personal dentro de un año»."
+            },
+            {
+              "study": "barometro-2023-12",
+              "variable": "P1012",
+              "components": [
+                {
+                  "variable": "P1012",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1013",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                },
+                {
+                  "variable": "P1013_1",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Situación económica personal»; «Economía personal frente a hace un año»; «Economía personal dentro de un año»."
+            },
+            {
+              "study": "barometro-2024-03",
+              "variable": "P1012",
+              "components": [
+                {
+                  "variable": "P1012",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1013",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                },
+                {
+                  "variable": "P1013_1",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Situación económica personal»; «Economía personal frente a hace un año»; «Economía personal dentro de un año»."
+            },
+            {
+              "study": "barometro-2024-06",
+              "variable": "P1012",
+              "components": [
+                {
+                  "variable": "P1012",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1013",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                },
+                {
+                  "variable": "P1013_1",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Situación económica personal»; «Economía personal frente a hace un año»; «Economía personal dentro de un año»."
+            },
+            {
+              "study": "barometro-2024-09",
+              "variable": "P1012",
+              "components": [
+                {
+                  "variable": "P1012",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1013",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                },
+                {
+                  "variable": "P1013_1",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Situación económica personal»; «Economía personal frente a hace un año»; «Economía personal dentro de un año»."
+            },
+            {
+              "study": "barometro-2024-12",
+              "variable": "P1012",
+              "components": [
+                {
+                  "variable": "P1012",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1013",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                },
+                {
+                  "variable": "P1013_1",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Situación económica personal»; «Economía personal frente a hace un año»; «Economía personal dentro de un año»."
+            },
+            {
+              "study": "barometro-2025-06",
+              "variable": "P1012",
+              "components": [
+                {
+                  "variable": "P1012",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1013",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                },
+                {
+                  "variable": "P1013_1",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Situación económica personal»; «Economía personal frente a hace un año»; «Economía personal dentro de un año»."
+            },
+            {
+              "study": "barometro-2025-09",
+              "variable": "P1012",
+              "components": [
+                {
+                  "variable": "P1012",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1013",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                },
+                {
+                  "variable": "P1013_1",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Situación económica personal»; «Economía personal frente a hace un año»; «Economía personal dentro de un año»."
+            },
+            {
+              "study": "barometro-2025-12",
+              "variable": "P1012",
+              "components": [
+                {
+                  "variable": "P1012",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1013",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                },
+                {
+                  "variable": "P1013_1",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Situación económica personal»; «Economía personal frente a hace un año»; «Economía personal dentro de un año»."
+            },
+            {
+              "study": "barometro-2026-03",
+              "variable": "P1012",
+              "components": [
+                {
+                  "variable": "P1012",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1013",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                },
+                {
+                  "variable": "P10131",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Situación económica personal»; «Economía personal frente a hace un año»; «Economía personal dentro de un año»."
+            },
+            {
+              "study": "barometro-2026-06",
+              "variable": "P1012",
+              "components": [
+                {
+                  "variable": "P1012",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1013",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                },
+                {
+                  "variable": "P10131",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Situación económica personal»; «Economía personal frente a hace un año»; «Economía personal dentro de un año»."
+            },
+            {
+              "study": "barometro-2026-09",
+              "variable": "P1012",
+              "components": [
+                {
+                  "variable": "P1012",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1013",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                },
+                {
+                  "variable": "P10131",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Situación económica personal»; «Economía personal frente a hace un año»; «Economía personal dentro de un año»."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "indice_economia_andaluza",
+      "title": "Índice de la economía andaluza",
+      "kind": "mean",
+      "unit": "índice de 0 a 10",
+      "question": "Índice que junta «situación económica de andalucía», «economía andaluza frente a hace un año», «economía andaluza dentro de un año». Cada respuesta vale de 0 (el extremo peor) a 10 (el mejor), con la respuesta intermedia en 5; la cifra es la media de las respuestas de cada persona.",
+      "description": "La situación económica de Andalucía, ahora, frente a hace un año y dentro de un año, en una cifra.",
+      "components": [
+        "economia_andalucia_actual",
+        "economia_andalucia_pasado",
+        "economia_andalucia_futuro"
+      ],
+      "index_family": "economia",
+      "series": [
+        {
+          "key": "main",
+          "label": "Índice de la economía andaluza",
+          "waves": [
+            {
+              "study": "barometro-2019-06",
+              "variable": "P1009",
+              "components": [
+                {
+                  "variable": "P1009",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1010",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                },
+                {
+                  "variable": "P1011",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Situación económica de Andalucía»; «Economía andaluza frente a hace un año»; «Economía andaluza dentro de un año»."
+            },
+            {
+              "study": "barometro-2019-12",
+              "variable": "P1009",
+              "components": [
+                {
+                  "variable": "P1009",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1010",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                },
+                {
+                  "variable": "P1011",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Situación económica de Andalucía»; «Economía andaluza frente a hace un año»; «Economía andaluza dentro de un año»."
+            },
+            {
+              "study": "barometro-2020-06",
+              "variable": "P1009",
+              "components": [
+                {
+                  "variable": "P1009",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1010",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                },
+                {
+                  "variable": "P1011",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Situación económica de Andalucía»; «Economía andaluza frente a hace un año»; «Economía andaluza dentro de un año»."
+            },
+            {
+              "study": "barometro-2020-09",
+              "variable": "P1009",
+              "components": [
+                {
+                  "variable": "P1009",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1010",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                },
+                {
+                  "variable": "P1011",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Situación económica de Andalucía»; «Economía andaluza frente a hace un año»; «Economía andaluza dentro de un año»."
+            },
+            {
+              "study": "barometro-2021-03",
+              "variable": "P1009",
+              "components": [
+                {
+                  "variable": "P1009",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1010",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                },
+                {
+                  "variable": "P1011",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Situación económica de Andalucía»; «Economía andaluza frente a hace un año»; «Economía andaluza dentro de un año»."
+            },
+            {
+              "study": "barometro-2021-06",
+              "variable": "P1009",
+              "components": [
+                {
+                  "variable": "P1009",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1010",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                },
+                {
+                  "variable": "P1011",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Situación económica de Andalucía»; «Economía andaluza frente a hace un año»; «Economía andaluza dentro de un año»."
+            },
+            {
+              "study": "barometro-2021-09",
+              "variable": "P1009",
+              "components": [
+                {
+                  "variable": "P1009",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1010",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                },
+                {
+                  "variable": "P1011",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Situación económica de Andalucía»; «Economía andaluza frente a hace un año»; «Economía andaluza dentro de un año»."
+            },
+            {
+              "study": "barometro-2021-12",
+              "variable": "P1009",
+              "components": [
+                {
+                  "variable": "P1009",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1010",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                },
+                {
+                  "variable": "P1011",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Situación económica de Andalucía»; «Economía andaluza frente a hace un año»; «Economía andaluza dentro de un año»."
+            },
+            {
+              "study": "barometro-2022-03",
+              "variable": "P1009",
+              "components": [
+                {
+                  "variable": "P1009",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1010",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                },
+                {
+                  "variable": "P1011",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Situación económica de Andalucía»; «Economía andaluza frente a hace un año»; «Economía andaluza dentro de un año»."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "indice_clima_politico",
+      "title": "Índice del clima político andaluz",
+      "kind": "mean",
+      "unit": "índice de 0 a 10",
+      "question": "Índice que junta «situación política actual de andalucía», «situación política de andalucía frente a hace un año», «situación política de andalucía dentro de un año». Cada respuesta vale de 0 (el extremo peor) a 10 (el mejor), con la respuesta intermedia en 5; la cifra es la media de las respuestas de cada persona.",
+      "description": "Cómo se ve la situación política de Andalucía, ahora, frente a hace un año y dentro de un año, en una cifra.",
+      "components": [
+        "politica_andalucia_actual",
+        "politica_andalucia_pasado",
+        "politica_andalucia_futuro"
+      ],
+      "index_family": "politica",
+      "series": [
+        {
+          "key": "main",
+          "label": "Índice del clima político andaluz",
+          "waves": [
+            {
+              "study": "barometro-2019-06",
+              "variable": "P1014",
+              "components": [
+                {
+                  "variable": "P1014",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1015",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                },
+                {
+                  "variable": "P1016",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Situación política actual de Andalucía»; «Situación política de Andalucía frente a hace un año»; «Situación política de Andalucía dentro de un año»."
+            },
+            {
+              "study": "barometro-2019-12",
+              "variable": "P1014",
+              "components": [
+                {
+                  "variable": "P1014",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1015",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                },
+                {
+                  "variable": "P1016",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Situación política actual de Andalucía»; «Situación política de Andalucía frente a hace un año»; «Situación política de Andalucía dentro de un año»."
+            },
+            {
+              "study": "barometro-2021-03",
+              "variable": "P1014",
+              "components": [
+                {
+                  "variable": "P1014",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1015",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                },
+                {
+                  "variable": "P1016",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Situación política actual de Andalucía»; «Situación política de Andalucía frente a hace un año»; «Situación política de Andalucía dentro de un año»."
+            },
+            {
+              "study": "barometro-2021-12",
+              "variable": "P1014",
+              "components": [
+                {
+                  "variable": "P1014",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1015",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                },
+                {
+                  "variable": "P1016",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Situación política actual de Andalucía»; «Situación política de Andalucía frente a hace un año»; «Situación política de Andalucía dentro de un año»."
+            },
+            {
+              "study": "barometro-2022-06",
+              "variable": "P1014",
+              "components": [
+                {
+                  "variable": "P1014",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1015",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                },
+                {
+                  "variable": "P1016",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Situación política actual de Andalucía»; «Situación política de Andalucía frente a hace un año»; «Situación política de Andalucía dentro de un año»."
+            },
+            {
+              "study": "barometro-2023-06",
+              "variable": "P1014",
+              "components": [
+                {
+                  "variable": "P1014",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1015",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                },
+                {
+                  "variable": "P1016",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Situación política actual de Andalucía»; «Situación política de Andalucía frente a hace un año»; «Situación política de Andalucía dentro de un año»."
+            },
+            {
+              "study": "barometro-2023-09",
+              "variable": "P1014",
+              "components": [
+                {
+                  "variable": "P1014",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1015",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                },
+                {
+                  "variable": "P1016",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Situación política actual de Andalucía»; «Situación política de Andalucía frente a hace un año»; «Situación política de Andalucía dentro de un año»."
+            },
+            {
+              "study": "barometro-2023-12",
+              "variable": "P1014",
+              "components": [
+                {
+                  "variable": "P1014",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1015",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                },
+                {
+                  "variable": "P1016",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Situación política actual de Andalucía»; «Situación política de Andalucía frente a hace un año»; «Situación política de Andalucía dentro de un año»."
+            },
+            {
+              "study": "barometro-2024-03",
+              "variable": "P1014",
+              "components": [
+                {
+                  "variable": "P1014",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1015",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                },
+                {
+                  "variable": "P1016",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Situación política actual de Andalucía»; «Situación política de Andalucía frente a hace un año»; «Situación política de Andalucía dentro de un año»."
+            },
+            {
+              "study": "barometro-2024-06",
+              "variable": "P1014",
+              "components": [
+                {
+                  "variable": "P1014",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1015",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                },
+                {
+                  "variable": "P1016",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Situación política actual de Andalucía»; «Situación política de Andalucía frente a hace un año»; «Situación política de Andalucía dentro de un año»."
+            },
+            {
+              "study": "barometro-2024-09",
+              "variable": "P1014",
+              "components": [
+                {
+                  "variable": "P1014",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1015",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                },
+                {
+                  "variable": "P1016",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Situación política actual de Andalucía»; «Situación política de Andalucía frente a hace un año»; «Situación política de Andalucía dentro de un año»."
+            },
+            {
+              "study": "barometro-2024-12",
+              "variable": "P1014",
+              "components": [
+                {
+                  "variable": "P1014",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1015",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                },
+                {
+                  "variable": "P1016",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Situación política actual de Andalucía»; «Situación política de Andalucía frente a hace un año»; «Situación política de Andalucía dentro de un año»."
+            },
+            {
+              "study": "barometro-2025-03",
+              "variable": "P1014",
+              "components": [
+                {
+                  "variable": "P1014",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1015",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                },
+                {
+                  "variable": "P1016",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Situación política actual de Andalucía»; «Situación política de Andalucía frente a hace un año»; «Situación política de Andalucía dentro de un año»."
+            },
+            {
+              "study": "barometro-2025-06",
+              "variable": "P1014",
+              "components": [
+                {
+                  "variable": "P1014",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1015",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                },
+                {
+                  "variable": "P1016",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Situación política actual de Andalucía»; «Situación política de Andalucía frente a hace un año»; «Situación política de Andalucía dentro de un año»."
+            },
+            {
+              "study": "barometro-2025-09",
+              "variable": "P1014",
+              "components": [
+                {
+                  "variable": "P1014",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1015",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                },
+                {
+                  "variable": "P1016",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Situación política actual de Andalucía»; «Situación política de Andalucía frente a hace un año»; «Situación política de Andalucía dentro de un año»."
+            },
+            {
+              "study": "barometro-2025-12",
+              "variable": "P1014",
+              "components": [
+                {
+                  "variable": "P1014",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1015",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                },
+                {
+                  "variable": "P1016",
+                  "scores": {
+                    "1": 10,
+                    "2": 5,
+                    "3": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Situación política actual de Andalucía»; «Situación política de Andalucía frente a hace un año»; «Situación política de Andalucía dentro de un año»."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "indice_gobierno_andaluz",
+      "title": "Índice de valoración del Gobierno andaluz",
+      "kind": "mean",
+      "unit": "índice de 0 a 10",
+      "question": "Índice que junta «valoración de la gestión del gobierno de la junta de andalucía», «valoración de la gestión de juanma moreno como presidente de la junta». Cada respuesta vale de 0 (el extremo peor) a 10 (el mejor), con la respuesta intermedia en 5; la cifra es la media de las respuestas de cada persona.",
+      "description": "La gestión de la Junta de Andalucía y la de su presidente, Juanma Moreno, en una cifra.",
+      "components": [
+        "gestion_junta",
+        "gestion_moreno"
+      ],
+      "index_family": "politica",
+      "series": [
+        {
+          "key": "main",
+          "label": "Índice de valoración del Gobierno andaluz",
+          "waves": [
+            {
+              "study": "barometro-2019-06",
+              "variable": "P1017",
+              "components": [
+                {
+                  "variable": "P1017",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1018",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Valoración de la gestión del Gobierno de la Junta de Andalucía»; «Valoración de la gestión de Juanma Moreno como presidente de la Junta»."
+            },
+            {
+              "study": "barometro-2019-12",
+              "variable": "P1017",
+              "components": [
+                {
+                  "variable": "P1017",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1018",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Valoración de la gestión del Gobierno de la Junta de Andalucía»; «Valoración de la gestión de Juanma Moreno como presidente de la Junta»."
+            },
+            {
+              "study": "barometro-2020-06",
+              "variable": "P1017",
+              "components": [
+                {
+                  "variable": "P1017",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1018",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Valoración de la gestión del Gobierno de la Junta de Andalucía»; «Valoración de la gestión de Juanma Moreno como presidente de la Junta»."
+            },
+            {
+              "study": "barometro-2020-09",
+              "variable": "P1017",
+              "components": [
+                {
+                  "variable": "P1017",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1018",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Valoración de la gestión del Gobierno de la Junta de Andalucía»; «Valoración de la gestión de Juanma Moreno como presidente de la Junta»."
+            },
+            {
+              "study": "barometro-2020-12",
+              "variable": "P1017",
+              "components": [
+                {
+                  "variable": "P1017",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1018",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Valoración de la gestión del Gobierno de la Junta de Andalucía»; «Valoración de la gestión de Juanma Moreno como presidente de la Junta»."
+            },
+            {
+              "study": "barometro-2021-03",
+              "variable": "P1017",
+              "components": [
+                {
+                  "variable": "P1017",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1018",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Valoración de la gestión del Gobierno de la Junta de Andalucía»; «Valoración de la gestión de Juanma Moreno como presidente de la Junta»."
+            },
+            {
+              "study": "barometro-2021-06",
+              "variable": "P1017_1",
+              "components": [
+                {
+                  "variable": "P1017_1",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1018",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Valoración de la gestión del Gobierno de la Junta de Andalucía»; «Valoración de la gestión de Juanma Moreno como presidente de la Junta»."
+            },
+            {
+              "study": "barometro-2021-09",
+              "variable": "P1017_1",
+              "components": [
+                {
+                  "variable": "P1017_1",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1018",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Valoración de la gestión del Gobierno de la Junta de Andalucía»; «Valoración de la gestión de Juanma Moreno como presidente de la Junta»."
+            },
+            {
+              "study": "barometro-2021-12",
+              "variable": "P1017",
+              "components": [
+                {
+                  "variable": "P1017",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1018",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Valoración de la gestión del Gobierno de la Junta de Andalucía»; «Valoración de la gestión de Juanma Moreno como presidente de la Junta»."
+            },
+            {
+              "study": "barometro-2022-03",
+              "variable": "P1017",
+              "components": [
+                {
+                  "variable": "P1017",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1018",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Valoración de la gestión del Gobierno de la Junta de Andalucía»; «Valoración de la gestión de Juanma Moreno como presidente de la Junta»."
+            },
+            {
+              "study": "barometro-2025-12",
+              "variable": "P1017",
+              "components": [
+                {
+                  "variable": "P1017",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1018",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Valoración de la gestión del Gobierno de la Junta de Andalucía»; «Valoración de la gestión de Juanma Moreno como presidente de la Junta»."
+            },
+            {
+              "study": "barometro-2026-09",
+              "variable": "P1017",
+              "components": [
+                {
+                  "variable": "P1017",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P1018",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Valoración de la gestión del Gobierno de la Junta de Andalucía»; «Valoración de la gestión de Juanma Moreno como presidente de la Junta»."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "indice_identidad_andaluza",
+      "title": "Índice de identidad andaluza",
+      "kind": "mean",
+      "unit": "índice de 0 a 10",
+      "question": "Índice que junta «sentimiento de pertenencia: andaluz y español», «orgullo de ser andaluz». Cada respuesta vale de 0 (el extremo peor) a 10 (el mejor), con la respuesta intermedia en 5; la cifra es la media de las respuestas de cada persona.",
+      "description": "Cuán andaluz se siente cada uno frente a español y cuánto orgullo siente de ser andaluz, en una cifra.",
+      "components": [
+        "sentimiento_pertenencia",
+        "orgullo_andaluz"
+      ],
+      "index_family": "identidad",
+      "series": [
+        {
+          "key": "main",
+          "label": "Índice de identidad andaluza",
+          "waves": [
+            {
+              "study": "identidad-de-andalucia-2021",
+              "variable": "P11",
+              "components": [
+                {
+                  "variable": "P11",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P9",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Sentimiento de pertenencia: andaluz y español»; «Orgullo de ser andaluz»."
+            },
+            {
+              "study": "identidad-de-andalucia-2022",
+              "variable": "P10",
+              "components": [
+                {
+                  "variable": "P10",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P8",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Sentimiento de pertenencia: andaluz y español»; «Orgullo de ser andaluz»."
+            },
+            {
+              "study": "identidad-de-andalucia-2024",
+              "variable": "P29",
+              "components": [
+                {
+                  "variable": "P29",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P26",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Sentimiento de pertenencia: andaluz y español»; «Orgullo de ser andaluz»."
+            },
+            {
+              "study": "identidad-de-andalucia-2025",
+              "variable": "P29",
+              "components": [
+                {
+                  "variable": "P29",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P23",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Sentimiento de pertenencia: andaluz y español»; «Orgullo de ser andaluz»."
+            },
+            {
+              "study": "identidad-de-andalucia-2026",
+              "variable": "P17",
+              "components": [
+                {
+                  "variable": "P17",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                },
+                {
+                  "variable": "P11",
+                  "scores": {
+                    "1": 10,
+                    "2": 7.5,
+                    "3": 5,
+                    "4": 2.5,
+                    "5": 0
+                  }
+                }
+              ],
+              "wording": "Índice de 0 a 10: media de las respuestas de cada persona a estas preguntas: «Sentimiento de pertenencia: andaluz y español»; «Orgullo de ser andaluz»."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

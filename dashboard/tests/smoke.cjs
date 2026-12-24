@@ -42,6 +42,19 @@ const chrome = process.env.CHROME_PATH || ["/usr/bin/google-chrome", "/usr/bin/c
   const preguntas = await page.evaluate(async () => { const r = await fetch("data/preguntas.json"); return r.ok ? r.json() : null; }).catch(() => null);
   if (!preguntas || preguntas.length < 2000) problems.push(`contract: only ${preguntas ? preguntas.length : 0} questions in the search index`);
   if (preguntas && !preguntas.some((e) => /vegetariano/i.test(e.answers || ""))) problems.push("contract: the search index has no answer labels");
+  // Qué piensa: items, the rest of Spain beside the CIS's, the front page's needles.
+  const pz = await page.evaluate(async () => { const r = await fetch("data/piensa.json"); return r.ok ? r.json() : null; }).catch(() => null);
+  if (!pz || Object.keys(pz.items || {}).length < 1000) problems.push(`contract: piensa.json has ${pz ? Object.keys(pz.items || {}).length : 0} items (expected 1000 or more)`);
+  else {
+    const withResto = Object.values(pz.items).filter((it) => Object.values(it.k || {}).some((k) => k.cis)).length;
+    if (withResto < 50) problems.push(`contract: only ${withResto} items of piensa.json are set against the rest of Spain`);
+    const bad = Object.entries(pz.items).filter(([, it]) => it.top && !it.multiple && it.kind !== "multiple" && it.top.reduce((a, k) => a + ((it.k[k] || {}).now || [0])[0], 0) > 101);
+    if (bad.length) problems.push(`contract: ${bad.length} items whose three answers add to more than 100 (${bad[0][0]})`);
+    const claims = ((pz.lecturas || {}).temas || []).flatMap((t) => t.claims || []);
+    if (claims.length && claims.filter((c) => c.ok).length < claims.length * 0.6) problems.push(`contract: only ${claims.filter((c) => c.ok).length} of ${claims.length} readings still hold`);
+  }
+  const pp = await page.evaluate(async () => { const r = await fetch("data/piensa_portada.json"); return r.ok ? r.json() : null; }).catch(() => null);
+  if (!pp || (pp.agujas || []).length < 6) problems.push(`contract: the front page has ${pp ? (pp.agujas || []).length : 0} needles (expected 6 or more)`);
   const onePerSeries = preguntas ? ["barometro", "cis", "identidad", "electorales", "tendencias", "otros"].map((sr) => preguntas.find((e) => e.series === sr && e.waves.length === 1)).concat(preguntas.filter((e) => e.series === "cis" && e.waves.length >= 20).slice(0, 2)).filter(Boolean) : [];
 
   const routes = ["#/", "#/indicadores", "#/explorador", "#/cobertura", "#/oleadas", "#/metodo", "#/no-existe", "#/indicadores/no_existe",
@@ -62,7 +75,7 @@ const chrome = process.env.CHROME_PATH || ["/usr/bin/google-chrome", "/usr/bin/c
     "#/indicadores/problema_espana?serie=cis", "#/indicadores/intencion_voto?serie=cis", "#/indicadores/cis_lideres_nacionales",
     "#/indicadores/cis_confianza_lideres", "#/indicadores/cis_economia_espana", "#/indicadores/cis_intencion_generales",
     "#/indicadores/sentimiento_pertenencia?desglose=desg_edad", "#/indicadores/orgullo_andaluz?desglose=desg_sexo", "#/indicadores/bandera_evoca?desglose=desg_partido",
-    "#/cambios", "#/cambios?plazo=largo", "#/cambios?plazo=corto",
+    "#/cambios", "#/cambios?plazo=largo", "#/cambios?plazo=corto", "#/piensa",
     ...indicators.filter((i) => i.form && ["intensidad", "valorada", "bipolar", "escala_numerica"].includes(i.form.type)).slice(0, 12).map((i) => `#/indicadores/${i.id}?forma=respuestas`),
     "#/indicadores/religiosidad?desglose=desg_edad", "#/indicadores/gestion_moreno?forma=saldo&vista=mapa",
     // Joint index of two sources, the source picker, and the views of one question.

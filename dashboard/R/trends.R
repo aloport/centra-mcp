@@ -58,7 +58,10 @@ trend_targets <- function(ind, series_keys) {
     return(list(list(series = first, key = "saldo", label = "Saldo", unit = "saldo")))
   }
   cats <- Filter(function(c) !c$key %in% c(NON_SUBSTANTIVE, RESIDUAL_ANSWERS), ind$categories %||% list())
-  lapply(cats, function(c) list(series = first, key = c$key, label = c$label, unit = "pct"))
+  out <- lapply(cats, function(c) list(series = first, key = c$key, label = c$label, unit = "pct"))
+  # The big themes of the problems and the party blocs (those that join answers).
+  for (b in (ind$form$bands %||% ind$bands) %||% list()) if (length(unlist(b$keys)) > 1 && !is.null(ind$form$band_kind %||% ind$band_kind)) out[[length(out) + 1]] <- list(series = first, key = paste0("b_", b$key), label = b$label, unit = "pct")
+  out
 }
 
 # Two sources of one question (the Barómetro Andaluz and the CIS), as in the
@@ -207,7 +210,8 @@ build_trends <- function(ind_dir, indicators, waves, log, noise_factor = 4, nois
         if (b$study %in% names(date_of) && ("*" %in% aff || tg$key %in% aff || tg$series %in% aff || identical(tg$key, "saldo"))) cut <- max(cut, date_of[[b$study]])
       }
       for (h in names(horizons)) {
-        h_from <- if (cis_series) (if (h == "medio") slatest - 730 else cis_from) else horizons[[h]]$from
+        # The long run is read from the same year for every survey, so that a CIS series back to 1979 is compared like with like.
+        h_from <- if (cis_series) (if (h == "medio") slatest - 730 else max(cis_from, horizons[[h]]$from)) else horizons[[h]]$from
         use <- pts[pts$firm %in% sfirm & pts$date >= max(h_from, cut), ]
         if (h == "medio") {
           # The last twelve months against the twelve before: the mean of the

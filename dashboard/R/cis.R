@@ -26,6 +26,8 @@ cis_waves <- function() {
     id = vapply(st, `[[`, "", "id"), series = "cis", label = vapply(st, `[[`, "", "label"), firm = "CIS",
     start = vapply(st, `[[`, "", "start"), end = vapply(st, `[[`, "", "end"), doi = NA_character_, report_doi = NA_character_,
     url = paste0("https://www.cis.es/es/estudios"), n = vapply(st, function(s) as.integer(s$n), 0L), weight = "PESOCCAA",
+    # An Andalusian study of the CIS (pre- and post-electoral, regional barometers) by its title.
+    title = vapply(st, function(s) s$title %||% NA_character_, ""),
     stringsAsFactors = FALSE
   )
 }
@@ -39,13 +41,29 @@ cis_load <- function(study) {
   tryCatch(asNamespace("cismcp")$load_study(sub("^cis-", "", study)), error = function(e) NULL)
 }
 
-# The Andalusian respondents, with the regional weight; no strata.
+# The Andalusian respondents (CCAA = 1, or the Andalusian provinces in the
+# older files without it), with the regional weight, or the file's weight when
+# it has no regional one; no strata.
 cis_sample <- function(ds) {
   ns <- asNamespace("centramcp")
-  cc <- ns$codes_of(ns$ds_col(ds, "CCAA"))
-  w <- if ("PESOCCAA" %in% ds$variables) as.numeric(ns$codes_of(ns$ds_col(ds, "PESOCCAA"))) else rep(1, ds$n_rows)
-  frame <- !is.na(cc) & cc == 1 & !is.na(w) & w >= 0
-  list(w = ifelse(frame, w, 0), frame = frame, strata = NULL, weight = "PESOCCAA")
+  and <- if ("CCAA" %in% ds$variables) { cc <- ns$codes_of(ns$ds_col(ds, "CCAA")); !is.na(cc) & cc == 1 }
+    else if ("PROV" %in% ds$variables) ns$codes_of(ns$ds_col(ds, "PROV")) %in% c(4, 11, 14, 18, 21, 23, 29, 41) else rep(FALSE, ds$n_rows)
+  wv <- intersect(c("PESOCCAA", "PESO"), ds$variables)
+  w <- if (length(wv)) as.numeric(ns$codes_of(ns$ds_col(ds, wv[1]))) else rep(1, ds$n_rows)
+  frame <- and & !is.na(w) & w >= 0
+  list(w = ifelse(frame, w, 0), frame = frame, strata = NULL, weight = if (length(wv)) wv[1] else "ninguna")
+}
+
+# The rest of Spain, to set Andalusia against: everyone else in the file, with
+# the national weight (PESO), which makes the file add up for Spain.
+cis_sample_resto <- function(ds) {
+  ns <- asNamespace("centramcp")
+  and <- cis_sample(ds)$frame
+  wv <- intersect(c("PESO", "PONDERA", "PESOCCAA"), ds$variables)
+  w <- if (length(wv)) as.numeric(ns$codes_of(ns$ds_col(ds, wv[1]))) else rep(1, ds$n_rows)
+  has_region <- any(c("CCAA", "PROV") %in% ds$variables)
+  frame <- has_region & !and & !is.na(w) & w >= 0
+  list(w = ifelse(frame, w, 0), frame = frame, strata = NULL, weight = if (length(wv)) wv[1] else "ninguna")
 }
 
 # The cache: one file per study, with the estimate of every indicator and series.
@@ -60,6 +78,7 @@ cis_cache_read <- function(study) {
     if (is.null(e)) return(NULL)
     for (k in c("v", "raw", "m")) if (!is.null(e[[k]])) e[[k]] <- lapply(e[[k]], function(z) as.numeric(unlist(z)))
     if (!is.null(e$by)) e$by <- lapply(e$by, function(g) lapply(g, fix))
+    if (!is.null(e$resto)) e$resto$v <- lapply(e$resto$v, function(z) as.numeric(unlist(z)))
     e
   }
   x$estimates <- lapply(x$estimates %||% list(), function(ind) lapply(ind, fix))
@@ -70,6 +89,8 @@ cis_cache_get <- function(study, ind_id, series_key) cis_cache_read(study)$estim
 cis_cache_put <- function(study, ind_id, series_key, est) {
   x <- cis_cache_read(study)
   x$study <- study
+  # Older studies keep no profile cells: the profiles read only the last waves.
+  if (as.integer(sub("^cis-", "", study)) < 3413 && !is.null(est$by)) est$by <- est$by[setdiff(names(est$by), PROFILE_ONLY)]
   x$estimates[[ind_id]][[series_key]] <- est
   x$dirty <- TRUE
   cis_cache_env[[study]] <- x

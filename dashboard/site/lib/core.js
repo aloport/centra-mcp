@@ -230,7 +230,7 @@ export function waveMonth(w) {
   return fMonthYear(w.date);
 }
 // The label of a wave in running text: "Barómetro de septiembre de 2026".
-export const waveName = (w) => (w.series === "barometro" ? `Barómetro de ${waveMonth(w)}` : w.series === "cis" ? `Barómetro del CIS de ${waveMonth(w)}` : `Identidad de Andalucía ${w.date.getFullYear()}`);
+export const waveName = (w) => (w.series === "barometro" ? `Barómetro de ${waveMonth(w)}` : w.series === "cis" ? (w.title ? `${w.title} (CIS)` : `Barómetro del CIS de ${waveMonth(w)}`) : `Identidad de Andalucía ${w.date.getFullYear()}`);
 
 export function download(name, content, type) {
   const blob = content instanceof Blob ? content : new Blob([content], { type });

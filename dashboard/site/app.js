@@ -13,10 +13,11 @@ import { renderWaves } from "./views/waves.js";
 import { renderMethod } from "./views/method.js";
 import { renderChanges } from "./views/changes.js";
 import { renderThemes } from "./views/themes.js";
+import { renderPiensa } from "./views/piensa.js";
 import { renderProvinces } from "./views/provinces.js";
 import { renderProfiles } from "./views/profiles.js";
 
-const VIEWS = ["portada", "temas", "territorio", "perfiles", "indicadores", "cambios", "explorador", "cobertura", "oleadas", "metodo"];
+const VIEWS = ["portada", "piensa", "temas", "territorio", "perfiles", "indicadores", "cambios", "explorador", "cobertura", "oleadas", "metodo"];
 
 let lastPath = null;
 async function route() {
@@ -39,6 +40,10 @@ async function route() {
   const params = new URLSearchParams(query || "");
   // The page at another address may name a section as it was (view-provincias).
   const OLD_IDS = { territorio: "view-provincias" };
+  // A section the page does not have yet (an older copy of the page): made here.
+  if (!document.getElementById(`view-${view}`) && !(OLD_IDS[view] && document.getElementById(OLD_IDS[view])) && $("#main")) {
+    $("#main").append(el("section", { id: `view-${view}`, class: "view view-wide", hidden: true }, el("div", { id: view })));
+  }
   const sectionId = document.getElementById(`view-${view}`) ? `view-${view}` : OLD_IDS[view] || `view-${view}`;
   for (const s of $$(".view")) s.hidden = s.id !== sectionId;
   // An indicator lives inside a topic: the "Temas" tab stays lit.
@@ -51,6 +56,7 @@ async function route() {
   if (err) err.remove();
   try {
     if (view === "portada") await renderOverview(token);
+    else if (view === "piensa") await renderPiensa(token);
     else if (view === "temas") await renderThemes(id, token);
     else if (view === "territorio") await renderProvinces(id, params, token);
     else if (view === "perfiles") await renderProfiles(params, token);

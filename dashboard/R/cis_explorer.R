@@ -10,8 +10,12 @@ CIS_EXPLORER_DIR <- file.path(CIS_DIR, "explorer")
 CIS_SKIP <- "^(ESTUDIO|ENTREV|REGISTRO|CUES|TIPO_TEL|CCAA|PROV|MUN|CAPITAL|IA_.*|PESO.*|ESTRATO.*|FECHA.*|HORA.*|DURACION.*|NUMENTR.*|NUMREG.*)$"
 MONTHS_LONG_ES <- c(ene = "enero", feb = "febrero", mar = "marzo", abr = "abril", may = "mayo", jun = "junio", jul = "julio", ago = "agosto", sep = "septiembre", oct = "octubre", nov = "noviembre", dic = "diciembre")
 
+# Every question of the barometers from 2023 on (3413 and later): the older
+# studies enter through the long series of the indicators, not one by one.
+CIS_EXPLORER_FROM <- 3413
 cis_explorer_studies <- function() {
   st <- jsonlite::read_json(file.path(CIS_DIR, "estudios.json"))$studies
+  st <- Filter(function(s) as.integer(sub("^cis-", "", s$id)) >= CIS_EXPLORER_FROM && grepl("^[a-z]{3} [0-9]{4}$", s$label %||% ""), st)
   do.call(rbind, lapply(st, function(s) {
     parts <- strsplit(s$label, " ")[[1]]
     data.frame(id = s$id, title = sprintf("Barómetro del CIS de %s de %s", MONTHS_LONG_ES[[parts[1]]], parts[2]), series = "cis",
@@ -31,24 +35,44 @@ cis_item_label <- function(variable, label) {
   label
 }
 
+# The question texts of the CIS catalogue (cis/preguntas_texto.json, kept by
+# cis_qtext.R): a variable's question is the one whose title is its label, or
+# the only one whose text names its item ("Sorpresa, incredulidad").
+CIS_TEXTS <- file.path(CIS_DIR, "preguntas_texto.json")
+cis_wording <- function(qs, label) {
+  if (!length(qs) || is.na(label)) return(NA_character_)
+  ns <- asNamespace("centramcp")
+  head <- vapply(qs, function(q) trimws(sub("\\s+--.*$", "", q$text %||% "")), "")
+  nl <- ns$normalise_text(label)
+  same <- which(ns$normalise_text(vapply(qs, function(q) q$title %||% "", "")) == nl)
+  if (length(same) == 1) return(head[same])
+  if (nchar(nl) < 6) return(NA_character_)
+  has <- which(vapply(qs, function(q) grepl(nl, ns$normalise_text(q$text %||% ""), fixed = TRUE), logical(1)))
+  if (length(has) == 1 && nzchar(head[has])) paste0(head[has], " — ", label) else NA_character_
+}
+
 # The questions of the CIS barometers, in the form of centramcp's question table.
 cis_question_table <- function(studies, log) {
   # Without the CIS package (the workflow), no files to read: the kept estimates are used.
   if (!requireNamespace("cismcp", quietly = TRUE)) return(NULL)
   cs <- asNamespace("cismcp")
+  texts <- if (file.exists(CIS_TEXTS)) jsonlite::read_json(CIS_TEXTS) else list()
   rows <- list()
   for (id in studies$id) {
     ds <- tryCatch(cis_load(id), error = function(e) NULL)
     if (is.null(ds)) next
     vars <- ds$variables[!grepl(CIS_SKIP, toupper(ds$variables))]
     for (v in vars) {
-      lab <- tryCatch(cs$variable_label(ds, v), error = function(e) NA_character_)
-      if (is.null(lab) || is.na(lab) || !nzchar(lab)) next
-      lab <- cis_item_label(v, lab)
+      lab0 <- tryCatch(cs$variable_label(ds, v), error = function(e) NA_character_)
+      if (is.null(lab0) || is.na(lab0) || !nzchar(lab0)) next
+      wording <- cis_wording(texts[[id]], lab0)
+      lab <- cis_item_label(v, lab0)
+      # An item named only by itself is kept when the catalogue says what it asks.
+      if (is.na(lab) && !is.na(wording)) lab <- lab0
       if (is.na(lab)) next
       vl <- tryCatch(cs$value_labels(ds, v), error = function(e) NULL)
       rows[[length(rows) + 1]] <- data.frame(study = id, variable = v, label = lab,
-        values = if (length(vl)) paste(as.character(vl), collapse = " | ") else "", wording = "", stringsAsFactors = FALSE)
+        values = if (length(vl)) paste(as.character(vl), collapse = " | ") else "", wording = if (is.na(wording)) "" else wording, stringsAsFactors = FALSE)
     }
   }
   if (!length(rows)) return(NULL)
@@ -74,7 +98,7 @@ cis_explorer <- function(out, log, bar_waves, curated = NULL) {
   unlink(tmp, recursive = TRUE)
   dir.create(file.path(tmp, "explorer"), recursive = TRUE)
   idx <- build_explorer(table, bar_waves, tmp, log, curated = curated, studies = studies,
-    loader = cis_load, sampler = function(ds, st) cis_sample(ds))
+    loader = cis_load, sampler = function(ds, st) cis_sample(ds), compare_sampler = function(ds, st) cis_sample_resto(ds))
   unlink(CIS_EXPLORER_DIR, recursive = TRUE)
   dir.create(CIS_EXPLORER_DIR, recursive = TRUE)
   files <- list.files(file.path(tmp, "explorer"), full.names = TRUE)

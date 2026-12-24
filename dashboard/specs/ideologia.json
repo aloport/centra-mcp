@@ -379,6 +379,3830 @@
           "source": "cis",
           "waves": [
             {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1421",
+              "variable": "P38",
+              "weight": "PESO",
+              "note": "Estudio andaluz del CIS: toda su muestra es de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1463",
+              "variable": "P39",
+              "weight": "PESO",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1471",
+              "variable": "P43",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-1472",
+              "variable": "P19",
+              "weight": "PESO",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1478",
+              "variable": "P35",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1492",
+              "variable": "P41",
+              "weight": "PESO",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1498",
+              "variable": "P27",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                8,
+                9,
+                88,
+                99
+              ],
+              "study": "cis-1504",
+              "variable": "P39",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1517",
+              "variable": "P36",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1525",
+              "variable": "P16",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1542",
+              "variable": "P28",
+              "weight": "PESO",
+              "note": "Estudio andaluz del CIS: toda su muestra es de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1552",
+              "variable": "P46",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1559",
+              "variable": "P54",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1567",
+              "variable": "P63",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1595",
+              "variable": "P26",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1597",
+              "variable": "P57",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1614",
+              "variable": "P44",
+              "weight": "PESO",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1654",
+              "variable": "P19",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1695",
+              "variable": "P40",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1697",
+              "variable": "P47",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1699",
+              "variable": "P51",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1707",
+              "variable": "P36",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1712",
+              "variable": "P41",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1723",
+              "variable": "P47",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1725",
+              "variable": "P40",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1736",
+              "variable": "P52",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1745",
+              "variable": "P46",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1751",
+              "variable": "P34",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1761",
+              "variable": "P33",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1763",
+              "variable": "P30",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1767",
+              "variable": "P39",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1773",
+              "variable": "P44",
+              "weight": "PESO",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1778",
+              "variable": "P31",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1785",
+              "variable": "P44",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1791",
+              "variable": "P35",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1798",
+              "variable": "P30",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1801",
+              "variable": "P27",
+              "weight": "PESO",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1808",
+              "variable": "P45",
+              "weight": "PESO",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1816",
+              "variable": "P35",
+              "weight": "PESO",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1819",
+              "variable": "P20",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1821",
+              "variable": "P18",
+              "weight": "PESOCCAA",
+              "note": "Estudio andaluz del CIS: toda su muestra es de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1839",
+              "variable": "P16",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1845",
+              "variable": "P33",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1850",
+              "variable": "P36",
+              "weight": "PESOCCAA",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1858",
+              "variable": "P32",
+              "weight": "PESO",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1860",
+              "variable": "P30",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1864",
+              "variable": "P32",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1870",
+              "variable": "P35",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1871",
+              "variable": "P28",
+              "weight": "PESO",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1876",
+              "variable": "P39",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1881",
+              "variable": "P14",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1883",
+              "variable": "P33",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1884",
+              "variable": "P23",
+              "weight": "PESO",
+              "note": "Estudio andaluz del CIS: toda su muestra es de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1901",
+              "variable": "P34",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1906",
+              "variable": "P25",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1910",
+              "variable": "P34",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1913",
+              "variable": "P32",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1970",
+              "variable": "P38",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1972",
+              "variable": "P38",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1977",
+              "variable": "P38",
+              "weight": "PESO",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1979",
+              "variable": "P38",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1980",
+              "variable": "P47",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1984",
+              "variable": "P46",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1983",
+              "variable": "P30",
+              "weight": "PESO",
+              "note": "Estudio andaluz del CIS: toda su muestra es de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1989",
+              "variable": "P33",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1993",
+              "variable": "P34",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-1996",
+              "variable": "P25",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-2002",
+              "variable": "P42",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-2007",
+              "variable": "P28",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-2013",
+              "variable": "P20",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-2016",
+              "variable": "P31",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-2018",
+              "variable": "P46",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2042",
+              "variable": "P36",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2025",
+              "variable": "P9",
+              "weight": "PESO",
+              "note": "Estudio andaluz del CIS: toda su muestra es de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2044",
+              "variable": "P16",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2046",
+              "variable": "P23",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                88,
+                99
+              ],
+              "study": "cis-2048",
+              "variable": "P39",
+              "weight": "PESO",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2050",
+              "variable": "P39",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2055",
+              "variable": "P17",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2059",
+              "variable": "P29",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2062",
+              "variable": "P17",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2065",
+              "variable": "P35",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2066",
+              "variable": "P41",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2068",
+              "variable": "P41",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2073",
+              "variable": "P43",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2076",
+              "variable": "P45",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2077",
+              "variable": "P44",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2083",
+              "variable": "P42",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2085",
+              "variable": "P41",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2089",
+              "variable": "P29",
+              "weight": "PESO",
+              "note": "Estudio andaluz del CIS: toda su muestra es de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2100",
+              "variable": "P39",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2102",
+              "variable": "P21",
+              "weight": "PESO",
+              "note": "Estudio andaluz del CIS: toda su muestra es de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2106",
+              "variable": "P18",
+              "weight": "PESO",
+              "note": "Estudio andaluz del CIS: toda su muestra es de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2151",
+              "variable": "P43",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2156",
+              "variable": "P32",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2181",
+              "variable": "P36",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2184",
+              "variable": "P45",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2188",
+              "variable": "P47",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2190",
+              "variable": "P43",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2194",
+              "variable": "P43",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2196",
+              "variable": "P40",
+              "weight": "PESO",
+              "note": "Estudio andaluz del CIS: toda su muestra es de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2197",
+              "variable": "P43",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2204",
+              "variable": "P47",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2207",
+              "variable": "P7",
+              "weight": "PESO",
+              "note": "Estudio andaluz del CIS: toda su muestra es de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2208",
+              "variable": "P37",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2210",
+              "variable": "P24",
+              "weight": "PESO",
+              "note": "Estudio andaluz del CIS: toda su muestra es de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2211",
+              "variable": "P38",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2217",
+              "variable": "P30",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2220",
+              "variable": "P31",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2222",
+              "variable": "P37",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2225",
+              "variable": "P28",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2229",
+              "variable": "P34",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2382",
+              "variable": "P38",
+              "weight": {},
+              "note": "Estudio andaluz del CIS: toda su muestra es de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2387",
+              "variable": "P19",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2392",
+              "variable": "P28",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2448",
+              "variable": "P33",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2463",
+              "variable": "P37",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2481",
+              "variable": "P25",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2531",
+              "variable": "P34",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2535",
+              "variable": "P22",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2556",
+              "variable": "P15",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2570",
+              "variable": "P29",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2607",
+              "variable": "P21",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2618",
+              "variable": "P27",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2630",
+              "variable": "P26",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2633",
+              "variable": "P25",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2640",
+              "variable": "P30",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2672",
+              "variable": "P25",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2677",
+              "variable": "P19",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2678",
+              "variable": "P19",
+              "weight": {},
+              "note": "Estudio andaluz del CIS: toda su muestra es de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2681",
+              "variable": "p22",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2700",
+              "variable": "P25",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2705",
+              "variable": "P21",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2724",
+              "variable": "P24",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2728",
+              "variable": "P16",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2735",
+              "variable": "p16",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2742",
+              "variable": "P23",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2746",
+              "variable": "P25",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2749",
+              "variable": "P16",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2754",
+              "variable": "P24",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2758",
+              "variable": "P23",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2761",
+              "variable": "P28",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2763",
+              "variable": "P26",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2766",
+              "variable": "P39",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2769",
+              "variable": "p25",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2771",
+              "variable": "p21",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2775",
+              "variable": "P24",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2782",
+              "variable": "P19",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2798",
+              "variable": "P24",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2801",
+              "variable": "P27",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2811",
+              "variable": "P17",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2815",
+              "variable": "P21",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2824",
+              "variable": "P21",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2828",
+              "variable": "P23",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2831",
+              "variable": "P25",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2834",
+              "variable": "P24",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2843",
+              "variable": "P18",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2844",
+              "variable": "P34",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2847",
+              "variable": "P28",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2856",
+              "variable": "P27",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2859",
+              "variable": "P26",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2861",
+              "variable": "P25",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2864",
+              "variable": "P31",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2885",
+              "variable": "P29",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2888",
+              "variable": "P32",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2909",
+              "variable": "P26",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2911",
+              "variable": "P35",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2927",
+              "variable": "P27",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2941",
+              "variable": "P22",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2951",
+              "variable": "P18",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2960",
+              "variable": "P25",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2972",
+              "variable": "P24",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2976",
+              "variable": "P20",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-2993",
+              "variable": "P18",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3001",
+              "variable": "P24",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3005",
+              "variable": "P27",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3008",
+              "variable": "P24",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3011",
+              "variable": "P19",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3013",
+              "variable": "P25",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3017",
+              "variable": "P36",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3024",
+              "variable": "P23",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3029",
+              "variable": "P29",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3033",
+              "variable": "P19",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3038",
+              "variable": "P47",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3041",
+              "variable": "P25",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3045",
+              "variable": "P24",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3047",
+              "variable": "P32",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3050",
+              "variable": "P20",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3053",
+              "variable": "P27",
+              "weight": "PESO",
+              "note": "Estudio andaluz del CIS: toda su muestra es de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3052",
+              "variable": "P30",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3057",
+              "variable": "P45",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3079",
+              "variable": "P35",
+              "weight": {},
+              "note": "Estudio andaluz del CIS: toda su muestra es de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3082",
+              "variable": "P25",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3101",
+              "variable": "P24",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3104",
+              "variable": "P22",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3109",
+              "variable": "P32",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3114",
+              "variable": "P25",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3118",
+              "variable": "P19",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3121",
+              "variable": "P21",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3124",
+              "variable": "P18",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3128",
+              "variable": "P47",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3131",
+              "variable": "P45",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3134",
+              "variable": "P17",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3138",
+              "variable": "P19",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3142",
+              "variable": "P34",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3146",
+              "variable": "P45",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3149",
+              "variable": "P35",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3156",
+              "variable": "P22",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3162",
+              "variable": "P26",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3168",
+              "variable": "P27",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3170",
+              "variable": "P28",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3173",
+              "variable": "P20",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3175",
+              "variable": "P18",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3179",
+              "variable": "P34",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3183",
+              "variable": "P19",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3187",
+              "variable": "P30",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3191",
+              "variable": "P23",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3195",
+              "variable": "P26",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3199",
+              "variable": "P27",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3203",
+              "variable": "P18",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3205",
+              "variable": "P31",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3207",
+              "variable": "P32",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3210",
+              "variable": "P21",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3213",
+              "variable": "P30",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3217",
+              "variable": "P32",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3219",
+              "variable": "P18",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3223",
+              "variable": "P23",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3226",
+              "variable": "P28",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3234",
+              "variable": "P37",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3236",
+              "variable": "P30",
+              "weight": "PESO",
+              "note": "Estudio andaluz del CIS: toda su muestra es de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3238",
+              "variable": "P32",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3240",
+              "variable": "P36",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3247",
+              "variable": "P24",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3252",
+              "variable": "P33",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3257",
+              "variable": "P34",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3261",
+              "variable": "P27",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3267",
+              "variable": "C3",
+              "weight": "PESO",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3271",
+              "variable": "ESCIDEOL",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3273",
+              "variable": "ESCIDEOL",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3277",
+              "variable": "ESCIDEOL",
+              "weight": "PESOCCAA",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3281",
+              "variable": "ESCIDEOL",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3283",
+              "variable": "ESCIDEOL",
+              "weight": "PESO",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3288",
+              "variable": "ESCIDEOL",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3292",
+              "variable": "ESCIDEOL",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3296",
+              "variable": "ESCIDEOL",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3303",
+              "variable": "ESCIDEOL",
+              "weight": "PESOCCAA",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3307",
+              "variable": "ESCIDEOL",
+              "weight": "PESOCCAA",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3309",
+              "variable": "ESCIDEOL",
+              "weight": "PESOCCAA",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3313",
+              "variable": "ESCIDEOL",
+              "weight": "PESOCCAA",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3322",
+              "variable": "ESCIDEOL",
+              "weight": "PESOCCAA",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3326",
+              "variable": "ESCIDEOL",
+              "weight": "PESOCCAA",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3330",
+              "variable": "ESCIDEOL",
+              "weight": "PESOCCAA",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3334",
+              "variable": "ESCIDEOL",
+              "weight": "PESOCCAA",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3337",
+              "variable": "ESCIDEOL",
+              "weight": "PESOCCAA",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3340",
+              "variable": "ESCIDEOL",
+              "weight": "PESOCCAA",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3344",
+              "variable": "ESCIDEOL",
+              "weight": "PESOCCAA",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3351",
+              "variable": "ESCIDEOL",
+              "weight": "PESOCCAA",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3355",
+              "variable": "ESCIDEOL",
+              "weight": "PESOCCAA",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3359",
+              "variable": "ESCIDEOL",
+              "weight": "PESOCCAA",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3363",
+              "variable": "ESCIDEOL",
+              "weight": "PESOCCAA",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3365",
+              "variable": "ESCIDEOL",
+              "weight": "PESO",
+              "note": "Estudio andaluz del CIS: toda su muestra es de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3366",
+              "variable": "ESCIDEOL",
+              "weight": "PESOCCAA",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3367",
+              "variable": "ESCIDEOL",
+              "weight": "PESO",
+              "note": "Estudio andaluz del CIS: toda su muestra es de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3370",
+              "variable": "ESCIDEOL",
+              "weight": "PESO",
+              "note": "Estudio andaluz del CIS: toda su muestra es de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3371",
+              "variable": "ESCIDEOL",
+              "weight": "PESOCCAA",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3375",
+              "variable": "ESCIDEOL",
+              "weight": "PESOCCAA",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3380",
+              "variable": "ESCIDEOL",
+              "weight": "PESOCCAA",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3388",
+              "variable": "ESCIDEOL",
+              "weight": "PESOCCAA",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3390",
+              "variable": "ESCIDEOL",
+              "weight": "PESOCCAA",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3395",
+              "variable": "ESCIDEOL",
+              "weight": "PESOCCAA",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3398",
+              "variable": "ESCIDEOL",
+              "weight": "PESOCCAA",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3403",
+              "variable": "ESCIDEOL",
+              "weight": "PESOCCAA",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "valid": [
+                1,
+                10
+              ],
+              "exclude": [
+                98,
+                99
+              ],
+              "study": "cis-3405",
+              "variable": "ESCIDEOL",
+              "weight": "PESOCCAA",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
               "study": "cis-3413",
               "variable": "ESCIDEOL",
               "valid": [
@@ -8907,6 +12731,1418 @@
           "label": "Andalucía (CIS)",
           "source": "cis",
           "waves": [
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-1208",
+              "variable": "P31",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-1250",
+              "variable": "P33",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-1279",
+              "variable": "P58",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-1283",
+              "variable": "P39",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-1294",
+              "variable": "P40",
+              "weight": "PESO",
+              "note": "Estudio andaluz del CIS: toda su muestra es de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-1300",
+              "variable": "P43",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-1302",
+              "variable": "P39",
+              "weight": "PESO",
+              "note": "Estudio andaluz del CIS: toda su muestra es de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-1316",
+              "variable": "P24",
+              "weight": "PESO",
+              "note": "Estudio andaluz del CIS: toda su muestra es de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-1320",
+              "variable": "P17",
+              "weight": "PESO",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-1421",
+              "variable": "P49",
+              "weight": "PESO",
+              "note": "Estudio andaluz del CIS: toda su muestra es de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-1444",
+              "variable": "P45",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-1463",
+              "variable": "P48",
+              "weight": "PESO",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-1471",
+              "variable": "P53",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "6": "nc"
+              },
+              "study": "cis-1472",
+              "variable": "P29",
+              "weight": "PESO",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-1478",
+              "variable": "P47",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-1492",
+              "variable": "P53",
+              "weight": "PESO",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-1498",
+              "variable": "P38",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-1504",
+              "variable": "P50",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-1517",
+              "variable": "P50",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-1542",
+              "variable": "P39",
+              "weight": "PESO",
+              "note": "Estudio andaluz del CIS: toda su muestra es de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-1552",
+              "variable": "P57",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-1559",
+              "variable": "P53",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-1567",
+              "variable": "P61",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-1595",
+              "variable": "P25",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-1761",
+              "variable": "P38",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-1778",
+              "variable": "P40",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-1785",
+              "variable": "P49",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-1791",
+              "variable": "P44",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-1798",
+              "variable": "P37",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-1801",
+              "variable": "P34",
+              "weight": "PESO",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-1808",
+              "variable": "P52",
+              "weight": "PESO",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-1816",
+              "variable": "P43",
+              "weight": "PESO",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-1819",
+              "variable": "P28",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-1821",
+              "variable": "P26",
+              "weight": "PESOCCAA",
+              "note": "Estudio andaluz del CIS: toda su muestra es de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-1839",
+              "variable": "P27",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-1845",
+              "variable": "P40",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-1850",
+              "variable": "P42",
+              "weight": "PESOCCAA",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-1858",
+              "variable": "P39",
+              "weight": "PESO",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-1859",
+              "variable": "P47",
+              "weight": "PESO",
+              "note": "Estudio andaluz del CIS: toda su muestra es de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-1860",
+              "variable": "P37",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-1864",
+              "variable": "P40",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-1870",
+              "variable": "P42",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-1871",
+              "variable": "P35",
+              "weight": "PESO",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-1876",
+              "variable": "P46",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-1881",
+              "variable": "P22",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-1883",
+              "variable": "P39",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-1884",
+              "variable": "P29",
+              "weight": "PESO",
+              "note": "Estudio andaluz del CIS: toda su muestra es de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-1901",
+              "variable": "P42",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-1906",
+              "variable": "P43",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-1910",
+              "variable": "P44",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-1962",
+              "variable": "P31",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-1966",
+              "variable": "P45",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-1970",
+              "variable": "P45",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-1972",
+              "variable": "P45",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-1996",
+              "variable": "P29",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-2062",
+              "variable": "P35",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "indiferente",
+                "5": "indiferente",
+                "9": "nc"
+              },
+              "study": "cis-2089",
+              "variable": "P41",
+              "weight": "PESO",
+              "note": "Estudio andaluz del CIS: toda su muestra es de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "study": "cis-3247",
+              "variable": "P33",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "study": "cis-3252",
+              "variable": "P42",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "study": "cis-3257",
+              "variable": "P43",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "study": "cis-3261",
+              "variable": "P36",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "study": "cis-3267",
+              "variable": "C12",
+              "weight": "PESO",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "study": "cis-3271",
+              "variable": "RELIGION",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "study": "cis-3273",
+              "variable": "RELIGION",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "study": "cis-3277",
+              "variable": "RELIGION",
+              "weight": "PESOCCAA",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "study": "cis-3281",
+              "variable": "RELIGION",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "study": "cis-3283",
+              "variable": "RELIGION",
+              "weight": "PESO",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "study": "cis-3288",
+              "variable": "RELIGION",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "study": "cis-3292",
+              "variable": "RELIGION",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "study": "cis-3296",
+              "variable": "RELIGION",
+              "weight": {},
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "study": "cis-3303",
+              "variable": "RELIGION",
+              "weight": "PESOCCAA",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "study": "cis-3307",
+              "variable": "RELIGION",
+              "weight": "PESOCCAA",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "study": "cis-3309",
+              "variable": "RELIGION",
+              "weight": "PESOCCAA",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "study": "cis-3313",
+              "variable": "RELIGION",
+              "weight": "PESOCCAA",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "study": "cis-3322",
+              "variable": "RELIGION",
+              "weight": "PESOCCAA",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "study": "cis-3326",
+              "variable": "RELIGION",
+              "weight": "PESOCCAA",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "study": "cis-3330",
+              "variable": "RELIGION",
+              "weight": "PESOCCAA",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "study": "cis-3334",
+              "variable": "RELIGION",
+              "weight": "PESOCCAA",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "study": "cis-3337",
+              "variable": "RELIGION",
+              "weight": "PESOCCAA",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "study": "cis-3340",
+              "variable": "RELIGION",
+              "weight": "PESOCCAA",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "study": "cis-3344",
+              "variable": "RELIGION",
+              "weight": "PESOCCAA",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "study": "cis-3351",
+              "variable": "RELIGION",
+              "weight": "PESOCCAA",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "study": "cis-3355",
+              "variable": "RELIGION",
+              "weight": "PESOCCAA",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "study": "cis-3359",
+              "variable": "RELIGION",
+              "weight": "PESOCCAA",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "study": "cis-3363",
+              "variable": "RELIGION",
+              "weight": "PESOCCAA",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "study": "cis-3365",
+              "variable": "RELIGION",
+              "weight": "PESO",
+              "note": "Estudio andaluz del CIS: toda su muestra es de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "study": "cis-3366",
+              "variable": "RELIGION",
+              "weight": "PESOCCAA",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "study": "cis-3367",
+              "variable": "RELIGION",
+              "weight": "PESO",
+              "note": "Estudio andaluz del CIS: toda su muestra es de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "study": "cis-3370",
+              "variable": "RELIGION",
+              "weight": "PESO",
+              "note": "Estudio andaluz del CIS: toda su muestra es de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "study": "cis-3371",
+              "variable": "RELIGION",
+              "weight": "PESOCCAA",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "study": "cis-3375",
+              "variable": "RELIGION",
+              "weight": "PESOCCAA",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "study": "cis-3380",
+              "variable": "RELIGION",
+              "weight": "PESOCCAA",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "study": "cis-3388",
+              "variable": "RELIGION",
+              "weight": "PESOCCAA",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "study": "cis-3390",
+              "variable": "RELIGION",
+              "weight": "PESOCCAA",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "study": "cis-3395",
+              "variable": "RELIGION",
+              "weight": "PESOCCAA",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "study": "cis-3398",
+              "variable": "RELIGION",
+              "weight": "PESOCCAA",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "study": "cis-3403",
+              "variable": "RELIGION",
+              "weight": "PESOCCAA",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
+            {
+              "map": {
+                "1": "catolico_practicante",
+                "2": "catolico_no_practicante",
+                "3": "otra_religion",
+                "4": "agnostico",
+                "5": "indiferente",
+                "6": "ateo",
+                "9": "nc"
+              },
+              "study": "cis-3405",
+              "variable": "RELIGION",
+              "weight": "PESOCCAA",
+              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
+            },
             {
               "study": "cis-3413",
               "variable": "RELIGION",

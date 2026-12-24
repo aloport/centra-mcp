@@ -149,7 +149,7 @@ form_of <- function(ind) {
     order <- c(rev(unlist(ind$saldo$neg)), middle, rev(unlist(ind$saldo$pos)))
   }
   bands <- lapply(ind$bands %||% list(), function(b) list(key = b$key, label = b$label, keys = I(unlist(b$keys))))
-  list(type = type, order = if (length(order)) I(order), bands = if (length(bands)) bands, headline = ind$headline)
+  list(type = type, order = if (length(order)) I(order), bands = if (length(bands)) bands, headline = ind$headline, band_kind = ind$band_kind)
 }
 
 # The favourable and unfavourable answers of an ordered scale, or NULL: the
@@ -224,12 +224,28 @@ estimate_wave <- function(ind, wave, ds, sample, groups, log) {
       }
       if (is.null(n)) NULL else list(n = n, v = vals, raw = raw)
     } else if (ind$kind %in% c("mean", "rating")) {
-      v <- codes_of_var(ds, wave$variable)
-      if (is.null(v)) {
-        return(NULL)
+      if (!is.null(wave$components)) {
+        # A composite index: each answer scored from 0 to 10, each respondent's
+        # mean over the questions they answered (at least half of them), and
+        # its weighted mean and interval like any mean.
+        sc <- vapply(wave$components, function(cp) {
+          cv <- codes_of_var(ds, cp$variable)
+          if (is.null(cv)) return(rep(NA_real_, ds$n_rows))
+          out <- as.numeric(unlist(cp$scores)[as.character(cv)])
+          out[!asked_rows(ds, cp$variable)] <- NA
+          out
+        }, numeric(ds$n_rows))
+        if (is.null(dim(sc))) sc <- matrix(sc, ncol = 1)
+        answered <- rowSums(!is.na(sc))
+        x <- ifelse(answered >= ceiling(ncol(sc) / 2) & answered > 0, rowMeans(sc, na.rm = TRUE), NA)
+      } else {
+        v <- codes_of_var(ds, wave$variable)
+        if (is.null(v)) {
+          return(NULL)
+        }
+        valid <- unlist(wave$valid) %||% c(-Inf, Inf)
+        x <- ifelse(asked_rows(ds, wave$variable) & !is.na(v) & v >= valid[1] & v <= valid[2] & !v %in% unlist(wave$exclude), v, NA)
       }
-      valid <- unlist(wave$valid) %||% c(-Inf, Inf)
-      x <- ifelse(asked_rows(ds, wave$variable) & !is.na(v) & v >= valid[1] & v <= valid[2] & !v %in% unlist(wave$exclude), v, NA)
       m <- mean_ci(x, dom, sample)
       if (is.null(m)) {
         return(NULL)
@@ -519,6 +535,12 @@ build_indicators <- function(specs, waves, out, log) {
               log(sprintf("%s %s: %s", ind$id, wave$study, conditionMessage(e)))
               NULL
             })
+            # The rest of Spain in the same barometer, to set Andalusia against.
+            if (!is.null(est) && is_cis(wave$study) && !identical(spec$id, "desgloses")) {
+              if (is.null(wd$resto)) wd$resto <- cache[[wave$study]]$resto <- cis_sample_resto(wd$ds)
+              er <- tryCatch(estimate_wave(ind, wave, wd$ds, wd$resto, list(), function(x) NULL), error = function(e) NULL)
+              if (!is.null(er)) est$resto <- list(n = er$n, v = er$v)
+            }
             if (!is.null(est) && is_cis(wave$study)) cis_cache_put(wave$study, ind$id, series$key, est)
           }
           if (!is.null(est)) res[[series$key]][[wave$study]] <- est

@@ -1,0 +1,1234 @@
+{
+ "nota": "Lecturas de 'Qué piensa Andalucía'. Cada afirmación lleva sus comprobaciones: el build las evalúa contra piensa.json y la afirmación deja de mostrarse cuando los datos dejan de decirla.",
+ "agujas": [
+  {
+   "item": "problema_andalucia",
+   "key": "vivienda",
+   "label": "Cita la vivienda como principal problema de Andalucía"
+  },
+  {
+   "item": "ideologia_media",
+   "key": "mean",
+   "label": "Ideología media (1 izquierda, 10 derecha)"
+  },
+  {
+   "item": "economia_personal_actual",
+   "key": "saldo",
+   "label": "Situación económica personal"
+  },
+  {
+   "item": "cis_economia_espana",
+   "key": "saldo",
+   "label": "Situación económica de España (CIS)"
+  },
+  {
+   "item": "politica_andalucia_actual",
+   "key": "saldo",
+   "label": "Situación política de Andalucía"
+  },
+  {
+   "item": "gestion_junta",
+   "key": "saldo",
+   "label": "Gestión del Gobierno de la Junta"
+  },
+  {
+   "item": "religiosidad",
+   "key": "b_nada_atea",
+   "label": "Nada religiosos o ateos"
+  },
+  {
+   "item": "sentimiento_pertenencia",
+   "key": "tan_andaluz_como_espanol",
+   "label": "Tan andaluz como español"
+  }
+ ],
+ "temas": [
+  {
+   "id": "politica",
+   "claims": [
+    {
+     "text": "La gestión de Juanma Moreno ha pasado de un saldo claramente favorable, por encima de +30 entre 2021 y 2024, a uno cercano a cero desde el otoño de 2025: hoy tantos andaluces la ven buena como mala.",
+     "checks": [
+      {
+       "item": "gestion_moreno",
+       "key": "saldo",
+       "what": "now",
+       "op": "between",
+       "value": [
+        -8,
+        8
+       ]
+      },
+      {
+       "item": "gestion_moreno",
+       "key": "saldo",
+       "what": "first",
+       "op": ">=",
+       "value": 30
+      },
+      {
+       "item": "gestion_moreno",
+       "key": "saldo",
+       "what": "ch_sig",
+       "op": "==",
+       "value": -1
+      }
+     ]
+    },
+    {
+     "text": "Vox es el partido que más ha crecido como el que mejor resolvería los problemas de Andalucía: lo elige uno de cada ocho andaluces, el doble que en 2021. El PP sigue siendo el más elegido, aunque menos que entonces.",
+     "checks": [
+      {
+       "item": "partido_problemas_andalucia",
+       "key": "vox",
+       "what": "now",
+       "op": "between",
+       "value": [
+        10.5,
+        14.5
+       ]
+      },
+      {
+       "item": "partido_problemas_andalucia",
+       "key": "vox",
+       "what": "first",
+       "op": "between",
+       "value": [
+        4.5,
+        7.5
+       ]
+      },
+      {
+       "item": "partido_problemas_andalucia",
+       "key": "vox",
+       "what": "ch_sig",
+       "op": "==",
+       "value": 1
+      },
+      {
+       "item": "partido_problemas_andalucia",
+       "key": "pp",
+       "what": "now",
+       "op": ">",
+       "value": 0,
+       "above": [
+        "psoe",
+        "vox"
+       ]
+      },
+      {
+       "item": "partido_problemas_andalucia",
+       "key": "pp",
+       "what": "ch_sig",
+       "op": "==",
+       "value": -1
+      }
+     ]
+    },
+    {
+     "text": "Menos andaluces se colocan en el centro de la escala ideológica: el 5 y el 6 los elige hoy uno de cada tres, cuando en 2021 los elegía casi la mitad. La media apenas cambia (5,2) porque crecen los dos lados, más la izquierda que la derecha.",
+     "checks": [
+      {
+       "item": "ideologia_grupos",
+       "key": "centro",
+       "what": "now",
+       "op": "between",
+       "value": [
+        30,
+        40
+       ]
+      },
+      {
+       "item": "ideologia_grupos",
+       "key": "centro",
+       "what": "first",
+       "op": "between",
+       "value": [
+        44,
+        55
+       ]
+      },
+      {
+       "item": "ideologia_grupos",
+       "key": "centro",
+       "what": "ch_sig",
+       "op": "==",
+       "value": -1
+      },
+      {
+       "item": "ideologia_grupos",
+       "key": "izquierda",
+       "what": "ch",
+       "op": ">=",
+       "value": 8
+      },
+      {
+       "item": "ideologia_grupos",
+       "key": "derecha",
+       "what": "ch",
+       "op": "between",
+       "value": [
+        0,
+        8
+       ]
+      },
+      {
+       "item": "ideologia_grupos",
+       "key": "izquierda",
+       "what": "ch_sig",
+       "op": "==",
+       "value": 1
+      },
+      {
+       "item": "ideologia_media",
+       "key": "mean",
+       "what": "now",
+       "op": "between",
+       "value": [
+        5.05,
+        5.35
+       ]
+      },
+      {
+       "item": "ideologia_media",
+       "key": "mean",
+       "what": "ch_sig",
+       "op": "==",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "text": "La política andaluza se ve con más pesimismo que hace unos años: en 2021 eran más quienes esperaban que dentro de un año estuviera mejor; hoy son más quienes esperan que empeore. La española sale mucho peor parada, con un saldo en torno a −60.",
+     "checks": [
+      {
+       "item": "politica_andalucia_futuro",
+       "key": "saldo",
+       "what": "now",
+       "op": "<",
+       "value": -5
+      },
+      {
+       "item": "politica_andalucia_futuro",
+       "key": "saldo",
+       "what": "first",
+       "op": ">",
+       "value": 3
+      },
+      {
+       "item": "politica_andalucia_futuro",
+       "key": "saldo",
+       "what": "ch_sig",
+       "op": "==",
+       "value": -1
+      },
+      {
+       "item": "politica_espanola_rumbo",
+       "key": "saldo",
+       "what": "now",
+       "op": "between",
+       "value": [
+        -68,
+        -52
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Frente al resto de España, Andalucía ha dejado de ser más de izquierdas. En la escala del CIS, a mediados de los ochenta los andaluces se situaban claramente a la izquierda de los demás españoles (4,3 frente a 4,6, de 1 a 10); hoy no se distinguen de ellos (4,8 frente a 4,6).",
+     "checks": [
+      {
+       "item": "ideologia_media",
+       "key": "mean",
+       "what": "gap0",
+       "op": "between",
+       "value": [
+        -0.55,
+        -0.2
+       ]
+      },
+      {
+       "item": "ideologia_media",
+       "key": "mean",
+       "what": "gap0_sig",
+       "op": "==",
+       "value": -1
+      },
+      {
+       "item": "ideologia_media",
+       "key": "mean",
+       "what": "and0",
+       "op": "between",
+       "value": [
+        4.15,
+        4.45
+       ]
+      },
+      {
+       "item": "ideologia_media",
+       "key": "mean",
+       "what": "cis_and",
+       "op": "between",
+       "value": [
+        4.6,
+        4.95
+       ]
+      },
+      {
+       "item": "ideologia_media",
+       "key": "mean",
+       "what": "resto",
+       "op": "between",
+       "value": [
+        4.45,
+        4.8
+       ]
+      },
+      {
+       "item": "ideologia_media",
+       "key": "mean",
+       "what": "gap_sig",
+       "op": "==",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "text": "En intención de voto para unas generales, el PP tiene hoy más apoyo en Andalucía que en el resto de España (24 % frente a 17 % en el CIS), al revés que en 1980, cuando su antecesora, Alianza Popular, era allí más débil. El PSOE está en niveles parecidos dentro y fuera de Andalucía.",
+     "checks": [
+      {
+       "item": "cis_intencion_generales",
+       "key": "pp",
+       "what": "cis_and",
+       "op": "between",
+       "value": [
+        21,
+        27
+       ]
+      },
+      {
+       "item": "cis_intencion_generales",
+       "key": "pp",
+       "what": "resto",
+       "op": "between",
+       "value": [
+        14,
+        19.5
+       ]
+      },
+      {
+       "item": "cis_intencion_generales",
+       "key": "pp",
+       "what": "gap_sig",
+       "op": "==",
+       "value": 1
+      },
+      {
+       "item": "cis_intencion_generales",
+       "key": "pp",
+       "what": "gap0_sig",
+       "op": "==",
+       "value": -1
+      },
+      {
+       "item": "cis_intencion_generales",
+       "key": "psoe",
+       "what": "gap_sig",
+       "op": "==",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "text": "Como presidente del Gobierno, Feijóo tiene en Andalucía más partidarios que en el resto de España (18 % frente a 12 %) y Pedro Sánchez, menos (22 % frente a 26 %). La confianza en los dos es más baja entre los andaluces.",
+     "checks": [
+      {
+       "item": "cis_preferencia_presidente",
+       "key": "feijoo",
+       "what": "cis_and",
+       "op": "between",
+       "value": [
+        15,
+        21
+       ]
+      },
+      {
+       "item": "cis_preferencia_presidente",
+       "key": "feijoo",
+       "what": "resto",
+       "op": "between",
+       "value": [
+        9.5,
+        14.5
+       ]
+      },
+      {
+       "item": "cis_preferencia_presidente",
+       "key": "feijoo",
+       "what": "gap_sig",
+       "op": "==",
+       "value": 1
+      },
+      {
+       "item": "cis_preferencia_presidente",
+       "key": "sanchez",
+       "what": "cis_and",
+       "op": "between",
+       "value": [
+        19.5,
+        25
+       ]
+      },
+      {
+       "item": "cis_preferencia_presidente",
+       "key": "sanchez",
+       "what": "resto",
+       "op": "between",
+       "value": [
+        23.5,
+        29
+       ]
+      },
+      {
+       "item": "cis_preferencia_presidente",
+       "key": "sanchez",
+       "what": "gap_sig",
+       "op": "==",
+       "value": -1
+      },
+      {
+       "item": "cis_confianza_lideres",
+       "key": "saldo",
+       "what": "gap_sig",
+       "op": "==",
+       "value": -1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "economia",
+   "claims": [
+    {
+     "text": "Los andaluces ven bien su economía personal, con muchos más que la califican de buena que de mala, pero esperan menos de ella: quienes creen que dentro de un año estará peor ya igualan a quienes creen que estará mejor, cuando en 2021 ganaban con claridad los optimistas.",
+     "checks": [
+      {
+       "item": "economia_personal_actual",
+       "key": "saldo",
+       "what": "now",
+       "op": "between",
+       "value": [
+        28,
+        48
+       ]
+      },
+      {
+       "item": "economia_personal_futuro",
+       "key": "saldo",
+       "what": "now",
+       "op": "between",
+       "value": [
+        -10,
+        5
+       ]
+      },
+      {
+       "item": "economia_personal_futuro",
+       "key": "saldo",
+       "what": "first",
+       "op": ">",
+       "value": 6
+      },
+      {
+       "item": "economia_personal_futuro",
+       "key": "saldo",
+       "what": "ch_sig",
+       "op": "==",
+       "value": -1
+      }
+     ]
+    },
+    {
+     "text": "Los hogares que llegan bien a fin de mes superan con mucho a los que tienen dificultades, como en 2021.",
+     "checks": [
+      {
+       "item": "ingresos_hogar",
+       "key": "saldo",
+       "what": "now",
+       "op": "between",
+       "value": [
+        52,
+        72
+       ]
+      },
+      {
+       "item": "ingresos_hogar",
+       "key": "saldo",
+       "what": "ch_sig",
+       "op": "==",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "text": "La economía andaluza de los próximos meses se ve hoy peor que la del conjunto de España. En 2021 era al revés: se esperaba que a Andalucía le fuera mejor.",
+     "checks": [
+      {
+       "item": "economia_andalucia_meses",
+       "key": "saldo",
+       "what": "now",
+       "op": "<",
+       "value": -5
+      },
+      {
+       "item": "economia_andalucia_meses",
+       "key": "saldo",
+       "what": "first",
+       "op": ">",
+       "value": 5
+      },
+      {
+       "item": "economia_andalucia_meses",
+       "key": "saldo",
+       "what": "ch_sig",
+       "op": "==",
+       "value": -1
+      }
+     ]
+    },
+    {
+     "text": "La economía de España se ve hoy en Andalucía igual que en el resto del país, con más andaluces que la ven mala que buena. No siempre fue así: en 1979 los andaluces la juzgaban con bastante menos dureza que los demás españoles.",
+     "checks": [
+      {
+       "item": "cis_economia_espana",
+       "key": "saldo",
+       "what": "gap_sig",
+       "op": "==",
+       "value": 0
+      },
+      {
+       "item": "cis_economia_espana",
+       "key": "saldo",
+       "what": "cis_and",
+       "op": "<",
+       "value": -5
+      },
+      {
+       "item": "cis_economia_espana",
+       "key": "saldo",
+       "what": "gap0",
+       "op": ">",
+       "value": 6
+      },
+      {
+       "item": "cis_economia_espana",
+       "key": "saldo",
+       "what": "gap0_sig",
+       "op": "==",
+       "value": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "problemas",
+   "claims": [
+    {
+     "text": "El paro ha dejado de eclipsar a los demás problemas de Andalucía: a finales de 2022 lo citaban como el principal cuatro de cada diez andaluces, y hoy menos de uno de cada cinco. Ahora comparte el primer puesto con la vivienda, que entonces casi nadie mencionaba, y con la sanidad: los tres rondan el 20 %.",
+     "checks": [
+      {
+       "item": "problema_andalucia",
+       "key": "paro",
+       "what": "now",
+       "op": "between",
+       "value": [
+        14,
+        23
+       ]
+      },
+      {
+       "item": "problema_andalucia",
+       "key": "paro",
+       "what": "first",
+       "op": "between",
+       "value": [
+        37,
+        49
+       ]
+      },
+      {
+       "item": "problema_andalucia",
+       "key": "paro",
+       "what": "ch_sig",
+       "op": "==",
+       "value": -1
+      },
+      {
+       "item": "problema_andalucia",
+       "key": "vivienda",
+       "what": "first",
+       "op": "<",
+       "value": 4
+      },
+      {
+       "item": "problema_andalucia",
+       "key": "vivienda",
+       "what": "now",
+       "op": "between",
+       "value": [
+        15,
+        25
+       ]
+      },
+      {
+       "item": "problema_andalucia",
+       "key": "vivienda",
+       "what": "ch_sig",
+       "op": "==",
+       "value": 1
+      },
+      {
+       "item": "problema_andalucia",
+       "key": "sanidad",
+       "what": "now",
+       "op": "between",
+       "value": [
+        14,
+        24
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Cuando se pregunta por España, lo primero son los políticos y la corrupción, que cita casi cuatro de cada diez. La vivienda, que en 2022 apenas aparecía, es ya el segundo problema.",
+     "checks": [
+      {
+       "item": "problema_espana",
+       "key": "politica_politicos",
+       "what": "now",
+       "op": "between",
+       "value": [
+        32,
+        45
+       ],
+       "above": [
+        "vivienda",
+        "paro"
+       ]
+      },
+      {
+       "item": "problema_espana",
+       "key": "vivienda",
+       "what": "now",
+       "op": ">",
+       "value": 15,
+       "above": [
+        "paro"
+       ]
+      },
+      {
+       "item": "problema_espana",
+       "key": "vivienda",
+       "what": "first",
+       "op": "<",
+       "value": 5
+      },
+      {
+       "item": "problema_espana",
+       "key": "vivienda",
+       "what": "ch_sig",
+       "op": "==",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "text": "La vivienda también pesa más en lo personal: la citan como el problema que más les afecta el 17 % de los andaluces, el triple que en 2023, mientras el paro baja.",
+     "checks": [
+      {
+       "item": "problema_personal",
+       "key": "vivienda",
+       "what": "now",
+       "op": "between",
+       "value": [
+        14,
+        21
+       ]
+      },
+      {
+       "item": "problema_personal",
+       "key": "vivienda",
+       "what": "first",
+       "op": "between",
+       "value": [
+        3,
+        8
+       ]
+      },
+      {
+       "item": "problema_personal",
+       "key": "vivienda",
+       "what": "ch_sig",
+       "op": "==",
+       "value": 1
+      },
+      {
+       "item": "problema_personal",
+       "key": "paro",
+       "what": "ch_sig",
+       "op": "==",
+       "value": -1
+      }
+     ]
+    },
+    {
+     "text": "En 1986 el paro era el gran problema de España para el 83 % de los andaluces, más aún que para el resto de los españoles (76 %). Hoy lo cita el 7 %, lo mismo que fuera de Andalucía; y la vivienda, que entonces nadie mencionaba, la cita uno de cada cuatro, también como en el resto del país.",
+     "checks": [
+      {
+       "item": "problema_espana",
+       "key": "paro",
+       "what": "and0",
+       "op": "between",
+       "value": [
+        78,
+        88
+       ]
+      },
+      {
+       "item": "problema_espana",
+       "key": "paro",
+       "what": "resto0",
+       "op": "between",
+       "value": [
+        71,
+        81
+       ]
+      },
+      {
+       "item": "problema_espana",
+       "key": "paro",
+       "what": "gap0_sig",
+       "op": "==",
+       "value": 1
+      },
+      {
+       "item": "problema_espana",
+       "key": "paro",
+       "what": "cis_and",
+       "op": "between",
+       "value": [
+        4,
+        10
+       ]
+      },
+      {
+       "item": "problema_espana",
+       "key": "paro",
+       "what": "gap_sig",
+       "op": "==",
+       "value": 0
+      },
+      {
+       "item": "problema_espana",
+       "key": "vivienda",
+       "what": "and0",
+       "op": "<",
+       "value": 2
+      },
+      {
+       "item": "problema_espana",
+       "key": "vivienda",
+       "what": "cis_and",
+       "op": "between",
+       "value": [
+        21,
+        29
+       ]
+      },
+      {
+       "item": "problema_espana",
+       "key": "vivienda",
+       "what": "gap_sig",
+       "op": "==",
+       "value": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "identidad",
+   "claims": [
+    {
+     "text": "Sentirse tan andaluz como español sigue siendo lo más común, pero ha perdido terreno: lo dice hoy menos de seis de cada diez andaluces, cuando en 2021 y 2022 lo decían casi tres de cada cuatro. Lo que crece es sentirse más andaluz que español, que se ha duplicado: de uno de cada ocho a uno de cada cuatro.",
+     "checks": [
+      {
+       "item": "sentimiento_pertenencia",
+       "key": "tan_andaluz_como_espanol",
+       "what": "now",
+       "op": "between",
+       "value": [
+        50,
+        59.9
+       ]
+      },
+      {
+       "item": "sentimiento_pertenencia",
+       "key": "tan_andaluz_como_espanol",
+       "what": "first",
+       "op": "between",
+       "value": [
+        69,
+        78
+       ]
+      },
+      {
+       "item": "sentimiento_pertenencia",
+       "key": "tan_andaluz_como_espanol",
+       "what": "ch_sig",
+       "op": "==",
+       "value": -1
+      },
+      {
+       "item": "sentimiento_pertenencia",
+       "key": "mas_andaluz",
+       "what": "first",
+       "op": "between",
+       "value": [
+        10,
+        15
+       ]
+      },
+      {
+       "item": "sentimiento_pertenencia",
+       "key": "mas_andaluz",
+       "what": "now",
+       "op": "between",
+       "value": [
+        21,
+        29
+       ]
+      },
+      {
+       "item": "sentimiento_pertenencia",
+       "key": "mas_andaluz",
+       "what": "ch_sig",
+       "op": "==",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "text": "El orgullo de ser andaluz es casi unánime, y el de ser español también es mayoritario, aunque algo menor.",
+     "checks": [
+      {
+       "item": "orgullo_andaluz",
+       "key": "saldo",
+       "what": "now",
+       "op": ">=",
+       "value": 82
+      },
+      {
+       "item": "orgullo_espanol",
+       "key": "saldo",
+       "what": "now",
+       "op": "between",
+       "value": [
+        62,
+        81
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "medios",
+   "claims": [
+    {
+     "text": "La televisión sigue siendo el primer medio por el que los andaluces se enteran de lo que pasa en Andalucía: la nombra más de la mitad, por delante de la prensa digital y de la radio.",
+     "checks": [
+      {
+       "item": "medios_informacion",
+       "key": "television",
+       "what": "now",
+       "op": "between",
+       "value": [
+        50,
+        62
+       ],
+       "above": [
+        "prensa_online",
+        "radio"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Siete de cada diez andaluces usan las redes sociales a diario menos de tres horas, y uno de cada seis, tres horas o más. La que más usan es WhatsApp.",
+     "checks": [
+      {
+       "item": "redes_frecuencia",
+       "key": "b_diario",
+       "what": "now",
+       "op": "between",
+       "value": [
+        66,
+        76
+       ]
+      },
+      {
+       "item": "redes_frecuencia",
+       "key": "b_tres",
+       "what": "now",
+       "op": "between",
+       "value": [
+        13,
+        20
+       ]
+      },
+      {
+       "item": "red_mas_usada",
+       "key": "whatsapp",
+       "what": "now",
+       "op": ">",
+       "value": 0,
+       "above": [
+        "instagram",
+        "facebook",
+        "tiktok",
+        "youtube"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "El teléfono fijo se apaga: los hogares con fijo e internet que usan los dos han bajado de siete de cada diez a la mitad, y los que solo tienen internet se han casi triplicado.",
+     "checks": [
+      {
+       "item": "hogar_fijo_internet",
+       "key": "fijo_internet_usa_ambos",
+       "what": "first",
+       "op": "between",
+       "value": [
+        65,
+        78
+       ]
+      },
+      {
+       "item": "hogar_fijo_internet",
+       "key": "fijo_internet_usa_ambos",
+       "what": "now",
+       "op": "between",
+       "value": [
+        42,
+        56
+       ]
+      },
+      {
+       "item": "hogar_fijo_internet",
+       "key": "fijo_internet_usa_ambos",
+       "what": "ch_sig",
+       "op": "==",
+       "value": -1
+      },
+      {
+       "item": "hogar_fijo_internet",
+       "key": "solo_internet",
+       "what": "first",
+       "op": "between",
+       "value": [
+        7,
+        12
+       ]
+      },
+      {
+       "item": "hogar_fijo_internet",
+       "key": "solo_internet",
+       "what": "now",
+       "op": "between",
+       "value": [
+        20,
+        32
+       ]
+      },
+      {
+       "item": "hogar_fijo_internet",
+       "key": "solo_internet",
+       "what": "ch_sig",
+       "op": "==",
+       "value": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vivienda",
+   "claims": [
+    {
+     "text": "Para encontrar casa, el obstáculo son los precios: lo decían casi ocho de cada diez andaluces en 2024, muy por delante de la falta de viviendas en alquiler o en venta.",
+     "checks": [
+      {
+       "item": "qc915803",
+       "key": "los_precios",
+       "what": "now",
+       "op": "between",
+       "value": [
+        74,
+        83
+       ],
+       "above": [
+        "no_hay_suficientes_viviendas_para_alquilar",
+        "no_hay_suficientes_viviendas_para_comprar"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Ante la ocupación ilegal de viviendas, la respuesta más pedida en 2024 era el desalojo inmediato (el 45 %), por delante de ofrecer otra solución de vivienda (28 %) o de dialogar (22 %). Seis de cada diez creían que la ley protege a los okupas.",
+     "checks": [
+      {
+       "item": "q8a09184",
+       "key": "expulsando_inmediatamente_a_los_as_okupas",
+       "what": "now",
+       "op": "between",
+       "value": [
+        42,
+        48
+       ],
+       "above": [
+        "dando_soluciones_habitacionales_alternativas_a_los_as_okupas",
+        "dialogando_con_los_as_okupas_para_encontrar_soluciones"
+       ]
+      },
+      {
+       "item": "q58927bc",
+       "key": "a_los_okupas_les_protege_la_ley",
+       "what": "now",
+       "op": "between",
+       "value": [
+        56,
+        64
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ambiente",
+   "claims": [
+    {
+     "text": "Tres de cada cuatro andaluces quieren que la política ambiental equilibre la protección del medio ambiente y la economía; uno de cada seis antepone el medio ambiente en cualquier caso y muy pocos, la economía (2025).",
+     "checks": [
+      {
+       "item": "q4c74582",
+       "key": "debe_existir_un_equilibrio_entre_proteccion_del_medio_ambiente_y_desarrollo",
+       "what": "now",
+       "op": "between",
+       "value": [
+        71,
+        79
+       ]
+      },
+      {
+       "item": "q4c74582",
+       "key": "debe_prevalecer_el_medio_ambiente_en_cualquier_caso",
+       "what": "now",
+       "op": "between",
+       "value": [
+        13,
+        20
+       ]
+      },
+      {
+       "item": "q4c74582",
+       "key": "debe_priorizarse_la_economia_y_el_desarrollo_industrial",
+       "what": "now",
+       "op": "<",
+       "value": 10
+      }
+     ]
+    },
+    {
+     "text": "Después del apagón de 2025, la mitad prefería para el futuro una mezcla de nuclear, renovables y combustibles fósiles, y casi un tercio, solo renovables.",
+     "checks": [
+      {
+       "item": "qaf063ae",
+       "key": "una_mezcla_de_energia_nuclear_renovables_y_combustibles_fosiles",
+       "what": "now",
+       "op": "between",
+       "value": [
+        48,
+        58
+       ]
+      },
+      {
+       "item": "qaf063ae",
+       "key": "solo_energias_renovables",
+       "what": "now",
+       "op": "between",
+       "value": [
+        27,
+        35
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vida",
+   "claims": [
+    {
+     "text": "Casi seis de cada diez andaluces no practican ningún deporte, sin contar pasear; pero casi la mitad anda o pasea todos los días.",
+     "checks": [
+      {
+       "item": "q892d38a",
+       "key": "no_practica_ninguno",
+       "what": "now",
+       "op": "between",
+       "value": [
+        52,
+        60
+       ]
+      },
+      {
+       "item": "qaf02999",
+       "key": "si_todos_los_dias",
+       "what": "now",
+       "op": "between",
+       "value": [
+        42,
+        50
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sociedad",
+   "claims": [
+    {
+     "text": "Los andaluces se dan un 6,8 sobre 10 en felicidad y un 6,1 en optimismo sobre su futuro, cifras que apenas se han movido en los últimos cuatro años.",
+     "checks": [
+      {
+       "item": "q61a1025",
+       "key": "mean",
+       "what": "now",
+       "op": "between",
+       "value": [
+        6.6,
+        7.0
+       ]
+      },
+      {
+       "item": "q61a1025",
+       "key": "mean",
+       "what": "ch_sig",
+       "op": "==",
+       "value": 0
+      },
+      {
+       "item": "q7a49a85",
+       "key": "mean",
+       "what": "now",
+       "op": "between",
+       "value": [
+        5.9,
+        6.3
+       ]
+      },
+      {
+       "item": "q7a49a85",
+       "key": "mean",
+       "what": "ch_sig",
+       "op": "==",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "text": "En 1980 la mitad de los andaluces se declaraba católica practicante, igual que en el resto de España. Hoy lo dice uno de cada cinco; pero como en el resto del país la caída ha sido mayor, Andalucía es ahora más practicante (21 % frente a 16 %), y tiene menos ateos (14 % frente a 17 %).",
+     "checks": [
+      {
+       "item": "cis_religion",
+       "key": "catolico_practicante",
+       "what": "and0",
+       "op": "between",
+       "value": [
+        45,
+        56
+       ]
+      },
+      {
+       "item": "cis_religion",
+       "key": "catolico_practicante",
+       "what": "gap0_sig",
+       "op": "==",
+       "value": 0
+      },
+      {
+       "item": "cis_religion",
+       "key": "catolico_practicante",
+       "what": "cis_and",
+       "op": "between",
+       "value": [
+        18,
+        24
+       ]
+      },
+      {
+       "item": "cis_religion",
+       "key": "catolico_practicante",
+       "what": "resto",
+       "op": "between",
+       "value": [
+        13,
+        18
+       ]
+      },
+      {
+       "item": "cis_religion",
+       "key": "catolico_practicante",
+       "what": "gap_sig",
+       "op": "==",
+       "value": 1
+      },
+      {
+       "item": "cis_religion",
+       "key": "ateo",
+       "what": "cis_and",
+       "op": "between",
+       "value": [
+        11,
+        16
+       ]
+      },
+      {
+       "item": "cis_religion",
+       "key": "ateo",
+       "what": "resto",
+       "op": "between",
+       "value": [
+        14.5,
+        19.5
+       ]
+      },
+      {
+       "item": "cis_religion",
+       "key": "ateo",
+       "what": "gap_sig",
+       "op": "==",
+       "value": -1
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

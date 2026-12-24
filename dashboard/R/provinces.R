@@ -48,7 +48,10 @@ province_keys <- function(ind) {
   if (!is.null(ind$saldo)) return("saldo")
   if (identical(ind$kind, "mean") || identical(ind$kind, "rating")) return("mean")
   keys <- vapply(ind$categories %||% list(), function(c) c$key, "")
-  keys[!keys %in% PROV_NEUTRAL & !startsWith(keys, "b_")]
+  keys <- keys[!keys %in% PROV_NEUTRAL & !startsWith(keys, "b_")]
+  # The party blocs and the big themes of the problems, too.
+  if (!is.null(ind$form$band_kind %||% ind$band_kind)) keys <- c(keys, paste0("b_", vapply(Filter(function(b) length(unlist(b$keys)) > 1, (ind$form$bands %||% ind$bands) %||% list()), `[[`, "", "key")))
+  keys
 }
 
 province_unit <- function(ind, key) {
@@ -61,7 +64,7 @@ province_label <- function(ind, key) {
   if (identical(key, "saldo")) return("Saldo")
   if (identical(key, "mean")) return(if (identical(ind$kind, "rating")) "Nota media" else "Media")
   if (startsWith(key, "b_")) {
-    for (b in ind$form$bands %||% list()) if (identical(paste0("b_", b$key), key)) return(b$label)
+    for (b in c(ind$form$bands %||% list(), ind$bands %||% list())) if (identical(paste0("b_", b$key), key)) return(b$label)
   }
   for (c in ind$categories %||% list()) if (identical(c$key, key)) return(c$label)
   key

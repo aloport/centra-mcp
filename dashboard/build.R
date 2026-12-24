@@ -11,7 +11,7 @@
 
 suppressMessages(library(centramcp))
 ns <- asNamespace("centramcp")
-for (f in c("estimates.R", "indicators.R", "cis.R", "explorer.R", "cis_explorer.R", "changes.R", "trends.R", "provinces.R", "profiles.R", "zones.R")) source(file.path("dashboard", "R", f))
+for (f in c("estimates.R", "indicators.R", "cis.R", "explorer.R", "cis_explorer.R", "changes.R", "trends.R", "provinces.R", "profiles.R", "zones.R", "piensa.R")) source(file.path("dashboard", "R", f))
 
 args <- commandArgs(trailingOnly = TRUE)
 final <- if (length(args)) args[1] else file.path("dashboard", "site", "data")
@@ -74,6 +74,7 @@ waves <- waves[waves$microdata | waves$id %in% published_only, ]
 cis_rows <- cis_waves()
 if (!is.null(cis_rows)) {
   cis_rows$microdata <- TRUE
+  waves$title <- NA_character_
   waves <- rbind(waves, cis_rows[, names(waves)])
   log(sprintf("waves: %d CIS barometers, %s Andalusian interviews", nrow(cis_rows), format(sum(cis_rows$n), big.mark = ".", decimal.mark = ",")))
 }
@@ -207,6 +208,8 @@ meta <- list(
   }, error = function(e) ""), 1, 7)
 )
 jsonlite::write_json(meta, file.path(out, "meta.json"), auto_unbox = TRUE, digits = NA, null = "null", na = "null")
+# What Andalusia thinks, from the files just written, and its readings checked.
+tryCatch(build_piensa(out, log), error = function(e) log(sprintf("piensa failed: %s", conditionMessage(e))))
 old <- paste0(sub("/+$", "", final), ".old")
 unlink(old, recursive = TRUE)
 if (dir.exists(final)) invisible(file.rename(final, old))

@@ -3084,7 +3084,39 @@
           "reason": "En marzo de 2022, junio de 2022, marzo de 2023 y marzo de 2025 la muestra tiene otra composición y las provincias se separan mucho (véase «Método»). «Ningún partido» queda entre 4,3 y 9,3 puntos por debajo de las oleadas de alrededor y el PSOE entre 2,6 y 7,4 puntos por encima. Con el valor mediano de Almería en las demás oleadas, la simpatía por el PP en Andalucía sería entre 1,9 y 3,3 puntos menor. Con el de Málaga, la del PSOE sería 3,1 puntos menor en marzo de 2023 y 2,3 puntos menor en marzo de 2025. Los cambios de esas oleadas frente a la anterior y la siguiente comparan muestras de distinta composición y deben leerse con cautela.",
           "key": "*"
         }
-      ]
+      ],
+      "bands": [
+        {
+          "key": "derecha",
+          "label": "Derecha (PP, Vox, Cs, SALF)",
+          "keys": [
+            "pp",
+            "vox",
+            "cs",
+            "salf"
+          ]
+        },
+        {
+          "key": "izquierda",
+          "label": "Izquierda estatal (PSOE, Por Andalucía, Podemos, IU, Sumar)",
+          "keys": [
+            "psoe",
+            "por_andalucia",
+            "podemos",
+            "iu",
+            "sumar"
+          ]
+        },
+        {
+          "key": "andalucistas",
+          "label": "Andalucistas (Adelante Andalucía)",
+          "keys": [
+            "aa",
+            "aa_coalicion"
+          ]
+        }
+      ],
+      "band_kind": "bloques"
     }
   ]
 }

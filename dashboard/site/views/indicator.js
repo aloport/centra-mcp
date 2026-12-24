@@ -99,7 +99,9 @@ export async function renderIndicator(id, params, token) {
   const vg = viewGroupOf(ind.id);
   const mapView = layout === "mapa" && groupsOk;
   const lineFirst = ind.saldo ? "saldo" : fs && fs.line ? "linea" : null;
-  const formas = vg ? [] : fs ? [...(lineFirst ? [lineFirst] : []), "reparto", "respuestas"] : [];
+  // Problems in big themes, parties in blocs: the aggregated view first.
+  const groupBands = !fs && ind.form && ind.form.band_kind ? arr(ind.form.bands) : null;
+  const formas = vg ? [] : fs ? [...(lineFirst ? [lineFirst] : []), "reparto", "respuestas"] : groupBands ? ["bloques", "respuestas"] : [];
   let forma = params.get("forma") || (params.get("medida") === "saldo" ? "saldo" : params.get("medida") === "respuestas" ? "respuestas" : null);
   if (!forma && (params.get("ver") || params.get("cat"))) forma = "respuestas";
   if (!formas.includes(forma)) forma = formas[0] || null;
@@ -169,6 +171,17 @@ export async function renderIndicator(id, params, token) {
       points: pointsFrom(data.series[s.key], "saldo", "valor") })).filter((o) => o.points.length);
   } else if (balance) {
     options = [{ key: "saldo", label: saldoWords(ind).short, colour: cssVar("--ord-pos-strong"), points: pointsFrom(data.series[sMain], "saldo", "valor") }];
+  } else if (forma === "bloques" && groupBands) {
+    // The blocs take the colour of their largest party; the themes, the slots in order.
+    const BLOC = { derecha: "pp", izquierda: "psoe", andalucistas: "aa" };
+    options = groupBands.map((b, i) => {
+      const key = `b_${b.key}`;
+      const colour = BLOC[b.key] ? colourFor(BLOC[b.key], 0, "party") : colourFor(`band-${b.key}`, i);
+      const j = serieSel === "juntas" && jointView ? jointFor(ind, data, key) : null;
+      return j ? { key, label: b.label, colour, role: "joint", points: j.points, offset: j.offset,
+        faint: [src.ref, src.other].map((sr) => ({ key: `${key}__${sr.key}`, label: `${b.label} · ${sr.label}`, colour, role: "faint", dotsOnly: true, noTip: true, noLabel: true, points: pointsFrom(data.series[sr.key], key, "valor") })) }
+        : { key, label: b.label, colour, points: pointsFrom(data.series[sMain], key, "valor") };
+    }).filter((o) => o.points.length);
   } else if (serieSel === "juntas" && jointView && measure !== "menciones") {
     // One joint line per answer; the estimates of each source as faint dots under it.
     options = cats.map((c) => ({ c, j: jointFor(ind, data, c.key) })).filter((x) => x.j).map(({ c, j }) => ({ ...c, role: "joint", points: j.points, offset: j.offset,
@@ -280,7 +293,9 @@ export async function renderIndicator(id, params, token) {
       el("button", { type: "button", "data-focus": "medida-know", "aria-pressed": measure === "know" ? "true" : "false", onclick: () => go({ medida: "know" }), text: "% que lo conoce" }))));
   }
   if (formas.length) {
-    const LABEL = { reparto: "Reparto", saldo: saldoWords(ind).short, linea: fs && fs.line ? fs.line.label : "Línea", respuestas: "Cada respuesta" };
+    const LABEL = { reparto: "Reparto", saldo: saldoWords(ind).short, linea: fs && fs.line ? fs.line.label : "Línea",
+      bloques: groupBands && ind.form.band_kind === "bloques" ? "Por bloques" : "Por grandes temas",
+      respuestas: groupBands && ind.form.band_kind === "bloques" ? "Cada partido" : "Cada respuesta" };
     controls.prepend(el("div", { class: "control" }, "Ver como", el("div", { class: "seg", role: "group", "aria-label": "Ver como" },
       formas.map((f) => el("button", { type: "button", "data-focus": `forma-${f}`, "aria-pressed": forma === f ? "true" : "false",
         onclick: () => go({ forma: f === formas[0] ? null : f, medida: null, cat: null, ver: f === "respuestas" ? params.get("ver") : null }), text: LABEL[f] })))));
@@ -303,6 +318,16 @@ export async function renderIndicator(id, params, token) {
       rating ? el("button", { type: "button", "data-focus": "vista-conocer", "aria-pressed": layout === "conocer" ? "true" : "false", onclick: () => go({ vista: null, ola: null }), text: "Conocer y valorar" }) : null)));
   }
   const lineView = !isMap && !(rating && layout === "conocer") && layout !== "paneles";
+  // A series of decades (the CIS since 1979): the whole run, or its recent years.
+  const allDates = Object.values(data.series || {}).flatMap((byW) => Object.keys(byW || {}).map((w) => waves.get(w)).filter(Boolean).map((w) => w.date));
+  const firstYear = allDates.length ? d3.min(allDates).getFullYear() : null;
+  const RANGES = [["todo", "Todo"], ["2008", "Desde 2008"], ["2019", "Desde 2019"]].filter(([k]) => k === "todo" || (firstYear && firstYear < +k - 3));
+  const desde = RANGES.some(([k]) => k === params.get("desde")) ? params.get("desde") : "todo";
+  const xDomain = desde !== "todo" && allDates.length ? [new Date(`${desde}-01-01T00:00:00`), d3.max(allDates)] : null;
+  if (lineView && breakdown === "total" && RANGES.length > 1) {
+    controls.append(el("div", { class: "control" }, "Periodo", el("div", { class: "seg", role: "group", "aria-label": "Periodo" },
+      RANGES.map(([k, label]) => el("button", { type: "button", "data-focus": `desde-${k}`, "aria-pressed": desde === k ? "true" : "false", onclick: () => go({ desde: k === "todo" ? null : k }), text: label })))));
+  }
 
   const chartHost = el("div", { class: "chart-host" });
   const actions = el("div", { class: "actions" });
@@ -376,7 +401,7 @@ export async function renderIndicator(id, params, token) {
       chartHost.replaceChildren(...[lg, holder].filter(Boolean));
       if (!shown.length) { holder.append(el("p", { class: "hint", text: "Ninguna serie seleccionada: elige una o más en la leyenda." })); box = null; return; }
       if (layout === "paneles") { panels(holder, shown, { unit, mean: showMean, breaks: arr(ind.breaks), seriesKey: seriesPick ? sMain : null }); box = null; }
-      else box = lineChart(holder, { series: shown, unit, mean: showMean, signed: balance, breaks: arr(ind.breaks), breakKey: balance ? "*" : null, seriesKey: seriesPick ? sMain : null, title: balance ? `${ind.title}: saldo` : ind.title, subtitle: `${unit}. Intervalos de confianza del 95\u00a0%.`, exportName: balance ? `${ind.id}_saldo` : ind.id });
+      else box = lineChart(holder, { series: xDomain ? shown.map((s0) => ({ ...s0, points: s0.points.filter((p) => p.date >= xDomain[0]) })) : shown, xDomain, unit, mean: showMean, signed: balance, breaks: arr(ind.breaks), breakKey: balance ? "*" : null, seriesKey: seriesPick ? sMain : null, title: balance ? `${ind.title}: saldo` : ind.title, subtitle: `${unit}. Intervalos de confianza del 95\u00a0%.`, exportName: balance ? `${ind.id}_saldo` : ind.id });
     };
     draw();
   } else {
