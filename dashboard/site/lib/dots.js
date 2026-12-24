@@ -4,7 +4,7 @@ import { d3, el, f1, f2, fSigned1, fSigned2, waveIndex, waveName } from "./core.
 import { showTip, hideTip } from "./tooltip.js";
 
 // rows: [{key, label, colour, v: [p, lo, hi], prev: number|null, d: [diff, lo, hi]|null, n}]
-export function latestDots(host, rows, { mean = false, wave, prevWave, title = "", noise = 1 }) {
+export function latestDots(host, rows, { mean = false, wave, prevWave, title = "", noise = 1, waveLabel = null }) {
   const width = Math.max(300, host.clientWidth || 700);
   const narrow = width < 560;
   const rowH = 30;
@@ -30,7 +30,8 @@ export function latestDots(host, rows, { mean = false, wave, prevWave, title = "
   const wv = waves.get(wave), pv = prevWave ? waves.get(prevWave) : null;
   const legend = svg.append("g").attr("class", "dots-legend").attr("transform", `translate(${m.l},12)`);
   legend.append("circle").attr("cx", 4).attr("cy", 0).attr("r", 4.5).attr("class", "now");
-  legend.append("text").attr("x", 13).attr("dy", "0.35em").text(wv ? wv.label : "");
+  const nowLabel = waveLabel || (wv ? wv.label : "");
+  legend.append("text").attr("x", 13).attr("dy", "0.35em").text(nowLabel);
   if (pv) {
     legend.append("circle").attr("cx", 110).attr("cy", 0).attr("r", 4).attr("class", "before");
     legend.append("text").attr("x", 119).attr("dy", "0.35em").text(pv.label);
@@ -56,7 +57,7 @@ export function latestDots(host, rows, { mean = false, wave, prevWave, title = "
       t.append("tspan").attr("class", clear ? "chg clear" : "chg").text(`  ${sfmt(r.d[0])}`);
     }
     const tipFor = (cx, cyy) => showTip(cx, cyy, r.label, wv ? waveName(wv) : "", [
-      { colour: r.colour, value: fmt(r.v[0]), label: wv ? wv.label : "", ci: `IC 95\u00a0%: ${mean ? f2(r.v[1]) : f1(r.v[1])}–${mean ? f2(r.v[2]) : f1(r.v[2])}` },
+      { colour: r.colour, value: fmt(r.v[0]), label: nowLabel, ci: `IC 95\u00a0%: ${mean ? f2(r.v[1]) : f1(r.v[1])}–${mean ? f2(r.v[2]) : f1(r.v[2])}` },
       ...(r.prev != null && pv ? [{ colour: r.colour, hollow: true, value: fmt(r.prev), label: pv.label,
         ci: r.d ? `Cambio: ${sfmt(r.d[0])} (IC 95\u00a0%: ${mean ? f2(r.d[1]) : f1(r.d[1])} a ${mean ? f2(r.d[2]) : f1(r.d[2])})` : "" }] : []),
     ]);

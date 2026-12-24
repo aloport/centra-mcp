@@ -64,8 +64,12 @@ export const arr = (x) => (x == null ? [] : Array.isArray(x) ? x : [x]);
 
 export const fold = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "");
 
+// Data and assets are read from where the code is served (aloport.github.io/centra-mcp/),
+// so that the page can live at another address (aloport.github.io/pulso-andaluz/).
+export const ROOT = new URL("../", import.meta.url).href;
+
 export async function getJSON(url) {
-  const r = await fetch(url);
+  const r = await fetch(new URL(url, ROOT));
   if (!r.ok) throw new Error(`${url}: ${r.status}`);
   return r.json();
 }
@@ -99,6 +103,28 @@ export function loadBy(id) {
     }
     return d;
   });
+}
+
+// Every question of every study (data/preguntas.json), read the first time
+// someone searches or opens the questions; the repeated ones in meta if the
+// file is missing.
+let QUESTIONS = null;
+export async function loadQuestions() {
+  if (!QUESTIONS) {
+    QUESTIONS = await getJSON("data/preguntas.json").catch(() => state.meta.explorer || []);
+    BATTERY = null;
+  }
+  return QUESTIONS;
+}
+export const SERIES_NAME = { barometro: "Barómetro Andaluz", identidad: "Identidad de Andalucía", electorales: "Estudios electorales", tendencias: "Estudios de tendencias sociales", otros: "Otros estudios" };
+// Where a question was asked, in a few words: "5 Barómetros", or its study.
+export function askedWhere(e) {
+  const n = (e.waves || []).length;
+  if (e.series === "barometro" || (!e.series && n)) return n === 1 ? "1 Barómetro" : `${n} Barómetros`;
+  if (e.series === "identidad") return n === 1 ? "1 encuesta de Identidad" : `${n} encuestas de Identidad`;
+  // A study by its short name: "Jóvenes andaluces 2021", not its whole title.
+  const src = (e.source || "").replace(/\s*\((?:[^)]*)\)\s*$/, "").split(/\.\s|:\s/)[0];
+  return src ? (src.length > 48 ? `${src.slice(0, 46)}…` : src) : SERIES_NAME[e.series] || "";
 }
 
 export function loadExp(id) {
@@ -183,7 +209,7 @@ let BATTERY = null;
 export function batteryTitle(entry) {
   if (!BATTERY) {
     BATTERY = new Map();
-    for (const e of state.meta.explorer) {
+    for (const e of QUESTIONS || state.meta.explorer) {
       const i = e.title.lastIndexOf(": ");
       if (i > 20) BATTERY.set(e.title.slice(0, i), (BATTERY.get(e.title.slice(0, i)) || 0) + 1);
     }

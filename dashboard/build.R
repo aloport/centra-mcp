@@ -4,8 +4,9 @@
 #   Rscript dashboard/build.R [output folder, default dashboard/site/data]
 #
 # Writes meta.json (the waves, the indicators, the explorer and the coverage of
-# questions), one file per curated indicator in ind/ and one per group of
-# repeated questions in explorer/. Uses the microdata through centramcp, so the
+# questions), one file per curated indicator in ind/, one per question of every
+# Andalusian study of the CENTRA in explorer/ and their search index in
+# preguntas.json. Uses the microdata through centramcp, so the
 # first run downloads them (about a minute); later runs read the cache.
 
 suppressMessages(library(centramcp))
@@ -161,8 +162,13 @@ families <- lapply(Filter(function(s) !identical(s$id, "desgloses"), specs), fun
 
 # --------------------------------------------------------------------- explorer
 
-explorer <- build_explorer(ns$question_table(), waves[waves$series == "barometro" & waves$microdata, ], out, log,
+# Every question of every Andalusian study of the CENTRA. The full list goes to
+# preguntas.json, which the site reads when someone searches; meta keeps the
+# questions of three or more Barómetros, for the coverage and the front pages.
+questions <- build_explorer(ns$question_table(), waves[waves$series == "barometro" & waves$microdata, ], out, log,
   weight_maps = weight_maps(specs), curated = attr(indicators, "curated"))
+explorer <- Filter(function(e) e$barometros >= 3, questions)
+jsonlite::write_json(lapply(questions, explorer_search_entry), file.path(out, "preguntas.json"), auto_unbox = TRUE, digits = NA, null = "null")
 
 # ----------------------------------------------------------------- the coverage
 

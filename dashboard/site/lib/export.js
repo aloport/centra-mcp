@@ -1,13 +1,13 @@
 // Export a chart as SVG or PNG, with its title, its unit and the source, in
 // the page's colours and with Fira Sans embedded so that it looks the same
 // anywhere.
-import { el, cssVar, download } from "./core.js";
+import { el, cssVar, download, ROOT } from "./core.js";
 
 let FONTS = null;
 async function fontFaces() {
   if (FONTS) return FONTS;
   const load = async (file, weight) => {
-    const buf = await (await fetch(`fonts/${file}`)).arrayBuffer();
+    const buf = await (await fetch(new URL(`fonts/${file}`, ROOT))).arrayBuffer();
     let bin = "";
     const bytes = new Uint8Array(buf);
     for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));

@@ -1,38 +1,66 @@
-// Every question asked in three or more Barómetros, grouped automatically,
-// and the matrix of which question was asked when.
-import { d3, el, $, state, fold, loadExp, waveIndex, barometers, setTitle, batteryTitle, tidyLabel, cssVar } from "../lib/core.js";
+// Every question of every Andalusian study of the CENTRA: the repeated ones
+// grouped automatically across waves, the rest on their own; and the matrix
+// of which question was asked when.
+import { d3, el, $, state, fold, loadExp, loadQuestions, askedWhere, SERIES_NAME, waveIndex, barometers, setTitle, batteryTitle, tidyLabel, cssVar, fieldwork, fDay, fInt, f1, f2, fSigned1, download } from "../lib/core.js";
+import { latestDots } from "../lib/dots.js";
 import { paint, MAIN_PARTIES, NEUTRAL, colourFor } from "../lib/colours.js";
 import { lineChart } from "../lib/linechart.js";
 import { wordingBlock } from "../lib/wording.js";
 import { exportButtons } from "../lib/export.js";
 import { legend, tableAndCsv, sourceNote, eventsToggle, copyLinkButton, EXPORT_SOURCE, moreInfo } from "../lib/ui.js";
 
+// Every question once loaded (data/preguntas.json); the repeated ones before.
+let ALL = null;
+const SERIES_ORDER = ["barometro", "identidad", "electorales", "tendencias", "otros"];
+const LIST_CAP = 60;
+const open = new Set();
+
+const haystack = (e) => e._f || (e._f = fold(`${e.title} ${e.wording || ""} ${e.answers || ""} ${(e.variables || []).join(" ")} ${e.source || ""}`));
+
 export function explorerList(current, query = "") {
-  const q = fold(query.trim());
-  const items = state.meta.explorer
-    .filter((e) => !q || fold(`${e.title} ${e.wording || ""} ${(e.variables || []).join(" ")}`).includes(q))
-    .sort((a, b) => b.waves.length - a.waves.length);
-  $("#exp-count").textContent = `${items.length} ${items.length === 1 ? "pregunta" : "preguntas"}`;
+  const all = ALL || state.meta.explorer;
+  const words = fold(query.trim()).split(/\s+/).filter(Boolean);
+  const items = all.filter((e) => words.every((w) => haystack(e).includes(w)))
+    .sort((a, b) => b.waves.length - a.waves.length || (a.title < b.title ? -1 : 1));
+  $("#exp-count").textContent = `${items.length.toLocaleString("es-ES")} ${items.length === 1 ? "pregunta" : "preguntas"}${ALL ? "" : " (cargando todas…)"}`;
   const row = (e) => {
     const bt = batteryTitle(e);
     return el("li", {}, el("a", { href: `#/explorador/${e.id}`, "aria-current": e.id === current ? "true" : null, title: e.title },
       bt.item ? [el("strong", { class: "item", text: bt.item }), el("span", { class: "qline", text: bt.question })] : e.title,
-      el("span", { class: "meta", text: `${e.waves.length} oleadas · ${e.kind === "mean" ? "media" : "respuestas"}${e.curated ? " · tiene versión armonizada" : ""}` })));
+      el("span", { class: "meta", text: `${askedWhere(e)}${e.curated ? " · también en los indicadores" : ""}` })));
   };
-  const questions = items.filter((e) => !e.classification), classif = items.filter((e) => e.classification);
-  $("#exp-list").replaceChildren(...questions.map(row), ...(classif.length ? [el("li", { class: "list-head", text: "Variables de clasificación" }), ...classif.map(row)] : []));
+  // By kind of study; each section shows its first questions until opened or searched.
+  const sections = SERIES_ORDER.map((sr) => ({ sr, list: items.filter((e) => (e.series || "barometro") === sr && !e.classification) }))
+    .concat([{ sr: "clasificacion", list: items.filter((e) => e.classification) }]).filter((x) => x.list.length);
+  const kids = [];
+  for (const { sr, list } of sections) {
+    kids.push(el("li", { class: "list-head", text: `${sr === "clasificacion" ? "Variables de clasificación" : SERIES_NAME[sr]} (${list.length.toLocaleString("es-ES")})` }));
+    const cap = words.length || open.has(sr) ? 400 : LIST_CAP;
+    kids.push(...list.slice(0, cap).map(row));
+    if (list.length > cap) kids.push(el("li", { class: "list-more" }, el("button", { type: "button", class: "chip-link", text: words.length ? `Hay ${list.length - cap} más: afina la búsqueda` : `Ver las ${list.length.toLocaleString("es-ES")}`,
+      onclick: () => { if (!words.length) { open.add(sr); explorerList(current, query); } } })));
+  }
+  $("#exp-list").replaceChildren(...kids);
   // On phones a select stands for the list, so that the chart comes first.
   const sel = $("#exp-select");
-  if (sel) sel.replaceChildren(...items.map((e) => { const bt = batteryTitle(e); return el("option", { value: e.id, selected: e.id === current, text: bt.item ? `${bt.item} · ${bt.question}` : e.title }); }));
+  if (sel) sel.replaceChildren(...items.slice(0, 500).map((e) => { const bt = batteryTitle(e); return el("option", { value: e.id, selected: e.id === current, text: bt.item ? `${bt.item} · ${bt.question}` : e.title }); }));
 }
 
 export async function renderExplorer(id, token) {
-  const list = state.meta.explorer;
-  const entry = list.find((e) => e.id === id) || list.slice().sort((a, b) => b.waves.length - a.waves.length)[0];
+  if (!ALL) {
+    explorerList(id, $("#exp-search").value);
+    ALL = await loadQuestions();
+    if (token != null && token !== state.routeToken) return;
+  }
+  const list = ALL;
+  const entry = list.find((e) => e.id === id) || state.meta.explorer.find((e) => e.id === id) || state.meta.explorer.slice().sort((a, b) => b.waves.length - a.waves.length)[0];
   explorerList(entry.id, $("#exp-search").value);
-  setTitle(entry.title, "Preguntas repetidas");
+  setTitle(entry.title, "Preguntas");
   const data = await loadExp(entry.id);
   if (token != null && token !== state.routeToken) return;
+  // A question of one wave, or of a study that is not a wave of the panel: its answers.
+  const panelWaves = Object.keys(data.waves).filter((w) => waveIndex().get(w));
+  if (panelWaves.length < 2) { renderOneStudy(entry, data); return; }
   const panel = $("#exp-panel");
   const waves = waveIndex();
   const isMean = data.kind === "mean";
@@ -129,6 +157,48 @@ export async function renderExplorer(id, token) {
   const wb = wordingBlock(wording, waves, { open: false });
   notes.append(moreInfo("Cómo se preguntó en cada oleada y notas", ...noteBox, wb));
   notes.append(sourceNote(" Agrupación automática de preguntas."));
+}
+
+// A question of one study (or of one wave): its answers with their intervals.
+function renderOneStudy(entry, data) {
+  const panel = $("#exp-panel");
+  const [sid, e] = Object.entries(data.waves)[0] || [];
+  if (!e) { panel.replaceChildren(el("p", { class: "hint", text: "Esta pregunta no tiene estimaciones." })); return; }
+  const w = waveIndex().get(sid);
+  const st = (data.studies || {})[sid] || {};
+  const day = (x) => (x && x.length >= 10 ? fDay(new Date(`${x.slice(0, 10)}T12:00:00`)) : x || "");
+  const studyTitle = w ? (w.series === "barometro" ? `Barómetro Andaluz de ${w.label}` : w.label) : st.title || sid;
+  const when = w ? fieldwork(w) : st.start ? `${day(st.start)}${st.end && st.end !== st.start ? `–${day(st.end)}` : ""}` : "";
+  const isMean = data.kind === "mean";
+  const cats = isMean ? [] : paint(data.categories.map((c) => ({ ...c, label: tidyLabel(c.label) })));
+  let rows = isMean ? [{ key: "mean", label: "Media", colour: colourFor("x", 0), v: e.v.mean, n: e.n }]
+    : cats.filter((c) => e.v[c.key]).map((c) => ({ key: c.key, label: c.label, colour: c.colour, v: e.v[c.key], n: e.n }));
+  // Ordered answers keep their order; the rest go from the largest down, non-answers last.
+  if (!data.saldo) rows = rows.sort((a, b) => (NEUTRAL.includes(a.key) - NEUTRAL.includes(b.key)) || b.v[0] - a.v[0]);
+  const bt = batteryTitle(entry);
+  const curated = entry.curated && state.meta.indicators.find((i) => i.id === entry.curated);
+  const holder = el("div", { class: "chart-host" });
+  const scale = e.scale ? ` (escala ${e.scale.replace("-", " a ")})` : "";
+  const base = e.flag ? "El porcentaje que da esta respuesta." : e.base === "todos" ? "Porcentaje sobre todos los entrevistados: el fichero no distingue a quien no se le preguntó." : isMean ? `Media${scale} de quienes respondieron.` : "Porcentaje sobre quienes respondieron a la pregunta, con «No sabe» y «No contesta» como respuestas.";
+  const source = `Fuente: Fundación Centro de Estudios Andaluces (CENTRA), ${studyTitle}. Cálculo propio a partir de los microdatos, con intervalos de confianza del 95\u00a0%.`;
+  const csv = () => {
+    const q = (x) => `"${String(x ?? "").replace(/"/g, '""')}"`;
+    const lines = [["estudio", "variable", "respuesta", isMean ? "media" : "porcentaje", "ic95_inf", "ic95_sup", "n"].join(",")];
+    for (const r of rows) lines.push([q(studyTitle), e.variable, q(r.label), r.v[0], r.v[1], r.v[2], r.n ?? ""].join(","));
+    download(`${entry.id}.csv`, `\ufeff${lines.join("\n")}`, "text/csv;charset=utf-8");
+  };
+  panel.replaceChildren(...[
+    el("p", { class: "eyebrow", text: SERIES_NAME[entry.series] || "Pregunta" }),
+    bt.item ? el("h2", {}, el("span", { class: "item-head", text: `${bt.item}. ` }), el("span", { class: "q-head", text: bt.question })) : el("h2", { text: data.title }),
+    curated ? el("p", { class: "curated-link" }, "Versión revisada: ", el("a", { href: `#/indicadores/${curated.id}`, text: curated.title })) : null,
+    el("p", { class: "sub", text: `${studyTitle}${when ? ` · trabajo de campo: ${when}` : ""}${e.n ? ` · ${fInt(e.n)} respuestas` : ""}` }),
+    e.wording ? el("p", { class: "question" }, el("span", { class: "tag", text: "Pregunta" }), e.wording) : null,
+    holder,
+    e.v.saldo ? el("p", { class: "hint", text: `Respuestas favorables menos desfavorables: ${fSigned1(e.v.saldo[0])} puntos (IC 95\u00a0%: ${f1(e.v.saldo[1])} a ${f1(e.v.saldo[2])}).` }) : null,
+    el("div", { class: "actions" }, el("button", { type: "button", onclick: csv, text: "Descargar CSV" }), copyLinkButton()),
+    el("div", { class: "notes" }, moreInfo("Cómo se calcula", el("p", { text: base }), el("p", { text: `Variable ${e.variable} del fichero de microdatos.${st.n ? ` Muestra del estudio: ${fInt(st.n)} entrevistas.` : ""}` })),
+      el("p", { class: "source", text: source }))].filter(Boolean));
+  latestDots(holder, rows, { mean: isMean, wave: sid, waveLabel: w ? w.label : st.title || sid, title: data.title });
 }
 
 export function renderCoverage() {

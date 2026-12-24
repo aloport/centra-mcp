@@ -12,7 +12,7 @@ It is adapted from [cis-mcp](https://github.com/jordi-munoz/cis-mcp) by Jordi Mu
 
 ## Dashboard
 
-[**Barómetro Andaluz en series**](https://aloport.github.io/centra-mcp/) is a public dashboard made with this package. It follows 55 indicators across the 28 Barómetros since June 2019 and the yearly Identidad de Andalucía surveys, harmonised wave by wave, with:
+[**Pulso Andaluz**](https://aloport.github.io/pulso-andaluz/) is a public dashboard made with this package. It follows 62 indicators across the 28 Barómetros since June 2019, the yearly Identidad de Andalucía surveys and the Andalusian respondents of the CIS monthly barometers since 2023, harmonised wave by wave, with:
 
 - 95% confidence intervals, and the change from the previous wave with its own interval;
 - breakdowns by sex, age, province, size of municipality, education and ideology;

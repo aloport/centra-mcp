@@ -17,10 +17,17 @@ function word(ind, keys) {
   return mild.length <= 26 ? mild.toLowerCase() : null;
 }
 
+// Sides whose answers have no plain word of their own.
+const WORDS = {
+  identificacion_ideologica: { pos: "derecha", neg: "izquierda" },
+  cis_confianza_lideres: { pos: "confianza", neg: "desconfianza" },
+};
+
 export function saldoWords(ind) {
   if (!ind || !ind.saldo) return { short: "A favor − en contra", pos: "a favor", neg: "en contra", long: "% a favor − % en contra" };
   const pos = arr(ind.saldo.pos), neg = arr(ind.saldo.neg);
-  const p = word(ind, pos), n = word(ind, neg);
+  const fixed = WORDS[ind.id] || {};
+  const p = fixed.pos || word(ind, pos), n = fixed.neg || word(ind, neg);
   const side = (keys) => keys.map((k) => labelOf(ind, k).toLowerCase()).join(" o ");
   const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
   return {

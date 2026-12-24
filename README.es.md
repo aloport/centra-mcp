@@ -12,7 +12,7 @@ Es una adaptación de [cis-mcp](https://github.com/jordi-munoz/cis-mcp), de Jord
 
 ## Panel de datos
 
-[**Barómetro Andaluz en series**](https://aloport.github.io/centra-mcp/) es un panel público hecho con este paquete. Sigue 55 indicadores a lo largo de los 28 Barómetros desde junio de 2019 y de las encuestas anuales de Identidad de Andalucía, armonizados oleada a oleada, con:
+[**Pulso Andaluz**](https://aloport.github.io/pulso-andaluz/) es un panel público hecho con este paquete. Sigue 62 indicadores a lo largo de los 28 Barómetros desde junio de 2019, de las encuestas anuales de Identidad de Andalucía y de los entrevistados andaluces de los barómetros mensuales del CIS desde 2023, armonizados oleada a oleada, con:
 
 - intervalos de confianza del 95 %, y el cambio respecto a la oleada anterior con su propio intervalo;
 - desgloses por sexo, edad, provincia, tamaño de municipio, estudios e ideología;

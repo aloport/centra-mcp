@@ -30,6 +30,15 @@ export function applySources(meta) {
   }
 }
 
+// Indicators that are views of one question, shown as one: the first is the
+// one listed; the others open from its "Ver como" (with the view each opens in).
+export const VIEW_GROUPS = [
+  { views: [["ideologia_media", "Media"], ["ideologia_grupos", "Izquierda, centro y derecha"], ["ideologia_escala", "Cada punto de la escala"]],
+    forma: { ideologia_grupos: "respuestas", ideologia_escala: "reparto" } },
+];
+export const viewGroupOf = (id) => VIEW_GROUPS.find((g) => g.views.some(([v]) => v === id)) || null;
+const VIEW_ONLY = new Set(VIEW_GROUPS.flatMap((g) => g.views.slice(1).map(([v]) => v)));
+
 // Rewrites meta.families as themes and gives each indicator its theme title.
 export function applyThemes(meta) {
   const fam = new Map(meta.families.map((f) => [f.id, f]));
@@ -40,10 +49,15 @@ export function applyThemes(meta) {
     const ids = [...(t.pick || []), ...(t.from || []).flatMap((f) => (fam.get(f) ? fam.get(f).indicators : []).filter((id) => !picked.has(id)))];
     const first = fam.get((t.from || [])[0]);
     for (const f of t.from || []) used.add(f);
-    return { id: t.id, title: t.title, colour: t.colour, icon: t.icon, description: t.description || (first && first.description) || "", indicators: [...new Set(ids)] };
+    return { id: t.id, title: t.title, colour: t.colour, icon: t.icon, description: t.description || (first && first.description) || "", indicators: [...new Set(ids)].filter((id) => !VIEW_ONLY.has(id)) };
   }).filter((t) => t.indicators.length);
   for (const f of meta.families) if (!used.has(f.id)) out.push(f);
   for (const t of out) for (const id of t.indicators) { const i = byId.get(id); if (i) { i.family_title = t.title; i.theme = t.id; } }
+  // The other views of a question take the theme of the one listed.
+  for (const g of VIEW_GROUPS) {
+    const m = byId.get(g.views[0][0]);
+    for (const [v] of g.views.slice(1)) { const i = byId.get(v); if (i && m) { i.family_title = m.family_title; i.theme = m.theme; } }
+  }
   meta.families = out;
 }
 

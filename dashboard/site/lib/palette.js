@@ -1,19 +1,21 @@
 // Search everything from anywhere: Ctrl+K, Cmd+K or "/" opens a dialog that
-// finds indicators, repeated questions, waves and sections by their words.
-import { el, state, fold, waveIndex } from "./core.js";
+// finds indicators, every question of every study (by its words and its
+// answers: "vegetariano" finds the question on eating habits), waves and sections.
+import { el, state, fold, waveIndex, loadQuestions, askedWhere } from "./core.js";
 
 let dialog = null;
 
-function entries() {
+function entries(questions) {
   const m = state.meta;
   const out = [];
   for (const i of m.indicators) {
     if (!i.waves || !i.waves.length) continue;
     out.push({ kind: "Indicador", title: i.title, sub: i.family_title, href: `#/indicadores/${i.id}`, text: `${i.title} ${i.family_title} ${i.question || ""} ${(i.categories || []).map((c) => c.label).join(" ")} ${(i.series || []).map((s) => s.label).join(" ")}` });
   }
-  for (const e of m.explorer) out.push({ kind: "Pregunta repetida", title: e.title, sub: `${e.waves.length} oleadas`, href: `#/explorador/${e.id}`, text: `${e.title} ${e.wording || ""} ${(e.variables || []).join(" ")}` });
+  for (const e of questions || m.explorer) out.push({ kind: e.waves.length > 1 ? "Pregunta repetida" : "Pregunta", title: e.title, sub: askedWhere(e), href: `#/explorador/${e.id}`,
+    text: `${e.title} ${e.wording || ""} ${e.answers || ""} ${(e.variables || []).join(" ")} ${e.source || ""}` });
   for (const w of waveIndex().values()) out.push({ kind: "Oleada", title: w.series === "barometro" ? `Barómetro, ${w.label}` : w.label, sub: w.n ? `${w.n} entrevistas` : "", href: `#/oleadas`, text: `${w.label} ${w.id}` });
-  for (const [title, href] of [["Portada", "#/"], ["Indicadores", "#/indicadores"], ["Qué está cambiando", "#/cambios"], ["Todas las preguntas repetidas", "#/explorador"], ["Qué se preguntó y cuándo", "#/cobertura"], ["Oleadas", "#/oleadas"], ["Método y fuentes", "#/metodo"]]) {
+  for (const [title, href] of [["Portada", "#/"], ["Indicadores", "#/indicadores"], ["Qué está cambiando", "#/cambios"], ["Todas las preguntas", "#/explorador"], ["Qué se preguntó y cuándo", "#/cobertura"], ["Oleadas", "#/oleadas"], ["Método y fuentes", "#/metodo"]]) {
     out.push({ kind: "Sección", title, sub: "", href, text: title });
   }
   return out.map((e) => ({ ...e, folded: fold(e.text) }));
@@ -26,13 +28,13 @@ function score(e, words) {
     if (!e.folded.includes(w)) return -1;
     s += t.includes(w) ? (t.startsWith(w) ? 4 : 2) : 1;
   }
-  return s + (e.kind === "Indicador" ? 1.5 : e.kind === "Sección" ? 1 : 0);
+  return s + (e.kind === "Indicador" ? 1.5 : e.kind === "Sección" ? 1 : e.kind === "Pregunta repetida" ? 0.5 : 0);
 }
 
 export function openPalette() {
   if (!state.meta) return;
   if (!dialog) {
-    const all = entries();
+    let all = entries();
     const input = el("input", { type: "search", placeholder: "Busca un indicador, una pregunta, un líder, una oleada…", "aria-label": "Buscar", autocomplete: "off", role: "combobox", "aria-expanded": "true", "aria-controls": "palette-list" });
     const list = el("ul", { id: "palette-list", role: "listbox" });
     let items = [];
@@ -64,6 +66,8 @@ export function openPalette() {
     document.body.append(dialog);
     dialog.update = update;
     dialog.input = input;
+    // Every question, with its answers, once loaded.
+    loadQuestions().then((qs) => { all = entries(qs); if (dialog.open && input.value) update(); });
   }
   dialog.input.value = "";
   dialog.update();

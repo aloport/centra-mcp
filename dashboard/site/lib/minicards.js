@@ -2,7 +2,9 @@
 // figure, linking to the full indicator. Used by the front page and the
 // topic pages.
 import { d3, el, state, cssVar, f1, f2, fSigned1, loadInd, waveIndex } from "./core.js";
-import { paint, colourFor, NEUTRAL, MAIN_PARTIES } from "./colours.js";
+import { paint, colourFor, formSpec, NEUTRAL, MAIN_PARTIES } from "./colours.js";
+import { jointFor } from "./joint.js";
+import { saldoWords } from "./saldo.js";
 
 function miniLines(series, { single = false, fmt, width = 320 }) {
   const height = single ? 96 : 124, m = { t: 8, r: single ? 10 : 112, b: 16, l: 6 };
@@ -42,7 +44,13 @@ export async function bigCard(host, cfg) {
   const data = await loadInd(ind.id);
   const waves = waveIndex();
   const identity = ind.series_type === "identidad";
-  const pts = (byWave, key) => Object.entries(byWave || {}).map(([w, e]) => ({ w: waves.get(w), e })).filter((o) => o.w && (identity || o.w.series === "barometro") && o.e && o.e.v && o.e.v[key])
+  // An indicator with two sources is drawn with its joint index.
+  const two = (ind.sources || []).length > 1;
+  const jointPts = (key) => {
+    const j = two ? jointFor(ind, data, key) : null;
+    return j ? j.points.map((p) => ({ date: p.date, label: waves.get(p.wave).label, v: p.v })) : null;
+  };
+  const pts = (byWave, key) => jointPts(key) || Object.entries(byWave || {}).map(([w, e]) => ({ w: waves.get(w), e })).filter((o) => o.w && (identity || o.w.series === "barometro") && o.e && o.e.v && o.e.v[key])
     .map((o) => ({ date: o.w.date, label: o.w.label, v: o.e.v[key][0] })).sort((a, b) => a.date - b.date);
   let series = [];
   const fmt = cfg.rating || cfg.key === "mean" ? f2 : cfg.key === "saldo" ? fSigned1 : (v) => `${f1(v)}\u00a0%`;
@@ -66,7 +74,7 @@ export async function bigCard(host, cfg) {
   const nWaves = new Set(series.flatMap((s) => s.points.map((p) => +p.date))).size;
   host.replaceChildren(el("a", { class: "big-link", href: `#/indicadores/${ind.id}`, "aria-label": `${cfg.title}: ${series.map((s) => `${s.full || s.label} ${fmt(s.points[s.points.length - 1].v)}`).join(", ")} en ${lastP.label}` },
     el("div", { class: "big-head" }, el("h3", { text: cfg.title || ind.title }), single ? el("strong", { class: "big-num", text: fmt(lastP.v) }) : null),
-    el("p", { class: "big-sub", text: single ? `${cfg.unit || ""}${cfg.unit ? " · " : ""}${lastP.label} · ${nWaves} oleadas` : `${lastP.label} · ${nWaves} oleadas` }),
+    el("p", { class: "big-sub", text: `${single && cfg.unit ? `${cfg.unit} · ` : ""}${lastP.label} · ${nWaves} ${two ? "estimaciones de dos encuestas" : "oleadas"}` }),
     miniLines(series, { single, fmt, width: Math.max(240, (host.clientWidth || 300) - 28) })));
 }
 
@@ -76,7 +84,10 @@ export async function bigCard(host, cfg) {
 export function autoCfg(ind) {
   if (ind.kind === "rating") return { ind: ind.id, rating: true, top: 4 };
   if (ind.kind === "mean") return { ind: ind.id, key: "mean", unit: "media" };
-  if (ind.saldo) return { ind: ind.id, key: "saldo", unit: "saldo de positivas menos negativas" };
+  if (ind.saldo) return { ind: ind.id, key: "saldo", unit: `${saldoWords(ind).short}, en puntos` };
+  // An ordered question with a headline share: that share, as one line.
+  const fs = formSpec(ind);
+  if (fs && fs.line) return { ind: ind.id, key: fs.line.key, unit: `% ${fs.line.label.toLowerCase()}` };
   const keys = (ind.categories || []).map((c) => c.key);
   return { ind: ind.id, top: 4, parties: keys.filter((k) => MAIN_PARTIES.includes(k)).length >= 3 };
 }

@@ -7,6 +7,8 @@ import { columnsChart, stackBars } from "../lib/composition.js";
 import { saldoWords, saldoExplainer } from "../lib/saldo.js";
 import { loadResumen, takeawayBlock } from "../lib/takeaway.js";
 import { cssVar } from "../lib/core.js";
+import { jointFor, sourcesOf, offsetWords, JOINT_WINDOW, JOINT_BANDWIDTH } from "../lib/joint.js";
+import { viewGroupOf } from "../lib/themes-def.js";
 import { lineChart, panels } from "../lib/linechart.js";
 import { provinceMap, PROVINCES, mapDomain } from "../lib/map.js";
 import { provinceDots, provinceGrid, provinceSeries, groupDots } from "../lib/provinces.js";
@@ -87,21 +89,25 @@ export async function renderIndicator(id, params, token) {
   const groupsOk = ind.breakdown !== false && ind.groups !== false;
   const breakdown = bks.some((b) => b.id === params.get("desglose")) && groupsOk ? params.get("desglose") : "total";
   const layout = breakdown !== "total" ? "lineas" : params.get("vista") || (ind.kind === "rating" ? "conocer" : "lineas");
-  // Graduated answers (muy buena ... muy mala, positiva ... negativa) are shown
-  // as one line, their balance; "Respuestas" shows each answer.
-  // A link to one answer (?ver= or ?cat=) opens the answers.
-  // "Ver como": an ordered question opens as its composition (Reparto); its
-  // balance (Saldo) and each answer (Cada respuesta) are the other views.
+  // An ordered question opens as one computed line: its balance (muy buena ...
+  // muy mala) or its headline share (religiosity); its composition (Reparto)
+  // and each answer (Cada respuesta) are the other views. A link to one
+  // answer (?ver= or ?cat=) opens the answers.
+  // Indicators that are views of one question (the ideology scale: its mean,
+  // its three groups, its ten points) are shown as one, with "Ver como".
   const fs = formSpec(ind);
+  const vg = viewGroupOf(ind.id);
   const mapView = layout === "mapa" && groupsOk;
-  const formas = fs ? (ind.saldo ? ["reparto", "saldo", "respuestas"] : ["reparto", "respuestas"]) : [];
+  const lineFirst = ind.saldo ? "saldo" : fs && fs.line ? "linea" : null;
+  const formas = vg ? [] : fs ? [...(lineFirst ? [lineFirst] : []), "reparto", "respuestas"] : [];
   let forma = params.get("forma") || (params.get("medida") === "saldo" ? "saldo" : params.get("medida") === "respuestas" ? "respuestas" : null);
   if (!forma && (params.get("ver") || params.get("cat"))) forma = "respuestas";
   if (!formas.includes(forma)) forma = formas[0] || null;
+  if (vg) forma = vg.forma[ind.id] || null;
   // With groups or on the map, the composition is read through its balance or its headline band.
   const grouped = breakdown !== "total" || mapView;
   const reparto = forma === "reparto" && !grouped && layout !== "paneles";
-  const headlineMode = forma === "reparto" && grouped && !ind.saldo && fs && fs.line;
+  const headlineMode = !!(fs && fs.line && !ind.saldo && (forma === "linea" || (forma === "reparto" && grouped)));
   const balance = formas.length ? !!ind.saldo && (forma === "saldo" || (forma === "reparto" && grouped))
     : !!ind.saldo && params.get("medida") !== "respuestas" && (params.get("medida") === "saldo" || !(params.get("ver") || params.get("cat")));
   const measure = rating ? (params.get("medida") === "know" ? "know" : "mean") : multiple && params.get("medida") === "menciones" ? "menciones" : "valor";
@@ -113,11 +119,27 @@ export async function renderIndicator(id, params, token) {
   const perSeries = rating || (ind.kind === "mean" && seriesKeys.length > 1);
   const seriesPick = !perSeries && seriesKeys.length > 1;
   const twoSources = (ind.sources || []).length > 1;
-  const sMain = seriesPick && seriesKeys.includes(params.get("serie")) ? params.get("serie") : seriesKeys[0];
+  // Two sources of the same question: the joint index leads, each source drawn faint.
+  const src = twoSources ? sourcesOf(ind) : null;
+  const jointPick = seriesPick && !!src;
+  const serieParam = params.get("serie");
+  const serieSel = seriesPick && (seriesKeys.includes(serieParam) || (jointPick && serieParam === "juntas")) ? serieParam : jointPick ? "juntas" : seriesKeys[0];
+  // The views that need one source (groups, map, the last wave) read the Barómetro.
+  const sMain = serieSel === "juntas" ? src.ref.key : serieSel;
+  const jointView = !!src && breakdown === "total" && !mapView && layout === "lineas";
   const pub = (k) => (data.published || {})[k] || null;
   const identity = ind.series_type === "identidad";
   const hasPublished = Object.keys(data.published || {}).length > 0;
 
+  // The joint index of one measure, bold, and each source faint under it.
+  function jointOptions(key, colour, measureKey) {
+    const j = jointFor(ind, data, key);
+    return [
+      { key: "conjunto", label: "Índice conjunto", colour, role: "joint", points: j.points, offset: j.offset },
+      { key: src.ref.key, label: "Barómetro Andaluz", colour, role: "faint", points: pointsFrom(data.series[src.ref.key], key, measureKey, pub(src.ref.key)) },
+      { key: src.other.key, label: "CIS", colour: cssVar("--slot-2"), role: "faint", dashed: true, points: pointsFrom(data.series[src.other.key], key, measureKey) },
+    ].filter((o) => o.points.length);
+  }
   // What can be shown: one line per category, or per leader for ratings.
   let options;
   if (rating) {
@@ -127,6 +149,8 @@ export async function renderIndicator(id, params, token) {
       seen.set(s.party, n);
       return { key: s.key, label: s.label, colour: colourFor(s.party || s.key, i, "party"), dashed: n > 1, points: pointsFrom(data.series[s.key], measure, measure) };
     }).filter((o) => o.points.length);
+  } else if (perSeries && jointView && jointFor(ind, data, "mean")) {
+    options = jointOptions("mean", colourFor("x", 0), "mean");
   } else if (perSeries) {
     options = (ind.series || []).map((s, i) => ({ key: s.key, label: s.label, colour: colourFor(`serie-${s.key}`, i), points: pointsFrom(data.series[s.key], "mean", "mean", pub(s.key)) }))
       .filter((o) => o.points.length);
@@ -134,21 +158,30 @@ export async function renderIndicator(id, params, token) {
     options = [{ key: "mean", label: ind.title, colour: colourFor("x", 0), points: pointsFrom(data.series[sMain], "mean", "mean", pub(sMain)) }];
   } else if (headlineMode) {
     options = [{ key: fs.line.key, label: fs.line.label, colour: cssVar("--ord-pos-strong"), points: pointsFrom(data.series[sMain], fs.line.key, "valor") }];
+  } else if (balance && jointView && jointFor(ind, data, "saldo")) {
+    options = jointOptions("saldo", cssVar("--ord-pos-strong"), "valor");
   } else if (balance && twoSources && !grouped) {
     // One balance line per source, never joined.
     options = ind.series.map((s, i) => ({ key: s.key, label: `${saldoWords(ind).short} · ${s.label}`, colour: i ? cssVar("--slot-2") : cssVar("--ord-pos-strong"), dashed: s.source === "cis",
       points: pointsFrom(data.series[s.key], "saldo", "valor") })).filter((o) => o.points.length);
   } else if (balance) {
     options = [{ key: "saldo", label: saldoWords(ind).short, colour: cssVar("--ord-pos-strong"), points: pointsFrom(data.series[sMain], "saldo", "valor") }];
+  } else if (serieSel === "juntas" && jointView && measure !== "menciones") {
+    // One joint line per answer; the estimates of each source as faint dots under it.
+    options = cats.map((c) => ({ c, j: jointFor(ind, data, c.key) })).filter((x) => x.j).map(({ c, j }) => ({ ...c, role: "joint", points: j.points, offset: j.offset,
+      faint: [src.ref, src.other].map((sr) => ({ key: `${c.key}__${sr.key}`, label: `${c.label} · ${sr.label}`, colour: c.colour, role: "faint", dotsOnly: true, noTip: true, noLabel: true,
+        points: pointsFrom(data.series[sr.key], c.key, "valor") })) }));
   } else {
     options = cats.map((c) => ({ ...c, points: pointsFrom(data.series[sMain], c.key, measure === "menciones" ? "menciones" : "valor", pub(sMain)) }))
       .filter((o) => o.points.length);
   }
+  const jointShown = options.some((o) => o.role === "joint");
 
   const fromUrl = params.get("ver");
   const wanted = fromUrl ? fromUrl.split(",").filter((k) => options.some((o) => o.key === k)) : [];
-  if (wanted.length) state.visible.set(ind.id, new Set(wanted));
-  if (!state.visible.has(ind.id)) {
+  const visKey = jointShown ? `${ind.id}:juntas` : ind.id;
+  if (wanted.length) state.visible.set(visKey, new Set(wanted));
+  if (!state.visible.has(visKey)) {
     const visible = new Set();
     const keys = options.map((o) => o.key);
     const parties = keys.filter((k) => MAIN_PARTIES.includes(k));
@@ -158,10 +191,27 @@ export async function renderIndicator(id, params, token) {
       if (visible.size < 3) options.slice().sort((a, b) => d3.max(b.points, (p) => p.date) - d3.max(a.points, (p) => p.date)).slice(0, 5).forEach((o) => visible.add(o.key));
     } else if (parties.length >= 3) parties.forEach((k) => visible.add(k));
     else options.filter((o) => !NEUTRAL.includes(o.key)).sort((a, b) => d3.max(b.points, (p) => p.v) - d3.max(a.points, (p) => p.v)).slice(0, 6).forEach((o) => visible.add(o.key));
-    state.visible.set(ind.id, visible);
+    state.visible.set(visKey, visible);
   }
-  const visible = state.visible.get(ind.id);
+  const visible = state.visible.get(visKey);
 
+  // What the two-source line is, in one sentence, and how it is made, on a click.
+  function jointNote() {
+    const lead = el("span", { class: "src-tag", text: "2 fuentes" });
+    if (!jointShown) {
+      return el("p", { class: "source-line" }, lead, "Barómetro Andaluz (CENTRA) y barómetros mensuales del CIS (sus entrevistados de Andalucía), cada uno en su línea.",
+        src && seriesPick && serieSel !== "juntas" ? el("a", { href: "#", onclick: (e) => { e.preventDefault(); go({ serie: null, ver: null }); }, text: " Ver las dos juntas" }) : null);
+    }
+    const one = options.find((o) => o.key === "conjunto");
+    const fmtD = isMean ? f2 : f1;
+    const how = [
+      el("p", { text: `Las dos encuestas hacen la misma pregunta, pero con empresas, muestras y modos de entrevista distintos, y eso mueve su nivel: ${one ? offsetWords({ offset: one.offset, unit: isMean ? "media" : "saldo" }, fmtD) : "cada respuesta tiene su propia diferencia entre las dos fuentes"}, en los meses en que coinciden.` }),
+      el("p", { text: `El índice conjunto resta esa diferencia media a cada estimación del CIS, para ponerla en la escala del Barómetro Andaluz (la diferencia se mide con los Barómetros de hasta ${JOINT_WINDOW} días antes o después de cada barómetro del CIS). Después traza la tendencia de todas las estimaciones: cada punto de la línea pesa las de los dos o tres meses de alrededor, más cuanto más cerca están en el tiempo y más precisas son. Así el CIS, que pregunta cada mes, rellena los meses entre dos Barómetros, y el Barómetro, con cinco veces más entrevistas en Andalucía, fija el nivel. Antes de 2023 solo hay Barómetro Andaluz y la línea es su tendencia.` }),
+    ];
+    return el("div", { class: "source-line joint" }, lead,
+      el("span", {}, el("strong", { text: "La línea gruesa junta el Barómetro Andaluz y el CIS." }), jointShown && options.some((o) => o.faint) ? " Los puntos claros son las estimaciones de cada encuesta." : " Las finas son cada encuesta por separado.",
+        " ", moreInfo("Cómo se juntan", ...how)));
+  }
   const microWaves = ind.waves.map((w) => waves.get(w)).filter(Boolean);
   const first = microWaves[0], last = microWaves[microWaves.length - 1];
   const head = el("header", { class: "ind-head" },
@@ -170,7 +220,7 @@ export async function renderIndicator(id, params, token) {
     el("h2", { text: ind.title }),
     takeawayBlock(ind, sMain),
     ind.source === "cis" ? el("p", { class: "source-line" }, el("span", { class: "src-tag cis", text: "CIS" }), "Barómetros mensuales del CIS: solo los entrevistados que viven en Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS.")
-      : twoSources ? el("p", { class: "source-line" }, el("span", { class: "src-tag", text: "2 fuentes" }), "Barómetro Andaluz (CENTRA) y barómetros mensuales del CIS (sus entrevistados de Andalucía). Cada fuente va en su propia línea: no se empalman, porque cambian la empresa, el modo de entrevista y a veces la pregunta.") : null,
+      : twoSources ? jointNote() : null,
     el("p", { class: "sub" },
       `${microWaves.length} oleadas${first && last ? `, de ${first.label} a ${last.label}` : ""}`),
     // The question: one line, the whole text on a click.
@@ -182,8 +232,18 @@ export async function renderIndicator(id, params, token) {
 
   const controls = el("div", { class: "controls" });
   if (seriesPick) {
+    const joinable = jointPick && breakdown === "total" && !mapView;
     controls.append(el("label", { class: "control" }, ind.series_label || "Serie",
-      el("select", { "data-focus": "serie", onchange: (e) => go({ serie: e.target.value, ver: null }) }, (ind.series || []).map((x) => el("option", { value: x.key, selected: x.key === sMain, text: x.label })))));
+      el("select", { "data-focus": "serie", onchange: (e) => go({ serie: e.target.value === "juntas" ? null : e.target.value, ver: null }) },
+        joinable ? el("option", { value: "juntas", selected: serieSel === "juntas", text: "Las dos juntas (índice conjunto)" }) : null,
+        (ind.series || []).map((x) => el("option", { value: x.key, selected: joinable ? x.key === serieSel : x.key === sMain, text: x.label })))));
+  }
+  if (vg) {
+    // One question, several ways of looking at it: each view is its own indicator.
+    const bk = params.get("desglose");
+    controls.append(el("div", { class: "control" }, "Ver como", el("div", { class: "seg", role: "group", "aria-label": "Ver como" },
+      vg.views.map(([vid, label]) => el("button", { type: "button", "data-focus": `vista-${vid}`, "aria-pressed": vid === ind.id ? "true" : "false",
+        onclick: () => { if (vid !== ind.id) location.hash = `#/indicadores/${vid}${bk ? `?desglose=${bk}` : ""}`; }, text: label })))));
   }
   const go = (patch) => {
     // From the address as it is now: the map keeps its wave and province there.
@@ -215,7 +275,7 @@ export async function renderIndicator(id, params, token) {
       el("button", { type: "button", "data-focus": "medida-know", "aria-pressed": measure === "know" ? "true" : "false", onclick: () => go({ medida: "know" }), text: "% que lo conoce" }))));
   }
   if (formas.length) {
-    const LABEL = { reparto: "Reparto", saldo: saldoWords(ind).short, respuestas: "Cada respuesta" };
+    const LABEL = { reparto: "Reparto", saldo: saldoWords(ind).short, linea: fs && fs.line ? fs.line.label : "Línea", respuestas: "Cada respuesta" };
     controls.prepend(el("div", { class: "control" }, "Ver como", el("div", { class: "seg", role: "group", "aria-label": "Ver como" },
       formas.map((f) => el("button", { type: "button", "data-focus": `forma-${f}`, "aria-pressed": forma === f ? "true" : "false",
         onclick: () => go({ forma: f === formas[0] ? null : f, medida: null, cat: null, ver: f === "respuestas" ? params.get("ver") : null }), text: LABEL[f] })))));
@@ -294,6 +354,8 @@ export async function renderIndicator(id, params, token) {
   } else if (breakdown === "total") {
     const draw = () => {
       shown = layout === "paneles" ? options : options.filter((o) => visible.has(o.key) || options.length === 1);
+      // The faint estimates of each source go under their joint line.
+      if (layout !== "paneles") shown = shown.flatMap((o) => (o.faint ? [...o.faint, o] : [o]));
       const lg = options.length > 1 && layout !== "paneles" ? legend(options, visible, (k) => {
         visible.has(k) ? visible.delete(k) : visible.add(k);
         // The series shown go in the address, so that a shared link shows them.
@@ -368,13 +430,13 @@ export async function renderIndicator(id, params, token) {
     actions.replaceChildren();
     tableAndCsv(actions, tableHost, shown, { mean: showMean, name: balance ? `${ind.id}_saldo` : ind.id, valueName: balance ? "saldo" : null });
     actions.append(el("button", { type: "button", onclick: () => fullCsv(ind, data), text: "CSV completo" }),
-      ...(box ? exportButtons(() => box, () => `${sourceText(identity, hasPublished)} aloport.github.io/centra-mcp`) : []), copyLinkButton());
+      ...(box ? exportButtons(() => box, () => `${sourceText(identity, hasPublished)}${twoSources ? " CIS: barómetros mensuales, entrevistados de Andalucía." : ""} Pulso Andaluz, aloport.github.io/pulso-andaluz`) : []), copyLinkButton());
   };
   refreshActions();
   actions.after(tableHost);
 
   // The last wave shows the answers even when the chart shows the balance.
-  const latestOptions = balance ? cats.map((c) => ({ ...c, points: [] })) : options;
+  const latestOptions = balance || headlineMode ? cats.map((c) => ({ ...c, points: [] })) : options;
   if (fs && forma === "reparto" && breakdown === "total" && !mapView) drawLatestShare(latestHost, { ind, data, fs, sMain });
   else drawLatest(latestHost, { ind, data, options: latestOptions, measure, showMean, rating, ordinal: cats.some((c) => c.ordinal), perSeries, sMain });
 
@@ -388,7 +450,8 @@ export async function renderIndicator(id, params, token) {
     noteBox.append(el("p", { class: "hint", text: `No se preguntó en: ${arr(ind.not_asked).map((s) => (waves.get(s) || { label: s }).label).join(", ")}.` }));
   }
   const multi = seriesKeys.length > 1;
-  const wording = multi ? (data.wording || {})[perSeries ? focus || (options.find((o) => visible.has(o.key)) || options[0] || {}).key : sMain] || {} : data.wording || {};
+  const wkey = (k) => (k === "conjunto" && src ? src.ref.key : k);
+  const wording = multi ? (data.wording || {})[perSeries ? wkey(focus || (options.find((o) => visible.has(o.key)) || options[0] || {}).key) : sMain] || {} : data.wording || {};
   const wb = wordingBlock(wording, waves);
   if (wb) noteBox.append(wb);
   if (data.checks && data.checks.length) noteBox.append(checksBlock(ind, data, options));

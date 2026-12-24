@@ -38,6 +38,11 @@ const chrome = process.env.CHROME_PATH || ["/usr/bin/google-chrome", "/usr/bin/c
   const zon = await page.evaluate(async () => (await fetch("data/zonas.json")).json()).catch(() => null);
   if (!zon || arr(zon.items).length < 3) problems.push("contract: fewer than 3 town-size contrasts");
   if (indicators.filter((i) => i.form).length < 30) problems.push("contract: indicators without a form");
+  // Every question of every study, for the search and the explorer.
+  const preguntas = await page.evaluate(async () => { const r = await fetch("data/preguntas.json"); return r.ok ? r.json() : null; }).catch(() => null);
+  if (!preguntas || preguntas.length < 2000) problems.push(`contract: only ${preguntas ? preguntas.length : 0} questions in the search index`);
+  if (preguntas && !preguntas.some((e) => /vegetariano/i.test(e.answers || ""))) problems.push("contract: the search index has no answer labels");
+  const onePerSeries = preguntas ? ["barometro", "identidad", "electorales", "tendencias", "otros"].map((sr) => preguntas.find((e) => e.series === sr && e.waves.length === 1)).filter(Boolean) : [];
 
   const routes = ["#/", "#/indicadores", "#/explorador", "#/cobertura", "#/oleadas", "#/metodo", "#/no-existe", "#/indicadores/no_existe",
     ...indicators.map((i) => `#/indicadores/${i.id}`),
@@ -60,7 +65,12 @@ const chrome = process.env.CHROME_PATH || ["/usr/bin/google-chrome", "/usr/bin/c
     "#/cambios", "#/cambios?plazo=largo", "#/cambios?plazo=corto",
     ...indicators.filter((i) => i.form && ["intensidad", "valorada", "bipolar", "escala_numerica"].includes(i.form.type)).slice(0, 12).map((i) => `#/indicadores/${i.id}?forma=respuestas`),
     "#/indicadores/religiosidad?desglose=desg_edad", "#/indicadores/gestion_moreno?forma=saldo&vista=mapa",
-    ...arr(meta.explorer).slice(0, 10).map((e) => `#/explorador/${e.id}`)];
+    // Joint index of two sources, the source picker, and the views of one question.
+    "#/indicadores/problema_espana", "#/indicadores/problema_personal?serie=main", "#/indicadores/intencion_voto", "#/indicadores/ideologia_media?vista=paneles",
+    "#/indicadores/ideologia_grupos", "#/indicadores/ideologia_escala", "#/indicadores/religiosidad", "#/indicadores/religiosidad?forma=reparto",
+    "#/indicadores/identificacion_ideologica", "#/indicadores/problema_espana?desglose=desg_edad",
+    ...arr(meta.explorer).slice(0, 10).map((e) => `#/explorador/${e.id}`),
+    ...onePerSeries.map((e) => `#/explorador/${e.id}`)];
   for (const r of routes) {
     route = r;
     await page.goto(`${base}${r}`, { waitUntil: "networkidle0" });
@@ -78,6 +88,8 @@ const chrome = process.env.CHROME_PATH || ["/usr/bin/google-chrome", "/usr/bin/c
     if (check.nan) problems.push(`${r}: ${check.nan} SVG elements with NaN`);
     if (check.text < 80) problems.push(`${r}: the view is (nearly) empty`);
     if (check.err && !/no_existe/.test(r)) problems.push(`${r}: ${check.err}`);
+    // Where the two sources ask the same question, the joint index leads.
+    if (/^#\/indicadores\/(ideologia_media|economia_personal_actual|problema_espana)$/.test(r) && !(await page.$(".chart .series.joint"))) problems.push(`${r}: no joint index line`);
   }
   await browser.close();
   console.log(`smoke test: ${routes.length} routes, ${problems.length} problems`);

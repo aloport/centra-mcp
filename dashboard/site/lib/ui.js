@@ -1,7 +1,7 @@
 // Small pieces shared by the views.
 import { el, state, f1, f2, fInt, waveIndex, download } from "./core.js";
 
-export const EXPORT_SOURCE = "Fuente: Barómetro Andaluz, Fundación Centro de Estudios Andaluces (CENTRA). Cálculo propio a partir de los microdatos, con intervalos de confianza del 95\u00a0%. Pulso Andaluz, aloport.github.io/centra-mcp";
+export const EXPORT_SOURCE = "Fuente: Barómetro Andaluz, Fundación Centro de Estudios Andaluces (CENTRA). Cálculo propio a partir de los microdatos, con intervalos de confianza del 95\u00a0%. Pulso Andaluz, aloport.github.io/pulso-andaluz";
 
 let legendOpen = false;
 export function legend(items, visible, onToggle) {

@@ -5,7 +5,10 @@ import { showTip, hideTip } from "./tooltip.js";
 
 const EVENT_TYPES = { generales: "Elecciones generales", autonomicas: "Elecciones andaluzas", municipales: "Elecciones municipales", europeas: "Elecciones europeas", pandemia: "Pandemia", gobierno: "Gobierno" };
 
-// series: [{key, label, colour, dashed, points: [{wave, date, v, lo, hi, n, d, prev, published}]}]
+// series: [{key, label, colour, dashed, role, points: [{wave, date, v, lo, hi, n, d, prev, published}]}]
+// role "joint": the joint index of two sources, one bold line without dots;
+// role "faint": a source drawn thin and light under it (noTip, noLabel and
+// dotsOnly leave it out of the tooltip, the end labels or the lines).
 export function lineChart(host, opts) {
   const {
     series, unit, mean = false, signed = false, breaks = [], breakKey = null, seriesKey = null, height = 380, compact = false, yDomain = null, title = "",
@@ -135,16 +138,27 @@ export function lineChart(host, opts) {
     let run = [];
     for (const p of pts) {
       const a = waves.get(run.length ? run[run.length - 1].wave : p.wave), b = waves.get(p.wave);
-      if (run.length && (a.series !== b.series || b.seq !== a.seq + 1)) { runs.push(run); run = []; }
+      // The joint index mixes two series of waves: it breaks only after a year without data.
+      const cut = s.role === "joint" ? run.length && p.date - run[run.length - 1].date > 400 * 864e5 : run.length && (a.series !== b.series || b.seq !== a.seq + 1);
+      if (cut) { runs.push(run); run = []; }
       run.push(p);
     }
     if (run.length) runs.push(run);
-    const sg = g.append("g").attr("class", s.ref ? "series ref" : "series").attr("data-key", s.key);
+    const sg = g.append("g").attr("class", `series${s.ref ? " ref" : ""}${s.role ? ` ${s.role}` : ""}`).attr("data-key", s.key);
     if (s.ref) {
       for (const r of runs) sg.append("path").attr("class", "line").attr("d", d3.line().x((p) => x(p.date)).y((p) => y(p.v))(r));
       continue;
     }
     for (const r of runs) {
+      if (s.role === "faint") {
+        if (!s.dotsOnly && r.length > 1) sg.append("path").attr("class", "line").attr("d", d3.line().x((p) => x(p.date)).y((p) => y(p.v))(r)).attr("stroke", s.colour).attr("stroke-dasharray", s.dashed ? "5 4" : null);
+        continue;
+      }
+      if (s.role === "joint") {
+        if (r.length > 1) sg.append("path").attr("class", "band").attr("d", d3.area().curve(d3.curveMonotoneX).x((p) => x(p.date)).y0((p) => y(p.lo)).y1((p) => y(p.hi))(r)).attr("fill", s.colour);
+        sg.append("path").attr("class", "line").attr("d", d3.line().curve(d3.curveMonotoneX).x((p) => x(p.date)).y((p) => y(p.v))(r)).attr("stroke", s.colour);
+        continue;
+      }
       if (r.length > 1) {
         sg.append("path").attr("class", "band")
           .attr("d", d3.area().defined((p) => p.lo != null && p.hi != null).x((p) => x(p.date)).y0((p) => y(p.lo)).y1((p) => y(p.hi))(r))
@@ -168,8 +182,9 @@ export function lineChart(host, opts) {
     }
     // Hollow: a figure from a published table, a small base, or an estimate of 0 %.
     const hollow = (p) => p.published || p.small || (p.lo != null && p.lo === p.hi);
+    if (s.role === "joint") continue;
     sg.selectAll("circle").data(pts).join("circle").attr("cx", (p) => x(p.date)).attr("cy", (p) => y(p.v))
-      .attr("r", compact ? 3 : 4)
+      .attr("r", s.role === "faint" ? (compact ? 2 : 2.6) : compact ? 3 : 4)
       .attr("fill", (p) => (hollow(p) ? cssVar("--surface") : s.colour))
       .attr("stroke", (p) => (hollow(p) ? s.colour : cssVar("--surface")))
       .attr("stroke-width", (p) => (hollow(p) ? 1.6 : 2));
@@ -183,12 +198,13 @@ export function lineChart(host, opts) {
     // Series that ended earlier are named beside their last point.
     for (const s of series) {
       const p = lastOf(s);
-      if (!p || lastWaves.has(p.wave) || series.length === 1 || s.ref) continue;
+      if (!p || lastWaves.has(p.wave) || series.length === 1 || s.ref || s.noLabel || s.role === "faint") continue;
       g.append("text").attr("class", "end-label early").attr("x", x(p.date) + 7).attr("y", y(p.v) - 8).text(s.label.length > 36 ? `${s.label.slice(0, 35)}…` : s.label);
     }
-    const ends = series.filter((s) => !s.ref).map((s) => {
+    const ends = series.filter((s) => !s.ref && !s.noLabel).map((s) => {
       const p = lastOf(s);
-      return p && lastWaves.has(p.wave) ? { s, p, y0: y(p.v), y: y(p.v) } : null;
+      // A faint source is named at the right edge with the others, so that its label does not collide with the index.
+      return p && (lastWaves.has(p.wave) || s.role === "faint") ? { s, p, y0: y(p.v), y: y(p.v) } : null;
     }).filter(Boolean).sort((a, b) => a.y0 - b.y0);
     const gap = 15;
     for (let i = 1; i < ends.length; i++) if (ends[i].y < ends[i - 1].y + gap) ends[i].y = ends[i - 1].y + gap;
@@ -199,7 +215,7 @@ export function lineChart(host, opts) {
     for (const e of ends) {
       const ex = x(e.p.date);
       g.append("path").attr("class", "leader").attr("d", `M${ex + 5},${e.y0} L${lx - 2},${e.y}`);
-      g.append("line").attr("x1", lx).attr("x2", lx + 12).attr("y1", e.y).attr("y2", e.y).attr("stroke", e.s.colour).attr("stroke-width", 3)
+      g.append("line").attr("x1", lx).attr("x2", lx + 12).attr("y1", e.y).attr("y2", e.y).attr("stroke", e.s.colour).attr("stroke-width", e.s.role === "faint" ? 1.6 : e.s.role === "joint" ? 4 : 3).attr("opacity", e.s.role === "faint" ? 0.6 : null)
         .attr("stroke-linecap", "round").attr("stroke-dasharray", e.s.dashed ? "4 3" : null);
       const t = g.append("text").attr("class", "end-label").attr("x", lx + 17).attr("y", e.y).attr("dy", "0.35em");
       t.append("tspan").attr("class", "val").text(fmtV(e.p.v));
@@ -220,8 +236,8 @@ export function lineChart(host, opts) {
     if (!w) return;
     current = wi;
     cross.attr("x1", x(w.date)).attr("x2", x(w.date)).attr("visibility", "visible");
-    const present = series.map((s) => ({ s, p: s.points.find((p) => p.wave === w.id) })).filter((r) => r.p);
-    const ns = [...new Set(present.filter((r) => !r.s.ref && !r.p.published).map((r) => r.p.n))];
+    const present = series.filter((s) => !s.noTip).map((s) => ({ s, p: s.points.find((p) => p.wave === w.id) })).filter((r) => r.p);
+    const ns = [...new Set(present.filter((r) => !r.s.ref && !r.p.published && r.p.n != null).map((r) => r.p.n))];
     const sharedN = ns.length === 1 ? ns[0] : null;
     const rows = present
       .sort((a, b) => b.p.v - a.p.v)
@@ -230,7 +246,8 @@ export function lineChart(host, opts) {
         if (s.ref) return { colour: cssVar("--ink-3"), value: fmtV(p.v), label: `${s.label} (total)` };
         if (p.small) return { colour: s.colour, hollow: true, value: fmtV(p.v), label: s.label, ci: `Pocas entrevistas (n = ${fInt(p.n)}): margen amplio. IC 95\u00a0%: ${fmtCI(p.lo)}–${fmtCI(p.hi)}` };
         if (p.lo != null && p.lo === p.hi) return { colour: s.colour, hollow: true, value: fmtV(p.v), label: s.label, ci: `${f1(p.v) === "0,0" ? "0 casos" : "Todos los casos"} de ${fInt(p.n)}` };
-        const ci = p.lo != null ? `IC 95\u00a0%: ${fmtCI(p.lo)}–${fmtCI(p.hi)}${sharedN ? "" : ` · n = ${fInt(p.n)}`}` : "";
+        if (p.joint) return { colour: s.colour, value: fmtV(p.v), label: s.label, ci: `Tendencia de las dos encuestas. IC 95\u00a0%: ${fmtCI(p.lo)}–${fmtCI(p.hi)}` };
+        const ci = p.lo != null ? `IC 95\u00a0%: ${fmtCI(p.lo)}–${fmtCI(p.hi)}${sharedN || p.n == null ? "" : ` · n = ${fInt(p.n)}`}` : "";
         let note = null;
         if (p.d && p.prev && waves.get(p.prev)) {
           const sg = mean ? fSigned2 : fSigned1;
@@ -265,8 +282,8 @@ export function lineChart(host, opts) {
   box.addEventListener("blur", () => { cross.attr("visibility", "hidden"); hideTip(); });
   box.exportInfo = { svg: svg.node(), title, subtitle, unit, name: exportName, width, height };
   // On phones the end labels are not drawn: a key below the chart names the series.
-  const keyed = narrow && !compact && series.filter((s) => !s.ref).length > 1;
-  const key = keyed ? el("ul", { class: "line-key" }, series.filter((s) => !s.ref).map((s) => {
+  const keyed = narrow && !compact && series.filter((s) => !s.ref && !s.noLabel).length > 1;
+  const key = keyed ? el("ul", { class: "line-key" }, series.filter((s) => !s.ref && !s.noLabel).map((s) => {
     const p = s.points.slice().sort((a, b) => b.date - a.date)[0];
     return el("li", {}, el("span", { class: s.dashed ? "sw dashed" : "sw", style: s.dashed ? `background:repeating-linear-gradient(90deg, ${s.colour} 0 4px, transparent 4px 6px)` : `background:${s.colour}` }),
       s.label, p ? el("span", { class: "v", text: ` ${fmtV(p.v)}` }) : null);

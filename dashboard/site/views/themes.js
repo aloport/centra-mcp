@@ -21,10 +21,18 @@ export async function renderThemes(id, token) {
   const g = groups.find((x) => x.f.id === (THEME_ALIAS[id] || id));
   if (!g) {
     setTitle("Temas");
+    // The themes first, as a bar that stays on top: a click goes down to the theme.
+    const jump = (x) => (e) => {
+      e.preventDefault();
+      const sec = document.getElementById(`tema-${x.f.id}`);
+      if (sec) sec.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    };
     host.replaceChildren(
-      el("section", { class: "block" }, el("h2", { text: "Temas" }),
-        el("p", { class: "sub", text: "Cada gran tema del Barómetro con sus series más largas. Pulsa una para verla entera o entra en el tema." })),
-      ...groups.map((x) => el("section", { class: "block theme-block", style: `--tc:${x.f.colour || "var(--ink-3)"}` },
+      el("nav", { class: "themes-jump", "aria-label": "Ir a un tema" },
+        el("h2", { class: "tj-title", text: "Temas" }),
+        el("div", { class: "hero-themes" }, groups.map((x) => el("a", { class: "theme-chip", href: `#/temas/${x.f.id}`, style: `--tc:${x.f.colour || "var(--ink-3)"}`, onclick: jump(x) },
+          themeIcon(x.f, 16), el("span", { class: "tc-t", text: x.f.title }))))),
+      ...groups.map((x) => el("section", { class: "block theme-block", id: `tema-${x.f.id}`, style: `--tc:${x.f.colour || "var(--ink-3)"}` },
         el("div", { class: "section-head" },
           el("div", {}, el("h2", {}, themeIcon(x.f, 22), el("a", { href: `#/temas/${x.f.id}`, text: x.f.title })),
             el("p", { class: "sub", text: `${x.items.length} ${x.items.length === 1 ? "serie" : "series"} · hasta ${x.max} oleadas` })),

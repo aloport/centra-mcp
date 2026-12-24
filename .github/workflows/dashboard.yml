@@ -1,6 +1,7 @@
 # Build the dashboard (dashboard/build.R) from the CENTRA's microdata and
-# publish it on GitHub Pages. Runs after each weekly catalogue build, when the
-# dashboard or the package changes on main, and on demand.
+# publish it on GitHub Pages; it is read at aloport.github.io/pulso-andaluz/.
+# Runs after each weekly catalogue build, when the dashboard or the package
+# changes on main, and on demand.
 
 name: dashboard
 
@@ -66,6 +67,26 @@ jobs:
           (cd _site && python3 -m http.server 8799 --bind 127.0.0.1 > /dev/null 2>&1 &)
           npm install --no-save --no-audit --no-fund puppeteer-core@24
           node dashboard/tests/smoke.cjs http://127.0.0.1:8799/
+
+      # The panel is read at aloport.github.io/pulso-andaluz/: that page, in the
+      # user site (aloport/aloport.github.io, folder pulso-andaluz/), loads the
+      # code and data published here. This address keeps them, and its own
+      # page sends visitors on to the new one, with the view they asked for.
+      - name: Send the old address to Pulso Andaluz
+        run: |
+          python3 dashboard/tools/pulso_shell.py dashboard/site/index.html _site/pulso-shell.html > _site/pulso-shell.stamp
+          cp dashboard/redirect/index.html _site/index.html
+
+      # The page at the new address is a copy of site/index.html: when that
+      # changes, the copy must be published again (dashboard/tools/pulso_shell.py).
+      - name: Check the page at the new address
+        continue-on-error: true
+        run: |
+          want=$(cat _site/pulso-shell.stamp)
+          have=$(curl -fsS "https://aloport.github.io/pulso-andaluz/?v=$GITHUB_RUN_ID" | grep -o 'pulso-shell[^>]*' | grep -o '[0-9a-f]\{16\}' | head -1 || true)
+          if [ "$want" != "$have" ]; then
+            echo "::warning::aloport.github.io/pulso-andaluz/ is out of date: publish _site/pulso-shell.html there as pulso-andaluz/index.html (built $want, published ${have:-none})."
+          fi
 
       - uses: actions/upload-pages-artifact@v3
         with:

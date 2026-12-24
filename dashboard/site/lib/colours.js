@@ -44,6 +44,7 @@ const ORDINAL_SCALES = [
   ["muy_identificado", "identificado", ["ni_mucho_ni_poco"], "poco_identificado", "nada_identificado"],
   ["confortable", "llega", "dificultades", "muchas_dificultades"],
   ["nada_probable", "poco_probable", ["probable"], "bastante_probable", "muy_probable"],
+  ["mucha", "bastante", "poca", "ninguna"],
 ];
 
 function ordinalColours(keys) {
