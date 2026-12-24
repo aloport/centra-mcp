@@ -6,7 +6,6 @@ import { bars } from "../lib/bars.js";
 import { leaderScatter } from "../lib/scatter.js";
 import { lineChart } from "../lib/linechart.js";
 import { provinceMap, PROVINCES, mapDomain } from "../lib/map.js";
-import { eventsToggle } from "../lib/ui.js";
 import { moversBlock } from "./changes.js";
 import { loadProvincias, contrastMap, itemTitle, itemSentence, itemHref, itemPeriod, chipLabels } from "../lib/provcontrasts.js";
 import { bigCard } from "../lib/minicards.js";

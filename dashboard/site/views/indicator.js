@@ -16,7 +16,7 @@ import { latestDots } from "../lib/dots.js";
 import { leaderScatter } from "../lib/scatter.js";
 import { wordingBlock } from "../lib/wording.js";
 import { exportButtons } from "../lib/export.js";
-import { legend, tableAndCsv, sourceNote, sourceText, eventsToggle, copyLinkButton, moreInfo, CIS_ORIGIN } from "../lib/ui.js";
+import { legend, tableAndCsv, sourceNote, sourceText, copyLinkButton, moreInfo, CIS_ORIGIN } from "../lib/ui.js";
 
 const STATUS = {
   reproducida: "coincide", documentada: "diferencia documentada", otra_base: "otra base", no_mostrada: "no se muestra", difiere: "difiere",
@@ -301,7 +301,6 @@ export async function renderIndicator(id, params, token) {
       rating ? el("button", { type: "button", "data-focus": "vista-conocer", "aria-pressed": layout === "conocer" ? "true" : "false", onclick: () => go({ vista: null, ola: null }), text: "Conocer y valorar" }) : null)));
   }
   const lineView = !isMap && !(rating && layout === "conocer") && layout !== "paneles";
-  if (lineView) controls.append(eventsToggle(() => renderIndicator(id, params)));
 
   const chartHost = el("div", { class: "chart-host" });
   const actions = el("div", { class: "actions" });

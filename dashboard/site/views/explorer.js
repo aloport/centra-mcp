@@ -7,7 +7,7 @@ import { paint, MAIN_PARTIES, NEUTRAL, colourFor } from "../lib/colours.js";
 import { lineChart } from "../lib/linechart.js";
 import { wordingBlock } from "../lib/wording.js";
 import { exportButtons } from "../lib/export.js";
-import { legend, tableAndCsv, sourceNote, eventsToggle, copyLinkButton, EXPORT_SOURCE, moreInfo } from "../lib/ui.js";
+import { legend, tableAndCsv, sourceNote, copyLinkButton, EXPORT_SOURCE, moreInfo } from "../lib/ui.js";
 
 // Every question once loaded (data/preguntas.json); the repeated ones before.
 let ALL = null;
@@ -119,7 +119,6 @@ export async function renderExplorer(id, token) {
       el("button", { type: "button", "aria-pressed": balance ? "true" : "false", onclick: () => goM(null), text: "A favor \u2212 en contra" }),
       el("button", { type: "button", "aria-pressed": balance ? "false" : "true", onclick: () => goM("respuestas"), text: "Respuestas" }))));
   }
-  controls.append(eventsToggle(() => renderExplorer(id)));
   const word = (k) => { const c = cats.find((x) => x.key === k); return c ? c.label.toLowerCase() : k.replace(/_/g, " "); };
   const saldoDef = balance ? el("p", { class: "saldo-def" }, el("strong", { text: "A favor \u2212 en contra: " }),
     `% que responde ${(data.saldo.pos || []).map(word).join(" + ")}, menos % que responde ${(data.saldo.neg || []).map(word).join(" + ")}. Va de \u2212100 a +100; las demás respuestas cuentan como 0.`) : null;

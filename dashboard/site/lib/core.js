@@ -29,7 +29,8 @@ export const state = {
   visible: new Map(),
   geo: null,
   events: null,
-  showEvents: localStorage.getItem("events") !== "off",
+  // Elections and the state of alarm are always on the charts.
+  showEvents: true,
   routeToken: 0,
 };
 export const stale = (token) => token != null && token !== state.routeToken;
