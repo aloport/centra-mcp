@@ -42,7 +42,7 @@ const chrome = process.env.CHROME_PATH || ["/usr/bin/google-chrome", "/usr/bin/c
   const preguntas = await page.evaluate(async () => { const r = await fetch("data/preguntas.json"); return r.ok ? r.json() : null; }).catch(() => null);
   if (!preguntas || preguntas.length < 2000) problems.push(`contract: only ${preguntas ? preguntas.length : 0} questions in the search index`);
   if (preguntas && !preguntas.some((e) => /vegetariano/i.test(e.answers || ""))) problems.push("contract: the search index has no answer labels");
-  const onePerSeries = preguntas ? ["barometro", "identidad", "electorales", "tendencias", "otros"].map((sr) => preguntas.find((e) => e.series === sr && e.waves.length === 1)).filter(Boolean) : [];
+  const onePerSeries = preguntas ? ["barometro", "cis", "identidad", "electorales", "tendencias", "otros"].map((sr) => preguntas.find((e) => e.series === sr && e.waves.length === 1)).concat(preguntas.filter((e) => e.series === "cis" && e.waves.length >= 20).slice(0, 2)).filter(Boolean) : [];
 
   const routes = ["#/", "#/indicadores", "#/explorador", "#/cobertura", "#/oleadas", "#/metodo", "#/no-existe", "#/indicadores/no_existe",
     ...indicators.map((i) => `#/indicadores/${i.id}`),
@@ -55,9 +55,9 @@ const chrome = process.env.CHROME_PATH || ["/usr/bin/google-chrome", "/usr/bin/c
     ...indicators.filter((i) => i.saldo).slice(0, 3).map((i) => `#/indicadores/${i.id}?medida=saldo&desglose=desg_provincia`),
     "#/indicadores/medios_informacion?medida=menciones", "#/indicadores/intencion_voto?vista=paneles",
     "#/indicadores/intencion_voto?desglose=desg_edad", "#/indicadores/ideologia_media?desglose=desg_ideologia",
-    "#/temas", "#/temas/partidos", "#/temas/lideres", "#/temas/identidad", "#/provincias", "#/provincias/jaen", "#/provincias/almeria",
+    "#/temas", "#/temas/partidos", "#/temas/lideres", "#/temas/identidad", "#/territorio", "#/perfiles?vive=ciudad&ideologia=izquierda", "#/perfiles?edad=18_44&comparar=1&edad2=65_mas&ideologia2=derecha", "#/oleadas", "#/indicadores/problema_andalucia?vista=mapa", "#/territorio/jaen", "#/territorio/almeria",
     "#/perfiles", "#/perfiles?todos=1", "#/perfiles?edad=65_mas", "#/perfiles?edad=18_44&sexo=mujer&estudios=uni", "#/perfiles?sexo=hombre&estudios=no_uni",
-    "#/provincias?ver=zonas", "#/provincias?ver=zonas&z=2", "#/provincias?ver=zonas&z=5",
+    "#/territorio?ver=zonas", "#/territorio?ver=zonas&z=2", "#/territorio?ver=zonas&z=5",
     "#/indicadores/ideologia_media", "#/indicadores/economia_personal_actual?forma=saldo", "#/indicadores/economia_personal_actual?serie=cis",
     "#/indicadores/problema_espana?serie=cis", "#/indicadores/intencion_voto?serie=cis", "#/indicadores/cis_lideres_nacionales",
     "#/indicadores/cis_confianza_lideres", "#/indicadores/cis_economia_espana", "#/indicadores/cis_intencion_generales",

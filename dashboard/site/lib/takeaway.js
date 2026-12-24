@@ -37,7 +37,9 @@ export function takeaway(ind, seriesKey = null) {
   if (ind.resumen && ind.resumen.text) return { verdict: ind.resumen.verdict || "no_clara", text: ind.resumen.text, reviewed: true };
   const all = (RESUMEN && RESUMEN[ind.id]) || [];
   if (!all.length) return null;
-  const sKey = seriesKey || (ind.series && ind.series[0] && ind.series[0].key);
+  let sKey = seriesKey || (ind.series && ind.series[0] && ind.series[0].key);
+  // Two sources of one question: the joint series leads, when the build read one.
+  if ((ind.sources || []).length > 1 && sKey !== "cis" && all.some((e) => e.series === "conjunto")) sKey = "conjunto";
   const key = mainKey(ind);
   const mine = all.filter((e) => (!sKey || e.series === sKey) && (!key || e.key === key));
   if (!mine.length) return null;

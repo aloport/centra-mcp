@@ -43,12 +43,13 @@ spoken_wording <- function(x) {
 # the same fieldwork firm, before the last wave, leaving out the same answers
 # as the comparisons. Real changes in opinion are part of it, so it is a
 # conservative yardstick for what counts as a change on the front page.
-wave_noise <- function(changes, indicators, waves, log) {
+# The CIS's barometers have their own: series = "cis".
+wave_noise <- function(changes, indicators, waves, log, series = "barometro") {
   if (is.null(changes) || !nrow(changes)) {
     return(list(factor = 1, n = 0, beyond = NA))
   }
   info <- stats::setNames(indicators, vapply(indicators, `[[`, "", "id"))
-  bar <- waves$id[waves$series == "barometro" & waves$microdata]
+  bar <- waves$id[waves$series == series & waves$microdata]
   before <- stats::setNames(c(NA, bar[-length(bar)]), bar)
   firm <- stats::setNames(waves$firm, waves$id)
   fam <- vapply(changes$indicator, function(i) info[[i]]$family %||% "", "")
@@ -58,8 +59,9 @@ wave_noise <- function(changes, indicators, waves, log) {
     (changes$key == "mean" | pmax(changes$now, changes$before) >= 2)
   z <- changes$diff[ok] / changes$se[ok]
   factor <- stats::mad(z, center = 0)
-  log(sprintf("wave-to-wave noise: %d changes between consecutive Barómetros of the same firm; robust SD of z = %.2f; %.0f%% beyond 1.96",
-    length(z), factor, 100 * mean(abs(z) > 1.96)))
+  if (!length(z)) return(list(factor = 1, n = 0, beyond = NA))
+  log(sprintf("wave-to-wave noise (%s): %d changes between consecutive waves of the same firm; robust SD of z = %.2f; %.0f%% beyond 1.96",
+    series, length(z), factor, 100 * mean(abs(z) > 1.96)))
   # The distribution of z, for the page that explains the factor: counts in
   # half-unit bins from -10 to 10, and how many fall outside on each side.
   breaks <- seq(-10, 10, by = 0.5)
@@ -69,9 +71,11 @@ wave_noise <- function(changes, indicators, waves, log) {
   list(factor = round(factor, 2), n = length(z), beyond = round(mean(abs(z) > 1.96), 3), hist = hist)
 }
 
-build_changes <- function(changes, indicators, waves, checks, events, log, noise = NULL) {
+# series = "cis": the last CIS barometer against the one before, for the series
+# that come from the CIS (their Andalusian respondents).
+build_changes <- function(changes, indicators, waves, checks, events, log, noise = NULL, series = "barometro") {
   info <- stats::setNames(indicators, vapply(indicators, `[[`, "", "id"))
-  bar <- waves$id[waves$series == "barometro" & waves$microdata]
+  bar <- waves$id[waves$series == series & waves$microdata]
   latest <- bar[length(bar)]
   order_of <- stats::setNames(seq_along(waves$id), waves$id)
   if (is.null(changes) || !nrow(changes)) {

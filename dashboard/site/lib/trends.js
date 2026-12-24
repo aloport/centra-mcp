@@ -1,6 +1,6 @@
 // The change detector: what rises and what falls over one year and over the
 // long run, one card per series, each with its whole series drawn small.
-import { d3, el, f1, f2, fSigned1, fSigned2, waveIndex, waveMonth } from "./core.js";
+import { d3, el, f1, f2, fSigned1, fSigned2, waveIndex, waveMonth, waveName, state } from "./core.js";
 import { showTip, hideTip } from "./tooltip.js";
 import { saldoWordsById } from "./saldo.js";
 
@@ -46,11 +46,19 @@ function spark(it, horizon, latest, up) {
   }
   g.selectAll("circle").data(pts).join("circle").attr("class", (p) => `tr-pt${inWin(p) ? " in" : ""}${p.firm ? "" : " other"}`)
     .attr("cx", (p) => x(p.w.date)).attr("cy", (p) => y(p.v)).attr("r", (p) => (inWin(p) ? 3.2 : 2.2))
-    .on("pointermove", (ev, p) => showTip(ev.clientX, ev.clientY, head(it), `Barómetro de ${p.w.label}${p.firm ? "" : " (otra empresa de campo)"}`, [{ colour: "transparent", value: val(it.unit)(p.v), label: "" }]))
+    .on("pointermove", (ev, p) => showTip(ev.clientX, ev.clientY, head(it), `${it.series === "conjunto" ? `Índice conjunto en ${p.w.label}` : waveName(p.w)}${p.firm ? "" : " (otra empresa de campo)"}`, [{ colour: "transparent", value: val(it.unit)(p.v), label: "" }]))
     .on("pointerleave", hideTip);
   const years = d3.timeYear.range(d3.timeYear.ceil(x.domain()[0]), x.domain()[1]);
   g.selectAll("text.yr").data(years).join("text").attr("class", "tr-yr").attr("x", (d) => x(d)).attr("y", ih + 14).attr("text-anchor", "middle").text((d) => `’${String(d.getFullYear()).slice(2)}`);
   return svg.node();
+}
+
+// Which survey a trend reads: both (the joint index) or the CIS alone.
+function sourceTag(it) {
+  const ind = (state.meta.indicators || []).find((i) => i.id === it.indicator);
+  if (it.series === "conjunto") return el("span", { class: "src-tag", text: "Barómetro Andaluz y CIS" });
+  if (ind && ind.source === "cis") return el("span", { class: "src-tag cis", text: "CIS" });
+  return null;
 }
 
 export function trendCard(it, horizon, latest) {
@@ -62,7 +70,7 @@ export function trendCard(it, horizon, latest) {
     : `${val(it.unit)(clampV(it, it.fit_from))} → ${val(it.unit)(clampV(it, it.fit_to))}: tendencia de ${fromW ? waveMonth(fromW) : it.from} a ${toW ? waveMonth(toW) : it.to}`;
   return el("a", { class: `tr-card ${up ? "up" : "down"}`, href: trendLink(it) },
     el("div", { class: "tr-top" },
-      el("div", { class: "tr-names" }, el("span", { class: "tr-what", text: what(it) }), el("strong", { class: "tr-head", text: head(it) })),
+      el("div", { class: "tr-names" }, sourceTag(it), el("span", { class: "tr-what", text: what(it) }), el("strong", { class: "tr-head", text: head(it) })),
       el("div", { class: "tr-big" }, el("strong", { text: chg(it.unit)(it.change) }), el("span", { text: it.unit === "nota" || it.unit === "media" ? "puntos de nota" : "puntos" }))),
     spark(it, horizon, latest, up),
     el("p", { class: "tr-sub", text: sub }));

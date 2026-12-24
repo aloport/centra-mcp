@@ -67,6 +67,31 @@ province_label <- function(ind, key) {
   key
 }
 
+# What counts as a robust difference (provinces, zones, profiles): it is read on
+# several surveys, never on one. The pool is the last four waves of the last
+# year and a half, or, for a yearly series (Identidad), its last three within
+# three years; fewer than three waves give no contrast. The error of a pooled
+# difference is the larger of its sampling error and its spread from wave to
+# wave (a random-effects error: what one survey's noise can move), and the
+# difference must keep its sign in at least two of every three waves.
+POOL_MIN <- 3
+POOL_SAME_SIGN <- 2 / 3
+pool_waves <- function(ws, wdate, pool = 4) {
+  w <- ws[length(ws)]
+  use <- utils::tail(ws[as.numeric(wdate[w] - wdate[ws]) <= 18 * 30.4], pool)
+  if (length(use) < POOL_MIN) use <- utils::tail(ws[as.numeric(wdate[w] - wdate[ws]) <= 37 * 30.4], POOL_MIN)
+  if (length(use) < POOL_MIN) NULL else use
+}
+robust_se <- function(se_pooled, per_wave) {
+  per_wave <- per_wave[!is.na(per_wave)]
+  if (length(per_wave) < 2) return(se_pooled)
+  max(se_pooled, stats::sd(per_wave) / sqrt(length(per_wave)))
+}
+same_sign <- function(per_wave, overall) {
+  per_wave <- per_wave[!is.na(per_wave)]
+  length(per_wave) > 0 && mean(sign(per_wave) == sign(overall)) >= POOL_SAME_SIGN
+}
+
 build_provinces <- function(ind_dir, indicators, waves, log, months = 15, top = 40, pool = 4) {
   wdate <- stats::setNames(as.Date(ifelse(is.na(waves$end) | waves$end == "", waves$start, waves$end)), waves$id)
   latest <- max(wdate[waves$microdata], na.rm = TRUE)
@@ -85,6 +110,8 @@ build_provinces <- function(ind_dir, indicators, waves, log, months = 15, top = 
       NULL
     }
     for (s in names(by)) {
+      # A question both surveys ask: the Barómetro, with five times the interviews.
+      if (identical(s, "cis") && length(by) > 1) next
       ws <- names(by[[s]])[vapply(by[[s]], function(e) !is.null(e$desg_provincia), logical(1))]
       ws <- ws[ws %in% names(wdate)]
       if (!length(ws)) next
@@ -92,7 +119,8 @@ build_provinces <- function(ind_dir, indicators, waves, log, months = 15, top = 
       w <- ws[length(ws)]
       if (is.na(wdate[w]) || as.numeric(latest - wdate[w]) > months * 30.4) next
       # The last waves of the last year and a half, pooled: about four times the interviews of one wave.
-      use <- utils::tail(ws[as.numeric(wdate[w] - wdate[ws]) <= 18 * 30.4], pool)
+      use <- pool_waves(ws, wdate, pool)
+      if (is.null(use)) next
       best <- NULL
       for (k in keys) {
         unit <- province_unit(ind, k)
@@ -113,10 +141,15 @@ build_provinces <- function(ind_dir, indicators, waves, log, months = 15, top = 
         se <- vapply(per, function(xs) sqrt(sum(vapply(xs, `[`, 0, 2)^2)) / length(xs), 0)
         n <- vapply(per, function(xs) sum(vapply(xs, `[`, 0, 3)), 0)
         if (unit == "pct" && max(v) < 5) next
-        # Each province against Andalusia as a whole (its own share is small, so the error is mostly its own).
+        # Each province against Andalusia as a whole (its own share is small, so
+        # the error is mostly its own), with the wave-to-wave spread of its gap.
+        gap_w <- lapply(PROV_KEYS, function(p) vapply(seq_along(use), function(i) per[[p]][[use[i]]][1] - tot[[i]][1], 0))
+        names(gap_w) <- PROV_KEYS
+        se <- vapply(PROV_KEYS, function(p) robust_se(se[[p]], gap_w[[p]]), 0)
         z <- (v - v_tot) / pmax(se * sqrt(1 - 1 / 8), 1e-9)
         q <- stats::p.adjust(2 * stats::pnorm(-abs(z)), "holm")
-        cls <- ifelse(q < 0.05 & abs(v - v_tot) >= min_change[[unit]] / 2, as.integer(sign(v - v_tot)), 0L)
+        steady <- vapply(PROV_KEYS, function(p) same_sign(gap_w[[p]], v[[p]] - v_tot), logical(1))
+        cls <- ifelse(q < 0.05 & steady & abs(v - v_tot) >= min_change[[unit]] / 2, as.integer(sign(v - v_tot)), 0L)
         spread <- max(v) - min(v)
         rel <- spread / min_change[[unit]]
         # Does the pattern repeat wave after wave? Mean rank correlation between the pooled waves.

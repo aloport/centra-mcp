@@ -64,6 +64,45 @@ export const arr = (x) => (x == null ? [] : Array.isArray(x) ? x : [x]);
 
 export const fold = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "");
 
+// Search by words that find their family: a long word by its root
+// ("vegetariano" finds "vegetariana" and "vegetarianos"), and a few groups of
+// words that name one topic ("vegetariano" also finds "dieta" and "alimentación").
+const TOPICS = [
+  ["vegetarian", "vegan", "dieta", "alimenta", "comida", "carne"],
+  ["vivienda", "alquiler", "hipoteca", "okupa", "ocupacion ilegal"],
+  ["inmigra", "migrante", "extranjer"],
+  ["paro", "desemple", "empleo"],
+  ["sanidad", "sanitari", "hospital", "medic"],
+  ["religio", "catolic", "iglesia", "creyente", "ateo"],
+  ["igualdad", "machis", "feminis", "violencia de genero"],
+  ["clima", "medioambient", "medio ambiente", "sequia"],
+  ["deport", "ejercicio fisico"],
+  ["vacacion", "turism", "viaj"],
+  ["inteligencia artificial"],
+  ["redes sociales", "instagram", "tiktok", "facebook", "whatsapp"],
+  ["homosexual", "lgtb", "lgbt", "gay", "lesbiana", "transexual"],
+  ["monarquia", "rey ", "corona"],
+];
+export function makeMatcher(query) {
+  const words = fold(query).trim().split(/\s+/).filter((w) => w.length > 1);
+  if (!words.length) return null;
+  const alts = words.map((w) => {
+    const root = w.length >= 7 ? w.slice(0, -2) : w;
+    const group = root.length >= 4 ? TOPICS.find((g) => g.some((t) => root.startsWith(t) || t.startsWith(root))) : null;
+    return { root, group: group || [] };
+  });
+  // 0: no match; more when the words themselves are there, less for their topic.
+  return (text) => {
+    let score = 0;
+    for (const a of alts) {
+      if (text.includes(a.root)) score += 2;
+      else if (a.group.some((t) => text.includes(t))) score += 1;
+      else return 0;
+    }
+    return score;
+  };
+}
+
 // Data and assets are read from where the code is served (aloport.github.io/centra-mcp/),
 // so that the page can live at another address (aloport.github.io/pulso-andaluz/).
 export const ROOT = new URL("../", import.meta.url).href;
@@ -116,12 +155,13 @@ export async function loadQuestions() {
   }
   return QUESTIONS;
 }
-export const SERIES_NAME = { barometro: "Barómetro Andaluz", identidad: "Identidad de Andalucía", electorales: "Estudios electorales", tendencias: "Estudios de tendencias sociales", otros: "Otros estudios" };
+export const SERIES_NAME = { barometro: "Barómetro Andaluz", cis: "Barómetros del CIS (entrevistados de Andalucía)", identidad: "Identidad de Andalucía", electorales: "Estudios electorales", tendencias: "Estudios de tendencias sociales", otros: "Otros estudios" };
 // Where a question was asked, in a few words: "5 Barómetros", or its study.
 export function askedWhere(e) {
   const n = (e.waves || []).length;
   if (e.series === "barometro" || (!e.series && n)) return n === 1 ? "1 Barómetro" : `${n} Barómetros`;
   if (e.series === "identidad") return n === 1 ? "1 encuesta de Identidad" : `${n} encuestas de Identidad`;
+  if (e.series === "cis") return n === 1 ? "1 barómetro del CIS" : `${n} barómetros del CIS`;
   // A study by its short name: "Jóvenes andaluces 2021", not its whole title.
   const src = (e.source || "").replace(/\s*\((?:[^)]*)\)\s*$/, "").split(/\.\s|:\s/)[0];
   return src ? (src.length > 48 ? `${src.slice(0, 46)}…` : src) : SERIES_NAME[e.series] || "";

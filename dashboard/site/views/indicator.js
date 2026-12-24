@@ -462,7 +462,14 @@ export async function renderIndicator(id, params, token) {
   notes.append(sourceNote("", identity, hasPublished));
 }
 
-// The map of provinces for one answer (or leader), a wave at a time.
+function normCdf(z) {
+  // Abramowitz and Stegun 7.1.26.
+  const t = 1 / (1 + 0.3275911 * z / Math.SQRT2);
+  const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-(z * z) / 2);
+  return 0.5 * (1 + y);
+}
+
+// The map of provinces for one answer (or leader): the last waves pooled, or a wave at a time.
 function drawMap(host, { ind, data, options, focus, measure, showMean, balance, unit, params, go, setBox }) {
   const waves = waveIndex();
   const rating = ind.kind === "rating";
@@ -474,7 +481,10 @@ function drawMap(host, { ind, data, options, focus, measure, showMean, balance, 
   const avail = Object.keys(byWave).filter((w) => byWave[w].by && byWave[w].by.desg_provincia && waves.get(w)).sort((a, b) => waves.get(a).i - waves.get(b).i);
   if (!avail.length) { host.replaceChildren(el("p", { class: "hint", text: "No hay datos por provincia para este indicador." })); return []; }
   let wi = Math.max(0, avail.indexOf(params.get("ola")));
-  if (!params.get("ola")) wi = avail.length - 1;
+  if (!params.get("ola") || params.get("ola") === "juntas") wi = avail.length - 1;
+  // By default the map pools the last waves (never one survey alone): the last
+  // four within a year and a half, or the last three within three years.
+  let pooledMode = !params.get("ola") || params.get("ola") === "juntas";
   const valuesAt = (w) => {
     const by = byWave[w].by.desg_provincia;
     const out = {};
@@ -485,6 +495,51 @@ function drawMap(host, { ind, data, options, focus, measure, showMean, balance, 
     }
     return out;
   };
+  const totalAt = (w) => { const t = pick(byWave[w], key, measure); return t ? { v: t.v, n: t.n } : null; };
+  const MINC = rating ? 0.3 : showMean ? 0.2 : balance ? 6 : 3;
+  const poolWaves = (() => {
+    const last = waves.get(avail[avail.length - 1]).date;
+    let use = avail.filter((w) => last - waves.get(w).date <= 548 * 864e5).slice(-4);
+    if (use.length < 3) use = avail.filter((w) => last - waves.get(w).date <= 1126 * 864e5).slice(-3);
+    return use.length >= 3 ? use : null;
+  })();
+  if (!poolWaves) pooledMode = false;
+  // Each province over the pooled waves against Andalusia: the mean, an error
+  // that is the larger of sampling error and the wave-to-wave spread of its gap,
+  // Holm over the eight, and a gap that keeps its sign in two of every three waves.
+  const pooled = (() => {
+    if (!poolWaves) return null;
+    const se = (x) => (x.v[2] - x.v[1]) / 3.92;
+    const tots = poolWaves.map((w) => totalAt(w)).filter(Boolean);
+    if (tots.length < poolWaves.length) return null;
+    const tv = d3.mean(tots, (t) => t.v[0]);
+    const tse = Math.sqrt(d3.sum(tots, (t) => se(t) ** 2)) / tots.length;
+    const out = {};
+    const rows = [];
+    for (const p of PROVINCES) {
+      const xs = poolWaves.map((w) => valuesAt(w)[p.key]);
+      if (xs.some((x) => !x)) continue;
+      const v = d3.mean(xs, (x) => x.v[0]);
+      const gaps = xs.map((x, i) => x.v[0] - tots[i].v[0]);
+      const sePool = Math.sqrt(d3.sum(xs, (x) => se(x) ** 2)) / xs.length;
+      const s0 = Math.max(sePool, d3.deviation(gaps) / Math.sqrt(gaps.length) || 0);
+      const d = v - tv;
+      const z = d / Math.max(s0 * Math.sqrt(1 - 1 / 8), 1e-9);
+      const steady = gaps.filter((g) => Math.sign(g) === Math.sign(d)).length / gaps.length >= 2 / 3;
+      out[p.key] = { v: [v, v - 1.96 * s0, v + 1.96 * s0], n: d3.sum(xs, (x) => x.n), cls: null };
+      rows.push({ key: p.key, p: 2 * (1 - normCdf(Math.abs(z))), d, steady });
+    }
+    // Holm over the provinces.
+    rows.sort((a, b) => a.p - b.p);
+    let stop = false;
+    rows.forEach((r, i) => {
+      const adj = Math.min(1, r.p * (rows.length - i));
+      if (adj >= 0.05) stop = true;
+      out[r.key].cls = !stop && r.steady && Math.abs(r.d) >= MINC / 2 ? Math.sign(r.d) : 0;
+    });
+    return { values: out, total: { v: [tv, tv - 1.96 * tse, tv + 1.96 * tse] } };
+  })();
+  if (!pooled) pooledMode = false;
   const all = avail.flatMap((w) => Object.values(valuesAt(w)).map((x) => x.v[0]));
   let domain = mapDomain(all, showMean);
   if (balance) { const mx = Math.ceil(Math.max(Math.abs(domain[0]), Math.abs(domain[1]))); domain = Object.assign([-mx, mx], { clampedLo: domain.clampedLo, clampedHi: domain.clampedHi }); }
@@ -497,13 +552,15 @@ function drawMap(host, { ind, data, options, focus, measure, showMean, balance, 
   const slider = el("input", { type: "range", min: 0, max: avail.length - 1, step: 1, value: wi, "aria-label": "Oleada" });
   const waveOut = el("output", { class: "wave-out" });
   const continuous = params.get("color") === "escala";
+  const poolMode = pooled ? el("div", { class: "control" }, "Oleadas", el("div", { class: "seg", role: "group", "aria-label": "Oleadas del mapa" },
+    el("button", { type: "button", "data-focus": "ola-juntas", "aria-pressed": pooledMode ? "true" : "false", onclick: () => { pooledMode = true; draw(); remember(); syncPool(); }, text: `Últimas ${poolWaves.length} juntas` }),
+    el("button", { type: "button", "data-focus": "ola-una", "aria-pressed": pooledMode ? "false" : "true", onclick: () => { pooledMode = false; draw(); remember(); syncPool(); }, text: "Una a una" }))) : null;
   const colourMode = el("div", { class: "control" }, "Color", el("div", { class: "seg", role: "group", "aria-label": "Color del mapa" },
     el("button", { type: "button", "data-focus": "color-diferencias", "aria-pressed": continuous ? "false" : "true", onclick: () => go({ color: null }), text: "Diferencias" }),
     el("button", { type: "button", "data-focus": "color-escala", "aria-pressed": continuous ? "true" : "false", onclick: () => go({ color: "escala" }), text: "Escala continua" })));
   // A province picked on the map, the dots or the grid: its series below.
   let sel = PROVINCES.some((p) => p.key === params.get("prov")) ? params.get("prov") : null;
   const fmt = balance ? fSigned1 : showMean ? f2 : (v) => `${f1(v)}\u00a0%`;
-  const totalAt = (w) => { const t = pick(byWave[w], key, measure); return t ? { v: t.v, n: t.n } : null; };
   const dotsHost = el("div"), gridHost = el("div"), seriesHost = el("div", { class: "prov-series" });
   const seriesHead = el("h3", { class: "prov-head" });
   const pickProv = (k) => {
@@ -521,15 +578,16 @@ function drawMap(host, { ind, data, options, focus, measure, showMean, balance, 
   const draw = () => {
     const w = avail[wi];
     const wv = waves.get(w);
-    waveOut.textContent = wv.label;
+    const poolLabel = pooled ? `${poolWaves.length} oleadas juntas, de ${waves.get(poolWaves[0]).label} a ${waves.get(poolWaves[poolWaves.length - 1]).label}` : "";
+    waveOut.textContent = pooledMode ? poolLabel : wv.label;
     slider.value = wi;
     slider.setAttribute("aria-valuetext", wv.label);
-    const vals = valuesAt(w);
-    const box = provinceMap(mapHost, { values: vals, colour, mean: showMean, signed: balance, domain, classes: !continuous, title: `${ind.title}: ${balance ? saldoWords(ind).short.toLowerCase() : label}`, unit, waveLabel: waveName(wv), exportName: `${ind.id}_mapa_${w}`, selected: sel, onPick: pickProv });
+    const vals = pooledMode ? pooled.values : valuesAt(w);
+    const box = provinceMap(mapHost, { values: vals, colour, mean: showMean, signed: balance, domain, classes: !continuous, title: `${ind.title}: ${balance ? saldoWords(ind).short.toLowerCase() : label}`, unit, waveLabel: pooledMode ? poolLabel : waveName(wv), exportName: `${ind.id}_mapa_${pooledMode ? "juntas" : w}`, selected: sel, onPick: pickProv });
     setBox(box);
-    const total = pick(byWave[w], key, measure);
+    const total = pooledMode ? pooled.total : pick(byWave[w], key, measure);
     const rows = PROVINCES.map((p) => ({ ...p, x: vals[p.key] })).filter((r) => r.x).sort((a, b) => b.x.v[0] - a.x.v[0]);
-    provinceGrid(gridHost, { avail, valuesAt, totalAt, fmt, colour, signed: balance, wave: w, selected: sel, onWave: (ww) => { wi = avail.indexOf(ww); draw(); remember(); }, onPick: pickProv });
+    provinceGrid(gridHost, { avail, valuesAt, totalAt, fmt, colour, signed: balance, wave: pooledMode ? null : w, selected: sel, onWave: (ww) => { wi = avail.indexOf(ww); pooledMode = false; draw(); remember(); syncPool(); }, onPick: pickProv });
     side.replaceChildren(
       el("p", { class: "map-total" }, el("span", { text: "Toda Andalucía" }), el("strong", { text: total ? fmt(total.v[0]) : "—" })),
       dotsHost,
@@ -537,24 +595,32 @@ function drawMap(host, { ind, data, options, focus, measure, showMean, balance, 
         el("thead", {}, el("tr", {}, el("th", { text: "Provincia" }), el("th", { text: balance ? saldoWords(ind).short : showMean ? "Media" : "%" }), el("th", { text: "IC 95\u00a0%" }), el("th", { text: "n" }))),
         el("tbody", {}, rows.map((r) => el("tr", {}, el("td", { text: r.label }), el("td", { text: fmt(r.x.v[0]) }),
           el("td", { text: r.x.v[1] === r.x.v[2] ? "—" : `${showMean ? f2(r.x.v[1]) : f1(r.x.v[1])}–${showMean ? f2(r.x.v[2]) : f1(r.x.v[2])}` }), el("td", { text: fInt(r.x.n) })))))),
-      el("p", { class: "hint", text: continuous
+      pooledMode ? el("p", { class: "hint", text: `Las ${poolWaves.length} últimas oleadas juntas, para no leer una encuesta sola. El color marca una provincia solo si se separa del resto de Andalucía más allá del error de muestreo y de lo que su diferencia se mueve de una oleada a otra (con la corrección de Holm por las ocho provincias), y si esa diferencia se repite en al menos dos de cada tres oleadas.` }) : null,
+      pooledMode && !continuous ? null : el("p", { class: "hint", text: continuous
         ? `Cada provincia tiene unos cientos de entrevistas por oleada (su número está en la tabla): los intervalos son anchos y las diferencias pequeñas entre provincias no son significativas. La escala de color es la misma en todas las oleadas${domain.clampedLo || domain.clampedHi ? "; las cifras fuera de ella toman el color del extremo" : ""}.`
         : "Cada provincia se compara con el resto de Andalucía en la misma oleada. El color solo marca las diferencias que superan el error de muestreo con la corrección de Holm por las ocho comparaciones; las cifras de cada provincia, con su intervalo y su número de entrevistas, están en la tabla. Las provincias con menos de 50 entrevistas en la oleada quedan sin dato." }),
       breakdownCaveats("desg_provincia", false));
     provinceDots(dotsHost, { values: vals, total, fmt, colour, signed: balance, selected: sel, onPick: pickProv, unit });
   };
   // The wave goes in the address without re-rendering the page.
-  const remember = () => { const p = new URLSearchParams(params); p.set("ola", avail[wi]); sel ? p.set("prov", sel) : p.delete("prov"); history.replaceState(null, "", `#/indicadores/${ind.id}?${p}`); };
-  slider.addEventListener("input", () => { wi = +slider.value; draw(); remember(); });
+  const remember = () => { const p = new URLSearchParams(params); p.set("ola", pooledMode ? "juntas" : avail[wi]); sel ? p.set("prov", sel) : p.delete("prov"); history.replaceState(null, "", `#/indicadores/${ind.id}?${p}`); };
+  const sliderBox = el("div", { class: "slider" });
+  const syncPool = () => {
+    sliderBox.hidden = pooledMode;
+    if (poolMode) for (const b of poolMode.querySelectorAll("button")) b.setAttribute("aria-pressed", (b.dataset.focus === "ola-juntas") === pooledMode ? "true" : "false");
+  };
+  slider.addEventListener("input", () => { wi = +slider.value; pooledMode = false; draw(); remember(); syncPool(); });
   const step = (k) => el("button", { type: "button", class: "step", "aria-label": k < 0 ? "Oleada anterior" : "Oleada siguiente", text: k < 0 ? "‹" : "›",
-    onclick: () => { wi = Math.max(0, Math.min(avail.length - 1, wi + k)); draw(); remember(); } });
-  wrap.append(el("div", { class: "map-main" }, colourMode, mapHost, el("div", { class: "slider" }, step(-1), slider, step(1), waveOut)), side);
+    onclick: () => { wi = Math.max(0, Math.min(avail.length - 1, wi + k)); pooledMode = false; draw(); remember(); syncPool(); } });
+  sliderBox.append(step(-1), slider, step(1));
+  wrap.append(el("div", { class: "map-main" }, el("div", { class: "map-modes" }, poolMode, colourMode), mapHost, sliderBox, waveOut), side);
   host.replaceChildren(wrap,
     el("section", { class: "prov-sec" }, el("h3", { class: "prov-head", text: "Todas las oleadas, provincia a provincia" }),
       el("p", { class: "hint", text: "Cada casilla es una provincia en una oleada, con el mismo color que el mapa: por encima, por debajo o sin diferencia clara con el resto de Andalucía. Pulsa una casilla para ver ese mapa y la serie de esa provincia." }),
       gridHost),
     el("section", { class: "prov-sec" }, seriesHead, seriesHost));
   draw();
+  syncPool();
   drawSeries();
   // The table view lists the provinces over the waves for the answer shown.
   return PROVINCES.map((p, i) => ({ key: p.key, label: p.label, colour: colourFor(p.key, i),

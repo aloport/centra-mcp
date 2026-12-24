@@ -50,7 +50,7 @@ export async function bigCard(host, cfg) {
     const j = two ? jointFor(ind, data, key) : null;
     return j ? j.points.map((p) => ({ date: p.date, label: waves.get(p.wave).label, v: p.v })) : null;
   };
-  const pts = (byWave, key) => jointPts(key) || Object.entries(byWave || {}).map(([w, e]) => ({ w: waves.get(w), e })).filter((o) => o.w && (identity || o.w.series === "barometro") && o.e && o.e.v && o.e.v[key])
+  const pts = (byWave, key) => jointPts(key) || Object.entries(byWave || {}).map(([w, e]) => ({ w: waves.get(w), e })).filter((o) => o.w && (identity || o.w.series === "barometro" || (ind.source === "cis" && o.w.series === "cis")) && o.e && o.e.v && o.e.v[key])
     .map((o) => ({ date: o.w.date, label: o.w.label, v: o.e.v[key][0] })).sort((a, b) => a.date - b.date);
   let series = [];
   const fmt = cfg.rating || cfg.key === "mean" ? f2 : cfg.key === "saldo" ? fSigned1 : (v) => `${f1(v)}\u00a0%`;

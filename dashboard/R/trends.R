@@ -61,7 +61,67 @@ trend_targets <- function(ind, series_keys) {
   lapply(cats, function(c) list(series = first, key = c$key, label = c$label, unit = "pct"))
 }
 
-build_trends <- function(ind_dir, indicators, waves, log, noise_factor = 4) {
+# Two sources of one question (the Barómetro Andaluz and the CIS), as in the
+# site's joint index (site/lib/joint.js): the CIS is put on the Barómetro's
+# level by its mean difference with the Barómetro within 46 days (precision
+# weighted), and the drawn line is a local linear trend with Gaussian time
+# weights of 60 days. The test reads the adjusted estimates, not the line.
+JOINT_WINDOW <- 46
+JOINT_BANDWIDTH <- 60
+joint_se <- function(p) ifelse(!is.na(p$hi) & !is.na(p$lo) & p$hi > p$lo, (p$hi - p$lo) / 3.92, NA)
+joint_local <- function(p, t) {
+  d <- abs(as.numeric(p$date - t))
+  k <- d <= JOINT_WINDOW
+  if (!any(k)) return(NULL)
+  w <- (1 - d[k] / (JOINT_WINDOW + 1)) / p$se[k]^2
+  list(v = sum(w * p$v[k]) / sum(w), se = sqrt(sum(w^2 * p$se[k]^2)) / sum(w))
+}
+joint_offset <- function(ref, other) {
+  num <- 0
+  den <- 0
+  pairs <- 0
+  for (i in seq_len(nrow(other))) {
+    r <- joint_local(ref, other$date[i])
+    if (is.null(r)) next
+    w <- 1 / (other$se[i]^2 + r$se^2)
+    num <- num + w * (other$v[i] - r$v)
+    den <- den + w
+    pairs <- pairs + 1
+  }
+  if (pairs < 3) NULL else num / den
+}
+joint_trend <- function(p, t) {
+  d <- as.numeric(p$date - t)
+  k <- abs(d) <= 3 * JOINT_BANDWIDTH
+  d <- d[k]
+  w <- exp(-0.5 * (d / JOINT_BANDWIDTH)^2) / p$se[k]^2
+  s0 <- sum(w); s1 <- sum(w * d); s2 <- sum(w * d^2)
+  det <- s0 * s2 - s1^2
+  l <- if (sum(k) >= 3 && det > 1e-6 * s0 * s2) w * (s2 - s1 * d) / det else w / s0
+  v <- sum(l * p$v[k])
+  se <- sqrt(sum(l^2 * p$se[k]^2))
+  c(v, v - 1.96 * se, v + 1.96 * se)
+}
+# The points of both sources on the Barómetro's level, or NULL.
+joint_points <- function(ref, other) {
+  ref$se <- joint_se(ref)
+  other$se <- joint_se(other)
+  fill <- function(x) { x$se[is.na(x$se)] <- stats::median(x$se, na.rm = TRUE); x }
+  ref <- fill(ref)
+  other <- fill(other)
+  if (anyNA(ref$se) || anyNA(other$se) || nrow(ref) < 3 || nrow(other) < 3) return(NULL)
+  off <- joint_offset(ref, other)
+  if (is.null(off)) return(NULL)
+  other$v <- other$v - off
+  other$lo <- other$lo - off
+  other$hi <- other$hi - off
+  all <- rbind(ref, other)
+  all <- all[order(all$date), ]
+  attr(all, "offset") <- off
+  all
+}
+
+build_trends <- function(ind_dir, indicators, waves, log, noise_factor = 4, noise_cis = noise_factor) {
   # The CENTRA's Barómetros, and the CIS's barometers for the series that come
   # from them (read on their own: one firm, their own latest wave).
   bar <- waves[waves$series %in% c("barometro", "cis") & waves$microdata, ]
@@ -92,7 +152,15 @@ build_trends <- function(ind_dir, indicators, waves, log, noise_factor = 4) {
     # another composition): left out of those series.
     suppress <- ind$changes_suppress %||% list()
     middle <- unlist((ind$middle %||% list())$keys)
-    for (tg in trend_targets(ind, series_keys)) {
+    # Two sources of the same question: one joint series, read on both.
+    two <- "cis" %in% series_keys && length(series_keys) == 2 && !identical(ind$kind, "rating")
+    ref_key <- setdiff(series_keys, "cis")[1]
+    targets <- trend_targets(ind, series_keys)
+    if (two) {
+      targets <- Filter(function(tg) !identical(tg$series, "cis"), targets)
+      targets <- lapply(targets, function(tg) { tg$series <- ref_key; tg$joint <- TRUE; if (identical(tg$unit, "media")) tg$label <- ind$title; tg })
+    }
+    for (tg in targets) {
       drop <- unlist(lapply(suppress, function(x) { k <- unlist(x$keys %||% list("*")); if ("*" %in% k || tg$key %in% k) x$study }))
       if (identical(tg$unit, "pct") && (tg$key %in% middle || "*" %in% middle)) { skip(ind, tg, "intermedia"); next }
       s <- d$series[[tg$series]]
@@ -104,10 +172,31 @@ build_trends <- function(ind_dir, indicators, waves, log, noise_factor = 4) {
       }))
       if (is.null(pts) || nrow(pts) < 5) { skip(ind, tg, "pocas_oleadas"); next }
       pts <- pts[order(pts$date), ]
-      # A CIS series is read on the CIS's waves and its own calendar.
+      joint <- NULL
+      if (isTRUE(tg$joint)) {
+        sc <- d$series[["cis"]]
+        cis_pts <- do.call(rbind, lapply(names(sc), function(w) {
+          v <- sc[[w]]$v[[tg$key]]
+          if (!w %in% bar$id || is.null(v) || is.null(v[[1]])) return(NULL)
+          data.frame(wave = w, date = date_of[[w]], firm = "CIS", v = v[[1]], lo = v[[2]] %||% NA, hi = v[[3]] %||% NA, stringsAsFactors = FALSE)
+        }))
+        # The CENTRA's waves of the trend firm and the CIS's, on one level.
+        if (!is.null(cis_pts) && nrow(cis_pts) >= 3) joint <- joint_points(pts[pts$firm == TREND_FIRM, ], cis_pts)
+      }
+      if (!is.null(joint)) {
+        # The drawn line: the trend of both sources at each of their waves.
+        line <- t(vapply(seq_len(nrow(joint)), function(i) joint_trend(joint, joint$date[i]), numeric(3)))
+        drawn <- lapply(seq_len(nrow(joint)), function(i) list(joint$wave[i], round(line[i, 1], 2), round(line[i, 2], 2), round(line[i, 3], 2), TRUE))
+        pts <- joint[, c("wave", "date", "firm", "v", "lo", "hi")]
+        tg$series <- "conjunto"
+      } else {
+        drawn <- NULL
+      }
+      # A CIS series is read on the CIS's waves and its own calendar; the
+      # joint series on both, up to the newest of them.
       cis_series <- all(pts$firm == "CIS")
-      sfirm <- if (cis_series) "CIS" else TREND_FIRM
-      slatest <- if (cis_series) latest_cis else latest
+      sfirm <- if (cis_series) "CIS" else if (!is.null(joint)) c(TREND_FIRM, "CIS") else TREND_FIRM
+      slatest <- if (cis_series) latest_cis else if (!is.null(joint)) max(latest, latest_cis) else latest
       # A question no longer asked: no reading of its present.
       if (as.numeric(slatest - max(pts$date)) > 365) { skip(ind, tg, "no_se_pregunta"); next }
       if (identical(tg$unit, "pct") && max(pts$v) < TREND_MIN_SHARE) next
@@ -119,7 +208,7 @@ build_trends <- function(ind_dir, indicators, waves, log, noise_factor = 4) {
       }
       for (h in names(horizons)) {
         h_from <- if (cis_series) (if (h == "medio") slatest - 730 else cis_from) else horizons[[h]]$from
-        use <- pts[pts$firm == sfirm & pts$date >= max(h_from, cut), ]
+        use <- pts[pts$firm %in% sfirm & pts$date >= max(h_from, cut), ]
         if (h == "medio") {
           # The last twelve months against the twelve before: the mean of the
           # waves of each year, with the spread between waves as its error.
@@ -129,15 +218,22 @@ build_trends <- function(ind_dir, indicators, waves, log, noise_factor = 4) {
           if (length(now) < 2 || length(before) < 2) next
           # Each wave's error is its sampling error times the usual wave-to-wave
           # noise (the factor measured over all consecutive waves).
-          se <- noise_factor * (use$hi - use$lo) / (2 * 1.96)
-          if (anyNA(se)) next
-          se_diff <- sqrt(sum(se[in_now]^2) / length(now)^2 + sum(se[!in_now]^2) / length(before)^2)
-          tt <- list(p.value = 2 * stats::pnorm(-abs((mean(now) - mean(before)) / se_diff)))
+          # Each source with its own noise (the CIS's is measured on its barometers).
+          se <- ifelse(use$firm == "CIS", noise_cis, noise_factor) * (use$hi - use$lo) / (2 * 1.96)
+          if (anyNA(se) || any(se <= 0)) next
+          # The mean of each year weighs each wave by its precision: two
+          # sources with five times more CIS waves do not let the CIS decide alone.
+          wm <- function(v, s) { w <- 1 / s^2; c(sum(w * v) / sum(w), sqrt(1 / sum(w))) }
+          a <- wm(now, se[in_now])
+          b <- wm(before, se[!in_now])
+          tt <- list(p.value = 2 * stats::pnorm(-abs((a[1] - b[1]) / sqrt(a[2]^2 + b[2]^2))))
+          now <- a[1]
+          before <- b[1]
           cand[[length(cand) + 1]] <- list(
             horizon = h, indicator = ind$id, title = ind$title, family = ind$family_title %||% "", series = tg$series, key = tg$key,
             label = tg$label, unit = tg$unit, slope = NA, change = mean(now) - mean(before), before = round(mean(before), 2), now = round(mean(now), 2),
             p = tt$p.value, n = nrow(use), from = use$wave[1], to = use$wave[nrow(use)],
-            points = lapply(seq_len(nrow(pts)), function(i) list(pts$wave[i], round(pts$v[i], 2), round(pts$lo[i], 2), round(pts$hi[i], 2), pts$firm[i] == sfirm))
+            points = drawn %||% lapply(seq_len(nrow(pts)), function(i) list(pts$wave[i], round(pts$v[i], 2), round(pts$lo[i], 2), round(pts$hi[i], 2), pts$firm[i] %in% sfirm))
           )
           next
         }
@@ -151,7 +247,7 @@ build_trends <- function(ind_dir, indicators, waves, log, noise_factor = 4) {
           label = tg$label, unit = tg$unit, slope = slope, change = slope * max(t), p = mann_kendall_p(use$v), n = nrow(use),
           fit_from = round(intercept, 2), fit_to = round(intercept + slope * max(t), 2),
           from = use$wave[1], to = use$wave[nrow(use)],
-          points = lapply(seq_len(nrow(pts)), function(i) list(pts$wave[i], round(pts$v[i], 2), round(pts$lo[i], 2), round(pts$hi[i], 2), pts$firm[i] == sfirm))
+          points = drawn %||% lapply(seq_len(nrow(pts)), function(i) list(pts$wave[i], round(pts$v[i], 2), round(pts$lo[i], 2), round(pts$hi[i], 2), pts$firm[i] %in% sfirm))
         )
       }
     }

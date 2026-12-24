@@ -54,10 +54,12 @@ cis_cache_read <- function(study) {
   if (!is.null(cis_cache_env[[study]])) return(cis_cache_env[[study]])
   f <- file.path(CIS_CACHE, paste0(study, ".json"))
   x <- if (file.exists(f)) jsonlite::read_json(f, simplifyVector = FALSE) else list()
-  # Numbers come back as lists: the estimates are vectors.
+  # Numbers come back as lists: the estimates are vectors, also those of each
+  # group (province, sex, age...).
   fix <- function(e) {
     if (is.null(e)) return(NULL)
     for (k in c("v", "raw", "m")) if (!is.null(e[[k]])) e[[k]] <- lapply(e[[k]], function(z) as.numeric(unlist(z)))
+    if (!is.null(e$by)) e$by <- lapply(e$by, function(g) lapply(g, fix))
     e
   }
   x$estimates <- lapply(x$estimates %||% list(), function(ind) lapply(ind, fix))
@@ -68,7 +70,7 @@ cis_cache_get <- function(study, ind_id, series_key) cis_cache_read(study)$estim
 cis_cache_put <- function(study, ind_id, series_key, est) {
   x <- cis_cache_read(study)
   x$study <- study
-  x$estimates[[ind_id]][[series_key]] <- est[setdiff(names(est), "by")]
+  x$estimates[[ind_id]][[series_key]] <- est
   x$dirty <- TRUE
   cis_cache_env[[study]] <- x
 }

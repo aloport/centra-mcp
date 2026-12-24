@@ -36,7 +36,8 @@ build_zones <- function(out, indicators, waves, log, months = 15, pool = 4, top 
       ws <- ws[order(wdate[ws])]
       w <- ws[length(ws)]
       if (as.numeric(latest - wdate[w]) > months * 30.4) next
-      use <- utils::tail(ws[as.numeric(wdate[w] - wdate[ws]) <= 18 * 30.4], pool)
+      use <- pool_waves(ws, wdate, pool)
+      if (is.null(use)) next
       best <- NULL
       for (k in keys) {
         unit <- province_unit(ind, k)
@@ -58,6 +59,13 @@ build_zones <- function(out, indicators, waves, log, months = 15, pool = 4, top 
         if (sum(!is.na(gaps)) < 6) next
         gap <- mean(gaps, na.rm = TRUE)
         same <- mean(sign(gaps[!is.na(gaps)]) == sign(gap))
+        # The gap between big cities and towns in Andalusia, wave by wave: it must hold in two of every three.
+        gap_w <- vapply(use, function(uw) {
+          a <- prof[[s]][[uw]]$desg_habitat3$grande$v[[k]]
+          b <- prof[[s]][[uw]]$desg_habitat3$pueblo$v[[k]]
+          if (is.null(a) || is.null(b)) NA_real_ else a[[1]] - b[[1]]
+        }, 0)
+        if (!same_sign(gap_w, gap)) next
         sv <- vapply(sizes, function(x) x[["v"]], 0)
         sse <- vapply(sizes, function(x) x[["se"]], 0)
         z <- (sv[3] - sv[1]) / sqrt(sse[3]^2 + sse[1]^2)

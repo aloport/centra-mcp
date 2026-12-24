@@ -11,7 +11,7 @@
 
 suppressMessages(library(centramcp))
 ns <- asNamespace("centramcp")
-for (f in c("estimates.R", "indicators.R", "cis.R", "explorer.R", "changes.R", "trends.R", "provinces.R", "profiles.R", "zones.R")) source(file.path("dashboard", "R", f))
+for (f in c("estimates.R", "indicators.R", "cis.R", "explorer.R", "cis_explorer.R", "changes.R", "trends.R", "provinces.R", "profiles.R", "zones.R")) source(file.path("dashboard", "R", f))
 
 args <- commandArgs(trailingOnly = TRUE)
 final <- if (length(args)) args[1] else file.path("dashboard", "site", "data")
@@ -111,8 +111,16 @@ if (!is.null(checks)) {
 events <- jsonlite::fromJSON(file.path("dashboard", "site", "assets", "events.json"), simplifyVector = FALSE)$events
 noise <- wave_noise(attr(indicators, "changes"), indicators, waves, log)
 moved <- build_changes(attr(indicators, "changes"), indicators, waves, checks, events, log, noise = noise)
+# The same for the CIS: its last barometer against the one before, with the
+# CIS's own wave-to-wave noise.
+noise_cis <- wave_noise(attr(indicators, "changes"), indicators, waves, log, series = "cis")
+moved_cis <- tryCatch(build_changes(attr(indicators, "changes"), indicators, waves, NULL, events, log, noise = noise_cis, series = "cis"), error = function(e) {
+  log(paste("changes cis failed:", conditionMessage(e)))
+  NULL
+})
 if (!is.null(moved)) {
-  jsonlite::write_json(list(latest = moved$summary$latest, method = moved$summary$method, comparisons = moved$all),
+  jsonlite::write_json(list(latest = moved$summary$latest, method = moved$summary$method, comparisons = moved$all,
+    latest_cis = moved_cis$summary$latest, comparisons_cis = moved_cis$all),
     file.path(out, "cambios.json"), auto_unbox = TRUE, digits = NA, null = "null")
 }
 
@@ -120,7 +128,7 @@ if (!is.null(moved)) {
 
 # The indicators as meta.json will hold them, so that the trends read the same structure.
 ind_json <- jsonlite::fromJSON(jsonlite::toJSON(lapply(indicators, identity), auto_unbox = TRUE, null = "null", digits = NA), simplifyVector = FALSE)
-trends <- tryCatch(build_trends(file.path(out, "ind"), ind_json, waves, log, noise_factor = noise$factor), error = function(e) {
+trends <- tryCatch(build_trends(file.path(out, "ind"), ind_json, waves, log, noise_factor = noise$factor, noise_cis = noise_cis$factor), error = function(e) {
   log(paste("trends failed:", conditionMessage(e)))
   list(latest = NA, horizons = list())
 })
@@ -167,6 +175,12 @@ families <- lapply(Filter(function(s) !identical(s$id, "desgloses"), specs), fun
 # questions of three or more Barómetros, for the coverage and the front pages.
 questions <- build_explorer(ns$question_table(), waves[waves$series == "barometro" & waves$microdata, ], out, log,
   weight_maps = weight_maps(specs), curated = attr(indicators, "curated"))
+# The CIS's barometers: every question of their Andalusian respondents (from
+# their files here, or from the estimates kept in dashboard/cis/explorer).
+questions <- c(questions, tryCatch(cis_explorer(out, log, waves[waves$series == "barometro" & waves$microdata, ], curated = attr(indicators, "curated")), error = function(e) {
+  log(paste("explorer cis failed:", conditionMessage(e)))
+  list()
+}))
 explorer <- Filter(function(e) e$barometros >= 3, questions)
 jsonlite::write_json(lapply(questions, explorer_search_entry), file.path(out, "preguntas.json"), auto_unbox = TRUE, digits = NA, null = "null")
 
@@ -184,7 +198,7 @@ meta <- list(
   ),
   waves = waves, families = families, breakdowns = breakdowns,
   indicators = Filter(function(i) !identical(i$family, "desgloses"), indicators),
-  explorer = explorer, coverage = coverage, checks = checks_total, changes = moved$summary, noise = noise, trends = trends_summary, log = messages,
+  explorer = explorer, coverage = coverage, checks = checks_total, changes = moved$summary, changes_cis = moved_cis$summary, noise = noise, noise_cis = noise_cis, trends = trends_summary, log = messages,
   # The commit of the code, only when it is known to contain this code: in
   # the workflow, or locally with a clean working tree.
   commit = substr(if (nzchar(Sys.getenv("GITHUB_SHA"))) Sys.getenv("GITHUB_SHA") else tryCatch({

@@ -42,9 +42,9 @@ explorer_studies <- function() {
 }
 
 # Questions are grouped only within a family of studies that repeats its
-# questionnaire: the Barómetros, the Identidad surveys; any other study is a
+# questionnaire: the Barómetros, the Identidad surveys, the CIS's barometers; any other study is a
 # family of its own, so its questions stand alone.
-study_family <- function(study, series) ifelse(series %in% c("barometro", "identidad"), series, study)
+study_family <- function(study, series) ifelse(series %in% c("barometro", "identidad", "cis"), series, study)
 
 # Union-find over (study, variable) nodes. A group has at most one variable of
 # each study; labels of fewer than three words ("¿Cuál?") are grouped only
@@ -297,7 +297,9 @@ question_title <- function(label, wording) {
 
 # Every question of the studies, estimated study by study (each is loaded
 # once). Returns the index of the questions; writes explorer/<id>.json.
-build_explorer <- function(table, waves, out, log, weight_maps = list(), curated = NULL, studies = explorer_studies()) {
+# loader and sampler read a study and its sample (the CIS's barometers have their own).
+build_explorer <- function(table, waves, out, log, weight_maps = list(), curated = NULL, studies = explorer_studies(),
+                           loader = load_study, sampler = function(ds, st) wave_sample(ds, weight_maps[[st]])) {
   ns <- asNamespace("centramcp")
   groups <- group_questions(table, studies)
   log(sprintf("explorer: %d questions in %d studies, %d groups", sum(vapply(groups, nrow, 1L)), length(unique(unlist(lapply(groups, `[[`, "study")))), length(groups)))
@@ -305,12 +307,12 @@ build_explorer <- function(table, waves, out, log, weight_maps = list(), curated
     label = groups[[g]]$label, wording = groups[[g]]$wording, stringsAsFactors = FALSE)))
   found <- vector("list", length(groups))
   for (st in unique(tasks$study)) {
-    ds <- tryCatch(load_study(st), error = function(e) NULL)
+    ds <- tryCatch(loader(st), error = function(e) NULL)
     if (is.null(ds)) {
       log(sprintf("explorer: %s could not be loaded", st))
       next
     }
-    sample <- wave_sample(ds, weight_maps[[st]])
+    sample <- sampler(ds, st)
     for (k in which(tasks$study == st)) {
       r <- tryCatch(explore_variable(ds, sample, tasks$variable[k], tasks$label[k], tasks$wording[k]), error = function(e) NULL)
       if (!is.null(r)) found[[tasks$g[k]]][[st]] <- r

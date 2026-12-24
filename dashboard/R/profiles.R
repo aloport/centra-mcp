@@ -20,12 +20,18 @@ profile_cells <- function() {
   for (e in c("18_44", "45_64", "65_mas")) for (s in c("mujer", "hombre")) for (u in c("uni", "no_uni")) out <- c(out, paste(e, s, u, sep = "."))
   out
 }
+# The same crossed with where one lives and ideology: 72 cells.
+profile_cells_x <- function() {
+  out <- character(0)
+  for (c in profile_cells()) for (h in c("pueblo", "ciudad")) for (i in c("izquierda", "centro", "derecha")) out <- c(out, paste(c, h, i, sep = "."))
+  out
+}
 
 # Pooled estimate of one group over some waves: the mean of the wave figures,
 # its standard error, and the interviews.
-pool_group <- function(entries, k) {
+pool_group <- function(entries, k, min_n = 30) {
   xs <- Filter(Negate(is.null), lapply(entries, function(e) {
-    if (is.null(e) || is.null(e$v[[k]]) || (e$n %||% 0) < 30) NULL else c(e$v[[k]][[1]], (e$v[[k]][[3]] - e$v[[k]][[2]]) / 3.92, e$n)
+    if (is.null(e) || is.null(e$v[[k]]) || (e$n %||% 0) < min_n) NULL else c(e$v[[k]][[1]], (e$v[[k]][[3]] - e$v[[k]][[2]]) / 3.92, e$n)
   }))
   if (!length(xs)) return(NULL)
   m <- do.call(rbind, xs)
@@ -40,6 +46,7 @@ build_profiles <- function(out, indicators, waves, log, months = 15, pool = 4, t
   min_change <- TREND_MIN_CHANGE
   dims <- lapply(PROFILE_DIMS, function(d) c(d, list(cand = list())))
   cells <- profile_cells()
+  cells_x <- profile_cells_x()
   perfil_items <- list()
   for (ind in indicators) {
     if (identical(ind$family, "desgloses")) next
@@ -56,13 +63,16 @@ build_profiles <- function(out, indicators, waves, log, months = 15, pool = 4, t
       NULL
     }
     for (s in names(main)) {
+      # A question both surveys ask: the Barómetro, with five times the interviews.
+      if (identical(s, "cis") && length(main) > 1) next
       ws <- names(main[[s]])
       ws <- ws[ws %in% names(wdate) & vapply(ws, function(w) !is.null(src$perfil[[s]][[w]]$desg_perfil), logical(1))]
       if (!length(ws)) next
       ws <- ws[order(wdate[ws])]
       w <- ws[length(ws)]
       if (as.numeric(latest - wdate[w]) > months * 30.4) next
-      use <- utils::tail(ws[as.numeric(wdate[w] - wdate[ws]) <= 18 * 30.4], pool)
+      use <- pool_waves(ws, wdate, pool)
+      if (is.null(use)) next
       for (k in keys) {
         unit <- province_unit(ind, k)
         tot <- Filter(Negate(is.null), lapply(use, function(uw) main[[s]][[uw]]$v[[k]]))
@@ -71,7 +81,9 @@ build_profiles <- function(out, indicators, waves, log, months = 15, pool = 4, t
         if (unit == "pct" && v_tot < 3) next
         base <- list(indicator = ind$id, title = ind$title, family = ind$family %||% "", series = s, series_label = series_label(s),
           key = k, label = province_label(ind, k), unit = unit, waves = I(use), from = use[1], to = use[length(use)], total = round(v_tot, 2))
-        # The three dimensions, each on its own.
+        # The three dimensions, each on its own; infl keeps how much more than
+        # sampling error the gaps move from wave to wave, for the profile picker.
+        infl <- 1
         for (di in seq_along(dims)) {
           d <- dims[[di]]
           entries <- function(gk) lapply(use, function(uw) src[[d$file]][[s]][[uw]][[d$breakdown]][[gk]])
@@ -82,16 +94,19 @@ build_profiles <- function(out, indicators, waves, log, months = 15, pool = 4, t
           hi <- which.max(v); lo <- which.min(v)
           gap <- v[hi] - v[lo]
           rel <- gap / min_change[[unit]]
-          z <- gap / sqrt(se[hi]^2 + se[lo]^2)
-          p_adj <- min(1, 2 * stats::pnorm(-abs(z)) * choose(length(v), 2))
-          # Does the order of the two ends hold wave after wave?
-          signs <- vapply(use, function(uw) {
+          # The gap between the two ends, wave by wave: its spread enters the
+          # error, and it must hold in two of every three waves.
+          gap_w <- vapply(use, function(uw) {
             a <- src[[d$file]][[s]][[uw]][[d$breakdown]][[d$groups[[hi]]$key]]$v[[k]]
             b <- src[[d$file]][[s]][[uw]][[d$breakdown]][[d$groups[[lo]]$key]]$v[[k]]
-            if (is.null(a) || is.null(b)) NA_real_ else sign(a[[1]] - b[[1]])
+            if (is.null(a) || is.null(b)) NA_real_ else a[[1]] - b[[1]]
           }, 0)
-          persist <- mean(signs > 0, na.rm = TRUE)
-          if (p_adj >= 0.05 || rel < 1) next
+          se_gap <- robust_se(sqrt(se[hi]^2 + se[lo]^2), gap_w)
+          infl <- max(infl, se_gap / sqrt(se[hi]^2 + se[lo]^2))
+          z <- gap / se_gap
+          p_adj <- min(1, 2 * stats::pnorm(-abs(z)) * choose(length(v), 2))
+          persist <- mean(gap_w > 0, na.rm = TRUE)
+          if (p_adj >= 0.05 || rel < 1 || persist < POOL_SAME_SIGN) next
           dims[[di]]$cand[[length(dims[[di]]$cand) + 1]] <- c(base, list(
             groups = lapply(seq_along(g), function(i) list(key = d$groups[[i]]$key, v = round(v[i], 2), lo = round(v[i] - 1.96 * se[i], 2), hi = round(v[i] + 1.96 * se[i], 2), n = g[[i]][["n"]])),
             high = d$groups[[hi]]$key, low = d$groups[[lo]]$key, gap = round(gap, 2), rel = round(rel, 2), persist = round(persist, 2),
@@ -102,7 +117,12 @@ build_profiles <- function(out, indicators, waves, log, months = 15, pool = 4, t
         names(cv) <- cells
         cv <- Filter(Negate(is.null), cv)
         if (length(cv) >= 10) {
-          perfil_items[[length(perfil_items) + 1]] <- c(base, list(cells = lapply(cv, function(x) c(round(x[["v"]], 2), round(x[["se"]], 3), x[["n"]]))))
+          # Where one lives and ideology, when the Barómetro has them (not the CIS).
+          cvx <- lapply(cells_x, function(ck) pool_group(lapply(use, function(uw) src$perfil[[s]][[uw]]$desg_perfilx[[ck]]), k, min_n = 10))
+          names(cvx) <- cells_x
+          cvx <- Filter(Negate(is.null), cvx)
+          cellsx <- if (length(cvx) >= 36) lapply(cvx, function(x) c(round(x[["v"]], 2), round(x[["se"]], 3), x[["n"]]))
+          perfil_items[[length(perfil_items) + 1]] <- c(base, list(infl = round(infl, 2), cells = lapply(cv, function(x) c(round(x[["v"]], 2), round(x[["se"]], 3), x[["n"]])), cellsx = cellsx))
         }
       }
     }
@@ -114,5 +134,5 @@ build_profiles <- function(out, indicators, waves, log, months = 15, pool = 4, t
   })
   log(sprintf("profiles: %d answers with the twelve profiles", length(perfil_items)))
   list(latest = format(latest), months = months, dims = dims_out,
-    perfil = list(cells = I(cells), items = perfil_items))
+    perfil = list(cells = I(cells), cellsx = I(cells_x), items = perfil_items))
 }

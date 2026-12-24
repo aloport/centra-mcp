@@ -16,7 +16,7 @@ import { renderThemes } from "./views/themes.js";
 import { renderProvinces } from "./views/provinces.js";
 import { renderProfiles } from "./views/profiles.js";
 
-const VIEWS = ["portada", "temas", "provincias", "perfiles", "indicadores", "cambios", "explorador", "cobertura", "oleadas", "metodo"];
+const VIEWS = ["portada", "temas", "territorio", "perfiles", "indicadores", "cambios", "explorador", "cobertura", "oleadas", "metodo"];
 
 let lastPath = null;
 async function route() {
@@ -30,6 +30,11 @@ async function route() {
   document.body.removeAttribute("data-rendered");
   const [path, query] = location.hash.replace(/^#\/?/, "").split("?");
   let [view = "portada", id] = path.split("/");
+  // Old addresses: #/provincias is now #/territorio.
+  if (view === "provincias") {
+    view = "territorio";
+    history.replaceState(null, "", `#/territorio${id ? `/${id}` : ""}${query ? `?${query}` : ""}`);
+  }
   if (!view || !VIEWS.includes(view)) view = "portada";
   const params = new URLSearchParams(query || "");
   for (const s of $$(".view")) s.hidden = s.id !== `view-${view}`;
@@ -44,7 +49,7 @@ async function route() {
   try {
     if (view === "portada") await renderOverview(token);
     else if (view === "temas") await renderThemes(id, token);
-    else if (view === "provincias") await renderProvinces(id, params, token);
+    else if (view === "territorio") await renderProvinces(id, params, token);
     else if (view === "perfiles") await renderProfiles(params, token);
     else if (view === "indicadores") await renderIndicator(id, params, token);
     else if (view === "cambios") await renderChanges(token);

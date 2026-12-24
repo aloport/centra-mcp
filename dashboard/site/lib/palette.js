@@ -1,7 +1,7 @@
 // Search everything from anywhere: Ctrl+K, Cmd+K or "/" opens a dialog that
 // finds indicators, every question of every study (by its words and its
 // answers: "vegetariano" finds the question on eating habits), waves and sections.
-import { el, state, fold, waveIndex, loadQuestions, askedWhere } from "./core.js";
+import { el, state, fold, makeMatcher, waveIndex, loadQuestions, askedWhere } from "./core.js";
 
 let dialog = null;
 
@@ -21,13 +21,12 @@ function entries(questions) {
   return out.map((e) => ({ ...e, folded: fold(e.text) }));
 }
 
-function score(e, words) {
-  let s = 0;
+function score(e, words, match) {
+  const m = match(e.folded);
+  if (!m) return -1;
+  let s = m;
   const t = fold(e.title);
-  for (const w of words) {
-    if (!e.folded.includes(w)) return -1;
-    s += t.includes(w) ? (t.startsWith(w) ? 4 : 2) : 1;
-  }
+  for (const w of words) s += t.includes(w) ? (t.startsWith(w) ? 3 : 1.5) : 0;
   return s + (e.kind === "Indicador" ? 1.5 : e.kind === "Sección" ? 1 : e.kind === "Pregunta repetida" ? 0.5 : 0);
 }
 
@@ -49,7 +48,8 @@ export function openPalette() {
     };
     const update = () => {
       const words = fold(input.value).split(/\s+/).filter(Boolean);
-      items = words.length ? all.map((e) => ({ e, s: score(e, words) })).filter((x) => x.s >= 0).sort((a, b) => b.s - a.s).slice(0, 40).map((x) => x.e)
+      const match = makeMatcher(input.value);
+      items = words.length && match ? all.map((e) => ({ e, s: score(e, words, match) })).filter((x) => x.s >= 0).sort((a, b) => b.s - a.s).slice(0, 40).map((x) => x.e)
         : all.filter((e) => e.kind === "Indicador").slice(0, 12);
       active = 0;
       paint();

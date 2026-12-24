@@ -509,7 +509,9 @@ ul.line-key .v { font-weight: 600; font-variant-numeric: tabular-nums; }
 .exp-select-wrap { display: none; }
 @media (max-width: 900px) {
   .exp-select-wrap { display: flex; }
-  .exp-search-wrap, #exp-count, #exp-list { display: none; }
+  /* On a phone the search stays; its results show while there are words in it. */
+  #exp-list { display: none; }
+  .side.searching #exp-list { display: block; max-height: 55vh; overflow: auto; }
   .exp-select-wrap select { font: inherit; font-size: 15px; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; padding: 7px 8px; max-width: 100%; }
   .panels, .panels.cols-4 { grid-template-columns: 1fr; }
 }
@@ -1105,3 +1107,49 @@ ul.src-latest li { display: grid; grid-template-columns: auto minmax(0, 1fr); al
 #exp-list li a { display: block; }
 #exp-list li a .meta { margin-top: 2px; }
 #exp-list li.list-more { margin: 4px 8px 10px; }
+.tr-names .src-tag { align-self: flex-start; margin-bottom: 3px; font-size: 10px; }
+h3.chg-src { display: flex; align-items: baseline; gap: 8px; font-size: 16px; margin: 18px 0 8px; }
+h3.chg-src:first-child { margin-top: 4px; }
+
+/* Perfiles: one profile against another. */
+.pf-cmp { margin: 10px 0 0; }
+.pf-picker.second { margin-top: 6px; }
+p.pf-second-t { font-family: var(--display); font-weight: 600; font-size: 18px; color: var(--albero-deep); margin: 12px 0 0; }
+.pf-picker.second .pf-opt[aria-pressed="true"] { border-color: var(--albero); box-shadow: inset 0 0 0 1px var(--albero); }
+.pf-picker.second .pf-opt[aria-pressed="true"] .picto { color: var(--albero-deep); }
+.pf-who.two { flex-direction: row; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap; }
+.pf-who.two > div { display: flex; flex-direction: column; align-items: center; max-width: 260px; }
+.pf-who.two .b .picto { color: var(--albero-deep); }
+.pf-vs-t { font-family: var(--display); font-size: 17px; color: var(--ink-2); }
+.diff-track .dt-b { fill: var(--albero); }
+.pf-legend .lg-b { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-left: 8px; background: var(--albero); }
+.pt-t .src-tag { margin-right: 6px; font-size: 9.5px; padding: 0 5px; vertical-align: 1px; }
+.pf-result.pf-vs { grid-template-columns: 1fr; }
+.map-modes { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.map-main > .wave-out { display: block; font-weight: 600; font-variant-numeric: tabular-nums; margin: 4px 0 0; color: var(--ink-2); }
+
+/* Perfiles without figures: the picker is words; two profiles compared on charts. */
+.pf-opt { min-height: 0; padding: 8px 12px; }
+.pf-who .pf-name { font-family: var(--display); font-size: 24px; line-height: 1.15; margin: 4px 0 2px; text-align: left; }
+.pf-who { align-items: flex-start; text-align: left; }
+.pf-who.two { justify-content: flex-start; gap: 12px 22px; }
+.pf-who.two > div { align-items: flex-start; max-width: 320px; }
+.pf-who.two .pf-name { font-size: 21px; }
+.pf-sw { display: inline-block; width: 26px; height: 6px; border-radius: 3px; }
+.pf-sw.a, .pf-legend .lg-a { background: var(--slot-1); }
+.pf-sw.b, .pf-legend .lg-b { background: var(--slot-2); }
+.pf-legend .lg-a { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-left: 8px; }
+.kc-panel { margin: 6px 0 14px; }
+.kc-chart, .gap-chart { display: block; max-width: 100%; height: auto; overflow: visible; }
+.kc-chart .kc-grid { stroke: var(--grid, var(--hair)); stroke-width: 1; }
+.kc-chart .kc-zero, .gap-chart .kc-zero { stroke: var(--ink-3); stroke-width: 1.2; }
+.kc-chart .kc-head { font-size: 12.5px; font-weight: 700; fill: var(--ink); }
+.kc-chart .kc-lab, .gap-chart .gc-lab { font-size: 12.5px; fill: var(--ink-2); }
+.kc-chart .kc-link { stroke: var(--ink-3); stroke-width: 2; opacity: .55; }
+.kc-chart .kc-val { font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.gap-chart .gc-val { font-size: 12px; font-weight: 700; fill: var(--ink); font-variant-numeric: tabular-nums; }
+.gap-chart .gc-side { font-size: 11.5px; font-weight: 600; }
+.kc-chart .kc-q { font-weight: 700; fill: var(--ink); }
+.chart.timeline .wave-mark.cis, .firm-sw.firm-cis { fill: var(--slot-6); background: var(--slot-6); }
+/* Home on a phone: the themes and links are in the menu; the data comes first. */
+@media (max-width: 640px) { .hero .hero-themes, .hero .hero-more { display: none; } .hero .eyebrow { display: none; } }

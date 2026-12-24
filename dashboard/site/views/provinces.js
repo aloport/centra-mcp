@@ -29,7 +29,7 @@ function zoneOverview(host, items) {
     const rows = el("div", { class: "pf-card-rows" });
     const provs = PROVINCES.map((p) => p.key).filter((p) => it.cells[`${p}.grande`] && it.cells[`${p}.pueblo`]);
     const same = provs.filter((p) => Math.sign(it.cells[`${p}.grande`][0] - it.cells[`${p}.pueblo`][0]) === Math.sign(it.gap)).length;
-    const card = el("a", { class: "pf-card", href: `#/provincias?ver=zonas&z=${k}` },
+    const card = el("a", { class: "pf-card", href: `#/territorio?ver=zonas&z=${k}` },
       el("h3", { text: itemTitle(it) }), el("p", { class: "sub", text: itemSub(it) }), rows,
       el("p", { class: "prov-sentence", text: `${it.gap > 0 ? "Más alto en las grandes ciudades" : "Más alto en los pueblos"}, en ${same} de ${provs.length} provincias.` }),
       el("p", { class: "prov-period", text: `Ver provincia a provincia \u2192` }));
@@ -73,7 +73,7 @@ async function renderZones(host, params, token) {
   const fmt = fmtOf(it.unit);
   const labels = chipLabels(items);
   const chips = el("div", { class: "map-chips", role: "group", "aria-label": "Qué pregunta ver" },
-    items.map((x, j) => el("a", { class: "chip-link", href: `#/provincias?ver=zonas&z=${j}`, "aria-pressed": j === k ? "true" : "false", text: labels[j] })));
+    items.map((x, j) => el("a", { class: "chip-link", href: `#/territorio?ver=zonas&z=${j}`, "aria-pressed": j === k ? "true" : "false", text: labels[j] })));
   const cell = (p, sz) => it.cells[`${p}.${sz}`];
   const all = Object.values(it.cells).map((c) => c[0]);
   const signed = it.unit === "saldo", mean = it.unit === "media" || it.unit === "nota";
@@ -86,7 +86,7 @@ async function renderZones(host, params, token) {
   const same = provs.filter((p) => Math.sign(cell(p, "grande")[0] - cell(p, "pueblo")[0]) === Math.sign(it.gap)).length;
   const maps = el("div", { class: "zone-maps" });
   host.replaceChildren(
-    el("p", { class: "back" }, el("a", { href: "#/provincias?ver=zonas", text: "\u2190 Todas las preguntas" })),
+    el("p", { class: "back" }, el("a", { href: "#/territorio?ver=zonas", text: "\u2190 Todas las preguntas" })),
     chips,
     el("h3", { class: "zone-title", text: `${itemTitle(it)}` }),
     el("p", { class: "sub zone-sub", text: itemSub(it) }),
@@ -102,7 +102,7 @@ async function renderZones(host, params, token) {
     const values = {};
     for (const p of PROVINCES) { const c = cell(p.key, sz); if (c) values[p.key] = { v: [c[0], c[0] - 1.96 * c[1], c[0] + 1.96 * c[1]], n: c[2] }; }
     provinceMap(mh, { values, colour, mean, signed, domain: [lo, hi], title: `${itemTitle(it)} · ${SIZE[sz]}`, unit: signed ? "puntos" : mean ? "media" : "%", waveLabel: itemPeriod(it), compact: true,
-      onPick: (p) => { location.hash = `#/provincias/${p}`; } });
+      onPick: (p) => { location.hash = `#/territorio/${p}`; } });
   }
   // One row per province: its three zones on one line.
   const steps = ramp(cssVar("--ord-pos-strong"));
@@ -138,12 +138,12 @@ export async function renderProvinces(id, params, token) {
   const host = $("#provinces");
   const zonas = params && params.get("ver") === "zonas";
   const tabs = el("div", { class: "seg prov-tabs", role: "group", "aria-label": "Qué comparar" },
-    el("button", { type: "button", "aria-pressed": zonas ? "false" : "true", onclick: () => { location.hash = "#/provincias"; }, text: "Entre provincias" }),
-    el("button", { type: "button", "aria-pressed": zonas ? "true" : "false", onclick: () => { location.hash = "#/provincias?ver=zonas"; }, text: "Pueblos y ciudades" }));
+    el("button", { type: "button", "aria-pressed": zonas ? "false" : "true", onclick: () => { location.hash = "#/territorio"; }, text: "Entre provincias" }),
+    el("button", { type: "button", "aria-pressed": zonas ? "true" : "false", onclick: () => { location.hash = "#/territorio?ver=zonas"; }, text: "Pueblos y ciudades" }));
   if (zonas) {
     const zh = el("div");
     host.replaceChildren(el("section", { class: "block" }, el("h2", { text: "Pueblos y ciudades" }), tabs, zh,
-      moreInfo("Cómo se calcula", el("p", { text: "Cada provincia se parte en tres zonas por el tamaño del municipio del entrevistado: pueblos de menos de 20.000 habitantes, ciudades de 20.000 a 100.000 y ciudades de más de 100.000. Se juntan las cuatro últimas oleadas de cada pregunta dentro del último año y medio, y se omiten las zonas con menos de 150 entrevistas. El orden de la lista combina el tamaño de la diferencia entre pueblos y grandes ciudades y en cuántas provincias va en la misma dirección." }),
+      moreInfo("Cómo se calcula", el("p", { text: "Cada provincia se parte en tres zonas por el tamaño del municipio del entrevistado: pueblos de menos de 20.000 habitantes, ciudades de 20.000 a 100.000 y ciudades de más de 100.000. Se juntan las cuatro últimas oleadas de cada pregunta dentro del último año y medio (al menos tres), se omiten las zonas con menos de 150 entrevistas y solo entra una pregunta si la diferencia entre pueblos y grandes ciudades de Andalucía va en el mismo sentido en al menos dos de cada tres oleadas. El orden de la lista combina el tamaño de la diferencia entre pueblos y grandes ciudades y en cuántas provincias va en la misma dirección." }),
         el("p", { text: "El Barómetro no identifica el municipio: dentro de cada zona no se puede bajar más." }))));
     await renderZones(zh, params, token);
     return;
@@ -154,8 +154,8 @@ export async function renderProvinces(id, params, token) {
   const prov = PROVINCES.some((p) => p.key === id) ? id : null;
   const shown = prov ? items.filter((it) => it.values[prov] && it.values[prov].cls !== 0) : items;
   const picker = el("nav", { class: "prov-picker", "aria-label": "Elegir provincia" },
-    el("a", { class: "chip-link", href: "#/provincias", "aria-current": prov ? null : "page", text: "Todas" }),
-    PROVINCES.map((p) => el("a", { class: "chip-link", href: `#/provincias/${p.key}`, "aria-current": prov === p.key ? "page" : null, text: p.label })));
+    el("a", { class: "chip-link", href: "#/territorio", "aria-current": prov ? null : "page", text: "Todas" }),
+    PROVINCES.map((p) => el("a", { class: "chip-link", href: `#/territorio/${p.key}`, "aria-current": prov === p.key ? "page" : null, text: p.label })));
   const grid = el("div", { class: "prov-grid" });
   host.replaceChildren(
     el("section", { class: "block" },
@@ -166,7 +166,7 @@ export async function renderProvinces(id, params, token) {
         : "Las respuestas en las que más difieren las ocho provincias en el último año y medio, de la diferencia más grande y estable a la menor. Pulsa un mapa para ver la serie." }),
       picker,
       grid,
-      moreInfo("Cómo se calcula", el("p", { text: "Cada mapa junta las cuatro últimas oleadas de la pregunta dentro del último año y medio (unas 1.800 entrevistas por provincia en lugar de 450). Una provincia se separa del conjunto de Andalucía si la diferencia supera el error de muestreo con la corrección de Holm por las ocho provincias. El orden de la lista combina el tamaño de la diferencia entre la provincia más alta y la más baja, cuánto se repite ese orden de una oleada a otra y cuántas provincias se separan. Se dejan fuera las diferencias pequeñas y las que cambian de orden en cada oleada." }),
+      moreInfo("Cómo se calcula", el("p", { text: "Nada sale de una sola encuesta. Cada mapa junta las cuatro últimas oleadas de la pregunta dentro del último año y medio (unas 1.800 entrevistas por provincia en lugar de 450), o las tres últimas encuestas anuales de Identidad; una pregunta con menos de tres no entra. Una provincia se separa del conjunto de Andalucía si su diferencia supera un margen que es el error de muestreo o, si es mayor, lo que esa diferencia se mueve de una oleada a otra, con la corrección de Holm por las ocho provincias, y si además se repite en al menos dos de cada tres oleadas. Las preguntas del CIS se leen en sus barómetros mensuales. El orden de la lista combina el tamaño de la diferencia entre la provincia más alta y la más baja, cuánto se repite ese orden de una oleada a otra y cuántas provincias se separan." }),
         el("p", { text: "El Barómetro solo identifica la provincia y el tamaño del municipio de cada entrevistado: no permite bajar a comarcas ni municipios." }))));
   if (!shown.length) {
     grid.replaceWith(el("p", { class: "hint", text: prov ? `${provName(prov)} no se separa con claridad del resto de Andalucía en ninguna de estas respuestas.` : "No hay diferencias claras entre provincias en el último año y medio." }));

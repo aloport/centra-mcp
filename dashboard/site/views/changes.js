@@ -99,10 +99,17 @@ export async function renderChanges(token) {
   const kept = comps.filter((c) => c.kept);
   const sig = kept.filter((c) => c.q_bh != null && c.q_bh < 0.05);
   const excluded = comps.filter((c) => !c.kept);
+  // The CIS: its last barometer against the one before, for its own questions.
+  const chCis = state.meta.changes_cis;
+  const lwCis = chCis ? waves.get(chCis.latest) : null;
+  const sigCis = all ? arr(all.comparisons_cis).filter((c) => c.kept && c.q_bh != null && c.q_bh < 0.05) : [];
+  const keptCis = all ? arr(all.comparisons_cis).filter((c) => c.kept) : [];
   const byReason = d3.group(excluded, (c) => c.reason);
+  // The year and the long run first: they rest on many surveys. The last
+  // survey against the one before is one survey, with its noise: last.
   const tabs = [
-    lw ? { id: "corto", label: "Última oleada", sub: `${waveMonth(lw)} frente a la anterior`, n: sig.length } : null,
-    ...horizons.map((h) => ({ id: h.id, label: h.id === "medio" ? "Último año" : h.label, sub: h.id === "medio" ? "frente al año anterior" : "tendencia de fondo", n: h.n_found || 0 })),
+    ...horizons.map((h) => ({ id: h.id, label: h.id === "medio" ? "Último año" : h.label, sub: h.id === "medio" ? "frente al año anterior, oleada a oleada" : "tendencia de fondo de todas las oleadas", n: h.n_found || 0 })),
+    lw ? { id: "corto", label: "Última encuesta", sub: "una sola encuesta frente a la anterior: más ruido", n: sig.length + sigCis.length } : null,
   ].filter(Boolean);
   const go = (id) => { location.hash = `#/cambios${id === "medio" ? "" : `?plazo=${id}`}`; };
   const tabBar = el("div", { class: "tr-tabs", role: "tablist", "aria-label": "Plazo" }, tabs.map((t) => el("button", {
@@ -119,20 +126,30 @@ export async function renderChanges(token) {
   const tech = el("div");
   host.replaceChildren(
     el("h2", { text: "Qué está cambiando" }),
-    el("p", { class: "lede-sm", text: "Lo que sube y lo que baja en el Barómetro. Solo aparecen los cambios claros: los que van más allá de lo que las cifras se mueven por azar de una oleada a otra." }),
+    el("p", { class: "lede-sm", text: "Lo que sube y lo que baja en el Barómetro Andaluz y en los barómetros del CIS. Solo aparecen los cambios claros: los que van más allá de lo que las cifras se mueven por azar de una oleada a otra." }),
     tabBar, body,
     moreInfo("Cómo se detectan los cambios",
       el("p", { text: "Última oleada: cada cifra se compara con la última oleada que hizo la misma pregunta, con la misma empresa de campo. Como las cifras del Barómetro se mueven bastante de una oleada a otra aunque nada cambie, el margen de cada comparación se multiplica por esa variación habitual, y se corrige por el número de comparaciones." }),
       el("p", { text: "Último año: la media de las oleadas de los últimos doce meses frente a la de los doce anteriores, con el mismo margen." }),
       el("p", { text: `Tendencia de fondo: si las oleadas posteriores tienden a dar cifras más altas (o más bajas) que las anteriores, con una prueba que no supone una línea recta y da poco peso a una oleada rara (Mann-Kendall); el tamaño es la pendiente mediana entre todas las parejas de oleadas. Solo cuentan las oleadas de ${tr ? tr.firm : "COTESA"}, la empresa de campo con más Barómetros, y las posteriores al último cambio de la pregunta.` }),
+      el("p", { text: "El CIS entra de dos formas. Sus preguntas propias (la economía de España, el líder preferido, el voto en unas generales...) se leen en sus barómetros mensuales, con su propia variación habitual entre oleadas. Donde el CIS y el Barómetro hacen la misma pregunta, la tendencia se lee en las dos encuestas juntas, con las cifras del CIS puestas en la escala del Barómetro (como el índice conjunto de los gráficos) y cada año pesado por la precisión de cada estimación." }),
       el("p", { text: `En los dos plazos largos se corrige por el número de series, y un cambio solo se muestra si además mueve al menos ${tr ? `${tr.min_change.pct} puntos un porcentaje, ${tr.min_change.saldo} un saldo o ${f1(tr.min_change.nota)} una nota` : "unos puntos"}.` })),
     ch ? moreInfo(`Detalles técnicos de la última oleada (${fInt(comps.length)} comparaciones)`, tech) : null);
 
   if (plazo === "corto") {
     const cards = el("div", { class: "chg-cards" });
-    body.replaceChildren(sig.length ? cards : el("p", { class: "tr-empty", text: `Ninguna cifra cambia de forma clara en ${waveMonth(lw)} respecto a la oleada anterior.` }),
-      el("p", { class: "hint", text: `Se compararon ${fInt(kept.length)} cifras; ${sig.length === 1 ? "una cambia" : `${fInt(sig.length)} cambian`} de forma clara y las demás quedan dentro de lo habitual.` }));
+    const cardsCis = el("div", { class: "chg-cards" });
+    body.replaceChildren(
+      el("h3", { class: "chg-src" }, el("span", { class: "src-tag", text: "Barómetro Andaluz" }), `${waveName(lw)} frente a la oleada anterior`),
+      sig.length ? cards : el("p", { class: "tr-empty", text: `Ninguna cifra cambia de forma clara en ${waveMonth(lw)} respecto a la oleada anterior.` }),
+      el("p", { class: "hint", text: `Se compararon ${fInt(kept.length)} cifras; ${sig.length === 1 ? "una cambia" : `${fInt(sig.length)} cambian`} de forma clara y las demás quedan dentro de lo habitual.` }),
+      ...(lwCis ? [
+        el("h3", { class: "chg-src" }, el("span", { class: "src-tag cis", text: "CIS" }), `${waveName(lwCis)} frente al anterior, sus entrevistados de Andalucía`),
+        sigCis.length ? cardsCis : el("p", { class: "tr-empty", text: `Ninguna cifra del CIS cambia de forma clara en ${waveMonth(lwCis)} respecto al barómetro anterior.` }),
+        el("p", { class: "hint", text: `Se compararon ${fInt(keptCis.length)} cifras de las preguntas del CIS, con la variación habitual entre sus barómetros (${f1(chCis.noise || 1)} veces el error de muestreo).` }),
+      ] : []));
     if (sig.length) await changeCards(cards, sig, { link, latest: waveMonth(lw) });
+    if (sigCis.length) await changeCards(cardsCis, sigCis, { link, latest: waveMonth(lwCis) });
   } else {
     trendBoard(body, horizons.find((h) => h.id === plazo), tr.latest);
   }

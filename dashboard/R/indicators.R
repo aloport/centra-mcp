@@ -72,10 +72,19 @@ wave_groups <- function(ds, study, breakdowns) {
     out$desg_habitat3 <- h3
     out$desg_zona <- ifelse(ok, paste(out$desg_provincia, h3, sep = "."), NA_character_)
   }
+  # The twelve profiles crossed with where one lives (towns under 20,000 or
+  # cities) and ideology (left 1-4, centre 5-6, right 7-10): 72 cells, for the
+  # profile picker, read only over several pooled waves.
+  if (!is.null(out$desg_perfil) && !is.null(out$desg_habitat3) && !is.null(out$desg_ideologia)) {
+    h2 <- ifelse(out$desg_habitat3 %in% "pueblo", "pueblo", ifelse(out$desg_habitat3 %in% c("media", "grande"), "ciudad", NA_character_))
+    i3 <- ifelse(out$desg_ideologia %in% c("izquierda", "centro", "derecha"), out$desg_ideologia, NA_character_)
+    ok <- !is.na(out$desg_perfil) & !is.na(h2) & !is.na(i3)
+    out$desg_perfilx <- ifelse(ok, paste(out$desg_perfil, h2, i3, sep = "."), NA_character_)
+  }
   out
 }
 
-PROFILE_ONLY <- c("desg_edad3", "desg_uni", "desg_perfil", "desg_habitat3", "desg_zona")
+PROFILE_ONLY <- c("desg_edad3", "desg_uni", "desg_perfil", "desg_habitat3", "desg_zona", "desg_perfilx")
 
 round_triplet <- function(x, digits) if (is.null(x)) NULL else round(c(x[[1]], x[[2]], x[[3]]), digits)
 
@@ -292,10 +301,12 @@ estimate_wave <- function(ind, wave, ds, sample, groups, log) {
   for (b in names(groups)) {
     g <- groups[[b]]
     keys <- sort(unique(g[!is.na(g)]))
-    # Groups with fewer than 30 interviews in a wave give no usable estimate.
+    # Groups with fewer than 30 interviews in a wave give no usable estimate;
+    # the 72 profile cells, which are only read pooled over waves, keep 10.
+    min_n <- if (identical(b, "desg_perfilx")) 10 else 30
     ests <- Filter(Negate(is.null), stats::setNames(lapply(keys, function(k) {
       est <- one(!is.na(g) & g == k)
-      if (is.null(est) || est$n < 30) {
+      if (is.null(est) || est$n < min_n) {
         return(NULL)
       }
       est

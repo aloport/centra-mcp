@@ -1,7 +1,7 @@
 // Every question of every Andalusian study of the CENTRA: the repeated ones
 // grouped automatically across waves, the rest on their own; and the matrix
 // of which question was asked when.
-import { d3, el, $, state, fold, loadExp, loadQuestions, askedWhere, SERIES_NAME, waveIndex, barometers, setTitle, batteryTitle, tidyLabel, cssVar, fieldwork, fDay, fInt, f1, f2, fSigned1, download } from "../lib/core.js";
+import { d3, el, $, state, fold, makeMatcher, loadExp, loadQuestions, askedWhere, SERIES_NAME, waveIndex, barometers, setTitle, batteryTitle, tidyLabel, cssVar, fieldwork, fDay, fInt, f1, f2, fSigned1, download, waveName } from "../lib/core.js";
 import { latestDots } from "../lib/dots.js";
 import { paint, MAIN_PARTIES, NEUTRAL, colourFor } from "../lib/colours.js";
 import { lineChart } from "../lib/linechart.js";
@@ -11,17 +11,32 @@ import { legend, tableAndCsv, sourceNote, eventsToggle, copyLinkButton, EXPORT_S
 
 // Every question once loaded (data/preguntas.json); the repeated ones before.
 let ALL = null;
-const SERIES_ORDER = ["barometro", "identidad", "electorales", "tendencias", "otros"];
+const SERIES_ORDER = ["barometro", "cis", "identidad", "electorales", "tendencias", "otros"];
 const LIST_CAP = 60;
 const open = new Set();
 
 const haystack = (e) => e._f || (e._f = fold(`${e.title} ${e.wording || ""} ${e.answers || ""} ${(e.variables || []).join(" ")} ${e.source || ""}`));
 
+// The block of the questionnaire a variable belongs to: P1306 and P1306_1 are
+// in P130; BARVAC4_7 in BARVAC.
+const block = (v) => String(v).replace(/_.*$/, "").replace(/[0-9]$/, "");
+const newest = (e) => e.waves[e.waves.length - 1];
+
 export function explorerList(current, query = "") {
   const all = ALL || state.meta.explorer;
-  const words = fold(query.trim()).split(/\s+/).filter(Boolean);
-  const items = all.filter((e) => words.every((w) => haystack(e).includes(w)))
-    .sort((a, b) => b.waves.length - a.waves.length || (a.title < b.title ? -1 : 1));
+  const match = makeMatcher(query);
+  const words = match ? [query] : [];
+  const scored = match ? all.map((e) => ({ e, s: match(haystack(e)) })).filter((x) => x.s > 0) : all.map((e) => ({ e, s: 0 }));
+  const items = scored.sort((a, b) => b.s - a.s || b.e.waves.length - a.e.waves.length || (a.e.title < b.e.title ? -1 : 1)).map((x) => x.e);
+  // Next to what was found: the questions of the same block of the same questionnaire.
+  let near = [];
+  if (match && items.length && items.length <= 60) {
+    const found = new Set(items.map((e) => e.id));
+    const keys = new Set(items.flatMap((e) => (e.variables || []).map((v) => `${newest(e)}|${block(v)}`)));
+    near = all.filter((e) => !found.has(e.id) && (e.variables || []).some((v) => keys.has(`${newest(e)}|${block(v)}`))).slice(0, 30);
+  }
+  const side = $("#exp-list") && $("#exp-list").closest(".side");
+  if (side) side.classList.toggle("searching", !!match);
   $("#exp-count").textContent = `${items.length.toLocaleString("es-ES")} ${items.length === 1 ? "pregunta" : "preguntas"}${ALL ? "" : " (cargando todas…)"}`;
   const row = (e) => {
     const bt = batteryTitle(e);
@@ -39,6 +54,10 @@ export function explorerList(current, query = "") {
     kids.push(...list.slice(0, cap).map(row));
     if (list.length > cap) kids.push(el("li", { class: "list-more" }, el("button", { type: "button", class: "chip-link", text: words.length ? `Hay ${list.length - cap} más: afina la búsqueda` : `Ver las ${list.length.toLocaleString("es-ES")}`,
       onclick: () => { if (!words.length) { open.add(sr); explorerList(current, query); } } })));
+  }
+  if (near.length) {
+    kids.push(el("li", { class: "list-head", text: `En el mismo bloque del cuestionario (${near.length})` }));
+    kids.push(...near.map(row));
   }
   $("#exp-list").replaceChildren(...kids);
   // On phones a select stands for the list, so that the chart comes first.
@@ -112,7 +131,7 @@ export async function renderExplorer(id, token) {
     : bases.has("todos") ? "Porcentaje sobre todos los entrevistados de cada oleada: el fichero no distingue a quien no se le preguntó." : bases.has("preguntados") ? "Porcentaje sobre quienes respondieron a la pregunta." : null;
   const scale = (Object.values(data.waves).find((e) => e.scale) || {}).scale;
   panel.replaceChildren(...[
-    el("p", { class: "eyebrow", text: "Pregunta repetida, agrupada automáticamente" }),
+    el("p", { class: "eyebrow", text: entry.series === "cis" ? "Pregunta repetida en los barómetros del CIS, sus entrevistados de Andalucía" : "Pregunta repetida, agrupada automáticamente" }),
     (() => { const bt = batteryTitle(entry); return bt.item ? el("h2", {}, el("span", { class: "item-head", text: `${bt.item}. ` }), el("span", { class: "q-head", text: bt.question })) : el("h2", { text: data.title }); })(),
     curated ? el("p", { class: "curated-link" }, "Versión revisada: ", el("a", { href: `#/indicadores/${curated.id}`, text: curated.title })) : null,
     el("p", { class: "sub", text: `${ordered.length} oleadas, de ${waves.get(ordered[0]).label} a ${waves.get(ordered[ordered.length - 1]).label}` }),
@@ -156,7 +175,9 @@ export async function renderExplorer(id, token) {
   for (const [w, e] of Object.entries(data.waves)) wording[w] = { variable: e.variable, text: e.wording || e.label, verbatim: !!e.wording };
   const wb = wordingBlock(wording, waves, { open: false });
   notes.append(moreInfo("Cómo se preguntó en cada oleada y notas", ...noteBox, wb));
-  notes.append(sourceNote(" Agrupación automática de preguntas."));
+  notes.append(entry.series === "cis"
+    ? el("p", { class: "source", text: "Fuente: Centro de Investigaciones Sociológicas (CIS), barómetros mensuales: sus entrevistados de Andalucía, con la ponderación autonómica del CIS. Cálculo propio a partir de los microdatos. Agrupación automática de preguntas." })
+    : sourceNote(" Agrupación automática de preguntas."));
 }
 
 // A question of one study (or of one wave): its answers with their intervals.
@@ -167,7 +188,7 @@ function renderOneStudy(entry, data) {
   const w = waveIndex().get(sid);
   const st = (data.studies || {})[sid] || {};
   const day = (x) => (x && x.length >= 10 ? fDay(new Date(`${x.slice(0, 10)}T12:00:00`)) : x || "");
-  const studyTitle = w ? (w.series === "barometro" ? `Barómetro Andaluz de ${w.label}` : w.label) : st.title || sid;
+  const studyTitle = w ? (w.series === "barometro" ? `Barómetro Andaluz de ${w.label}` : waveName(w)) : st.title || sid;
   const when = w ? fieldwork(w) : st.start ? `${day(st.start)}${st.end && st.end !== st.start ? `–${day(st.end)}` : ""}` : "";
   const isMean = data.kind === "mean";
   const cats = isMean ? [] : paint(data.categories.map((c) => ({ ...c, label: tidyLabel(c.label) })));
@@ -180,7 +201,8 @@ function renderOneStudy(entry, data) {
   const holder = el("div", { class: "chart-host" });
   const scale = e.scale ? ` (escala ${e.scale.replace("-", " a ")})` : "";
   const base = e.flag ? "El porcentaje que da esta respuesta." : e.base === "todos" ? "Porcentaje sobre todos los entrevistados: el fichero no distingue a quien no se le preguntó." : isMean ? `Media${scale} de quienes respondieron.` : "Porcentaje sobre quienes respondieron a la pregunta, con «No sabe» y «No contesta» como respuestas.";
-  const source = `Fuente: Fundación Centro de Estudios Andaluces (CENTRA), ${studyTitle}. Cálculo propio a partir de los microdatos, con intervalos de confianza del 95\u00a0%.`;
+  const source = entry.series === "cis" ? `Fuente: Centro de Investigaciones Sociológicas (CIS), ${studyTitle}: sus entrevistados de Andalucía, con la ponderación autonómica del CIS. Cálculo propio a partir de los microdatos, con intervalos de confianza del 95\u00a0%.`
+    : `Fuente: Fundación Centro de Estudios Andaluces (CENTRA), ${studyTitle}. Cálculo propio a partir de los microdatos, con intervalos de confianza del 95\u00a0%.`;
   const csv = () => {
     const q = (x) => `"${String(x ?? "").replace(/"/g, '""')}"`;
     const lines = [["estudio", "variable", "respuesta", isMean ? "media" : "porcentaje", "ic95_inf", "ic95_sup", "n"].join(",")];
