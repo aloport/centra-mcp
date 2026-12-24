@@ -33,6 +33,8 @@ cis_item_label <- function(variable, label) {
 
 # The questions of the CIS barometers, in the form of centramcp's question table.
 cis_question_table <- function(studies, log) {
+  # Without the CIS package (the workflow), no files to read: the kept estimates are used.
+  if (!requireNamespace("cismcp", quietly = TRUE)) return(NULL)
   cs <- asNamespace("cismcp")
   rows <- list()
   for (id in studies$id) {
