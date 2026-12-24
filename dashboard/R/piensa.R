@@ -53,7 +53,10 @@ piensa_now <- function(ws, wdate) pool_waves(ws, wdate) %||% utils::tail(ws, 1)
 
 piensa_min <- function(key, kind) if (identical(key, "saldo")) PIENSA_MIN$saldo else if (kind == "mean") PIENSA_MIN$mean else PIENSA_MIN$share
 
-piensa_sig <- function(d, se, min, per_wave = NULL) {
+# A verdict needs at least two surveys on each side (enough = FALSE: none,
+# NA in the file, and the page shows the figures without one).
+piensa_sig <- function(d, se, min, per_wave = NULL, enough = TRUE) {
+  if (!enough) return(NA_integer_)
   if (is.null(d) || is.na(d) || is.na(se)) return(0L)
   ok <- abs(d) >= 1.96 * se && abs(d) >= min && (is.null(per_wave) || same_sign(per_wave, d))
   if (ok) as.integer(sign(d)) else 0L
@@ -96,7 +99,7 @@ piensa_key <- function(key, kind, est, resto, wdate, since = NULL, wfirm = NULL)
       d <- pn$m - pf$m
       dse <- sqrt(pn$se^2 + pf$se^2)
       out$first <- list(r1(pf$m), round(pf$se, 2), pf$k, day(first[1]), day(first[length(first)]))
-      out$ch <- list(r1(d), round(dse, 2), piensa_sig(d, dse, piensa_min(key, kind)))
+      out$ch <- list(r1(d), round(dse, 2), piensa_sig(d, dse, piensa_min(key, kind), enough = pn$k >= 2 && pf$k >= 2))
     }
   }
   # Andalusia against the rest of Spain, in the CIS waves that have both.
@@ -113,7 +116,7 @@ piensa_key <- function(key, kind, est, resto, wdate, since = NULL, wfirm = NULL)
       k <- length(cn)
       g <- mean(gap)
       ge <- robust_se(sqrt(sum(gse^2)) / k, gap)
-      out$cis <- list(r1(mean(a)), r1(mean(r)), r1(g), round(ge, 2), piensa_sig(g, ge, piensa_min(key, kind), if (k >= 2) gap), k, day(cn[1]), day(cn[length(cn)]))
+      out$cis <- list(r1(mean(a)), r1(mean(r)), r1(g), round(ge, 2), piensa_sig(g, ge, piensa_min(key, kind), if (k >= 2) gap, enough = k >= 2), k, day(cn[1]), day(cn[length(cn)]))
       # The same gap when the series began: whether Andalusia has come closer
       # to the rest of Spain or moved away.
       cb <- cw[!cw %in% cn & wdate[cw] < wdate[cn[1]]]
@@ -126,7 +129,7 @@ piensa_key <- function(key, kind, est, resto, wdate, since = NULL, wfirm = NULL)
         k0 <- length(cf)
         gm <- mean(g0)
         gme <- robust_se(sqrt(sum(g0se^2)) / k0, g0)
-        out$cis0 <- list(r1(mean(a0)), r1(mean(r0)), r1(gm), round(gme, 2), piensa_sig(gm, gme, piensa_min(key, kind), if (k0 >= 2) g0), k0, day(cf[1]), day(cf[length(cf)]))
+        out$cis0 <- list(r1(mean(a0)), r1(mean(r0)), r1(gm), round(gme, 2), piensa_sig(gm, gme, piensa_min(key, kind), if (k0 >= 2) g0, enough = k0 >= 2), k0, day(cf[1]), day(cf[length(cf)]))
       }
     }
   }
@@ -274,7 +277,8 @@ piensa_check <- function(ck, items) {
     cis_and = k$cis[[1]] %||% NA, resto = k$cis[[2]] %||% NA, gap = k$cis[[3]] %||% NA, gap_sig = k$cis[[5]] %||% NA,
     gap0 = k$cis0[[3]] %||% NA, gap0_sig = k$cis0[[5]] %||% NA, and0 = k$cis0[[1]] %||% NA, resto0 = k$cis0[[2]] %||% NA,
     cis_first = k$cis_first[[1]] %||% NA, cis_ch = k$cis_ch[[1]] %||% NA, cis_ch_sig = k$cis_ch[[3]] %||% NA, NA)
-  if (is.null(val) || is.na(val)) return(list(ok = FALSE, why = paste("no", ck$what)))
+  if (is.null(val) || length(val) != 1 || is.na(suppressWarnings(as.numeric(val)))) return(list(ok = FALSE, why = paste("no", ck$what)))
+  val <- as.numeric(val)
   ok <- switch(ck$op, ">" = val > ck$value, "<" = val < ck$value, ">=" = val >= ck$value, "<=" = val <= ck$value, "==" = val == ck$value,
     "between" = val >= ck$value[[1]] && val <= ck$value[[2]], FALSE)
   # Another answer of the same item to beat ("the first answer").
@@ -355,7 +359,7 @@ build_piensa <- function(data_dir, log) {
     }
   }
   out <- list(built_at = meta$built_at, items = items, lecturas = lecturas)
-  jsonlite::write_json(out, file.path(data_dir, "piensa.json"), auto_unbox = TRUE, digits = NA, null = "null")
+  jsonlite::write_json(out, file.path(data_dir, "piensa.json"), auto_unbox = TRUE, digits = NA, null = "null", na = "null")
   # The headline needles alone, for the front page.
   home <- Filter(Negate(is.null), lapply(lecturas$agujas %||% list(), function(a) {
     it <- items[[a$item]]
@@ -363,7 +367,7 @@ build_piensa <- function(data_dir, log) {
     if (is.null(k)) return(NULL)
     list(item = a$item, key = a$key %||% it$h, label = a$label, t = it$t, kind = it$kind, scale = it$scale, sl = it$sl, k = k, two = !is.null(it$sp$c))
   }))
-  jsonlite::write_json(list(built_at = meta$built_at, agujas = home), file.path(data_dir, "piensa_portada.json"), auto_unbox = TRUE, digits = NA, null = "null")
+  jsonlite::write_json(list(built_at = meta$built_at, agujas = home), file.path(data_dir, "piensa_portada.json"), auto_unbox = TRUE, digits = NA, null = "null", na = "null")
   log(sprintf("piensa: %d items, %d of them against the rest of Spain; %d claims that no longer hold", length(items),
     sum(vapply(items, function(it) any(vapply(it$k, function(k) !is.null(k$cis), logical(1))), logical(1))), failed))
   invisible(out)

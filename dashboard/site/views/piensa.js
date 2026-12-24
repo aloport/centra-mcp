@@ -32,20 +32,23 @@ const diffWord = (unit, d) => {
 // What one row says beside its figure: the change and the gap that hold.
 function facts(it, k, unit) {
   const out = [];
-  if (k.ch && k.first) {
+  // A verdict needs two surveys on each side: with fewer, the figures alone.
+  if (k.ch && k.first && k.ch[2] == null) out.push({ cls: "flat", text: `en ${span(k.first[3], k.first[4])}, ${fmtOf(unit)(k.first[0])} (una sola encuesta a cada lado: sin veredicto)` });
+  else if (k.ch && k.first) {
     if (k.ch[2] > 0) out.push({ cls: "up", text: `${diffWord(unit, k.ch[0])} más que en ${span(k.first[3], k.first[4])}` });
     else if (k.ch[2] < 0) out.push({ cls: "down", text: `${diffWord(unit, k.ch[0])} menos que en ${span(k.first[3], k.first[4])}` });
     else out.push({ cls: "flat", text: `sin cambio claro desde ${year(k.first[3])}` });
   }
   // The CIS's own long run, beside a CENTRA series: said only when it holds.
-  if (k.cis_ch && k.cis_first && k.cis_ch[2]) {
+  if (k.cis_ch && k.cis_first && k.cis_ch[2] != null && k.cis_ch[2] !== 0) {
     out.push({ cls: k.cis_ch[2] > 0 ? "up" : "down", text: `en el CIS, ${diffWord(unit, k.cis_ch[0])} ${k.cis_ch[2] > 0 ? "más" : "menos"} que en ${span(k.cis_first[3], k.cis_first[4])}` });
   }
-  if (k.cis) {
+  if (k.cis && k.cis[4] == null) out.push({ cls: "same", text: `resto de España, ${fmtOf(unit)(k.cis[1])} (una sola encuesta: sin veredicto)` });
+  else if (k.cis) {
     const g = k.cis[2];
     // The gap when the series began, if it was another.
     const g0 = k.cis0;
-    const was = g0 && g0[4] !== k.cis[4]
+    const was = g0 && g0[4] != null && g0[4] !== k.cis[4]
       ? ` (en ${span(g0[6], g0[7])}, ${g0[4] > 0 ? `${diffWord(unit, g0[2])} por encima` : g0[4] < 0 ? `${diffWord(unit, g0[2])} por debajo` : "igual"})` : "";
     if (k.cis[4] > 0) out.push({ cls: "gap", text: `${diffWord(unit, g)} por encima del resto de España${was}` });
     else if (k.cis[4] < 0) out.push({ cls: "gap", text: `${diffWord(unit, g)} por debajo del resto de España${was}` });

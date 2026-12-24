@@ -684,7 +684,7 @@
      ]
     },
     {
-     "text": "En 1986 el paro era el gran problema de España para el 83 % de los andaluces, más aún que para el resto de los españoles (76 %). Hoy lo cita el 7 %, lo mismo que fuera de Andalucía; y la vivienda, que entonces nadie mencionaba, la cita uno de cada cuatro, también como en el resto del país.",
+     "text": "En la encuesta del CIS de diciembre de 1986, el 83 % de los andaluces citaba el paro como el principal problema de España. Hoy lo cita el 7 %, lo mismo que fuera de Andalucía; y la vivienda, que entonces nadie mencionaba, la cita uno de cada cuatro, también como en el resto del país.",
      "checks": [
       {
        "item": "problema_espana",
@@ -695,23 +695,6 @@
         78,
         88
        ]
-      },
-      {
-       "item": "problema_espana",
-       "key": "paro",
-       "what": "resto0",
-       "op": "between",
-       "value": [
-        71,
-        81
-       ]
-      },
-      {
-       "item": "problema_espana",
-       "key": "paro",
-       "what": "gap0_sig",
-       "op": "==",
-       "value": 1
       },
       {
        "item": "problema_espana",
@@ -901,65 +884,6 @@
         "tiktok",
         "youtube"
        ]
-      }
-     ]
-    },
-    {
-     "text": "El teléfono fijo se apaga: los hogares con fijo e internet que usan los dos han bajado de siete de cada diez a la mitad, y los que solo tienen internet se han casi triplicado.",
-     "checks": [
-      {
-       "item": "hogar_fijo_internet",
-       "key": "fijo_internet_usa_ambos",
-       "what": "first",
-       "op": "between",
-       "value": [
-        65,
-        78
-       ]
-      },
-      {
-       "item": "hogar_fijo_internet",
-       "key": "fijo_internet_usa_ambos",
-       "what": "now",
-       "op": "between",
-       "value": [
-        42,
-        56
-       ]
-      },
-      {
-       "item": "hogar_fijo_internet",
-       "key": "fijo_internet_usa_ambos",
-       "what": "ch_sig",
-       "op": "==",
-       "value": -1
-      },
-      {
-       "item": "hogar_fijo_internet",
-       "key": "solo_internet",
-       "what": "first",
-       "op": "between",
-       "value": [
-        7,
-        12
-       ]
-      },
-      {
-       "item": "hogar_fijo_internet",
-       "key": "solo_internet",
-       "what": "now",
-       "op": "between",
-       "value": [
-        20,
-        32
-       ]
-      },
-      {
-       "item": "hogar_fijo_internet",
-       "key": "solo_internet",
-       "what": "ch_sig",
-       "op": "==",
-       "value": 1
       }
      ]
     }
