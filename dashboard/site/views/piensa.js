@@ -33,7 +33,7 @@ const diffWord = (unit, d) => {
 function facts(it, k, unit) {
   const out = [];
   // A verdict needs two surveys on each side: with fewer, the figures alone.
-  if (k.ch && k.first && k.ch[2] == null) out.push({ cls: "flat", text: `en ${span(k.first[3], k.first[4])}, ${fmtOf(unit)(k.first[0])} (una sola encuesta a cada lado: sin veredicto)` });
+  if (k.ch && k.first && k.ch[2] == null) out.push({ cls: "flat", text: `en ${span(k.first[3], k.first[4])}, ${fmtOf(unit)(k.first[0])}` });
   else if (k.ch && k.first) {
     if (k.ch[2] > 0) out.push({ cls: "up", text: `${diffWord(unit, k.ch[0])} más que en ${span(k.first[3], k.first[4])}` });
     else if (k.ch[2] < 0) out.push({ cls: "down", text: `${diffWord(unit, k.ch[0])} menos que en ${span(k.first[3], k.first[4])}` });
@@ -43,7 +43,8 @@ function facts(it, k, unit) {
   if (k.cis_ch && k.cis_first && k.cis_ch[2] != null && k.cis_ch[2] !== 0) {
     out.push({ cls: k.cis_ch[2] > 0 ? "up" : "down", text: `en el CIS, ${diffWord(unit, k.cis_ch[0])} ${k.cis_ch[2] > 0 ? "más" : "menos"} que en ${span(k.cis_first[3], k.cis_first[4])}` });
   }
-  if (k.cis && k.cis[4] == null) out.push({ cls: "same", text: `resto de España, ${fmtOf(unit)(k.cis[1])} (una sola encuesta: sin veredicto)` });
+  // One survey: the two figures are beside the needle, with no verdict.
+  if (k.cis && k.cis[4] == null) { /* nothing to add */ }
   else if (k.cis) {
     const g = k.cis[2];
     // The gap when the series began, if it was another.
@@ -134,7 +135,7 @@ function rowOf(r) {
   // A question of many answers shows its three most chosen; any other, its headline.
   const keys = (it.top && it.top.length ? it.top : [it.h]).filter((key) => it.k[key] && it.k[key].now);
   const k0 = it.k[keys[0]];
-  const when = k0.now[2] > 1 ? `media de ${k0.now[2]} encuestas, ${span(k0.now[3], k0.now[4])}` : `una encuesta, ${span(k0.now[3], k0.now[4])}`;
+  const when = k0.now[2] > 1 ? `media de ${k0.now[2]} encuestas, ${span(k0.now[3], k0.now[4])}` : `una encuesta, ${span(k0.now[3], k0.now[4])}: cifras sin veredicto`;
   const many = keys.length > 1;
   return el("li", { class: `pz-row${many ? " many" : ""}` },
     el("a", { class: "pz-q", href }, el("span", { class: "pz-title", text: r.title }), many ? null : el("span", { class: "pz-ans", text: answerLabel(it) })),
@@ -215,7 +216,7 @@ export async function renderPiensa(token) {
       el("div", { class: `pz-subs${subs.length === 1 ? " one" : ""}` }, ...subs.map((s) => el("article", { class: "pz-sub" },
         el("h3", { text: s.stitle }),
         el("ol", { class: "pz-rows" }, ...s.rows.slice(0, ROWS_PER_SUB).map(rowOf)),
-        s.rows.length > ROWS_PER_SUB ? el("p", { class: "pz-more" }, el("a", { href: moreHref(s.rows), text: `${s.rows.length - ROWS_PER_SUB} preguntas más en Preguntas` })) : null)))));
+        s.rows.length > ROWS_PER_SUB ? el("p", { class: "pz-more" }, el("a", { href: moreHref(s.rows), text: `${s.rows.length - ROWS_PER_SUB} ${s.rows.length - ROWS_PER_SUB === 1 ? "pregunta más" : "preguntas más"} en Preguntas` })) : null)))));
   }
   renderPage(host, agujas, jump, sections);
 }
