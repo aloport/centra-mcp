@@ -176,7 +176,7 @@ export async function renderExplorer(id, token) {
   const wb = wordingBlock(wording, waves, { open: false });
   notes.append(moreInfo("Cómo se preguntó en cada oleada y notas", ...noteBox, wb));
   notes.append(entry.series === "cis"
-    ? el("p", { class: "source", text: "Fuente: Centro de Investigaciones Sociológicas (CIS), barómetros mensuales: sus entrevistados de Andalucía, con la ponderación autonómica del CIS. Cálculo propio a partir de los microdatos. Agrupación automática de preguntas." })
+    ? el("p", { class: "source", text: "Origen de los datos: Centro de Investigaciones Sociológicas (CIS), barómetros mensuales: sus entrevistados de Andalucía, con la ponderación autonómica del CIS; el CIS no participa en este panel. Cálculo propio a partir de los microdatos. Agrupación automática de preguntas." })
     : sourceNote(" Agrupación automática de preguntas."));
 }
 
@@ -201,7 +201,7 @@ function renderOneStudy(entry, data) {
   const holder = el("div", { class: "chart-host" });
   const scale = e.scale ? ` (escala ${e.scale.replace("-", " a ")})` : "";
   const base = e.flag ? "El porcentaje que da esta respuesta." : e.base === "todos" ? "Porcentaje sobre todos los entrevistados: el fichero no distingue a quien no se le preguntó." : isMean ? `Media${scale} de quienes respondieron.` : "Porcentaje sobre quienes respondieron a la pregunta, con «No sabe» y «No contesta» como respuestas.";
-  const source = entry.series === "cis" ? `Fuente: Centro de Investigaciones Sociológicas (CIS), ${studyTitle}: sus entrevistados de Andalucía, con la ponderación autonómica del CIS. Cálculo propio a partir de los microdatos, con intervalos de confianza del 95\u00a0%.`
+  const source = entry.series === "cis" ? `Origen de los datos: Centro de Investigaciones Sociológicas (CIS), ${studyTitle}: sus entrevistados de Andalucía, con la ponderación autonómica del CIS. Cálculo propio a partir de los microdatos, con intervalos de confianza del 95\u00a0%.`
     : `Fuente: Fundación Centro de Estudios Andaluces (CENTRA), ${studyTitle}. Cálculo propio a partir de los microdatos, con intervalos de confianza del 95\u00a0%.`;
   const csv = () => {
     const q = (x) => `"${String(x ?? "").replace(/"/g, '""')}"`;

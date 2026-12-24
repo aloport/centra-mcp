@@ -37,7 +37,10 @@ async function route() {
   }
   if (!view || !VIEWS.includes(view)) view = "portada";
   const params = new URLSearchParams(query || "");
-  for (const s of $$(".view")) s.hidden = s.id !== `view-${view}`;
+  // The page at another address may name a section as it was (view-provincias).
+  const OLD_IDS = { territorio: "view-provincias" };
+  const sectionId = document.getElementById(`view-${view}`) ? `view-${view}` : OLD_IDS[view] || `view-${view}`;
+  for (const s of $$(".view")) s.hidden = s.id !== sectionId;
   // An indicator lives inside a topic: the "Temas" tab stays lit.
   const tab = view === "indicadores" ? "temas" : view;
   for (const a of $$(".tabs a")) {

@@ -87,6 +87,8 @@ export function copyLinkButton() {
 }
 
 // The source of a page: the Barómetro, or the Identidad de Andalucía survey.
+// The CIS asks to be cited this way when its data are reused.
+export const CIS_ORIGIN = "Origen de los datos: Centro de Investigaciones Sociológicas (CIS), barómetros mensuales, entrevistados de Andalucía; el CIS no participa en este panel.";
 export function sourceText(identity = false, published = false) {
   const survey = identity ? "encuesta Identidad de Andalucía" : "Barómetro Andaluz";
   return `Fuente: Fundación Centro de Estudios Andaluces (CENTRA), ${survey}. Cálculo propio a partir de los microdatos, ponderado como las tablas del CENTRA y con los estratos del muestreo; intervalos de confianza del 95\u00a0%.${published ? " Los puntos huecos de 2023 son cifras de la tabla publicada por el CENTRA, sin microdatos." : ""} No son cifras oficiales del CENTRA.`;

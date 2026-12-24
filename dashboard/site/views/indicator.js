@@ -16,7 +16,7 @@ import { latestDots } from "../lib/dots.js";
 import { leaderScatter } from "../lib/scatter.js";
 import { wordingBlock } from "../lib/wording.js";
 import { exportButtons } from "../lib/export.js";
-import { legend, tableAndCsv, sourceNote, sourceText, eventsToggle, copyLinkButton, moreInfo } from "../lib/ui.js";
+import { legend, tableAndCsv, sourceNote, sourceText, eventsToggle, copyLinkButton, moreInfo, CIS_ORIGIN } from "../lib/ui.js";
 
 const STATUS = {
   reproducida: "coincide", documentada: "diferencia documentada", otra_base: "otra base", no_mostrada: "no se muestra", difiere: "difiere",
@@ -130,6 +130,9 @@ export async function renderIndicator(id, params, token) {
   const pub = (k) => (data.published || {})[k] || null;
   const identity = ind.series_type === "identidad";
   const hasPublished = Object.keys(data.published || {}).length > 0;
+  // Its source: the CIS alone, or the Barómetro (with the CIS when it is the second source).
+  const srcText = ind.source === "cis" ? `${CIS_ORIGIN} Cálculo propio a partir de los microdatos, con la ponderación autonómica del CIS; intervalos de confianza del 95\u00a0%.`
+    : `${sourceText(identity, hasPublished)}${(ind.sources || []).length > 1 ? ` ${CIS_ORIGIN}` : ""}`;
 
   // The joint index of one measure, bold, and each source faint under it.
   function jointOptions(key, colour, measureKey) {
@@ -430,7 +433,7 @@ export async function renderIndicator(id, params, token) {
     actions.replaceChildren();
     tableAndCsv(actions, tableHost, shown, { mean: showMean, name: balance ? `${ind.id}_saldo` : ind.id, valueName: balance ? "saldo" : null });
     actions.append(el("button", { type: "button", onclick: () => fullCsv(ind, data), text: "CSV completo" }),
-      ...(box ? exportButtons(() => box, () => `${sourceText(identity, hasPublished)}${twoSources ? " CIS: barómetros mensuales, entrevistados de Andalucía." : ""} Pulso Andaluz, aloport.github.io/pulso-andaluz`) : []), copyLinkButton());
+      ...(box ? exportButtons(() => box, () => `${srcText} Pulso Andaluz, aloport.github.io/pulso-andaluz`) : []), copyLinkButton());
   };
   refreshActions();
   actions.after(tableHost);
@@ -459,7 +462,7 @@ export async function renderIndicator(id, params, token) {
   notes.append(moreInfo(`Notas, cambios de la pregunta y comprobaciones${nNotes ? ` (${nNotes})` : ""}`, ...noteBox.childNodes));
   const related = arr(ind.related).map((r) => meta.indicators.find((i) => i.id === r)).filter(Boolean);
   if (related.length) notes.append(el("h3", { text: "Indicadores relacionados" }), el("p", { class: "related" }, related.map((r) => el("a", { href: `#/indicadores/${r.id}`, class: "chip-link", text: r.title }))));
-  notes.append(sourceNote("", identity, hasPublished));
+  notes.append(el("p", { class: "source", text: srcText }));
 }
 
 function normCdf(z) {
