@@ -1153,3 +1153,12 @@ p.pf-second-t { font-family: var(--display); font-weight: 600; font-size: 18px; 
 .chart.timeline .wave-mark.cis, .firm-sw.firm-cis { fill: var(--slot-6); background: var(--slot-6); }
 /* Home on a phone: the themes and links are in the menu; the data comes first. */
 @media (max-width: 640px) { .hero .hero-themes, .hero .hero-more { display: none; } .hero .eyebrow { display: none; } }
+
+/* Preguntas by theme and subtheme. */
+#exp-list li.tax-theme > details > summary { font-weight: 700; font-size: 14px; padding: 6px 8px; cursor: pointer; border-radius: 6px; list-style: none; }
+#exp-list li.tax-theme > details > summary::before { content: "▸ "; color: var(--ink-3); }
+#exp-list li.tax-theme > details[open] > summary::before { content: "▾ "; }
+#exp-list li.tax-sub > details > summary { font-size: 13.5px; color: var(--ink-2); padding: 4px 8px 4px 20px; cursor: pointer; list-style: none; }
+#exp-list li.tax-sub > details[open] > summary { color: var(--ink); font-weight: 600; }
+#exp-list li.tax-sub ul.list { padding-left: 14px; }
+#exp-list summary:hover { background: var(--hover); }

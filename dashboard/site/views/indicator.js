@@ -259,7 +259,9 @@ export async function renderIndicator(id, params, token) {
     // Compare by party, sex, age, education...: one button each.
     const SHORT = { desg_partido: "Partido", desg_sexo: "Sexo", desg_edad: "Edad", desg_estudios: "Estudios", desg_ideologia: "Ideología", desg_provincia: "Provincia", desg_habitat: "Municipio" };
     const ORDER = ["desg_partido", "desg_sexo", "desg_edad", "desg_estudios", "desg_ideologia", "desg_provincia", "desg_habitat"];
-    const bksOrdered = bks.slice().sort((x, y) => (ORDER.indexOf(x.id) + 99) % 99 - (ORDER.indexOf(y.id) + 99) % 99);
+    // The CIS asks other party questions and cuts the size of town elsewhere: no such groups for its questions.
+    const missing = ind.source === "cis" ? new Set(["desg_partido", "desg_habitat"]) : new Set();
+    const bksOrdered = bks.filter((b) => !missing.has(b.id)).sort((x, y) => (ORDER.indexOf(x.id) + 99) % 99 - (ORDER.indexOf(y.id) + 99) % 99);
     controls.append(el("div", { class: "control compare" }, "Comparar por", el("div", { class: "seg wrap", role: "group", "aria-label": "Comparar por" },
       el("button", { type: "button", "data-focus": "desglose-total", "aria-pressed": breakdown === "total" ? "true" : "false", onclick: () => go({ desglose: null, vista: null }), text: "Total" }),
       bksOrdered.map((bk) => el("button", { type: "button", "data-focus": `desglose-${bk.id}`, "aria-pressed": breakdown === bk.id ? "true" : "false",
@@ -406,7 +408,7 @@ export async function renderIndicator(id, params, token) {
     const total = { key: "andalucia", label: "Andalucía", colour: "var(--ink-3)", ref: true, points: pointsFrom(data.series[sKey], key, measure) };
     shown = items;
     const label = balance ? saldoWords(ind).short : isMean && !perSeries ? ind.title : focusLabel;
-    if (!items.length) chartHost.append(el("p", { class: "hint", text: "Esta comparación no está disponible para este indicador." }));
+    if (!items.length) chartHost.append(el("p", { class: "hint", text: `No hay datos de esta pregunta por ${b ? b.title.toLowerCase() : "este grupo"} con entrevistas suficientes (al menos 50 por grupo en tres oleadas).` }));
     // The latest wave, group by group: the comparison at a glance; then every wave.
     const lastW = [...new Set(items.flatMap((it) => it.points.map((pt) => pt.wave)))].map((w) => waves.get(w)).filter(Boolean).sort((x1, x2) => x2.date - x1.date)[0];
     if (lastW) {

@@ -51,7 +51,9 @@ study_family <- function(study, series) ifelse(series %in% c("barometro", "ident
 # with the same variable name and alike answers.
 group_questions <- function(table, studies, min_waves = 1) {
   ns <- asNamespace("centramcp")
-  t <- table[table$study %in% studies$id & !grepl(SKIP_VARIABLES, toupper(table$variable)) & nzchar(table$label), ]
+  # Fieldwork records (register number, weight, postcode) are not questions.
+  technical <- grepl("^(numero de registro|registro|coeficiente|ponderacion|peso|codigo postal|cuestionario|entrevistador)\\b", asNamespace("centramcp")$normalise_text(table$label))
+  t <- table[table$study %in% studies$id & !grepl(SKIP_VARIABLES, toupper(table$variable)) & nzchar(table$label) & !technical, ]
   t$fam <- study_family(t$study, studies$series[match(t$study, studies$id)])
   t$key <- vapply(t$label, function(l) paste(label_words(l), collapse = " "), "")
   t$code <- code_key(t$variable)

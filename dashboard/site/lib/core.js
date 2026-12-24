@@ -151,7 +151,8 @@ export function loadBy(id) {
 let QUESTIONS = null;
 export async function loadQuestions() {
   if (!QUESTIONS) {
-    QUESTIONS = await getJSON("data/preguntas.json").catch(() => state.meta.explorer || []);
+    const { isTechnical } = await import("./taxonomy.js");
+    QUESTIONS = (await getJSON("data/preguntas.json").catch(() => state.meta.explorer || [])).filter((e) => !isTechnical(e));
     BATTERY = null;
   }
   return QUESTIONS;

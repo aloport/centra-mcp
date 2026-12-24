@@ -2,6 +2,7 @@
 // finds indicators, every question of every study (by its words and its
 // answers: "vegetariano" finds the question on eating habits), waves and sections.
 import { el, state, fold, makeMatcher, waveIndex, loadQuestions, askedWhere } from "./core.js";
+import { classify } from "./taxonomy.js";
 
 let dialog = null;
 
@@ -12,7 +13,7 @@ function entries(questions) {
     if (!i.waves || !i.waves.length) continue;
     out.push({ kind: "Indicador", title: i.title, sub: i.family_title, href: `#/indicadores/${i.id}`, text: `${i.title} ${i.family_title} ${i.question || ""} ${(i.categories || []).map((c) => c.label).join(" ")} ${(i.series || []).map((s) => s.label).join(" ")}` });
   }
-  for (const e of questions || m.explorer) out.push({ kind: e.waves.length > 1 ? "Pregunta repetida" : "Pregunta", title: e.title, sub: askedWhere(e), href: `#/explorador/${e.id}`,
+  for (const e of questions || m.explorer) out.push({ kind: e.waves.length > 1 ? "Pregunta repetida" : "Pregunta", title: e.title, sub: `${classify(e).subTitle} · ${askedWhere(e)}`, href: `#/explorador/${e.id}`,
     text: `${e.title} ${e.wording || ""} ${e.answers || ""} ${(e.variables || []).join(" ")} ${e.source || ""}` });
   for (const w of waveIndex().values()) out.push({ kind: "Oleada", title: w.series === "barometro" ? `Barómetro, ${w.label}` : w.label, sub: w.n ? `${w.n} entrevistas` : "", href: `#/oleadas`, text: `${w.label} ${w.id}` });
   for (const [title, href] of [["Portada", "#/"], ["Indicadores", "#/indicadores"], ["Qué está cambiando", "#/cambios"], ["Todas las preguntas", "#/explorador"], ["Qué se preguntó y cuándo", "#/cobertura"], ["Oleadas", "#/oleadas"], ["Método y fuentes", "#/metodo"]]) {

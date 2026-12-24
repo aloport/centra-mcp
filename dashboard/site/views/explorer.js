@@ -3,6 +3,7 @@
 // of which question was asked when.
 import { d3, el, $, state, fold, makeMatcher, loadExp, loadQuestions, askedWhere, SERIES_NAME, waveIndex, barometers, setTitle, batteryTitle, tidyLabel, cssVar, fieldwork, fDay, fInt, f1, f2, fSigned1, download, waveName } from "../lib/core.js";
 import { latestDots } from "../lib/dots.js";
+import { classify, THEMES_Q } from "../lib/taxonomy.js";
 import { paint, MAIN_PARTIES, NEUTRAL, colourFor } from "../lib/colours.js";
 import { lineChart } from "../lib/linechart.js";
 import { wordingBlock } from "../lib/wording.js";
@@ -11,8 +12,6 @@ import { legend, tableAndCsv, sourceNote, copyLinkButton, EXPORT_SOURCE, moreInf
 
 // Every question once loaded (data/preguntas.json); the repeated ones before.
 let ALL = null;
-const SERIES_ORDER = ["barometro", "cis", "identidad", "electorales", "tendencias", "otros"];
-const LIST_CAP = 60;
 const open = new Set();
 
 const haystack = (e) => e._f || (e._f = fold(`${e.title} ${e.wording || ""} ${e.answers || ""} ${(e.variables || []).join(" ")} ${e.source || ""}`));
@@ -25,9 +24,9 @@ const newest = (e) => e.waves[e.waves.length - 1];
 export function explorerList(current, query = "") {
   const all = ALL || state.meta.explorer;
   const match = makeMatcher(query);
-  const words = match ? [query] : [];
   const scored = match ? all.map((e) => ({ e, s: match(haystack(e)) })).filter((x) => x.s > 0) : all.map((e) => ({ e, s: 0 }));
   const items = scored.sort((a, b) => b.s - a.s || b.e.waves.length - a.e.waves.length || (a.e.title < b.e.title ? -1 : 1)).map((x) => x.e);
+  const score = new Map(scored.map((x) => [x.e.id, x.s]));
   // Next to what was found: the questions of the same block of the same questionnaire.
   let near = [];
   if (match && items.length && items.length <= 60) {
@@ -44,16 +43,44 @@ export function explorerList(current, query = "") {
       bt.item ? [el("strong", { class: "item", text: bt.item }), el("span", { class: "qline", text: bt.question })] : e.title,
       el("span", { class: "meta", text: `${askedWhere(e)}${e.curated ? " · también en los indicadores" : ""}` })));
   };
-  // By kind of study; each section shows its first questions until opened or searched.
-  const sections = SERIES_ORDER.map((sr) => ({ sr, list: items.filter((e) => (e.series || "barometro") === sr && !e.classification) }))
-    .concat([{ sr: "clasificacion", list: items.filter((e) => e.classification) }]).filter((x) => x.list.length);
+  // By theme and subtheme: what belongs together is read together.
+  const groups = new Map();
+  for (const e of items) {
+    const t = classify(e);
+    const k = `${t.theme}|${t.sub}`;
+    if (!groups.has(k)) groups.set(k, { t, list: [], best: 0 });
+    const g = groups.get(k);
+    g.list.push(e);
+    g.best = Math.max(g.best, score.get(e.id) || 0);
+  }
+  const themeOrder = THEMES_Q.map((t) => t.id).concat(["otros"]);
+  const subOrder = (t) => { const th = THEMES_Q.find((x) => x.id === t.theme); return th ? th.subs.findIndex(([k]) => k === t.sub) : 99; };
+  const cur = current ? all.find((e) => e.id === current) : null;
+  const curTax = cur ? classify(cur) : null;
   const kids = [];
-  for (const { sr, list } of sections) {
-    kids.push(el("li", { class: "list-head", text: `${sr === "clasificacion" ? "Variables de clasificación" : SERIES_NAME[sr]} (${list.length.toLocaleString("es-ES")})` }));
-    const cap = words.length || open.has(sr) ? 400 : LIST_CAP;
-    kids.push(...list.slice(0, cap).map(row));
-    if (list.length > cap) kids.push(el("li", { class: "list-more" }, el("button", { type: "button", class: "chip-link", text: words.length ? `Hay ${list.length - cap} más: afina la búsqueda` : `Ver las ${list.length.toLocaleString("es-ES")}`,
-      onclick: () => { if (!words.length) { open.add(sr); explorerList(current, query); } } })));
+  if (match) {
+    // A search: the groups with the best answers first, each with its questions.
+    for (const g of [...groups.values()].sort((a, b) => b.best - a.best || b.list.length - a.list.length)) {
+      kids.push(el("li", { class: "list-head", text: `${g.t.title} › ${g.t.subTitle} (${g.list.length})` }));
+      kids.push(...g.list.slice(0, 40).map(row));
+    }
+  } else {
+    // The whole catalogue: themes, then subthemes, folded; the current one open.
+    const byTheme = new Map();
+    for (const g of groups.values()) {
+      if (!byTheme.has(g.t.theme)) byTheme.set(g.t.theme, []);
+      byTheme.get(g.t.theme).push(g);
+    }
+    for (const th of themeOrder) {
+      const subs = (byTheme.get(th) || []).sort((a, b) => subOrder(a.t) - subOrder(b.t));
+      if (!subs.length) continue;
+      const total = subs.reduce((n, g) => n + g.list.length, 0);
+      const openTheme = curTax && curTax.theme === th;
+      kids.push(el("li", { class: "tax-theme" }, el("details", { open: openTheme }, el("summary", { text: `${subs[0].t.title} (${total.toLocaleString("es-ES")})` }),
+        el("ul", { class: "list" }, subs.map((g) => el("li", { class: "tax-sub" }, el("details", { open: openTheme && curTax.sub === g.t.sub },
+          el("summary", { text: `${g.t.subTitle} (${g.list.length.toLocaleString("es-ES")})` }),
+          el("ul", { class: "list" }, g.list.slice(0, 200).map(row)))))))));
+    }
   }
   if (near.length) {
     kids.push(el("li", { class: "list-head", text: `En el mismo bloque del cuestionario (${near.length})` }));
@@ -130,7 +157,7 @@ export async function renderExplorer(id, token) {
     : bases.has("todos") ? "Porcentaje sobre todos los entrevistados de cada oleada: el fichero no distingue a quien no se le preguntó." : bases.has("preguntados") ? "Porcentaje sobre quienes respondieron a la pregunta." : null;
   const scale = (Object.values(data.waves).find((e) => e.scale) || {}).scale;
   panel.replaceChildren(...[
-    el("p", { class: "eyebrow", text: entry.series === "cis" ? "Pregunta repetida en los barómetros del CIS, sus entrevistados de Andalucía" : "Pregunta repetida, agrupada automáticamente" }),
+    el("p", { class: "eyebrow", text: `${classify(entry).title} › ${classify(entry).subTitle} · ${entry.series === "cis" ? "pregunta repetida en los barómetros del CIS" : "pregunta repetida"}` }),
     (() => { const bt = batteryTitle(entry); return bt.item ? el("h2", {}, el("span", { class: "item-head", text: `${bt.item}. ` }), el("span", { class: "q-head", text: bt.question })) : el("h2", { text: data.title }); })(),
     curated ? el("p", { class: "curated-link" }, "Versión revisada: ", el("a", { href: `#/indicadores/${curated.id}`, text: curated.title })) : null,
     el("p", { class: "sub", text: `${ordered.length} oleadas, de ${waves.get(ordered[0]).label} a ${waves.get(ordered[ordered.length - 1]).label}` }),
@@ -209,7 +236,7 @@ function renderOneStudy(entry, data) {
     download(`${entry.id}.csv`, `\ufeff${lines.join("\n")}`, "text/csv;charset=utf-8");
   };
   panel.replaceChildren(...[
-    el("p", { class: "eyebrow", text: SERIES_NAME[entry.series] || "Pregunta" }),
+    el("p", { class: "eyebrow", text: `${classify(entry).title} › ${classify(entry).subTitle} · ${SERIES_NAME[entry.series] || "pregunta"}` }),
     bt.item ? el("h2", {}, el("span", { class: "item-head", text: `${bt.item}. ` }), el("span", { class: "q-head", text: bt.question })) : el("h2", { text: data.title }),
     curated ? el("p", { class: "curated-link" }, "Versión revisada: ", el("a", { href: `#/indicadores/${curated.id}`, text: curated.title })) : null,
     el("p", { class: "sub", text: `${studyTitle}${when ? ` · trabajo de campo: ${when}` : ""}${e.n ? ` · ${fInt(e.n)} respuestas` : ""}` }),
