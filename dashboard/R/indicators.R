@@ -158,7 +158,19 @@ ordinal_split <- function(keys) {
   for (scale in ORDINAL_SCALES) {
     flat <- unlist(scale)
     if (sum(keys %in% flat) < 3) next
-    if (sum(!keys %in% c(flat, NON_ANSWERS)) > 1) next
+    # An answer the scale does not name may be a non-answer ("ninguna", "ya lo
+    # perdió"), a middle ("depende") or the strong end in other words ("mucho",
+    # "muy importante", which goes with "muy"); any other and the scale does
+    # not fit. (Leaving one out made "Mucho" vanish from "mucho + bastante".)
+    extra <- keys[!keys %in% c(flat, NON_ANSWERS)]
+    extra <- extra[!grepl("^(ningun|ninguna|no_procede|no_sabe|no_contesta|otra|otro|ns_|nc_|ya_)", extra)]
+    if (length(extra)) {
+      strong <- extra[grepl("^(muy|mucho|mucha|muchisimo|muchisima)($|_)", extra) & grepl("^muy", scale[[1]][1])]
+      middle <- extra[grepl("^(ni_|depende|regular|indiferente|igual|normal)", extra)]
+      if (length(extra) > length(strong) + length(middle) || length(strong) > 1) next
+      if (length(strong)) scale[[1]] <- c(scale[[1]], strong)
+      flat <- unlist(scale)
+    }
     middle <- which(vapply(scale, function(x) any(x %in% SCALE_MIDDLE), logical(1)) & lengths(scale) >= 1 & seq_along(scale) > 1 & seq_along(scale) < length(scale))
     if (length(scale) == 4) {
       pos <- unlist(scale[1:2])

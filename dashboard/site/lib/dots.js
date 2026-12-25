@@ -22,10 +22,12 @@ export function latestDots(host, rows, { mean = false, wave, prevWave, title = "
     .attr("role", "img").attr("aria-label", title);
   svg.append("title").text(title);
   const g = svg.append("g").attr("transform", `translate(${m.l},${m.t})`);
-  g.append("g").attr("class", "grid").selectAll("line").data(x.ticks(5)).join("line")
+  // Fewer ticks on a phone, so that the figures do not run together.
+  const nTicks = narrow ? 3 : 5;
+  g.append("g").attr("class", "grid").selectAll("line").data(x.ticks(nTicks)).join("line")
     .attr("x1", (d) => x(d)).attr("x2", (d) => x(d)).attr("y1", -6).attr("y2", rows.length * rowH);
   g.append("g").attr("class", "axis x").attr("transform", `translate(0,${rows.length * rowH})`)
-    .call(d3.axisBottom(x).ticks(5).tickSize(0).tickPadding(8).tickFormat(mean ? f1 : (v) => `${v}`)).call((a) => a.select(".domain").remove());
+    .call(d3.axisBottom(x).ticks(nTicks).tickSize(0).tickPadding(8).tickFormat(mean ? f1 : (v) => `${v}`)).call((a) => a.select(".domain").remove());
   const waves = waveIndex();
   const wv = waves.get(wave), pv = prevWave ? waves.get(prevWave) : null;
   const legend = svg.append("g").attr("class", "dots-legend").attr("transform", `translate(${m.l},12)`);
@@ -33,16 +35,20 @@ export function latestDots(host, rows, { mean = false, wave, prevWave, title = "
   const nowLabel = waveLabel || (wv ? wv.label : "");
   legend.append("text").attr("x", 13).attr("dy", "0.35em").text(nowLabel);
   if (pv) {
-    legend.append("circle").attr("cx", 110).attr("cy", 0).attr("r", 4).attr("class", "before");
-    legend.append("text").attr("x", 119).attr("dy", "0.35em").text(pv.label);
+    // The second key after the first one's text, however long it is.
+    const bx = Math.max(110, 13 + nowLabel.length * 6.4 + 18);
+    legend.append("circle").attr("cx", bx).attr("cy", 0).attr("r", 4).attr("class", "before");
+    legend.append("text").attr("x", bx + 9).attr("dy", "0.35em").text(pv.label);
   }
   rows.forEach((r, i) => {
     const cy = i * rowH + rowH / 2;
     const row = g.append("g").attr("class", "dot-row").attr("tabindex", 0)
       .attr("aria-label", `${r.label}: ${fmt(r.v[0])}${r.d ? `, ${sfmt(r.d[0])} desde ${pv ? pv.label : "la oleada anterior"}` : ""}`);
     row.append("rect").attr("x", -m.l).attr("y", cy - rowH / 2).attr("width", width).attr("height", rowH).attr("class", "row-hit");
+    // Without the parenthesis (the parties of a bloc): the whole label is in the tooltip.
+    const lab = String(r.label || "").replace(/\s*\([^)]*\)\s*$/, "") || r.label;
     row.append("text").attr("class", "row-label").attr("x", -10).attr("y", cy).attr("dy", "0.35em").attr("text-anchor", "end")
-      .text(r.label.length > (narrow ? 18 : 32) ? `${r.label.slice(0, narrow ? 17 : 31)}…` : r.label);
+      .text(lab.length > (narrow ? 18 : 32) ? `${lab.slice(0, narrow ? 17 : 31)}…` : lab).append("title").text(r.label);
     row.append("line").attr("class", "ci").attr("x1", x(r.v[1])).attr("x2", x(r.v[2])).attr("y1", cy).attr("y2", cy).attr("stroke", r.colour);
     if (r.prev != null) {
       row.append("line").attr("class", "link").attr("x1", x(r.prev)).attr("x2", x(r.v[0])).attr("y1", cy).attr("y2", cy);

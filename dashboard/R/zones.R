@@ -4,7 +4,9 @@
 # provinces, the last four waves of each question within the last year and a
 # half are pooled. The list is ranked by how far towns and big cities differ
 # within the provinces (the mean of the eight gaps, in units of the smallest
-# change worth reporting) and by how many provinces share the direction.
+# change worth reporting) and by how many provinces share the direction, with
+# one question per family (the political climate once, not in its three
+# questions and its index; the media once) and each answer once.
 ZONE_SIZES <- list(list(key = "pueblo", label = "Pueblos (menos de 20.000 habitantes)"), list(key = "media", label = "Ciudades medias (20.000 a 100.000)"),
   list(key = "grande", label = "Grandes ciudades (más de 100.000)"))
 
@@ -74,6 +76,7 @@ build_zones <- function(out, indicators, waves, log, months = 15, pool = 4, top 
         score <- rel * same * topic_weight(ind)
         if (is.null(best) || score > best$score) {
           best <- list(id = paste(ind$id, s, k, sep = "."), indicator = ind$id, title = ind$title, family = ind$family %||% "",
+            qfamily = question_family(ind$id, s, indicators),
             series = s, series_label = series_label(s), key = k, label = province_label(ind, k), unit = unit,
             waves = I(use), from = use[1], to = use[length(use)], total = round(v_tot, 2),
             sizes = lapply(seq_along(ZONE_SIZES), function(i) list(key = ZONE_SIZES[[i]]$key, v = round(sv[i], 2), lo = round(sv[i] - 1.96 * sse[i], 2), hi = round(sv[i] + 1.96 * sse[i], 2), n = sizes[[i]][["n"]])),

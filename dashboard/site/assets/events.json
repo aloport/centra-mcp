@@ -1,6 +1,225 @@
 {
- "note": "Elecciones celebradas en Andalucía y otros acontecimientos, con su fuente oficial. Las marcadas optional no se dibujan en los gráficos de series.",
+ "note": "Elecciones generales y andaluzas desde 1979, los referéndums de la autonomía y otros acontecimientos, con su fuente. Las marcadas optional no se dibujan en los gráficos de series (solo en la línea del tiempo de las oleadas).",
  "events": [
+  {
+   "date": "1979-03-01",
+   "label": "Generales 1979",
+   "type": "generales",
+   "description": "Elecciones al Congreso de los Diputados y al Senado.",
+   "source_url": "https://infoelectoral.interior.gob.es/",
+   "source_name": "Ministerio del Interior: consulta de resultados electorales (infoelectoral)"
+  },
+  {
+   "date": "1980-02-28",
+   "label": "Referéndum del 28-F",
+   "type": "referendum",
+   "optional": true,
+   "description": "Referéndum sobre la iniciativa del proceso autonómico de Andalucía.",
+   "source_url": "https://es.wikipedia.org/wiki/Refer%C3%A9ndum_sobre_la_iniciativa_del_proceso_auton%C3%B3mico_de_Andaluc%C3%ADa",
+   "source_name": "Wikipedia: Referéndum sobre la iniciativa del proceso autonómico de Andalucía"
+  },
+  {
+   "date": "1981-10-20",
+   "label": "Referéndum del Estatuto",
+   "type": "referendum",
+   "optional": true,
+   "description": "Referéndum que aprobó el primer Estatuto de Autonomía para Andalucía.",
+   "source_url": "https://es.wikipedia.org/wiki/Refer%C3%A9ndum_sobre_el_Estatuto_de_Autonom%C3%ADa_de_Andaluc%C3%ADa",
+   "source_name": "Wikipedia: Referéndum sobre el Estatuto de Autonomía de Andalucía"
+  },
+  {
+   "date": "1982-05-23",
+   "label": "Andaluzas 1982",
+   "type": "autonomicas",
+   "description": "Primeras elecciones al Parlamento de Andalucía.",
+   "source_url": "https://resultadoseleccionesandalucia.es/",
+   "source_name": "Junta de Andalucía: resultados de las elecciones al Parlamento de Andalucía"
+  },
+  {
+   "date": "1982-10-28",
+   "label": "Generales 1982",
+   "type": "generales",
+   "description": "Elecciones al Congreso de los Diputados y al Senado.",
+   "source_url": "https://infoelectoral.interior.gob.es/",
+   "source_name": "Ministerio del Interior: consulta de resultados electorales (infoelectoral)"
+  },
+  {
+   "date": "1986-06-22",
+   "label": "Generales 1986",
+   "type": "generales",
+   "description": "Elecciones al Congreso de los Diputados y al Senado, el mismo día que las elecciones al Parlamento de Andalucía.",
+   "source_url": "https://infoelectoral.interior.gob.es/",
+   "source_name": "Ministerio del Interior: consulta de resultados electorales (infoelectoral)"
+  },
+  {
+   "date": "1986-06-22",
+   "label": "Andaluzas 1986",
+   "type": "autonomicas",
+   "description": "Elecciones al Parlamento de Andalucía, el mismo día que las generales.",
+   "source_url": "https://resultadoseleccionesandalucia.es/",
+   "source_name": "Junta de Andalucía: resultados de las elecciones al Parlamento de Andalucía"
+  },
+  {
+   "date": "1989-10-29",
+   "label": "Generales 1989",
+   "type": "generales",
+   "description": "Elecciones al Congreso de los Diputados y al Senado.",
+   "source_url": "https://infoelectoral.interior.gob.es/",
+   "source_name": "Ministerio del Interior: consulta de resultados electorales (infoelectoral)"
+  },
+  {
+   "date": "1990-06-23",
+   "label": "Andaluzas 1990",
+   "type": "autonomicas",
+   "description": "Elecciones al Parlamento de Andalucía.",
+   "source_url": "https://resultadoseleccionesandalucia.es/",
+   "source_name": "Junta de Andalucía: resultados de las elecciones al Parlamento de Andalucía"
+  },
+  {
+   "date": "1993-06-06",
+   "label": "Generales 1993",
+   "type": "generales",
+   "description": "Elecciones al Congreso de los Diputados y al Senado.",
+   "source_url": "https://infoelectoral.interior.gob.es/",
+   "source_name": "Ministerio del Interior: consulta de resultados electorales (infoelectoral)"
+  },
+  {
+   "date": "1994-06-12",
+   "label": "Andaluzas 1994",
+   "type": "autonomicas",
+   "description": "Elecciones al Parlamento de Andalucía, el mismo día que las europeas.",
+   "source_url": "https://resultadoseleccionesandalucia.es/",
+   "source_name": "Junta de Andalucía: resultados de las elecciones al Parlamento de Andalucía"
+  },
+  {
+   "date": "1996-03-03",
+   "label": "Generales 1996",
+   "type": "generales",
+   "description": "Elecciones al Congreso de los Diputados y al Senado, el mismo día que las elecciones al Parlamento de Andalucía.",
+   "source_url": "https://infoelectoral.interior.gob.es/",
+   "source_name": "Ministerio del Interior: consulta de resultados electorales (infoelectoral)"
+  },
+  {
+   "date": "1996-03-03",
+   "label": "Andaluzas 1996",
+   "type": "autonomicas",
+   "description": "Elecciones al Parlamento de Andalucía, el mismo día que las generales.",
+   "source_url": "https://resultadoseleccionesandalucia.es/",
+   "source_name": "Junta de Andalucía: resultados de las elecciones al Parlamento de Andalucía"
+  },
+  {
+   "date": "2000-03-12",
+   "label": "Generales 2000",
+   "type": "generales",
+   "description": "Elecciones al Congreso de los Diputados y al Senado, el mismo día que las elecciones al Parlamento de Andalucía.",
+   "source_url": "https://infoelectoral.interior.gob.es/",
+   "source_name": "Ministerio del Interior: consulta de resultados electorales (infoelectoral)"
+  },
+  {
+   "date": "2000-03-12",
+   "label": "Andaluzas 2000",
+   "type": "autonomicas",
+   "description": "Elecciones al Parlamento de Andalucía, el mismo día que las generales.",
+   "source_url": "https://resultadoseleccionesandalucia.es/",
+   "source_name": "Junta de Andalucía: resultados de las elecciones al Parlamento de Andalucía"
+  },
+  {
+   "date": "2004-03-14",
+   "label": "Generales 2004",
+   "type": "generales",
+   "description": "Elecciones al Congreso de los Diputados y al Senado, el mismo día que las elecciones al Parlamento de Andalucía.",
+   "source_url": "https://infoelectoral.interior.gob.es/",
+   "source_name": "Ministerio del Interior: consulta de resultados electorales (infoelectoral)"
+  },
+  {
+   "date": "2004-03-14",
+   "label": "Andaluzas 2004",
+   "type": "autonomicas",
+   "description": "Elecciones al Parlamento de Andalucía, el mismo día que las generales.",
+   "source_url": "https://resultadoseleccionesandalucia.es/",
+   "source_name": "Junta de Andalucía: resultados de las elecciones al Parlamento de Andalucía"
+  },
+  {
+   "date": "2007-02-18",
+   "label": "Referéndum del Estatuto de 2007",
+   "type": "referendum",
+   "optional": true,
+   "description": "Referéndum que aprobó la reforma del Estatuto de Autonomía para Andalucía.",
+   "source_url": "https://es.wikipedia.org/wiki/Refer%C3%A9ndum_sobre_la_reforma_del_Estatuto_de_Autonom%C3%ADa_de_Andaluc%C3%ADa",
+   "source_name": "Wikipedia: Referéndum sobre la reforma del Estatuto de Autonomía de Andalucía"
+  },
+  {
+   "date": "2008-03-09",
+   "label": "Generales 2008",
+   "type": "generales",
+   "description": "Elecciones al Congreso de los Diputados y al Senado, el mismo día que las elecciones al Parlamento de Andalucía.",
+   "source_url": "https://infoelectoral.interior.gob.es/",
+   "source_name": "Ministerio del Interior: consulta de resultados electorales (infoelectoral)"
+  },
+  {
+   "date": "2008-03-09",
+   "label": "Andaluzas 2008",
+   "type": "autonomicas",
+   "description": "Elecciones al Parlamento de Andalucía, el mismo día que las generales.",
+   "source_url": "https://resultadoseleccionesandalucia.es/",
+   "source_name": "Junta de Andalucía: resultados de las elecciones al Parlamento de Andalucía"
+  },
+  {
+   "date": "2011-11-20",
+   "label": "Generales 2011",
+   "type": "generales",
+   "description": "Elecciones al Congreso de los Diputados y al Senado.",
+   "source_url": "https://infoelectoral.interior.gob.es/",
+   "source_name": "Ministerio del Interior: consulta de resultados electorales (infoelectoral)"
+  },
+  {
+   "date": "2012-03-25",
+   "label": "Andaluzas 2012",
+   "type": "autonomicas",
+   "description": "Elecciones al Parlamento de Andalucía.",
+   "source_url": "https://resultadoseleccionesandalucia.es/",
+   "source_name": "Junta de Andalucía: resultados de las elecciones al Parlamento de Andalucía"
+  },
+  {
+   "date": "2015-03-22",
+   "label": "Andaluzas 2015",
+   "type": "autonomicas",
+   "description": "Elecciones al Parlamento de Andalucía.",
+   "source_url": "https://resultadoseleccionesandalucia.es/",
+   "source_name": "Junta de Andalucía: resultados de las elecciones al Parlamento de Andalucía"
+  },
+  {
+   "date": "2015-12-20",
+   "label": "Generales 2015",
+   "type": "generales",
+   "description": "Elecciones al Congreso de los Diputados y al Senado.",
+   "source_url": "https://infoelectoral.interior.gob.es/",
+   "source_name": "Ministerio del Interior: consulta de resultados electorales (infoelectoral)"
+  },
+  {
+   "date": "2016-06-26",
+   "label": "Generales 2016",
+   "type": "generales",
+   "description": "Elecciones al Congreso de los Diputados y al Senado.",
+   "source_url": "https://infoelectoral.interior.gob.es/",
+   "source_name": "Ministerio del Interior: consulta de resultados electorales (infoelectoral)"
+  },
+  {
+   "date": "2018-12-02",
+   "label": "Andaluzas 2018",
+   "type": "autonomicas",
+   "description": "Elecciones al Parlamento de Andalucía.",
+   "source_url": "https://resultadoseleccionesandalucia.es/",
+   "source_name": "Junta de Andalucía: resultados de las elecciones al Parlamento de Andalucía"
+  },
+  {
+   "date": "2019-04-28",
+   "label": "Generales abr. 2019",
+   "type": "generales",
+   "description": "Elecciones al Congreso de los Diputados y al Senado.",
+   "source_url": "https://infoelectoral.interior.gob.es/",
+   "source_name": "Ministerio del Interior: consulta de resultados electorales (infoelectoral)"
+  },
   {
    "date": "2019-11-10",
    "label": "Generales nov. 2019",

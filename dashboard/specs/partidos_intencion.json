@@ -671,24 +671,6 @@
             {
               "map": {
                 "1": "pp",
-                "2": "ucd",
-                "3": "otros",
-                "4": "otros",
-                "5": "pa",
-                "6": "psoe",
-                "7": "otros",
-                "8": "otros",
-                "9": "otros",
-                "0": "otros"
-              },
-              "study": "cis-1294",
-              "variable": "P25",
-              "weight": "PESO",
-              "note": "Estudio andaluz del CIS: toda su muestra es de Andalucía."
-            },
-            {
-              "map": {
-                "1": "pp",
                 "2": "cds",
                 "3": "iu",
                 "4": "pa",
@@ -2619,28 +2601,6 @@
               },
               "study": "cis-1250",
               "variable": "P26",
-              "weight": {},
-              "note": "Barómetro del CIS: sus entrevistados de Andalucía."
-            },
-            {
-              "map": {
-                "1": "otros",
-                "2": "otros",
-                "3": "otros",
-                "4": "otros",
-                "5": "otros",
-                "6": "otros",
-                "7": "otros",
-                "8": "otros",
-                "9": "otros",
-                "10": "otros",
-                "11": "otros",
-                "12": "otros",
-                "90": "no_votaria",
-                "99": "ns"
-              },
-              "study": "cis-1279",
-              "variable": "P18",
               "weight": {},
               "note": "Barómetro del CIS: sus entrevistados de Andalucía."
             },

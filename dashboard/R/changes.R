@@ -7,10 +7,16 @@
 # together, with the Benjamini-Hochberg correction (5 % false discovery rate)
 # and, more strictly, Holm's. The front page shows the larger changes that
 # pass; data/cambios.json keeps every comparison.
+#
+# The comparisons are answer by answer: the theme bands of the problems and
+# the party blocs ("b_" keys) sum answers that are already compared one by
+# one (a band of one answer is that answer twice), so they are neither
+# compared nor counted in the corrections.
 
 RESIDUAL_ANSWERS <- c("otros", "otro", "otra", "otras", "todos", "todo")
 NON_SUBSTANTIVE <- c("ns", "nc", "no_procede", "ns_nc")
 DUPLICATE_INDICATORS <- c("ideologia_escala", "ideologia_grupos")
+is_band_key <- function(key) startsWith(as.character(key), "b_")
 
 # Interviewer instructions and layout out, lower case, no accents or
 # punctuation: two wordings that differ only in these are the same question.
@@ -55,7 +61,7 @@ wave_noise <- function(changes, indicators, waves, log, series = "barometro") {
   fam <- vapply(changes$indicator, function(i) info[[i]]$family %||% "", "")
   ok <- changes$study %in% bar & changes$study != bar[length(bar)] & changes$prev == before[changes$study] &
     firm[changes$study] == firm[changes$prev] & changes$se > 0 &
-    !changes$key %in% c(NON_SUBSTANTIVE, RESIDUAL_ANSWERS, "saldo") & !fam %in% c("desgloses", "partidos_recuerdo") &
+    !changes$key %in% c(NON_SUBSTANTIVE, RESIDUAL_ANSWERS, "saldo") & !is_band_key(changes$key) & !fam %in% c("desgloses", "partidos_recuerdo") &
     (changes$key == "mean" | pmax(changes$now, changes$before) >= 2)
   z <- changes$diff[ok] / changes$se[ok]
   factor <- stats::mad(z, center = 0)
@@ -81,7 +87,8 @@ build_changes <- function(changes, indicators, waves, checks, events, log, noise
   if (is.null(changes) || !nrow(changes)) {
     return(NULL)
   }
-  ch <- changes[changes$study == latest & changes$prev %in% bar, ]
+  # Answer by answer: the bands and blocs are not compared (see the top).
+  ch <- changes[changes$study == latest & changes$prev %in% bar & !is_band_key(changes$key), , drop = FALSE]
   if (!nrow(ch)) {
     return(NULL)
   }
@@ -153,6 +160,22 @@ build_changes <- function(changes, indicators, waves, checks, events, log, noise
   ok <- if (is.null(checks)) character() else paste(checks$indicator, checks$series, checks$study, checks$category)[checks$status == "reproducida"]
   cat_key <- function(k) ifelse(k == "know", "conoce", k)
   ch$checked <- paste(ch$indicator, ch$series, ch$prev, cat_key(ch$key)) %in% ok & paste(ch$indicator, ch$series, ch$study, cat_key(ch$key)) %in% ok
+  # Whom a series is about when one question asks about several people or
+  # things (the confidence in Sánchez and in Feijóo); not the two sources of
+  # one question (the Barómetro and the CIS).
+  who_of <- function(ind, series) {
+    ss <- ind$series %||% list()
+    cis <- vapply(ss, function(s) identical(s$source, "cis"), logical(1))
+    if (length(ss) < 2 || (any(cis) && !all(cis))) {
+      return(NULL)
+    }
+    s <- Filter(function(x) identical(x$key, series), ss)
+    if (length(s)) s[[1]]$label else NULL
+  }
+  lower_first <- function(x) {
+    if (grepl("^[A-Z\u00c1\u00c9\u00cd\u00d3\u00da\u00d1][a-z\u00e1\u00e9\u00ed\u00f3\u00fa\u00f1\u00fc]", x)) paste0(tolower(substr(x, 1, 1)), substring(x, 2)) else x
+  }
+  # The words of a comparison, never its code.
   label_of <- function(i, series, key) {
     ind <- info[[i]]
     if (identical(ind$kind, "rating")) {
@@ -164,7 +187,9 @@ build_changes <- function(changes, indicators, waves, checks, events, log, noise
       return(ind$title)
     }
     cat <- Filter(function(x) identical(x$key, key), ind$categories)
-    if (length(cat)) cat[[1]]$label else key
+    lab <- if (identical(key, "saldo")) "Saldo" else if (length(cat)) cat[[1]]$label else gsub("_", " ", key)
+    who <- who_of(ind, series)
+    if (is.null(who)) lab else paste0(who, ": ", lower_first(lab))
   }
   ch$label <- mapply(label_of, ch$indicator, ch$series, ch$key)
   ch$title <- vapply(ch$indicator, function(i) info[[i]]$title, "")

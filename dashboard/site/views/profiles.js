@@ -5,8 +5,7 @@
 // each question within the last year and a half pooled.
 import { d3, el, $, state, f1, f2, fInt, getJSON, setTitle, cssVar } from "../lib/core.js";
 import { profileName, AGE, SEX, EDU } from "../lib/pictos.js";
-import { itemTitle, itemSub, itemPeriod } from "../lib/provcontrasts.js";
-import { saldoWordsById } from "../lib/saldo.js";
+import { itemTitle, itemSub, itemPeriod, answerLabel, balanceLabel, distinctItems, lonePoint } from "../lib/provcontrasts.js";
 import { moreInfo } from "../lib/ui.js";
 import { showTip, hideTip } from "../lib/tooltip.js";
 
@@ -16,13 +15,21 @@ const loadPerfiles = async () => (PERF = PERF || (await getJSON("data/perfiles.j
 const MIN = { pct: 3, saldo: 6, media: 0.2, nota: 0.3 };
 const fmtOf = (unit) => (unit === "saldo" ? (v) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${f1(Math.abs(v))}` : unit === "pct" ? (v) => `${f1(v)} %` : f2);
 const BREAKDOWN = { edad: "desg_edad", sexo: "desg_sexo", estudios: "desg_estudios" };
+// An axis never narrower than 1 point of a mean or 10 of a share or a balance:
+// a small gap is drawn small.
+function widen(lo, hi, unit) {
+  const s = unit === "media" || unit === "nota" ? 1 : 10;
+  if (hi - lo >= s) return [lo, hi];
+  const c = (lo + hi) / 2;
+  return unit === "pct" ? [Math.max(0, c - s / 2), Math.max(0, c - s / 2) + s] : [c - s / 2, c + s / 2];
+}
 
 
 // A dot track: one row per group, its figure, its value and its margin, and Andalusia as a dashed line.
 function groupRows(host, it, dim, groups) {
   const fmt = fmtOf(it.unit);
   const vals = it.groups.flatMap((g) => [g.lo, g.hi]).concat([it.total]);
-  let lo = d3.min(vals), hi = d3.max(vals);
+  let [lo, hi] = widen(d3.min(vals), d3.max(vals), it.unit);
   if (it.unit === "pct") lo = Math.max(0, lo - (hi - lo) * 0.25);
   const pad = (hi - lo) * 0.08 || 1;
   const width = Math.max(220, host.clientWidth || 300), rowH = 40, labW = dim === "estudios" ? 74 : dim === "sexo" ? 62 : 52, valW = 58;
@@ -81,7 +88,7 @@ const topicWeight = (it) => TOPIC[it.family] ?? 0.8;
 function standOut(perfil, sel) {
   const rows = [];
   for (const it of perfil.items) {
-    if (tautological(it, sel)) continue;
+    if (tautological(it, sel) || lonePoint(it)) continue;
     const c = combine(it, perfil, sel);
     if (!c) continue;
     const d = c.v - it.total;
@@ -96,7 +103,7 @@ function standOut(perfil, sel) {
 function versus(perfil, a, b) {
   const rows = [];
   for (const it of perfil.items) {
-    if (tautological(it, a) || tautological(it, b)) continue;
+    if (tautological(it, a) || tautological(it, b) || lonePoint(it)) continue;
     const ca = combine(it, perfil, a), cb = combine(it, perfil, b);
     if (!ca || !cb) continue;
     const d = ca.v - cb.v, se = Math.sqrt(ca.se ** 2 + cb.se ** 2);
@@ -120,23 +127,12 @@ function pickRows(rows) {
     const k = r.it.series === "cis" || r.it.series === "main" ? r.it.indicator : `${r.it.indicator}.${r.it.series}`;
     if (!best.has(k) || best.get(k).score < r.score) best.set(k, r);
   }
-  const out = [], perLabel = new Map(), perInd = new Map(), seen = new Set();
-  let media = 0;
-  for (const r of [...best.values()].sort((a, b) => b.score - a.score)) {
-    const l = itemTitle(r.it), n0 = perLabel.get(l) || 0, i0 = perInd.get(r.it.indicator) || 0;
-    // The same answer to the same kind of question in two surveys (the party
-    // one feels closest to, in the Barómetro and in the Identidad survey): once.
-    const twin = `${r.it.family}|${l}|${String(r.it.title).replace(/\s*\(.*\)\s*$/, "")}`;
-    if (seen.has(twin)) continue;
-    seen.add(twin);
-    // At most two cards of one question (a battery of symbols counts as one) and of one answer.
-    if (n0 >= 2 || i0 >= 2) continue;
-    if (r.it.family === "medios") { if (media >= 1) continue; media++; }
-    perLabel.set(l, n0 + 1);
-    perInd.set(r.it.indicator, i0 + 1);
-    out.push(r);
-  }
-  return out;
+  // Then, as on the cards, one per family of questions and each answer once:
+  // the PP of the closest party once, whether from the Barómetro or from the
+  // Identidad survey; the personal economy once, now, a year ago or next year.
+  const order = [...best.values()].sort((a, b) => b.score - a.score);
+  const kept = new Set(distinctItems(order.map((r) => r.it)));
+  return order.filter((r) => kept.has(r.it));
 }
 
 // The portrait of a profile: the same key questions for every profile, with
@@ -147,11 +143,11 @@ const PORTRAIT = [
   { title: "Su economía personal", indicator: "economia_personal_actual", keys: ["saldo"] },
   { title: "Ideología (1 izquierda, 10 derecha)", indicator: "ideologia_media", keys: ["mean"] },
   { title: "Primer problema de Andalucía", indicator: "problema_andalucia", keys: null, top: 2 },
-  { title: "Se siente andaluz", indicator: "sentimiento_pertenencia", keys: null, top: 1, prefer: /andaluz/ },
+  { title: "Más andaluz o más español", indicator: "sentimiento_pertenencia", keys: ["saldo"], name: "Andaluz − español" },
   // From the CIS's barometers (their Andalusian respondents).
   { title: "Votaría en unas generales", indicator: "cis_intencion_generales", keys: ["pp", "psoe", "vox", "sumar", "podemos", "salf"], top: 3, cis: true },
   { title: "Prefiere como presidente", indicator: "cis_preferencia_presidente", keys: null, top: 2, cis: true },
-  { title: "Confianza en Pedro Sánchez", indicator: "cis_confianza_lideres", keys: ["saldo"], cis: true },
+  { title: "Confianza en Pedro Sánchez", indicator: "cis_confianza_lideres", series: "sanchez", keys: ["saldo"], cis: true },
   { title: "Economía de España", indicator: "cis_economia_espana", keys: ["saldo"], cis: true },
   { title: "Religión", indicator: "cis_religion", keys: null, top: 2, cis: true },
   { title: "Clase social", indicator: "cis_clase_subjetiva", keys: null, top: 1, cis: true },
@@ -160,23 +156,25 @@ const PORTRAIT = [
 function portrait(perfil, sel) {
   const tiles = [];
   for (const p of PORTRAIT) {
-    const items = perfil.items.filter((it) => it.indicator === p.indicator && (!it.series || it.series === "main" || it.series === (perfil.items.find((x) => x.indicator === p.indicator) || {}).series));
+    // The ideology of a profile chosen by its ideology says only what was chosen.
+    if (tautological({ indicator: p.indicator }, sel)) continue;
+    const first = (perfil.items.find((x) => x.indicator === p.indicator) || {}).series;
+    const items = perfil.items.filter((it) => it.indicator === p.indicator && (p.series ? it.series === p.series : !it.series || it.series === "main" || it.series === first));
     if (!items.length) continue;
     let rows = items.map((it) => ({ it, c: combine(it, perfil, sel) })).filter((r) => r.c);
     if (p.keys) rows = rows.filter((r) => p.keys.includes(r.it.key)).sort((a, b) => p.keys.indexOf(a.it.key) - p.keys.indexOf(b.it.key));
-    if (p.prefer) rows = rows.filter((r) => p.prefer.test(String(r.it.label).toLowerCase())).concat(rows.filter((r) => !p.prefer.test(String(r.it.label).toLowerCase())));
     if (!p.keys || p.top) rows = rows.filter((r) => !["ns", "nc", "otros", "ninguno", "ningun_problema", "otras", "no_votaria", "blanco"].includes(r.it.key))
-      .sort((a, b) => (p.prefer ? 0 : b.c.v - a.c.v)).slice(0, p.top || 3);
+      .sort((a, b) => b.c.v - a.c.v).slice(0, p.top || 3);
     if (!rows.length) continue;
-    const isSaldo = rows[0].it.key === "saldo";
     tiles.push(el("a", { class: "pt-tile", href: `#/indicadores/${p.indicator}` },
       el("span", { class: "pt-t" }, p.cis ? el("span", { class: "src-tag cis", text: "CIS" }) : null, p.title),
       el("div", { class: "pt-rows" }, rows.map((r) => {
         const fmt = fmtOf(r.it.unit);
         const d = r.c.v - r.it.total, z = d / (r.c.se || 1e-9);
         const clear = Math.abs(z) > 2.5 && Math.abs(d) >= MIN[r.it.unit];
-        const name = isSaldo ? saldoWordsById(r.it.indicator).short : r.it.key === "mean" ? "Media" : itemTitle(r.it);
-        return el("div", { class: "pt-row" },
+        // The answer alone (the tile names the question); a balance by its two sides, short.
+        const name = p.name || (r.it.key === "saldo" ? balanceLabel(r.it.indicator) : r.it.key === "mean" ? "Media" : answerLabel(r.it));
+        return el("div", { class: "pt-row", title: name },
           el("span", { class: "pt-n", text: name }),
           el("b", { class: `pt-v${clear ? (d > 0 ? " up" : " down") : ""}`, text: `${clear ? (d > 0 ? "\u25B2 " : "\u25BC ") : ""}${fmt(r.c.v)}` }),
           el("span", { class: "pt-a", text: `Andalucía ${fmt(r.it.total)}` }));
@@ -196,7 +194,8 @@ function normalCdf(z) {
 function diffRow(r, flip = false) {
   const fmt = fmtOf(r.it.unit);
   const other = r.w != null ? r.w : r.it.total;
-  const lo = Math.min(r.v, other, r.it.unit === "pct" ? 0 : Infinity), hi = Math.max(r.v, other);
+  let [lo, hi] = widen(Math.min(r.v, other), Math.max(r.v, other), r.it.unit);
+  if (r.it.unit === "pct") lo = 0;
   const pad = (hi - lo) * 0.12 || 1;
   const w = 150, x = d3.scaleLinear().domain([lo - (r.it.unit === "pct" ? 0 : pad), hi + pad]).range([6, w - 6]);
   const svg = d3.create("svg").attr("viewBox", `0 0 ${w} 18`).attr("width", w).attr("height", 18).attr("class", "diff-track").attr("aria-hidden", "true");
@@ -231,6 +230,8 @@ const COL_A = () => cssVar("--slot-1"), COL_B = () => cssVar("--slot-2");
 function keyChart(host, perfil, a, b, nameA, nameB) {
   const panels = { pct: [], saldo: [], media: [] };
   for (const q of KEY_QUESTIONS) {
+    // Two profiles chosen by their ideology: their ideology says only what was chosen.
+    if (tautological({ indicator: q.indicator }, a) || tautological({ indicator: q.indicator }, b)) continue;
     const items = perfil.items.filter((it) => it.indicator === q.indicator && (it.series === "main" || it.series === (perfil.items.find((x) => x.indicator === q.indicator) || {}).series));
     const rows = q.keys.map((k) => items.find((it) => it.key === k)).filter(Boolean)
       .map((it) => ({ it, ca: combine(it, perfil, a), cb: combine(it, perfil, b) })).filter((r) => r.ca && r.cb);
@@ -247,42 +248,51 @@ function keyChart(host, perfil, a, b, nameA, nameB) {
     box._groups = groups;
   }
   if (!kids.length) { host.replaceChildren(el("p", { class: "hint", text: "No hay datos de estas preguntas para estos perfiles." })); return; }
-  host.replaceChildren(el("p", { class: "pf-legend" }, el("span", { class: "lg-a" }), nameA, el("span", { class: "lg-b" }), nameB), ...kids);
+  // Each dot with its name, so that a long name wraps as one piece.
+  host.replaceChildren(el("p", { class: "pf-legend" }, el("span", { class: "lg-item" }, el("span", { class: "lg-a" }), " ", nameA), el("span", { class: "lg-item" }, el("span", { class: "lg-b" }), " ", nameB)), ...kids);
   for (const box of kids) dumbbell(box, box._groups, box.dataset.unit);
 }
 
 function dumbbell(host, groups, unit) {
   const fmt = fmtOf(unit);
   const width = Math.max(320, host.clientWidth || 700), narrow = width < 560;
-  const labW = narrow ? 120 : 230, valW = narrow ? 92 : 130, rowH = 26, headH = 24;
+  // On a narrow screen each answer goes on its own line above its dots, and
+  // the dots get the whole width ("Católico no practicante" is not cut).
+  const labW = narrow ? 8 : 230, valW = narrow ? 92 : 130, rowH = 26, headH = 24;
   // A balance or a mean is one row named by its question; answers go under their question.
   const lines = groups.flatMap((g) => (g.rows.length === 1 && ["saldo", "mean"].includes(g.rows[0].it.key) && !narrow ? [{ r: g.rows[0], name: g.title }]
     : [{ head: g.title }, ...g.rows.map((r) => ({ r, name: g.rows.length === 1 && ["saldo", "mean"].includes(r.it.key) ? " " : null }))]));
-  const height = lines.reduce((h, l) => h + (l.head ? headH : rowH), 0) + 26;
+  const labelOf = (l) => l.name || answerLabel(l.r.it);
+  const above = (l) => (narrow && !l.head && labelOf(l).trim() ? 14 : 0);
+  const height = lines.reduce((h, l) => h + (l.head ? headH : rowH + above(l)), 0) + 26;
   const vals = groups.flatMap((g) => g.rows.flatMap((r) => [r.ca.v, r.cb.v]));
-  let lo = d3.min(vals), hi = d3.max(vals);
+  let [lo, hi] = widen(d3.min(vals), d3.max(vals), unit);
   if (unit === "pct") lo = 0;
   if (unit === "saldo") { const m = Math.max(Math.abs(lo), Math.abs(hi)); lo = Math.min(lo, -m * 0.2); }
   const pad = (hi - lo) * 0.06 || 1;
   const x = d3.scaleLinear().domain([lo - (unit === "pct" ? 0 : pad), hi + pad]).nice().range([labW, width - valW]);
+  // Fewer ticks on a narrow screen: an axis that reads, not a row of numbers.
+  const nt = narrow ? 3 : unit === "media" ? 4 : 5;
   const svg = d3.create("svg").attr("viewBox", `0 0 ${width} ${height}`).attr("width", width).attr("height", height).attr("class", "kc-chart").attr("role", "img")
-    .attr("aria-label", groups.map((g) => `${g.title}: ${g.rows.map((r) => `${itemTitle(r.it)} ${fmt(r.ca.v)} frente a ${fmt(r.cb.v)}`).join(", ")}`).join(". "));
+    .attr("aria-label", groups.map((g) => `${g.title}: ${g.rows.map((r) => `${answerLabel(r.it)} ${fmt(r.ca.v)} frente a ${fmt(r.cb.v)}`).join(", ")}`).join(". "));
   const g0 = svg.append("g");
-  g0.selectAll("line.kc-grid").data(x.ticks(unit === "media" ? 4 : 5)).join("line").attr("class", "kc-grid").attr("x1", (d) => x(d)).attr("x2", (d) => x(d)).attr("y1", 0).attr("y2", height - 22);
+  g0.selectAll("line.kc-grid").data(x.ticks(nt)).join("line").attr("class", "kc-grid").attr("x1", (d) => x(d)).attr("x2", (d) => x(d)).attr("y1", 0).attr("y2", height - 22);
   if (unit === "saldo" && x.domain()[0] < 0) g0.append("line").attr("class", "kc-zero").attr("x1", x(0)).attr("x2", x(0)).attr("y1", 0).attr("y2", height - 22);
-  g0.append("g").attr("transform", `translate(0,${height - 22})`).attr("class", "axis x").call(d3.axisBottom(x).ticks(unit === "media" ? 4 : 5).tickSize(0).tickPadding(6).tickFormat((v) => (unit === "saldo" ? `${v > 0 ? "+" : ""}${v}` : unit === "media" ? f2(v).replace(/,?0+$/, "") : `${v}`))).call((s0) => s0.select(".domain").remove());
+  // Means with one decimal ("5,1", never "5,13 5,14 5,14").
+  g0.append("g").attr("transform", `translate(0,${height - 22})`).attr("class", "axis x").call(d3.axisBottom(x).ticks(nt).tickSize(0).tickPadding(6).tickFormat((v) => (unit === "saldo" ? `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v)}` : unit === "media" ? f1(v) : `${v}`))).call((s0) => s0.select(".domain").remove());
   let y = 0;
   for (const l of lines) {
     if (l.head) { svg.append("text").attr("class", "kc-head").attr("x", 0).attr("y", y + 16).text(l.head); y += headH; continue; }
-    const r = l.r, cy = y + rowH / 2;
-    svg.append("text").attr("class", l.name ? "kc-lab kc-q" : "kc-lab").attr("x", labW - 10).attr("y", cy).attr("dy", "0.35em").attr("text-anchor", "end").text(l.name || itemTitle(r.it));
+    const r = l.r, up = above(l), cy = y + up + rowH / 2;
+    if (up) svg.append("text").attr("class", l.name ? "kc-lab kc-q" : "kc-lab").attr("x", 0).attr("y", y + 12).text(labelOf(l));
+    else if (!narrow) svg.append("text").attr("class", l.name ? "kc-lab kc-q" : "kc-lab").attr("x", labW - 10).attr("y", cy).attr("dy", "0.35em").attr("text-anchor", "end").text(labelOf(l));
     svg.append("line").attr("class", "kc-link").attr("x1", x(r.ca.v)).attr("x2", x(r.cb.v)).attr("y1", cy).attr("y2", cy);
     svg.append("circle").attr("cx", x(r.cb.v)).attr("cy", cy).attr("r", 6).attr("fill", COL_B()).attr("stroke", cssVar("--surface")).attr("stroke-width", 2);
     svg.append("circle").attr("cx", x(r.ca.v)).attr("cy", cy).attr("r", 6).attr("fill", COL_A()).attr("stroke", cssVar("--surface")).attr("stroke-width", 2);
     const t = svg.append("text").attr("class", "kc-val").attr("x", width - valW + 10).attr("y", cy).attr("dy", "0.35em");
     t.append("tspan").attr("fill", COL_A()).attr("font-weight", 700).text(fmt(r.ca.v));
     t.append("tspan").attr("dx", 6).attr("fill", COL_B()).attr("font-weight", 700).text(fmt(r.cb.v));
-    y += rowH;
+    y += rowH + up;
   }
   host.replaceChildren(svg.node());
 }
@@ -292,19 +302,32 @@ function dumbbell(host, groups, unit) {
 function gapChart(host, rows, nameA, nameB) {
   const list = rows.filter((r) => r.it.unit !== "media" && r.it.unit !== "nota").slice().sort((p, q) => Math.abs(q.d) - Math.abs(p.d)).slice(0, 14);
   if (!list.length) { host.replaceChildren(el("p", { class: "hint", text: "Ninguna diferencia supera el margen de error con estos dos perfiles." })); return; }
-  const width = Math.max(320, host.clientWidth || 700), narrow = width < 560;
-  const labW = narrow ? 150 : 330, rowH = 30, height = list.length * rowH + 40;
+  const width = Math.max(300, host.clientWidth || 700), narrow = width < 560;
+  // Narrow screens: each label above its bar, the bars across the whole width
+  // and the two sides as two lines of legend.
+  const labW = narrow ? 0 : 330, rowH = narrow ? 44 : 30, top = narrow ? 40 : 24, height = list.length * rowH + top + 16;
+  const cut = (s, n) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
   const m = d3.max(list, (r) => Math.abs(r.d));
-  const x = d3.scaleLinear().domain([-m, m]).nice().range([labW + 30, width - 40]);
+  const x = d3.scaleLinear().domain([-m, m]).nice().range([narrow ? 46 : labW + 30, width - (narrow ? 46 : 40)]);
   const svg = d3.create("svg").attr("viewBox", `0 0 ${width} ${height}`).attr("width", width).attr("height", height).attr("class", "gap-chart").attr("role", "img")
     .attr("aria-label", list.map((r) => `${itemTitle(r.it)}: ${r.d > 0 ? "+" : ""}${f1(r.d)} puntos`).join(", "));
-  svg.append("text").attr("class", "gc-side").attr("x", x(0) - 8).attr("y", 12).attr("text-anchor", "end").attr("fill", COL_B()).text(`← más en ${nameB.toLowerCase()}`.slice(0, 60));
-  svg.append("text").attr("class", "gc-side").attr("x", x(0) + 8).attr("y", 12).attr("fill", COL_A()).text(`más en ${nameA.toLowerCase()} →`.slice(0, 60));
-  svg.append("line").attr("class", "kc-zero").attr("x1", x(0)).attr("x2", x(0)).attr("y1", 20).attr("y2", height - 18);
+  if (narrow) {
+    const n = Math.floor(width / 6.6);
+    svg.append("text").attr("class", "gc-side").attr("x", 0).attr("y", 12).attr("fill", COL_A()).text(cut(`→ más en ${nameA.toLowerCase()}`, n));
+    svg.append("text").attr("class", "gc-side").attr("x", 0).attr("y", 29).attr("fill", COL_B()).text(cut(`← más en ${nameB.toLowerCase()}`, n));
+  } else {
+    svg.append("text").attr("class", "gc-side").attr("x", x(0) - 8).attr("y", 12).attr("text-anchor", "end").attr("fill", COL_B()).text(cut(`← más en ${nameB.toLowerCase()}`, 60));
+    svg.append("text").attr("class", "gc-side").attr("x", x(0) + 8).attr("y", 12).attr("fill", COL_A()).text(cut(`más en ${nameA.toLowerCase()} →`, 60));
+  }
+  // The zero line; on a narrow screen only beside each bar, clear of the labels above them.
+  if (!narrow) svg.append("line").attr("class", "kc-zero").attr("x1", x(0)).attr("x2", x(0)).attr("y1", top - 4).attr("y2", height - 12);
   list.forEach((r, i) => {
-    const cy = 24 + i * rowH + rowH / 2;
-    const name = `${itemTitle(r.it)}${r.it.key === "saldo" || r.it.key === "mean" ? "" : ` · ${r.it.title}`}`;
-    svg.append("text").attr("class", "gc-lab").attr("x", labW).attr("y", cy).attr("dy", "0.35em").attr("text-anchor", "end").text(name.length > (narrow ? 26 : 58) ? `${name.slice(0, narrow ? 25 : 57)}…` : name).append("title").text(name);
+    const y0 = top + i * rowH, cy = narrow ? y0 + 29 : y0 + rowH / 2;
+    if (narrow) svg.append("line").attr("class", "kc-zero").attr("x1", x(0)).attr("x2", x(0)).attr("y1", cy - 11).attr("y2", cy + 11);
+    // The answer with its question in a few words ("Voto: PP"), not the whole question.
+    const name = itemTitle(r.it);
+    if (narrow) svg.append("text").attr("class", "gc-lab").attr("x", 0).attr("y", y0 + 13).text(cut(name, Math.floor(width / 6.4))).append("title").text(name);
+    else svg.append("text").attr("class", "gc-lab").attr("x", labW).attr("y", cy).attr("dy", "0.35em").attr("text-anchor", "end").text(cut(name, 58)).append("title").text(name);
     const x0 = x(0), x1 = x(r.d);
     svg.append("rect").attr("x", Math.min(x0, x1)).attr("y", cy - 8).attr("width", Math.max(2, Math.abs(x1 - x0))).attr("height", 16).attr("rx", 4).attr("fill", r.d > 0 ? COL_A() : COL_B());
     svg.append("text").attr("class", "gc-val").attr("x", r.d > 0 ? x1 + 6 : x1 - 6).attr("y", cy).attr("dy", "0.35em").attr("text-anchor", r.d > 0 ? "start" : "end").text(`${r.d > 0 ? "+" : "−"}${f1(Math.abs(r.d))}`);
@@ -313,7 +336,7 @@ function gapChart(host, rows, nameA, nameB) {
 }
 
 const HAB = { pueblo: "En un pueblo", ciudad: "En una ciudad" };
-const IDEO = { izquierda: "Izquierda (1-4)", centro: "Centro (5-6)", derecha: "Derecha (7-10)" };
+const IDEO = { izquierda: "Izquierda (1 a 4)", centro: "Centro (5 y 6)", derecha: "Derecha (7 a 10)" };
 // The name of a profile, with its place and ideology.
 function nameOf(sel) {
   const base = sel.age || sel.sex || sel.uni ? profileName(sel) : "Andaluces";
@@ -391,8 +414,8 @@ export async function renderProfiles(params, token) {
       portrait(data.perfil, sel),
       el("h3", { class: "pf-h", text: "Lo que más le distingue" }),
       el("div", { class: "pf-lists" },
-      el("div", {}, el("h3", { class: "pf-h up", text: "Más que el conjunto de Andalucía" }), more.length ? el("div", { class: "diff-list" }, more.map(diffRow)) : el("p", { class: "hint", text: "Nada destaca por encima." })),
-      el("div", {}, el("h3", { class: "pf-h down", text: "Menos que el conjunto de Andalucía" }), less.length ? el("div", { class: "diff-list" }, less.map(diffRow)) : el("p", { class: "hint", text: "Nada destaca por debajo." }))))
+      el("div", {}, el("h3", { class: "pf-h up", text: "Más que el conjunto de Andalucía" }), more.length ? el("div", { class: "diff-list" }, more.map((r) => diffRow(r))) : el("p", { class: "hint", text: "Nada destaca por encima." })),
+      el("div", {}, el("h3", { class: "pf-h down", text: "Menos que el conjunto de Andalucía" }), less.length ? el("div", { class: "diff-list" }, less.map((r) => diffRow(r))) : el("p", { class: "hint", text: "Nada destaca por debajo." }))))
       : el("p", { class: "hint pf-empty", text: "Elige una edad, un sexo o unos estudios (o los tres) para ver en qué se distingue ese perfil del conjunto de Andalucía." }));
   const legend = comparing ? null : el("p", { class: "pf-legend" }, el("span", { class: "lg-me" }), "este perfil", el("span", { class: "lg-all" }), "Andalucía");
   const dimsHost = el("div");
@@ -417,7 +440,7 @@ export async function renderProfiles(params, token) {
         text: comparing ? "Volver a compararlo con Andalucía" : "Comparar con otro perfil" })),
       result,
       anySel || comparing ? legend : null,
-      moreInfo("Cómo se calcula", el("p", { text: "Nada sale de una sola encuesta. Se juntan las cuatro últimas oleadas de cada pregunta dentro del último año y medio (o las tres últimas encuestas anuales de Identidad), y una pregunta con menos de tres no entra. Cada perfil combina los doce cruces de edad, sexo y estudios según sus entrevistas. El margen de cada diferencia es el error de muestreo o, si es mayor, lo que esa diferencia se mueve de una oleada a otra, y en las tarjetas de abajo la diferencia tiene que repetirse en al menos dos de cada tres oleadas. Solo salen las diferencias que superan ese margen (con la corrección de Benjamini y Hochberg por todas las respuestas a la vez) y que tienen un tamaño que merece contarse: 3 puntos en porcentajes, 6 en saldos, 0,2 en medias y 0,3 en notas. Las preguntas del CIS (voto en unas generales, líder preferido, religión...) se leen en sus barómetros mensuales." }))),
+      moreInfo("Cómo se calcula", el("p", { text: "Nada sale de una sola encuesta. Se juntan las cuatro últimas oleadas de cada pregunta dentro del último año y medio (o las tres últimas encuestas anuales de Identidad), y una pregunta con menos de tres no entra. Cada perfil combina los doce cruces de edad, sexo y estudios según sus entrevistas. El margen de cada diferencia es el error de muestreo o, si es mayor, lo que esa diferencia se mueve de una oleada a otra, y en las tarjetas de abajo la diferencia tiene que repetirse en al menos dos de cada tres oleadas. Solo salen las diferencias que superan ese margen (con la corrección de Benjamini y Hochberg por todas las respuestas a la vez) y que tienen un tamaño que merece contarse: 3 puntos en porcentajes, 6 en saldos, 0,2 en medias y 0,3 en notas. De cada familia de preguntas sale una sola (el partido más cercano se pregunta en el Barómetro y en la encuesta de Identidad; la economía personal, ahora, hace un año y dentro de un año) y una respuesta (un partido, un problema, un líder) no se repite entre preguntas distintas. Las preguntas del CIS (voto en unas generales, líder preferido, religión...) se leen en sus barómetros mensuales." }))),
     dimsHost);
   if (comparing) {
     keyChart(keyHost, data.perfil, sel, sel2, nameA, nameB);
@@ -425,7 +448,9 @@ export async function renderProfiles(params, token) {
   }
   // The biggest gaps on each dimension, on a line.
   for (const d of data.dims || []) {
-    if (!(d.items || []).length) continue;
+    // One card per family of questions and each answer once (Vox once, not four times).
+    const items = distinctItems(d.items || []);
+    if (!items.length) continue;
     const grid = el("div", { class: "pf-grid" });
     const groups = d.groups.map((g) => ({ ...g, label: g.key === "no_uni" ? "Sin universidad" : g.label }));
     const showN = 6;
@@ -434,7 +459,7 @@ export async function renderProfiles(params, token) {
         el("h2", { text: d.id === "edad" ? "Lo que más cambia con la edad" : d.id === "sexo" ? "Lo que más separa a mujeres y hombres" : "Lo que más separa a universitarios y no universitarios" }),
         el("p", { class: "sub", text: "De la diferencia más grande y estable a la menor. Pulsa una tarjeta para ver la serie entera por grupos." }))),
       grid);
-    d.items.forEach((it, k) => {
+    items.forEach((it, k) => {
       const rowsHost = el("div", { class: "pf-card-rows" });
       const q = new URLSearchParams({ desglose: BREAKDOWN[d.id] });
       if (it.series && it.series !== "main") q.set("serie", it.series);
@@ -446,7 +471,7 @@ export async function renderProfiles(params, token) {
       grid.append(card);
       groupRows(rowsHost, it, d.id, groups);
     });
-    if (d.items.length > showN) sec.append(el("button", { type: "button", class: "linkish more-btn", onclick: (e) => { grid.classList.add("all"); e.target.remove(); }, text: `Ver ${d.items.length - showN} más` }));
+    if (items.length > showN) sec.append(el("button", { type: "button", class: "linkish more-btn", onclick: (e) => { grid.classList.add("all"); e.target.remove(); }, text: `Ver ${items.length - showN} más` }));
     dimsHost.append(sec);
   }
 }

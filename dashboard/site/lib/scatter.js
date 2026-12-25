@@ -22,10 +22,8 @@ export function leaderScatter(host, points, { wave, title = "", xDomain = [0, 10
   g.append("g").attr("class", "axis y").call(d3.axisLeft(y).ticks(6).tickFormat(f1).tickSize(0).tickPadding(6)).call((a) => a.select(".domain").remove());
   g.append("text").attr("class", "axis-title").attr("x", iw).attr("y", ih + 36).attr("text-anchor", "end").text("% que lo conoce");
   g.append("text").attr("class", "axis-title").attr("x", -m.l).attr("y", -16).attr("text-anchor", "start").text("Valoración media entre quienes lo conocen (1 a 10)");
-  if (yDomain[0] < 5.5 && yDomain[1] > 5.5) {
-    g.append("line").attr("class", "mid5").attr("x1", 0).attr("x2", iw).attr("y1", y(5.5)).attr("y2", y(5.5));
-    g.append("text").attr("class", "axis-title").attr("x", iw).attr("y", y(5.5) + 14).attr("text-anchor", "end").text("punto medio de la escala (5,5)");
-  }
+  const mid = yDomain[0] < 5.5 && yDomain[1] > 5.5;
+  if (mid) g.append("line").attr("class", "mid5").attr("x1", 0).attr("x2", iw).attr("y1", y(5.5)).attr("y2", y(5.5));
 
   const waves = waveIndex();
   const placed = [];
@@ -56,6 +54,27 @@ export function leaderScatter(host, points, { wave, title = "", xDomain = [0, 10
     ]);
     pg.on("pointermove", (ev) => tip(ev.clientX, ev.clientY)).on("pointerleave", hideTip)
       .on("focus", function () { const b = this.getBoundingClientRect(); tip(b.right, b.top); }).on("blur", hideTip);
+  }
+  // The midpoint of the scale is named where no leader is: below or above
+  // its line, at the right or the left end.
+  if (mid) {
+    const text = "punto medio de la escala (5,5)";
+    const tw = text.length * 6.2, ym = y(5.5);
+    const box = (cx, cy, r) => ({ x0: cx - r, x1: cx + r, y0: cy - r, y1: cy + r });
+    const obstacles = [
+      ...points.map((p) => box(x(p.know[0]), y(p.mean[0]), 8)),
+      ...points.filter((p) => p.prev).map((p) => box(x(p.prev.know), y(p.prev.mean), 6)),
+      ...placed.map((q) => ({ x0: q.x0, x1: q.x1, y0: q.y - 8, y1: q.y + 8 })),
+    ];
+    // Below or above the line, from the right end to the left one.
+    const spots = [];
+    for (const f of [1, 0.66, 0.33, 0]) for (const below of [true, false]) {
+      const x0 = Math.max(0, (iw - tw) * f);
+      spots.push({ bx: { x0, x1: x0 + tw, y0: below ? ym + 4 : ym - 16, y1: below ? ym + 17 : ym - 3 } });
+    }
+    for (const sp of spots) sp.hit = obstacles.filter((o) => !(o.x1 < sp.bx.x0 - 2 || o.x0 > sp.bx.x1 + 2 || o.y1 < sp.bx.y0 - 2 || o.y0 > sp.bx.y1 + 2)).length;
+    const best = spots.slice().sort((a1, b1) => a1.hit - b1.hit)[0];
+    g.append("text").attr("class", "axis-title").attr("x", best.bx.x0).attr("y", best.bx.y0 + 10).attr("text-anchor", "start").text(text);
   }
   const box = el("div", { class: "chart scatter" });
   box.append(svg.node());

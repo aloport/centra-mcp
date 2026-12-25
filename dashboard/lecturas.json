@@ -2,44 +2,44 @@
  "nota": "Lecturas de 'Qué piensa Andalucía'. Cada afirmación lleva sus comprobaciones: el build las evalúa contra piensa.json y la afirmación deja de mostrarse cuando los datos dejan de decirla.",
  "agujas": [
   {
-   "item": "problema_andalucia",
-   "key": "vivienda",
-   "label": "Cita la vivienda como principal problema de Andalucía"
-  },
-  {
-   "item": "ideologia_media",
-   "key": "mean",
-   "label": "Ideología media (1 izquierda, 10 derecha)"
-  },
-  {
    "item": "economia_personal_actual",
    "key": "saldo",
-   "label": "Situación económica personal"
+   "label": "Su situación económica personal"
   },
   {
    "item": "cis_economia_espana",
    "key": "saldo",
-   "label": "Situación económica de España (CIS)"
+   "label": "La economía de España (CIS)"
   },
   {
    "item": "politica_andalucia_actual",
    "key": "saldo",
-   "label": "Situación política de Andalucía"
+   "label": "La situación política de Andalucía"
   },
   {
    "item": "gestion_junta",
    "key": "saldo",
-   "label": "Gestión del Gobierno de la Junta"
+   "label": "La gestión del Gobierno de la Junta"
   },
   {
-   "item": "religiosidad",
-   "key": "b_nada_atea",
-   "label": "Nada religiosos o ateos"
+   "item": "q61a1025",
+   "key": "mean",
+   "label": "Felicidad, de 0 a 10"
   },
   {
-   "item": "sentimiento_pertenencia",
-   "key": "tan_andaluz_como_espanol",
-   "label": "Tan andaluz como español"
+   "item": "q08cb16a",
+   "key": "mucho",
+   "label": "Les preocupa mucho el cambio climático (CIS)"
+  },
+  {
+   "item": "redes_frecuencia",
+   "key": "b_tres",
+   "label": "Pasan 3 horas o más al día en redes sociales"
+  },
+  {
+   "item": "medios_informacion",
+   "key": "television",
+   "label": "Se informan de Andalucía por la televisión"
   }
  ],
  "temas": [
@@ -602,7 +602,7 @@
      ]
     },
     {
-     "text": "Cuando se pregunta por España, lo primero son los políticos y la corrupción, que cita casi cuatro de cada diez. La vivienda, que en 2022 apenas aparecía, es ya el segundo problema.",
+     "text": "Cuando se pregunta por España, lo primero son los políticos y la corrupción, que cita casi cuatro de cada diez andaluces.",
      "checks": [
       {
        "item": "problema_espana",
@@ -617,74 +617,11 @@
         "vivienda",
         "paro"
        ]
-      },
-      {
-       "item": "problema_espana",
-       "key": "vivienda",
-       "what": "now",
-       "op": ">",
-       "value": 15,
-       "above": [
-        "paro"
-       ]
-      },
-      {
-       "item": "problema_espana",
-       "key": "vivienda",
-       "what": "first",
-       "op": "<",
-       "value": 5
-      },
-      {
-       "item": "problema_espana",
-       "key": "vivienda",
-       "what": "ch_sig",
-       "op": "==",
-       "value": 1
       }
      ]
     },
     {
-     "text": "La vivienda también pesa más en lo personal: la citan como el problema que más les afecta el 17 % de los andaluces, el triple que en 2023, mientras el paro baja.",
-     "checks": [
-      {
-       "item": "problema_personal",
-       "key": "vivienda",
-       "what": "now",
-       "op": "between",
-       "value": [
-        14,
-        21
-       ]
-      },
-      {
-       "item": "problema_personal",
-       "key": "vivienda",
-       "what": "first",
-       "op": "between",
-       "value": [
-        3,
-        8
-       ]
-      },
-      {
-       "item": "problema_personal",
-       "key": "vivienda",
-       "what": "ch_sig",
-       "op": "==",
-       "value": 1
-      },
-      {
-       "item": "problema_personal",
-       "key": "paro",
-       "what": "ch_sig",
-       "op": "==",
-       "value": -1
-      }
-     ]
-    },
-    {
-     "text": "En la encuesta del CIS de diciembre de 1986, el 83 % de los andaluces citaba el paro como el principal problema de España. Hoy lo cita el 7 %, lo mismo que fuera de Andalucía; y la vivienda, que entonces nadie mencionaba, la cita uno de cada cuatro, también como en el resto del país.",
+     "text": "En la encuesta del CIS de diciembre de 1986, el 83 % de los andaluces citaba el paro como el principal problema de España. Hoy lo cita el 7 %, lo mismo que fuera de Andalucía.",
      "checks": [
       {
        "item": "problema_espana",
@@ -709,30 +646,6 @@
       {
        "item": "problema_espana",
        "key": "paro",
-       "what": "gap_sig",
-       "op": "==",
-       "value": 0
-      },
-      {
-       "item": "problema_espana",
-       "key": "vivienda",
-       "what": "and0",
-       "op": "<",
-       "value": 2
-      },
-      {
-       "item": "problema_espana",
-       "key": "vivienda",
-       "what": "cis_and",
-       "op": "between",
-       "value": [
-        21,
-        29
-       ]
-      },
-      {
-       "item": "problema_espana",
-       "key": "vivienda",
        "what": "gap_sig",
        "op": "==",
        "value": 0
@@ -1151,6 +1064,273 @@
        "value": -1
       }
      ]
+    }
+   ]
+  }
+ ],
+ "historias": [
+  {
+   "id": "problemas",
+   "kicker": "El principal problema de Andalucía, 2022-2026",
+   "title": "Del paro a la vivienda",
+   "text": "A finales de 2022, el paro era, con mucha diferencia, el principal problema de Andalucía para los andaluces. Hoy lo cita menos de uno de cada cinco, y la vivienda y la sanidad le disputan el primer puesto.",
+   "unit": "% que lo cita como principal problema de Andalucía",
+   "item": "problema_andalucia",
+   "from": "2022-09-01",
+   "lines": [
+    {
+     "key": "paro",
+     "label": "Paro",
+     "colour": "s1"
+    },
+    {
+     "key": "vivienda",
+     "label": "Vivienda",
+     "colour": "s4"
+    },
+    {
+     "key": "sanidad",
+     "label": "Sanidad",
+     "colour": "s3"
+    }
+   ],
+   "checks": [
+    {
+     "item": "problema_andalucia",
+     "key": "paro",
+     "what": "ch_sig",
+     "op": "==",
+     "value": -1
+    },
+    {
+     "item": "problema_andalucia",
+     "key": "vivienda",
+     "what": "ch_sig",
+     "op": "==",
+     "value": 1
+    },
+    {
+     "item": "problema_andalucia",
+     "key": "paro",
+     "what": "first",
+     "op": "between",
+     "value": [
+      37,
+      49
+     ]
+    },
+    {
+     "item": "problema_andalucia",
+     "key": "paro",
+     "what": "now",
+     "op": "between",
+     "value": [
+      14,
+      23
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pp",
+   "kicker": "Intención de voto en unas generales, 1980-2026",
+   "title": "El PP, más fuerte en Andalucía que en el resto de España",
+   "text": "En 1980, Alianza Popular, antecesora del PP, era más débil en Andalucía que fuera. Hoy el PP tiene más intención de voto entre los andaluces que entre los demás españoles.",
+   "unit": "% que votaría al PP (Alianza Popular hasta 1989)",
+   "item": "cis_intencion_generales",
+   "lines": [
+    {
+     "key": "pp",
+     "label": "Andalucía",
+     "colour": "a"
+    },
+    {
+     "key": "pp",
+     "label": "Resto de España",
+     "resto": true,
+     "colour": "r"
+    }
+   ],
+   "checks": [
+    {
+     "item": "cis_intencion_generales",
+     "key": "pp",
+     "what": "gap_sig",
+     "op": "==",
+     "value": 1
+    },
+    {
+     "item": "cis_intencion_generales",
+     "key": "pp",
+     "what": "gap0_sig",
+     "op": "==",
+     "value": -1
+    }
+   ]
+  },
+  {
+   "id": "ideologia",
+   "kicker": "Ideología, 1984-2026",
+   "title": "Andalucía ya no es más de izquierdas que el resto de España",
+   "text": "En los años ochenta, los andaluces se situaban claramente a la izquierda de los demás españoles. Hoy se colocan donde ellos.",
+   "unit": "Autoubicación media, de 1 (izquierda) a 10 (derecha)",
+   "item": "ideologia_media",
+   "series": "cis",
+   "lines": [
+    {
+     "key": "mean",
+     "label": "Andalucía",
+     "colour": "a"
+    },
+    {
+     "key": "mean",
+     "label": "Resto de España",
+     "resto": true,
+     "colour": "r"
+    }
+   ],
+   "checks": [
+    {
+     "item": "ideologia_media",
+     "key": "mean",
+     "what": "gap0_sig",
+     "op": "==",
+     "value": -1
+    },
+    {
+     "item": "ideologia_media",
+     "key": "mean",
+     "what": "gap_sig",
+     "op": "==",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "id": "religion",
+   "kicker": "Religión, 1980-2026",
+   "title": "La práctica religiosa se desploma, pero menos que en el resto de España",
+   "text": "En 1980, la mitad de los andaluces eran católicos practicantes, como los demás españoles. Hoy lo es uno de cada cinco, y ya más que fuera de Andalucía.",
+   "unit": "% que se declara católico practicante",
+   "item": "cis_religion",
+   "lines": [
+    {
+     "key": "catolico_practicante",
+     "label": "Andalucía",
+     "colour": "a"
+    },
+    {
+     "key": "catolico_practicante",
+     "label": "Resto de España",
+     "resto": true,
+     "colour": "r"
+    }
+   ],
+   "checks": [
+    {
+     "item": "cis_religion",
+     "key": "catolico_practicante",
+     "what": "and0",
+     "op": "between",
+     "value": [
+      45,
+      56
+     ]
+    },
+    {
+     "item": "cis_religion",
+     "key": "catolico_practicante",
+     "what": "cis_and",
+     "op": "between",
+     "value": [
+      18,
+      24
+     ]
+    },
+    {
+     "item": "cis_religion",
+     "key": "catolico_practicante",
+     "what": "gap_sig",
+     "op": "==",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "identidad",
+   "kicker": "Identidad, 2021-2026",
+   "title": "Menos tan andaluces como españoles, más andaluces que españoles",
+   "text": "Sentirse tan andaluz como español sigue siendo lo más común, pero ha bajado de tres de cada cuatro a menos de seis de cada diez. Sentirse más andaluz que español se ha duplicado.",
+   "unit": "% de entrevistados",
+   "item": "sentimiento_pertenencia",
+   "lines": [
+    {
+     "key": "tan_andaluz_como_espanol",
+     "label": "Tan andaluz como español",
+     "colour": "s1"
+    },
+    {
+     "key": "mas_andaluz",
+     "label": "Más andaluz que español",
+     "colour": "s3"
+    }
+   ],
+   "checks": [
+    {
+     "item": "sentimiento_pertenencia",
+     "key": "tan_andaluz_como_espanol",
+     "what": "ch_sig",
+     "op": "==",
+     "value": -1
+    },
+    {
+     "item": "sentimiento_pertenencia",
+     "key": "mas_andaluz",
+     "what": "ch_sig",
+     "op": "==",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "moreno",
+   "kicker": "La gestión de Juanma Moreno, 2021-2026",
+   "title": "Moreno pierde el saldo favorable",
+   "text": "Entre 2021 y 2024, muchos más andaluces veían buena que mala la gestión del presidente de la Junta. Desde el otoño de 2025, su saldo ronda el cero.",
+   "unit": "Saldo: % muy buena y buena menos % mala y muy mala",
+   "item": "gestion_moreno",
+   "from": "2021-06-01",
+   "lines": [
+    {
+     "key": "saldo",
+     "label": "Saldo",
+     "colour": "s1"
+    }
+   ],
+   "checks": [
+    {
+     "item": "gestion_moreno",
+     "key": "saldo",
+     "what": "now",
+     "op": "between",
+     "value": [
+      -8,
+      8
+     ]
+    },
+    {
+     "item": "gestion_moreno",
+     "key": "saldo",
+     "what": "first",
+     "op": ">=",
+     "value": 30
+    },
+    {
+     "item": "gestion_moreno",
+     "key": "saldo",
+     "what": "ch_sig",
+     "op": "==",
+     "value": -1
     }
    ]
   }

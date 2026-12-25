@@ -151,8 +151,10 @@ export function loadBy(id) {
 let QUESTIONS = null;
 export async function loadQuestions() {
   if (!QUESTIONS) {
-    const { isTechnical } = await import("./taxonomy.js");
+    const { isTechnical, harmonizeBatteries } = await import("./taxonomy.js");
     QUESTIONS = (await getJSON("data/preguntas.json").catch(() => state.meta.explorer || [])).filter((e) => !isTechnical(e));
+    // A battery's items in one subtheme.
+    harmonizeBatteries(QUESTIONS);
     BATTERY = null;
   }
   return QUESTIONS;
@@ -268,13 +270,27 @@ export function batteryTitle(entry) {
 // PARTIDOS") in sentence case; acronyms stay as they are.
 const ACRONYMS = new Set(["PP", "PSOE", "IU", "PACMA", "UPYD", "SALF", "ERC", "PNV", "BNG", "CS", "NS", "NC", "ESO", "FP", "UE", "EEUU", "ONG", "COVID", "ERTE", "IA"]);
 export function tidyLabel(label) {
-  const s = String(label || "").trim();
+  const raw = String(label || "").trim();
+  // Notes for the interviewer are not part of the text: "(NO LEER)" anywhere,
+  // "No leer" or "- NO LEER" at the end, "[recodificada]" and "[agrupada]",
+  // and the "-" or "]" an item keeps from the question it was split from.
+  // Letters lost to a wrong encoding in some files come back ("cumplea\uFFFDos").
+  const s = raw
+    .replace(/\(\s*no\s+leer\s*\)?/giu, " ")
+    .replace(/[\s.,;:\-–—]*\bno\s+leer\b[\s.]*$/iu, "")
+    .replace(/\s*\[(?:recodificad|agrupad)[ao]s?\]/giu, " ")
+    .replace(/^[\]\-–—]+\s*(?=[\p{L}¿¡«"(])/u, "")
+    .replace(/cumplea\uFFFDos/g, "cumpleaños").replace(/ning\uFFFDn/g, "ningún").replace(/a\uFFFDo(s?)\b/g, "año$1")
+    .replace(/(E|e)spa\uFFFD(a|ol)/g, "$1spañ$2")
+    .replace(/\s{2,}/g, " ")
+    .trim() || raw;
   if (s.length < 4 || s !== s.toUpperCase() || !/[A-ZÁÉÍÓÚÑ]{4}/.test(s)) return s;
   return s.split(/(\s+)/).map((w, k) => {
     const bare = w.replace(/[^A-Za-zÁÉÍÓÚÑÜáéíóúñü]/g, "");
     if (ACRONYMS.has(bare.toUpperCase()) && bare.length <= 5) return w;
     const low = w.toLowerCase();
-    return k === 0 ? low.charAt(0).toUpperCase() + low.slice(1) : low;
+    // The first letter in capitals, also after "¿" or "«".
+    return k === 0 ? low.replace(/\p{L}/u, (c) => c.toUpperCase()) : low;
   }).join("");
 }
 

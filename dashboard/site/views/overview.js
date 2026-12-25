@@ -1,6 +1,6 @@
 // The front page: the last Barómetro at a glance, the long-run trends, the big
 // series, what sets the provinces apart, and the way into every topic.
-import { d3, el, $, state, cssVar, f1, f2, fInt, fSigned1, fSigned2, fMonthYear, waveMonth, arr, loadInd, loadBy, waveIndex, waveName, fieldwork, barometers, setTitle, familiesByContinuity } from "../lib/core.js";
+import { d3, el, $, state, cssVar, f1, f2, fInt, fSigned1, fSigned2, fMonthYear, waveMonth, arr, loadInd, loadBy, waveIndex, waveName, fieldwork, barometers, setTitle, familiesByContinuity, getJSON as getJSONp } from "../lib/core.js";
 import { paint, colourFor, NEUTRAL, MAIN_PARTIES } from "../lib/colours.js";
 import { bars } from "../lib/bars.js";
 import { leaderScatter } from "../lib/scatter.js";
@@ -21,16 +21,15 @@ const INDICES = [
   { ind: "indice_gobierno_andaluz", title: "Gobierno andaluz", key: "mean", unit: "índice de 0 a 10" },
   { ind: "indice_identidad_andaluza", title: "Identidad andaluza", key: "mean", unit: "índice de 0 a 10" },
 ];
+// (What the stories at the top already tell, ideology, problems, Moreno and
+// the PP in the CIS, is not repeated here.)
 const BIG = [
   { ind: "intencion_voto", title: "Intención de voto", top: 4, parties: true },
   { ind: "simpatia_partido", title: "Partido más cercano", top: 4, parties: true },
-  { ind: "cis_intencion_generales", title: "Votaría en unas generales (CIS)", top: 4, parties: true },
-  { ind: "gestion_moreno", title: "Gestión de Juanma Moreno", key: "saldo", unit: "% buena − % mala, en puntos" },
-  { ind: "valoracion_lideres", title: "Valoración de los líderes", rating: true, top: 4 },
-  { ind: "problema_andalucia", title: "Principal problema de Andalucía", top: 3, exclude: ["ns", "nc", "otros", "ninguno", "ningun_problema"] },
+  // The current leader of each main party, named with it.
+  { ind: "valoracion_lideres", title: "Valoración de los líderes", rating: true, keys: ["juanma_moreno", "maria_jesus_montero", "manuel_gavira", "jose_ignacio_garcia", "antonio_maillo"],
+    labels: { juanma_moreno: "Moreno (PP)", maria_jesus_montero: "Montero (PSOE)", manuel_gavira: "Gavira (Vox)", jose_ignacio_garcia: "García (AA)", antonio_maillo: "Maíllo (PxA)" } },
   { ind: "economia_personal_futuro", title: "Su economía dentro de un año", key: "saldo", unit: "% mejor − % peor, en puntos" },
-  { ind: "ingresos_hogar", title: "Cómo llega el hogar a fin de mes", key: "saldo", unit: "% llega bien − % con dificultades, en puntos" },
-  { ind: "ideologia_media", title: "Ideología media", key: "mean", unit: "de 1 (izquierda) a 10 (derecha)" },
 ];
 
 // Both sources on one time line: a tick for every Barómetro Andaluz and every
@@ -57,7 +56,10 @@ function sourceStrip() {
     const last = r.list[r.list.length - 1];
     svg.append("circle").attr("class", `ss-dot ${r.key}`).attr("cx", x(last.date)).attr("cy", y).attr("r", 4.5);
   });
-  const years = d3.timeYear.range(x.domain()[0], x.domain()[1]).filter((d, i) => i % 2 === 0);
+  // A label every 2, 5 or 10 years, by the span.
+  const span = (x.domain()[1] - x.domain()[0]) / (365.25 * 864e5);
+  const every = span > 30 ? 10 : span > 15 ? 5 : 2;
+  const years = d3.timeYear.range(x.domain()[0], x.domain()[1]).filter((d) => d.getFullYear() % every === 0);
   svg.selectAll("text.ss-y").data(years).join("text").attr("class", "ss-y").attr("x", (d) => x(d)).attr("y", H - 2).attr("text-anchor", "middle").text((d) => d.getFullYear());
   const latest = rows.map((r) => r.list[r.list.length - 1]).sort((a, b) => b.date - a.date);
   return { svg: svg.node(), rows, latest };
@@ -98,30 +100,41 @@ export async function renderOverview(token) {
   const bars_ = barometers();
   const moversHost = el("section", { class: "block" });
   const bigHost = el("div", { class: "big-grid" }, BIG.map(() => el("article", { class: "big-card loading" })));
-  const idxCfg = INDICES.filter((c) => meta.indicators.some((i) => i.id === c.ind && (i.waves || []).length));
+  // Indices asked in the last year only: an index last measured in 2022 is not "now".
+  const wIdx = waveIndex();
+  const newest = d3.max([...wIdx.values()].filter((w) => w.series === "barometro"), (w) => w.date);
+  const idxCfg = INDICES.filter((c) => {
+    const ind = meta.indicators.find((i) => i.id === c.ind);
+    const last = ind && d3.max((ind.waves || []).map((w) => wIdx.get(w)).filter(Boolean), (w) => w.date);
+    return last && newest && (newest - last) / 864e5 <= 366;
+  });
   const idxHost = el("div", { class: "big-grid" }, idxCfg.map(() => el("article", { class: "big-card loading" })));
   const mapHost = el("section", { class: "block map-teaser" });
   const piensaHost = el("section", { class: "block pz-portada" });
+  const storyHost = el("section", { class: "block story-block", "aria-label": "Lo que más ha cambiado" });
+  const brechasHost = el("section", { class: "block pz-brechas" });
   const strip = sourceStrip();
+  // From the first survey with microdata: the CIS's go back decades.
+  const firstYear = d3.min(meta.waves.filter((w) => w.microdata !== false && (w.start || w.end)), (w) => +(w.start || w.end).slice(0, 4)) || 2019;
+  const themesNav = el("section", { class: "block home-themes" },
+    el("div", { class: "section-head" }, el("div", {}, el("h2", { text: "Explora por temas" }),
+      el("p", { class: "sub", text: "Cada gran tema, con todas sus series." }))),
+    el("nav", { class: "hero-themes", "aria-label": "Temas" }, meta.families.map((f) => {
+      const n = f.indicators.filter((id) => (meta.indicators.find((i) => i.id === id) || {}).waves).length;
+      return el("a", { class: "theme-chip", href: `#/temas/${f.id}`, style: `--tc:${f.colour || "var(--ink-3)"}` },
+        themeIcon(f, 20), el("span", { class: "tc-t", text: f.title }), el("span", { class: "tc-n", text: `${n} ${n === 1 ? "serie" : "series"}` }));
+    })),
+    el("p", { class: "hero-more" }, el("a", { href: "#/piensa", text: "Qué piensa Andalucía, tema a tema" }), " · ", el("a", { href: "#/territorio", text: "Territorio" }), " · ", el("a", { href: "#/territorio?ver=zonas", text: "Pueblos y ciudades" }), " · ", el("a", { href: "#/perfiles", text: "Perfiles por edad, sexo y estudios" })));
   host.replaceChildren(
-    el("section", { class: "hero" },
+    el("section", { class: "hero compact-hero" },
       el("div", { class: "hero-text" },
         el("p", { class: "eyebrow", text: "Con los datos del Barómetro Andaluz (Fundación CENTRA) y del CIS" }),
-        el("h2", { class: "hero-title" }, "Lo que piensa Andalucía, ", el("span", { class: "accent", text: "oleada a oleada" })),
+        el("h2", { class: "hero-title" }, "Lo que piensa Andalucía, ", el("span", { class: "accent", text: `desde ${firstYear}` })),
         el("p", { class: "lede", text: (() => {
-          // From the first survey with microdata: the CIS's go back decades.
-          const used = meta.waves.filter((w) => w.microdata !== false && (w.start || w.end));
-          const y0 = d3.min(used, (w) => +(w.start || w.end).slice(0, 4)) || 2019;
           const ncis = meta.waves.filter((w) => w.series === "cis").length;
-          return `La opinión de los andaluces desde ${y0}, en gráficos: ${bars_.length} Barómetros Andaluces${ncis ? `, ${ncis} encuestas del CIS` : ""} y ${fInt(d3.sum(meta.waves, (w) => w.n || 0))} entrevistas en Andalucía.`;
+          return `En gráficos: ${bars_.length} Barómetros Andaluces${ncis ? `, ${ncis} encuestas del CIS` : ""} y ${fInt(d3.sum(meta.waves, (w) => w.n || 0))} entrevistas en Andalucía.`;
         })() }),
-        // The themes, each with its colour and icon: the way in from the first screen.
-        el("nav", { class: "hero-themes", "aria-label": "Temas" }, meta.families.map((f) => {
-          const n = f.indicators.filter((id) => (meta.indicators.find((i) => i.id === id) || {}).waves).length;
-          return el("a", { class: "theme-chip", href: `#/temas/${f.id}`, style: `--tc:${f.colour || "var(--ink-3)"}` },
-            themeIcon(f, 20), el("span", { class: "tc-t", text: f.title }), el("span", { class: "tc-n", text: `${n} ${n === 1 ? "serie" : "series"}` }));
-        })),
-        el("p", { class: "hero-more" }, el("a", { href: "#/territorio", text: "Territorio" }), " · ", el("a", { href: "#/territorio?ver=zonas", text: "Pueblos y ciudades" }), " · ", el("a", { href: "#/perfiles", text: "Perfiles por edad, sexo y estudios" }))),
+        el("button", { type: "button", class: "search-cta", onclick: () => import("../lib/palette.js").then((m) => m.openPalette()) }, "Buscar un indicador o una pregunta", el("kbd", { text: "/" }))),
       el("div", { class: "hero-latest" },
         el("p", { class: "eyebrow", text: "Datos hasta" }),
         el("p", { class: "big", text: strip.latest[0].label }),
@@ -130,10 +143,11 @@ export async function renderOverview(token) {
           const w = r.list[r.list.length - 1];
           return el("li", {}, el("span", { class: `src-tag${r.key === "cis" ? " cis" : ""}`, text: r.key === "cis" ? "CIS" : "Barómetro Andaluz" }),
             el("span", { text: `${w.label} · ${fInt(w.n)} ${r.key === "cis" ? "entrevistados en Andalucía" : "entrevistas"} · campo ${fieldwork(w)}` }));
-        })),
-        el("button", { type: "button", class: "search-cta", onclick: () => import("../lib/palette.js").then((m) => m.openPalette()) }, "Buscar un indicador o una pregunta", el("kbd", { text: "/" })))),
-    piensaHost,
+        })))),
+    storyHost,
+    brechasHost,
     moversHost,
+    themesNav,
     ...(idxCfg.length ? [el("section", { class: "block" },
       el("div", { class: "section-head" }, el("div", {}, el("h2", { text: "Los índices" }),
         el("p", { class: "sub", text: "Varias preguntas leídas como una, de 0 (el extremo peor) a 10 (el mejor), con el 5 en el medio." })),
@@ -144,8 +158,11 @@ export async function renderOverview(token) {
       el("p", { class: "sub", text: "Las preguntas que más se repiten, una por gran tema. Pulsa para verlas enteras." }),
       bigHost),
     mapHost);
-  import("./piensa.js").then((m) => m.agujasPortada(piensaHost)).catch((e) => console.error(e));
-  moversBlock(moversHost, { horizon: "largo", limit: 4 });
+  import("./piensa.js").then((m) => m.brechasPortada(brechasHost)).catch((e) => console.error(e));
+  getJSONp("data/piensa_portada.json").then((d) => import("../lib/story.js").then((m) => m.storyBlock(storyHost, d && d.historias))).catch((e) => { console.error(e); storyHost.remove(); });
+  // The long run, without what the stories already tell.
+  moversBlock(moversHost, { horizon: "largo", limit: 4, skip: ["vivienda", "paro", "sanidad", "autoubicacion ideologica media", "valoracion de la gestion de juanma moreno como presidente de la junta",
+    "problema_andalucia", "cis_intencion_generales", "ideologia_media", "cis_religion", "sentimiento_pertenencia", "gestion_moreno"] });
   await Promise.all([
     ...BIG.map((cfg, k) => bigCard(bigHost.children[k], cfg).then(() => bigHost.children[k] && bigHost.children[k].classList.remove("loading")).catch((e) => console.error(e))),
     ...idxCfg.map((cfg, k) => bigCard(idxHost.children[k], cfg).then(() => idxHost.children[k] && idxHost.children[k].classList.remove("loading")).catch((e) => console.error(e))),

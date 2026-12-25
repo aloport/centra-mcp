@@ -4657,6 +4657,14 @@
           "affects": [
             "*"
           ]
+        },
+        {
+          "study": "cis-3281",
+          "note": "El CIS pasa de la entrevista en persona a la telefónica en abril de 2020: la respuesta intermedia («regular», «ni buena ni mala») cae de cerca del 40 % a poco más del 10 % y el saldo salta. No se compara a través de este cambio; la diferencia con el resto de España, medida en la misma encuesta, sí.",
+          "affects": [
+            "*"
+          ],
+          "auto": "cis_hist"
         }
       ],
       "checks": [
@@ -11805,7 +11813,16 @@
         }
       ],
       "not_asked": [],
-      "breaks": [],
+      "breaks": [
+        {
+          "study": "cis-3283",
+          "note": "El CIS pasa de la entrevista en persona a la telefónica en abril de 2020: la respuesta intermedia («regular», «ni buena ni mala») cae de cerca del 40 % a poco más del 10 % y el saldo salta. No se compara a través de este cambio; la diferencia con el resto de España, medida en la misma encuesta, sí.",
+          "affects": [
+            "*"
+          ],
+          "auto": "cis_hist"
+        }
+      ],
       "caveats": [
         "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
       ]

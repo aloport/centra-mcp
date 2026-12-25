@@ -73,6 +73,7 @@ export function provinceMap(host, { values, colour, mean = false, signed = false
 
   // Labels: the province and its figure, with a halo in the surface colour.
   const lab = svg.append("g").attr("class", "map-labels");
+  const labels = [];
   for (const f of provinces.features) {
     const key = f.properties.key;
     const val = values[key];
@@ -80,14 +81,22 @@ export function provinceMap(host, { values, colour, mean = false, signed = false
     if (key === "cadiz") cx += 6;
     if (key === "granada") { cx -= 8; cy += 6; }
     if (key === "almeria") { cx += 8; cy += 12; }
+    const name = f.properties.name || key;
+    const value = val && val.v ? (compact && !mean && !signed ? f1(val.v[0]) : fmt(val.v[0])) : "—";
     const tx = lab.append("text").attr("x", cx).attr("y", cy).attr("text-anchor", "middle");
-    tx.append("tspan").attr("class", `pname${compact ? " small" : ""}`).attr("x", cx).attr("dy", "-0.2em").text(f.properties.name || key);
-    tx.append("tspan").attr("class", "pval").attr("x", cx).attr("dy", "1.15em").text(val && val.v ? (compact && !mean && !signed ? f1(val.v[0]) : fmt(val.v[0])) : "—");
+    tx.append("tspan").attr("class", `pname${compact ? " small" : ""}`).attr("x", cx).attr("dy", "-0.2em").text(name);
+    tx.append("tspan").attr("class", "pval").attr("x", cx).attr("dy", "1.15em").text(value);
+    labels.push({ key, f, tx, name, value });
   }
 
   // Legend: the classes, or the scale fixed across waves.
   const lw = Math.min(compact ? 160 : 260, width - 40), lx = (width - lw) / 2, ly = height - (compact ? 30 : width < 520 && classes ? 74 : 40);
   const lg = svg.append("g").attr("class", "map-legend").attr("transform", `translate(${useClasses ? 8 : lx},${ly})`);
+  // Once on the page: labels that run into each other are moved (see declutter).
+  const tidy = () => declutter(lab, labels, path, { width, height, legend: () => {
+    const b = lg.node().getBBox();
+    return { x: b.x + (useClasses ? 8 : lx), y: b.y + ly, w: b.width, h: b.height };
+  } });
   if (useClasses) {
     const items = [[1, "Por encima del resto"], [0, "Sin diferencia clara"], [-1, "Por debajo del resto"]];
     const stacked = width < 520;
@@ -102,6 +111,7 @@ export function provinceMap(host, { values, colour, mean = false, signed = false
     box0.append(svg.node());
     box0.exportInfo = { svg: svg.node(), title: `${title}${waveLabel ? `, ${waveLabel}` : ""}`, unit, name: exportName, width, height };
     host.replaceChildren(box0);
+    tidy();
     return box0;
   }
   const gradId = `grad-${Math.random().toString(36).slice(2, 8)}`;
@@ -116,7 +126,92 @@ export function provinceMap(host, { values, colour, mean = false, signed = false
   box.append(svg.node());
   box.exportInfo = { svg: svg.node(), title: `${title}${waveLabel ? `, ${waveLabel}` : ""}`, unit, name: exportName, width, height };
   host.replaceChildren(box);
+  tidy();
   return box;
+}
+
+// On a small map the labels of Cádiz and Málaga run into each other and into
+// those of Sevilla and Granada. A label that overlaps another goes out to sea,
+// with a line to its province: Cádiz west of its coast (on one line or two) or
+// below it, Málaga below its coast. A place is taken only if the label fits
+// there clear of the other labels and of the legend; what still overlaps is
+// pulled apart a little. Measured on the page: a map not yet on it is left as
+// it is.
+const boxOf = (l) => {
+  const b = l.tx.node().getBBox();
+  return b && b.width ? { x: b.x, y: b.y, w: b.width, h: b.height } : null;
+};
+const meets = (a, b, pad = 0) => !!(a && b) && a.x < b.x + b.w + pad && b.x < a.x + a.w + pad && a.y < b.y + b.h + pad && b.y < a.y + a.h + pad;
+
+function declutter(lab, labels, path, { width, height, legend }) {
+  if (!labels.length || !boxOf(labels[0])) return;
+  const leg = legend();
+  const clashes = (l) => labels.some((o) => o !== l && meets(boxOf(l), boxOf(o)));
+  const fits = (l) => {
+    const b = boxOf(l);
+    return !!b && b.x >= 2 && b.x + b.w <= width - 2 && b.y >= 2 && b.y + b.h <= height - 2 && !meets(b, leg, 2) && !labels.some((o) => o !== l && meets(b, boxOf(o), 2));
+  };
+  for (const key of ["cadiz", "malaga"]) {
+    const l = labels.find((x) => x.key === key);
+    if (l && clashes(l)) offshore(lab, l, path, fits);
+  }
+  for (let round = 0; round < 12; round++) {
+    let moved = false;
+    for (let i = 0; i < labels.length; i++) {
+      for (let j = i + 1; j < labels.length; j++) {
+        const A = boxOf(labels[i]), B = boxOf(labels[j]);
+        if (!meets(A, B)) continue;
+        const [up, down] = A.y + A.h / 2 <= B.y + B.h / 2 ? [labels[i], labels[j]] : [labels[j], labels[i]];
+        const over = Math.min(A.y + A.h, B.y + B.h) - Math.max(A.y, B.y);
+        nudge(up, -(over / 2 + 1));
+        nudge(down, over / 2 + 1);
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+}
+
+function nudge(l, dy) {
+  l.tx.attr("y", +l.tx.attr("y") + dy);
+  if (l.leader) l.leader.attr("y1", +l.leader.attr("y1") + dy);
+}
+
+// The label out at sea ("Málaga −41,5"), with a line to the province; back
+// where it was if no place fits.
+function offshore(lab, l, path, fits) {
+  const [[x0], [, y1]] = path.bounds(l.f);
+  const [cx, cy] = path.centroid(l.f);
+  const t = l.tx;
+  const was = { x: t.attr("x"), y: t.attr("y"), anchor: t.attr("text-anchor"), kids: [...t.node().childNodes].map((n) => n.cloneNode(true)) };
+  const nameClass = t.select("tspan").attr("class");
+  const line = () => {
+    t.selectAll("tspan").remove();
+    t.append("tspan").attr("class", nameClass).text(l.name);
+    t.append("tspan").attr("class", "pval").attr("dx", "0.3em").text(l.value);
+  };
+  const lines = (x) => {
+    t.selectAll("tspan").remove();
+    t.append("tspan").attr("class", nameClass).attr("x", x).attr("dy", "-0.2em").text(l.name);
+    t.append("tspan").attr("class", "pval").attr("x", x).attr("dy", "1.15em").text(l.value);
+  };
+  const low = cy + (y1 - cy) * 0.35;
+  const tries = l.key === "cadiz"
+    ? [() => { line(); return [x0 - 5, low, "end"]; }, () => { lines(x0 - 5); return [x0 - 5, low, "end"]; }, () => { line(); return [cx, y1 + 13, "middle"]; }]
+    : [() => { line(); return [cx - 8, y1 + 13, "start"]; }, () => { line(); return [cx + 8, y1 + 13, "end"]; }];
+  for (const make of tries) {
+    const [x, y, anchor] = make();
+    t.attr("x", x).attr("y", y).attr("text-anchor", anchor);
+    if (!fits(l)) continue;
+    const b = t.node().getBBox();
+    const ax = anchor === "end" ? b.x + b.width + 1 : anchor === "start" ? b.x + 8 : b.x + b.width / 2;
+    const ay = anchor === "end" ? b.y + b.height / 2 : b.y;
+    l.leader = lab.insert("line", "text").attr("class", "leader").attr("x1", ax).attr("y1", ay).attr("x2", cx).attr("y2", cy);
+    return true;
+  }
+  t.attr("x", was.x).attr("y", was.y).attr("text-anchor", was.anchor);
+  t.node().replaceChildren(...was.kids);
+  return false;
 }
 
 // The colour domain of a series of maps: the 2nd to the 98th percentile of all

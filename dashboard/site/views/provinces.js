@@ -1,7 +1,7 @@
 // Andalusia province by province: the answers that set the provinces apart,
 // as small maps, and what makes each province stand out.
 import { d3, el, $, state, setTitle, getJSON, cssVar, f1, f2, fInt } from "../lib/core.js";
-import { loadProvincias, contrastMap, itemTitle, itemSub, itemSentence, itemHref, itemPeriod, provName, chipLabels } from "../lib/provcontrasts.js";
+import { loadProvincias, contrastMap, itemTitle, itemSub, itemSentence, itemHref, itemPeriod, provName, chipLabels, distinctItems, provRank, mapSpan } from "../lib/provcontrasts.js";
 import { PROVINCES, provinceMap } from "../lib/map.js";
 import { colourFor, PARTY_ORDER, ramp } from "../lib/colours.js";
 import { place, SIZE, SIZE_LONG } from "../lib/pictos.js";
@@ -13,15 +13,21 @@ const loadZonas = async () => (ZONAS = ZONAS || (await getJSON("data/zonas.json"
 const fmtOf = (unit) => (unit === "saldo" ? (v) => `${v > 0 ? "+" : v < 0 ? "\u2212" : ""}${f1(Math.abs(v))}` : unit === "pct" ? (v) => `${f1(v)}\u00a0%` : f2);
 const SIZES = ["pueblo", "media", "grande"];
 const GEO = ["huelva", "sevilla", "cordoba", "jaen", "cadiz", "malaga", "granada", "almeria"];
+// A line of dots never narrower than 1 point of a mean or 10 of a share or a balance.
+const minSpan = (unit) => (unit === "media" || unit === "nota" ? 1 : 10);
+function widen(lo, hi, unit) {
+  const s = minSpan(unit);
+  if (hi - lo >= s) return [lo, hi];
+  const c = (lo + hi) / 2;
+  return unit === "pct" ? [Math.max(0, c - s / 2), Math.max(0, c - s / 2) + s] : [c - s / 2, c + s / 2];
+}
 
-// Towns, middle-sized towns and big cities in each province: three maps on one
-// scale and a row per province with its three zones.
 // Every answer at once: towns, middle-sized towns and big cities of all
 // Andalusia, each with its little drawing, on one line per answer.
 function zoneOverview(host, items) {
   const grid = el("div", { class: "pf-grid zone-grid" });
   host.replaceChildren(
-    el("p", { class: "sub", text: "Las preguntas en las que más se separan los pueblos de las grandes ciudades, de la diferencia más grande y estable a la menor. Pulsa una para verla provincia a provincia." }),
+    el("p", { class: "sub", text: "Las preguntas en las que más se separan los pueblos de las grandes ciudades, una por tema, de la diferencia más grande y estable a la menor. Pulsa una para verla provincia a provincia." }),
     el("ul", { class: "zone-key" }, SIZES.map((sz) => el("li", {}, place(sz, { size: 20 }), SIZE_LONG[sz]))),
     grid);
   items.forEach((it, k) => {
@@ -36,7 +42,7 @@ function zoneOverview(host, items) {
     grid.append(card);
     // Three rows with the place drawings, a dot at each value, Andalusia dashed.
     const vals = it.sizes.flatMap((x) => [x.lo, x.hi]).concat([it.total]);
-    let lo = d3.min(vals), hi = d3.max(vals);
+    let [lo, hi] = widen(d3.min(vals), d3.max(vals), it.unit);
     if (it.unit === "pct") lo = Math.max(0, lo - (hi - lo) * 0.25);
     const pad = (hi - lo) * 0.08 || 1;
     const width = Math.max(220, rows.clientWidth || 300), rowH = 38, labW = 138, valW = 58;
@@ -65,7 +71,8 @@ function zoneOverview(host, items) {
 async function renderZones(host, params, token) {
   const z = await loadZonas();
   if (token != null && token !== state.routeToken) return;
-  const items = ((z && z.items) || []).slice(0, 12);
+  // One question per family (the political climate once, not three times; the media once).
+  const items = distinctItems((z && z.items) || []).slice(0, 12);
   if (!items.length) { host.replaceChildren(el("p", { class: "hint", text: "Las zonas todavía no están disponibles." })); return; }
   if (params.get("z") == null) { zoneOverview(host, items); return; }
   const k = Math.min(items.length - 1, Math.max(0, parseInt(params.get("z") || "0", 10) || 0));
@@ -73,13 +80,12 @@ async function renderZones(host, params, token) {
   const fmt = fmtOf(it.unit);
   const labels = chipLabels(items);
   const chips = el("div", { class: "map-chips", role: "group", "aria-label": "Qué pregunta ver" },
-    items.map((x, j) => el("a", { class: "chip-link", href: `#/territorio?ver=zonas&z=${j}`, "aria-pressed": j === k ? "true" : "false", text: labels[j] })));
+    items.map((x, j) => el("a", { class: "chip-link", href: `#/territorio?ver=zonas&z=${j}`, "aria-pressed": j === k ? "true" : "false", title: itemTitle(x), text: labels[j] })));
   const cell = (p, sz) => it.cells[`${p}.${sz}`];
   const all = Object.values(it.cells).map((c) => c[0]);
   const signed = it.unit === "saldo", mean = it.unit === "media" || it.unit === "nota";
-  let lo = d3.min(all), hi = d3.max(all);
-  if (signed) { const m = Math.ceil(Math.max(Math.abs(lo), Math.abs(hi)) / 5) * 5; lo = -m; hi = m; }
-  else if (mean) { lo = Math.floor(lo * 10) / 10; hi = Math.ceil(hi * 10) / 10; } else { lo = Math.max(0, Math.floor(lo)); hi = Math.ceil(hi); }
+  // One colour scale for the three maps, never narrower than 1 point of a mean or 10 of a share or a balance.
+  const [lo, hi] = mapSpan(all, it.unit);
   const colour = PARTY_ORDER.includes(it.key) ? colourFor(it.key, 0, "party") : cssVar("--ord-pos-strong");
   const sizeOf = (sz) => it.sizes.find((x) => x.key === sz);
   const provs = PROVINCES.map((p) => p.key).filter((p) => cell(p, "grande") && cell(p, "pueblo"));
@@ -111,12 +117,13 @@ async function renderZones(host, params, token) {
   // The strip uses the range of the figures (with zero when they cross it); the maps keep the shared colour scale.
   let slo = d3.min(all), shi = d3.max(all);
   if (slo < 0 && shi > 0) { slo = Math.min(slo, 0); shi = Math.max(shi, 0); }
+  [slo, shi] = widen(slo, shi, it.unit);
   const spad = (shi - slo) * 0.08 || 1;
   if (!signed && !mean) slo = Math.max(0, slo - spad); else slo -= spad;
   const x = d3.scaleLinear().domain([slo, shi + spad]).nice().range([lw + 8, width - rw]);
   const svg = d3.create("svg").attr("viewBox", `0 0 ${width} ${GEO.length * rowH + 22}`).attr("width", width).attr("height", GEO.length * rowH + 22).attr("class", "zone-strip")
     .attr("role", "img").attr("aria-label", `${itemTitle(it)}: pueblos, ciudades medias y grandes ciudades en cada provincia`);
-  svg.append("g").attr("class", "axis x").attr("transform", `translate(0,${GEO.length * rowH + 2})`).call(d3.axisBottom(x).ticks(5).tickFormat((v) => (signed ? `${v > 0 ? "+" : ""}${v}` : mean ? f1(v) : `${v} %`)).tickSizeOuter(0));
+  svg.append("g").attr("class", "axis x").attr("transform", `translate(0,${GEO.length * rowH + 2})`).call(d3.axisBottom(x).ticks(width < 420 ? 4 : 5).tickFormat((v) => (signed ? `${v > 0 ? "+" : v < 0 ? "\u2212" : ""}${Math.abs(v)}` : mean ? f1(v) : `${v}\u00a0%`)).tickSizeOuter(0));
   GEO.forEach((p, i) => {
     const y = i * rowH + rowH / 2;
     svg.append("text").attr("class", "zs-prov").attr("x", lw).attr("y", y).attr("dy", "0.35em").attr("text-anchor", "end").text(provName(p));
@@ -143,16 +150,21 @@ export async function renderProvinces(id, params, token) {
   if (zonas) {
     const zh = el("div");
     host.replaceChildren(el("section", { class: "block" }, el("h2", { text: "Pueblos y ciudades" }), tabs, zh,
-      moreInfo("Cómo se calcula", el("p", { text: "Cada provincia se parte en tres zonas por el tamaño del municipio del entrevistado: pueblos de menos de 20.000 habitantes, ciudades de 20.000 a 100.000 y ciudades de más de 100.000. Se juntan las cuatro últimas oleadas de cada pregunta dentro del último año y medio (al menos tres), se omiten las zonas con menos de 150 entrevistas y solo entra una pregunta si la diferencia entre pueblos y grandes ciudades de Andalucía va en el mismo sentido en al menos dos de cada tres oleadas. El orden de la lista combina el tamaño de la diferencia entre pueblos y grandes ciudades y en cuántas provincias va en la misma dirección." }),
+      moreInfo("Cómo se calcula", el("p", { text: "Cada provincia se parte en tres zonas por el tamaño del municipio del entrevistado: pueblos de menos de 20.000 habitantes, ciudades de 20.000 a 100.000 y ciudades de más de 100.000. Se juntan las cuatro últimas oleadas de cada pregunta dentro del último año y medio (al menos tres), se omiten las zonas con menos de 150 entrevistas y solo entra una pregunta si la diferencia entre pueblos y grandes ciudades de Andalucía va en el mismo sentido en al menos dos de cada tres oleadas. El orden de la lista combina el tamaño de la diferencia entre pueblos y grandes ciudades y en cuántas provincias va en la misma dirección. De cada familia de preguntas (la situación política y el índice que la resume, los medios y las redes) sale solo la que más separa." }),
         el("p", { text: "El Barómetro no identifica el municipio: dentro de cada zona no se puede bajar más." }))));
     await renderZones(zh, params, token);
     return;
   }
   const pr = await loadProvincias();
   if (token != null && token !== state.routeToken) return;
-  const items = (pr && pr.items) || [];
   const prov = PROVINCES.some((p) => p.key === id) ? id : null;
-  const shown = prov ? items.filter((it) => it.values[prov] && it.values[prov].cls !== 0) : items;
+  // A province: the answers that set it apart, from its widest gap to the
+  // narrowest (in smallest changes worth telling, media weighing less, as in
+  // every list), one per family of questions: it may be another answer of the
+  // family than the one on the list of all the provinces.
+  const shown = prov
+    ? distinctItems(((pr && pr.all) || []).filter((it) => it.values[prov] && it.values[prov].cls !== 0).sort((a, b) => provRank(b, prov) - provRank(a, prov)))
+    : (pr && pr.items) || [];
   const picker = el("nav", { class: "prov-picker", "aria-label": "Elegir provincia" },
     el("a", { class: "chip-link", href: "#/territorio", "aria-current": prov ? null : "page", text: "Todas" }),
     PROVINCES.map((p) => el("a", { class: "chip-link", href: `#/territorio/${p.key}`, "aria-current": prov === p.key ? "page" : null, text: p.label })));
@@ -162,11 +174,12 @@ export async function renderProvinces(id, params, token) {
       el("h2", { text: prov ? `Qué distingue a ${provName(prov)}` : "Lo que separa a las provincias" }),
       tabs,
       el("p", { class: "sub", text: prov
-        ? `Las respuestas en las que ${provName(prov)} se separa con claridad del conjunto de Andalucía en el último año y medio.`
-        : "Las respuestas en las que más difieren las ocho provincias en el último año y medio, de la diferencia más grande y estable a la menor. Pulsa un mapa para ver la serie." }),
+        ? `Las respuestas en las que ${provName(prov)} se separa con claridad del conjunto de Andalucía en el último año y medio, de la diferencia más grande a la menor.`
+        : "Las respuestas en las que más difieren las ocho provincias en el último año y medio, una por tema, de la diferencia más grande y estable a la menor. Pulsa un mapa para ver la serie." }),
       picker,
       grid,
       moreInfo("Cómo se calcula", el("p", { text: "Nada sale de una sola encuesta. Cada mapa junta las cuatro últimas oleadas de la pregunta dentro del último año y medio (unas 1.800 entrevistas por provincia en lugar de 450), o las tres últimas encuestas anuales de Identidad; una pregunta con menos de tres no entra. Una provincia se separa del conjunto de Andalucía si su diferencia supera un margen que es el error de muestreo o, si es mayor, lo que esa diferencia se mueve de una oleada a otra, con la corrección de Holm por las ocho provincias, y si además se repite en al menos dos de cada tres oleadas. Las preguntas del CIS se leen en sus barómetros mensuales. El orden de la lista combina el tamaño de la diferencia entre la provincia más alta y la más baja, cuánto se repite ese orden de una oleada a otra y cuántas provincias se separan." }),
+        el("p", { text: "De cada familia de preguntas sale una sola respuesta: la ideología se pregunta de cuatro maneras (la escala de 1 a 10, su media, sus tres grupos y el término con el que uno se define), el mejor partido para resolver los problemas se pregunta para los de uno, los de Andalucía y los de España, y un índice repite las preguntas que junta. Tampoco se repite una respuesta (Vox, la vivienda) entre preguntas distintas. La escala de color de cada mapa abarca al menos 10 puntos (1 en las medias), para que una diferencia pequeña no se pinte del color más claro al más oscuro." }),
         el("p", { text: "El Barómetro solo identifica la provincia y el tamaño del municipio de cada entrevistado: no permite bajar a comarcas ni municipios." }))));
   if (!shown.length) {
     grid.replaceWith(el("p", { class: "hint", text: prov ? `${provName(prov)} no se separa con claridad del resto de Andalucía en ninguna de estas respuestas.` : "No hay diferencias claras entre provincias en el último año y medio." }));
@@ -178,7 +191,7 @@ export async function renderProvinces(id, params, token) {
       el("h3", { text: itemTitle(it) }),
       el("p", { class: "sub", text: itemSub(it) }),
       mapHost,
-      el("p", { class: "prov-sentence", text: itemSentence(it) }),
+      el("p", { class: "prov-sentence", text: itemSentence(it, prov) }),
       el("p", { class: "prov-period", text: itemPeriod(it) }));
     grid.append(card);
     contrastMap(mapHost, it, { compact: true, selected: prov });

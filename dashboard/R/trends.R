@@ -8,15 +8,25 @@
 # which asks whether later waves tend to be higher (or lower) than earlier
 # ones, without assuming a straight line and with little weight for one odd
 # wave; the size of the trend is the Theil-Sen slope (the median of the slopes
-# between every pair of waves), times the length of the period. The p-values
-# of each horizon are corrected for the number of series (Benjamini-Hochberg),
-# and a trend is shown only when it also moves a minimum amount.
+# between every pair of waves), times the length of the period. The fitted
+# line is held within its scale (a share between 0 and 100 %) and the change
+# is read between its two ends as shown. The p-values of each horizon are
+# corrected for the number of series (Benjamini-Hochberg), and a trend is
+# shown only when it also moves a minimum amount. The last year needs a last
+# year: a series whose last wave is more than six months older than the
+# latest wave of its survey is not read on that horizon.
 
 TREND_FIRM <- "COTESA"
 TREND_MIN_POINTS <- c(medio = 5, largo = 8)
 TREND_MIN_YEARS <- c(medio = 1.2, largo = 3)
 TREND_MIN_CHANGE <- c(pct = 3, saldo = 6, media = 0.2, nota = 0.3)
 TREND_MIN_SHARE <- 5
+TREND_MAX_AGE <- 365.25 / 2
+TREND_BOUNDS <- list(pct = c(0, 100), saldo = c(-100, 100), nota = c(0, 10))
+clamp_unit <- function(v, unit) {
+  b <- TREND_BOUNDS[[unit]]
+  if (is.null(b)) v else pmin(b[2], pmax(b[1], v))
+}
 
 theil_sen <- function(t, y) {
   n <- length(y)
@@ -105,8 +115,11 @@ joint_trend <- function(p, t) {
   se <- sqrt(sum(l^2 * p$se[k]^2))
   c(v, v - 1.96 * se, v + 1.96 * se)
 }
-# The points of both sources on the Barómetro's level, or NULL.
-joint_points <- function(ref, other) {
+# The points of both sources on the Barómetro's level, or NULL. Like the
+# site's index, it starts with the Barómetro: the CIS joins from `start` (60
+# days before the first Barómetro of the question), and its decades before
+# that are its own line, not the index.
+joint_points <- function(ref, other, start = min(ref$date) - 60) {
   ref$se <- joint_se(ref)
   other$se <- joint_se(other)
   fill <- function(x) { x$se[is.na(x$se)] <- stats::median(x$se, na.rm = TRUE); x }
@@ -115,6 +128,7 @@ joint_points <- function(ref, other) {
   if (anyNA(ref$se) || anyNA(other$se) || nrow(ref) < 3 || nrow(other) < 3) return(NULL)
   off <- joint_offset(ref, other)
   if (is.null(off)) return(NULL)
+  other <- other[other$date >= start, , drop = FALSE]
   other$v <- other$v - off
   other$lo <- other$lo - off
   other$hi <- other$hi - off
@@ -136,12 +150,15 @@ build_trends <- function(ind_dir, indicators, waves, log, noise_factor = 4, nois
   latest_cis <- if (any(!is_bar)) max(date_of[!is_bar], na.rm = TRUE) else latest
   firm_dates <- date_of[firm_of == TREND_FIRM]
   cis_from <- if (any(!is_bar)) min(date_of[!is_bar], na.rm = TRUE) else NA
+  # The long run starts when each series can (the trend firm, the last change
+  # of question): no single year names it, each card gives its own window.
   horizons <- list(
     medio = list(from = latest - 730, label = "Último año frente al anterior"),
-    largo = list(from = min(firm_dates), label = paste("Desde", format(min(firm_dates), "%Y")))
+    largo = list(from = min(firm_dates), label = "Últimos años")
   )
   cand <- list()
   skipped <- list()
+  n_stale <- 0
   skip <- function(ind, tg, reason) skipped[[length(skipped) + 1]] <<- list(indicator = ind$id, series = tg$series, key = tg$key, label = tg$label, unit = tg$unit, verdict = "sin_lectura", reason = reason)
   for (ind in indicators) {
     fam <- ind$family %||% ""
@@ -183,8 +200,9 @@ build_trends <- function(ind_dir, indicators, waves, log, noise_factor = 4, nois
           if (!w %in% bar$id || is.null(v) || is.null(v[[1]])) return(NULL)
           data.frame(wave = w, date = date_of[[w]], firm = "CIS", v = v[[1]], lo = v[[2]] %||% NA, hi = v[[3]] %||% NA, stringsAsFactors = FALSE)
         }))
-        # The CENTRA's waves of the trend firm and the CIS's, on one level.
-        if (!is.null(cis_pts) && nrow(cis_pts) >= 3) joint <- joint_points(pts[pts$firm == TREND_FIRM, ], cis_pts)
+        # The CENTRA's waves of the trend firm and the CIS's, on one level,
+        # from the first Barómetro of the question (of any firm) on, as on the site.
+        if (!is.null(cis_pts) && nrow(cis_pts) >= 3) joint <- joint_points(pts[pts$firm == TREND_FIRM, ], cis_pts, start = min(pts$date) - 60)
       }
       if (!is.null(joint)) {
         # The drawn line: the trend of both sources at each of their waves.
@@ -214,9 +232,14 @@ build_trends <- function(ind_dir, indicators, waves, log, noise_factor = 4, nois
         h_from <- if (cis_series) (if (h == "medio") slatest - 730 else max(cis_from, horizons[[h]]$from)) else horizons[[h]]$from
         use <- pts[pts$firm %in% sfirm & pts$date >= max(h_from, cut), ]
         if (h == "medio") {
+          # A series last asked more than six months before the latest wave of
+          # its survey has no last year: its "last year" would be an older one.
+          if (!nrow(use)) next
+          if (as.numeric(slatest - max(use$date)) > TREND_MAX_AGE) { n_stale <- n_stale + 1; next }
           # The last twelve months against the twelve before: the mean of the
           # waves of each year, with the spread between waves as its error.
-          in_now <- use$date > slatest - 365
+          split <- slatest - 365
+          in_now <- use$date > split
           now <- use$v[in_now]
           before <- use$v[!in_now]
           if (length(now) < 2 || length(before) < 2) next
@@ -237,6 +260,8 @@ build_trends <- function(ind_dir, indicators, waves, log, noise_factor = 4, nois
             horizon = h, indicator = ind$id, title = ind$title, family = ind$family_title %||% "", series = tg$series, key = tg$key,
             label = tg$label, unit = tg$unit, slope = NA, change = mean(now) - mean(before), before = round(mean(before), 2), now = round(mean(now), 2),
             p = tt$p.value, n = nrow(use), from = use$wave[1], to = use$wave[nrow(use)],
+            # The two years: the last wave of the first, the first of the second, and the date between them.
+            before_to = use$wave[max(which(!in_now))], now_from = use$wave[min(which(in_now))], split = format(split),
             points = drawn %||% lapply(seq_len(nrow(pts)), function(i) list(pts$wave[i], round(pts$v[i], 2), round(pts$lo[i], 2), round(pts$hi[i], 2), pts$firm[i] %in% sfirm))
           )
           next
@@ -246,10 +271,13 @@ build_trends <- function(ind_dir, indicators, waves, log, noise_factor = 4, nois
         if (max(t) < TREND_MIN_YEARS[[h]]) next
         slope <- theil_sen(t, use$v)
         intercept <- stats::median(use$v - slope * t)
+        # The ends of the fitted line within the scale (a share does not fall
+        # below 0 %), and the change between them as the card shows it.
+        ends <- clamp_unit(c(intercept, intercept + slope * max(t)), tg$unit)
         cand[[length(cand) + 1]] <- list(
           horizon = h, indicator = ind$id, title = ind$title, family = ind$family_title %||% "", series = tg$series, key = tg$key,
-          label = tg$label, unit = tg$unit, slope = slope, change = slope * max(t), p = mann_kendall_p(use$v), n = nrow(use),
-          fit_from = round(intercept, 2), fit_to = round(intercept + slope * max(t), 2),
+          label = tg$label, unit = tg$unit, slope = slope, change = ends[2] - ends[1], p = mann_kendall_p(use$v), n = nrow(use),
+          fit_from = round(ends[1], 2), fit_to = round(ends[2], 2),
           from = use$wave[1], to = use$wave[nrow(use)],
           points = drawn %||% lapply(seq_len(nrow(pts)), function(i) list(pts$wave[i], round(pts$v[i], 2), round(pts$lo[i], 2), round(pts$hi[i], 2), pts$firm[i] %in% sfirm))
         )
@@ -275,6 +303,7 @@ build_trends <- function(ind_dir, indicators, waves, log, noise_factor = 4, nois
     resumen[[x$indicator]] <- c(resumen[[x$indicator]], list(e))
   }
   for (x in skipped) resumen[[x$indicator]] <- c(resumen[[x$indicator]], list(x[setdiff(names(x), "indicator")]))
+  if (n_stale) log(sprintf("trends medio: %d series left out, their last wave more than six months before the latest of their survey", n_stale))
   out <- lapply(names(horizons), function(h) {
     cs <- Filter(function(x) identical(x$horizon, h), cand)
     if (!length(cs)) return(list(id = h, label = horizons[[h]]$label, n_tested = 0, items = list()))

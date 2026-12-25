@@ -1,6 +1,8 @@
-# The CIS barometers in the panel: the respondents living in Andalusia
-# (CCAA = 1) in the CIS's monthly barometers, weighted with the CIS's regional
-# weight (PESOCCAA), estimated with the same functions as the CENTRA's waves.
+# The CIS studies in the panel (barometers since 1979 and the Andalusian
+# studies): the respondents living in Andalusia (CCAA = 1, or the Andalusian
+# provinces in the older files), weighted with the CIS's regional weight
+# (PESOCCAA) where the file has it, else its national weight (PESO), else none;
+# estimated with the same functions as the CENTRA's waves.
 #
 # The CIS's microdata are read only where they are on the builder's computer
 # (the cismcp data folder, CIS_MCP_DATA_DIR). Every estimate is kept in
@@ -25,7 +27,11 @@ cis_waves <- function() {
   data.frame(
     id = vapply(st, `[[`, "", "id"), series = "cis", label = vapply(st, `[[`, "", "label"), firm = "CIS",
     start = vapply(st, `[[`, "", "start"), end = vapply(st, `[[`, "", "end"), doi = NA_character_, report_doi = NA_character_,
-    url = paste0("https://www.cis.es/es/estudios"), n = vapply(st, function(s) as.integer(s$n), 0L), weight = "PESOCCAA",
+    url = paste0("https://www.cis.es/es/estudios"), n = vapply(st, function(s) as.integer(s$n), 0L),
+    # The weight the estimates use (cis_sample): gen_specs_hist.py writes it for
+    # the older studies, null when the file has none and the study goes
+    # unweighted; the barometers since July 2023 (gen_specs.py) all bring PESOCCAA.
+    weight = vapply(st, function(s) if ("weight" %in% names(s)) s$weight %||% NA_character_ else "PESOCCAA", ""),
     # An Andalusian study of the CIS (pre- and post-electoral, regional barometers) by its title.
     title = vapply(st, function(s) s$title %||% NA_character_, ""),
     stringsAsFactors = FALSE

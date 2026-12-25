@@ -176,6 +176,10 @@ families <- lapply(Filter(function(s) !identical(s$id, "desgloses"), specs), fun
 # questions of three or more Barómetros, for the coverage and the front pages.
 questions <- build_explorer(ns$question_table(), waves[waves$series == "barometro" & waves$microdata, ], out, log,
   weight_maps = weight_maps(specs), curated = attr(indicators, "curated"))
+# A guard: far fewer questions than the microdata hold means the explorer broke
+# (a helper of another file shadowing one of its functions did it once), and a
+# broken site is not published.
+if (length(questions) < 1500) stop(sprintf("explorer: only %d questions with estimates (expected about 1.900): not publishing", length(questions)))
 # The CIS's barometers: every question of their Andalusian respondents (from
 # their files here, or from the estimates kept in dashboard/cis/explorer).
 questions <- c(questions, tryCatch(cis_explorer(out, log, waves[waves$series == "barometro" & waves$microdata, ], curated = attr(indicators, "curated")), error = function(e) {

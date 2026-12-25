@@ -7,7 +7,8 @@
 # the spread between the highest and the lowest province, in units of that
 # smallest change, weighted by how well the provincial order repeats from wave
 # to wave, plus the number of provinces that separate. Spreads under 1.5 units
-# are left out.
+# are left out, and the list keeps one answer per family of questions and each
+# answer once (QUESTION_FAMILY).
 PROV_KEYS <- c("almeria", "cadiz", "cordoba", "granada", "huelva", "jaen", "malaga", "sevilla")
 PROV_NEUTRAL <- c("otros", "ninguno", "blanco", "nulo", "no_votaria", "no_voto", "no_edad", "ns", "nc", "no_procede", "ns_nc", "know")
 
@@ -15,7 +16,7 @@ PROV_NEUTRAL <- c("otros", "ninguno", "blanco", "nulo", "no_votaria", "no_voto",
 # parties, government, politics, economy, problems and identity in full;
 # ideology and religiosity a little less; recalled past vote less (in age it is
 # partly mechanical); media and social networks much less. Lists keep at most
-# MEDIA_CAP items about media.
+# MEDIA_CAP items about media (with one item per family, the media are one).
 TOPIC_WEIGHT <- c(partidos_simpatia = 1, partidos_intencion = 1, partidos_recuerdo = 0.6, lideres = 1, politica = 1, economia = 1,
   problemas = 1, ideologia = 0.85, identidad = 1, medios = 0.35)
 MEDIA_CAP <- 2
@@ -23,27 +24,121 @@ topic_weight <- function(ind) {
   w <- TOPIC_WEIGHT[ind$family %||% ""]
   if (is.na(w)) 0.8 else unname(w)
 }
-# The best of each list, with at most two series of one indicator and MEDIA_CAP about media.
-cap_list <- function(cand, top, per_indicator = 2) {
-  cand <- cand[order(-vapply(cand, `[[`, 0, "score"))]
-  seen <- list(); keep <- list(); media <- 0
-  for (x in cand) {
-    n_seen <- seen[[x$indicator]] %||% 0
-    if (n_seen >= per_indicator) next
-    if (identical(x$family, "medios")) {
-      if (media >= MEDIA_CAP) next
-      media <- media + 1
-    }
-    seen[[x$indicator]] <- n_seen + 1
-    x$score <- NULL
-    keep[[length(keep) + 1]] <- x
-    if (length(keep) >= top) break
+
+# Families of questions that tell one story: the same question in two surveys,
+# the views of one question (its mean, its groups, its scale, the term one
+# picks), an index and the questions it joins, the same question about
+# oneself, Andalusia and Spain, a leader rated, trusted or judged by the
+# record of his government. A list keeps one answer per family and each answer
+# once (Vox once, whether as the vote, the closest party or the party for
+# one's problems). site/lib/provcontrasts.js keeps the same table for files
+# built before the family was written into them (qfamily).
+QUESTION_FAMILY <- list(
+  ideologia = c("ideologia_media", "ideologia_grupos", "ideologia_escala", "identificacion_ideologica"),
+  voto = c("intencion_voto", "cis_intencion_generales"),
+  simpatia = c("simpatia_partido", "simpatia_partido_identidad"),
+  recuerdo = c("recuerdo_2018", "recuerdo_2022", "recuerdo_2026", "participacion_recuerdo"),
+  partido_problemas = c("partido_problemas_personales", "partido_problemas_andalucia", "partido_problemas_espana"),
+  problema_general = c("problema_andalucia", "problema_espana"),
+  problema_personal = "problema_personal",
+  economia_personal = c("economia_personal_actual", "economia_personal_pasado", "economia_personal_futuro", "indice_economia_personal"),
+  economia_general = c("economia_andalucia_actual", "economia_andalucia_pasado", "economia_andalucia_futuro", "economia_andalucia_meses",
+    "indice_economia_andaluza", "cis_economia_espana"),
+  hogar = "ingresos_hogar",
+  empleo = "riesgo_paro",
+  clase = "cis_clase_subjetiva",
+  clima_politico = c("politica_andalucia_actual", "politica_andalucia_pasado", "politica_andalucia_futuro", "politica_andaluza_rumbo", "indice_clima_politico"),
+  politica_espanola = c("politica_espanola_rumbo", "politica_espanola_rumbo_andalucia"),
+  `lider:juanma_moreno` = c("gestion_junta", "gestion_moreno", "indice_gobierno_andaluz"),
+  `lider:sanchez` = "gestion_sanchez",
+  pertenencia = c("sentimiento_pertenencia", "sentimiento_pertenencia_barometro", "escala_andaluz_espanol", "indice_identidad_andaluza"),
+  provincia = "identidad_provincial",
+  orgullo = c("orgullo_andaluz", "orgullo_espanol"),
+  imagen = c("imagen_resto_espana", "imagen_evolucion_anual", "imagen_evolucion_cuatro_anos"),
+  bandera = c("bandera_evoca", "bandera_ideologia_partido"),
+  acento = "critica_acento",
+  riesgo = "disposicion_riesgo_identidad",
+  religion = c("religiosidad", "cis_religion"),
+  medios = c("medios_informacion", "red_mas_usada", "redes_frecuencia", "hogar_fijo_internet"),
+  simbolos = "identificacion_simbolos",
+  presidente = "cis_preferencia_presidente"
+)
+# Batteries whose items are separate objects (each symbol, each leader): a
+# family per item; a leader's is the same in every battery that rates him.
+QUESTION_LEADERS <- c("valoracion_lideres", "cis_lideres_nacionales", "cis_confianza_lideres")
+QUESTION_BATTERY <- c("identificacion_simbolos", QUESTION_LEADERS)
+
+fold_text <- function(s) trimws(tolower(chartr("áéíóúüñÁÉÍÓÚÜÑ", "aeiouunAEIOUUN", s %||% "")))
+title_words <- function(s) {
+  w <- strsplit(gsub("[^a-z0-9]+", " ", fold_text(gsub("\\([^)]*\\)", " ", s %||% ""))), " ")[[1]]
+  w <- w[nchar(w) > 2 & !w %in% c("que", "los", "las", "del", "con", "por", "una", "uno", "sus", "mas", "para", "como", "cis", "encuesta", "entre")]
+  unique(substr(w, 1, 5))
+}
+table_family <- function(id) {
+  hit <- names(QUESTION_FAMILY)[vapply(QUESTION_FAMILY, function(ids) id %in% ids, logical(1))]
+  if (length(hit)) hit[1] else NULL
+}
+# The family of an answer. A question the table does not know joins another
+# whose title shares most of its words (three of four), or stands alone.
+question_family <- function(id, series = "main", indicators = list()) {
+  if (id %in% QUESTION_BATTERY && !is.null(series) && !identical(series, "main")) {
+    return(paste(if (id %in% QUESTION_LEADERS) "lider" else table_family(id) %||% id, series, sep = ":"))
   }
-  keep
+  fam <- table_family(id)
+  if (!is.null(fam)) return(fam)
+  titles <- vapply(indicators, function(i) i$title %||% "", "")
+  ids <- vapply(indicators, function(i) i$id %||% "", "")
+  a <- title_words(titles[match(id, ids)])
+  fam <- id
+  best <- 0
+  for (j in which(ids != id)) {
+    b <- title_words(titles[j])
+    common <- length(intersect(a, b))
+    r <- common / max(1, min(length(a), length(b)))
+    if (common >= 2 && r >= 0.75 && r > best) {
+      best <- r
+      fam <- table_family(ids[j]) %||% min(id, ids[j])
+    }
+  }
+  fam
+}
+# The answer itself, to show it once: the party, the problem, the leader.
+family_answer_key <- function(x) {
+  if (x$indicator %in% QUESTION_BATTERY && !identical(x$series, "main")) return(fold_text(x$series_label %||% x$series))
+  if (x$key %in% c("saldo", "mean")) return(NA_character_)
+  fold_text(x$label)
+}
+
+# The best of each list: one answer per family of questions and each answer
+# once, at most two series of one indicator and MEDIA_CAP about media. With
+# rest = TRUE, also the answers left out (for the page of each province).
+cap_list <- function(cand, top, per_indicator = 2, rest = FALSE) {
+  cand <- cand[order(-vapply(cand, `[[`, 0, "score"))]
+  seen <- list(); fams <- character(0); answers <- character(0); keep <- list(); other <- list(); media <- 0
+  for (x in cand) {
+    x$score <- NULL
+    n_seen <- seen[[x$indicator]] %||% 0
+    fam <- x$qfamily %||% x$indicator
+    ans <- family_answer_key(x)
+    is_media <- identical(x$family, "medios")
+    if (length(keep) >= top || n_seen >= per_indicator || fam %in% fams || (!is.na(ans) && ans %in% answers) || (is_media && media >= MEDIA_CAP)) {
+      if (rest) other[[length(other) + 1]] <- x
+      next
+    }
+    if (is_media) media <- media + 1
+    seen[[x$indicator]] <- n_seen + 1
+    fams <- c(fams, fam)
+    if (!is.na(ans)) answers <- c(answers, ans)
+    keep[[length(keep) + 1]] <- x
+  }
+  if (rest) list(keep = keep, rest = other) else keep
 }
 
 province_keys <- function(ind) {
   form <- ind$form %||% list()
+  # A 1-10 scale is read by its mean and its three groups (ideologia_media,
+  # ideologia_grupos): its single points ("6") say nothing on their own.
+  if (identical(form$type, "escala_numerica")) return(character(0))
   if (!is.null(form$headline)) return(c(if (!is.null(ind$saldo)) "saldo", paste0("b_", form$headline)))
   if (!is.null(ind$saldo)) return("saldo")
   if (identical(ind$kind, "mean") || identical(ind$kind, "rating")) return("mean")
@@ -167,6 +262,7 @@ build_provinces <- function(ind_dir, indicators, waves, log, months = 15, top = 
           vals <- lapply(PROV_KEYS, function(p) list(v = round(v[[p]], 2), lo = round(v[[p]] - 1.96 * se[[p]], 2), hi = round(v[[p]] + 1.96 * se[[p]], 2), n = n[[p]], cls = cls[[p]]))
           names(vals) <- PROV_KEYS
           best <- list(id = paste(ind$id, s, k, sep = "."), indicator = ind$id, title = ind$title, family = ind$family %||% "",
+            qfamily = question_family(ind$id, s, indicators),
             series = s, series_label = series_label(s), key = k, label = province_label(ind, k), unit = unit,
             waves = I(use), from = use[1], to = use[length(use)], values = vals, total = round(v_tot, 2),
             spread = round(spread, 2), distinct = distinct, rel = round(rel, 2), persist = if (is.na(persist)) NULL else persist,
@@ -176,8 +272,12 @@ build_provinces <- function(ind_dir, indicators, waves, log, months = 15, top = 
       if (!is.null(best) && best$score > 0) cand[[length(cand) + 1]] <- best
     }
   }
-  if (!length(cand)) return(list(latest = format(latest), items = list()))
-  keep <- cap_list(cand, top)
-  log(sprintf("provinces: %d answers with a clear provincial pattern in the last %d months, %d kept", length(cand), months, length(keep)))
-  list(latest = format(latest), months = months, items = keep)
+  if (!length(cand)) return(list(latest = format(latest), items = list(), alt = list()))
+  # items: the list, one answer per family; alt: the answers it leaves out,
+  # for the page of each province (what sets one province apart may be
+  # another answer of a family than the one on the list).
+  capped <- cap_list(cand, top, rest = TRUE)
+  log(sprintf("provinces: %d answers with a clear provincial pattern in the last %d months, %d on the list, %d more for the pages of each province",
+    length(cand), months, length(capped$keep), min(top, length(capped$rest))))
+  list(latest = format(latest), months = months, items = capped$keep, alt = utils::head(capped$rest, top))
 }

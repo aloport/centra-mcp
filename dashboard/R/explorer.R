@@ -431,6 +431,8 @@ collapse_batteries <- function(table) {
     # "NO SABE" is "No sabe".
     caps <- !is.na(items) & ((items == toupper(items) & grepl("[[:upper:]]{2}", items) & !grepl("^[[:upper:]]{2,5}$", items)) | items == "NO")
     items[caps] <- paste0(substr(items[caps], 1, 1), tolower(substr(items[caps], 2, nchar(items[caps]))))
+    # "Conocimiento Juanma Moreno" beside "Juanma Moreno": the person.
+    items <- sub("^Conocimiento( de)?\\s*", "", items, ignore.case = TRUE)
     # "de Juanma Moreno" beside "Juan Marín": the name.
     items <- sub("^(de|del)\\s+(?=[[:upper:]])", "", items, perl = TRUE)
     if (any(!nzchar(items))) next

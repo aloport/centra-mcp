@@ -130,9 +130,13 @@ async function main() {
   $("#cov-search").addEventListener("input", renderCoverage);
   const m = state.meta;
   $("#source-line").textContent = m.source;
+  // The CENTRA's interviews, and the CIS's Andalusian respondents apart.
+  const centra = m.waves.filter((w) => w.series !== "cis" && w.microdata !== false), cis = m.waves.filter((w) => w.series === "cis");
+  const people = (ws) => fInt(ws.reduce((s, w) => s + (w.n || 0), 0));
   $("#foot-stats").replaceChildren(`Versión de los datos: ${new Date(`${m.built_at.slice(0, 10)}T12:00:00`).toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" })}`,
     ...(m.commit ? [" · código ", el("a", { href: `https://github.com/aloport/centra-mcp/tree/${m.commit}/dashboard`, text: m.commit })] : []),
-    ` · ${fInt(m.waves.filter((w) => w.series === "barometro" && w.microdata !== false).length)} Barómetros y ${fInt(m.waves.filter((w) => w.series === "identidad" && w.microdata !== false).length)} encuestas de Identidad con microdatos · ${fInt(m.waves.reduce((s, w) => s + (w.n || 0), 0))} entrevistas`);
+    ` · ${fInt(centra.filter((w) => w.series === "barometro").length)} Barómetros y ${fInt(centra.filter((w) => w.series === "identidad").length)} encuestas de Identidad con microdatos (${people(centra)} entrevistas)`,
+    cis.length ? ` y ${fInt(cis.length)} encuestas del CIS, con ${people(cis)} entrevistados en Andalucía` : "");
   let resize;
   let lastW = window.innerWidth;
   window.addEventListener("resize", () => {

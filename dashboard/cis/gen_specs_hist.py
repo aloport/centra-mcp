@@ -132,13 +132,18 @@ for code, s in H.items():
     if code not in LIST or int(code) >= FIRST_RECENT or s.get("n_andalucia", 0) < MIN_AND:
         continue
     label, start, end = wave_label(code, s)
-    e = {"code": code, "id": f"cis-{code}", "label": label, "start": start, "end": end, "n": s["n_andalucia"]}
+    # The weight the estimates use (cis_sample in R/cis.R): the file's PESOCCAA,
+    # else its PESO; null when the file has neither and the study goes unweighted.
+    weight = s.get("weight") if isinstance(s.get("weight"), str) and s.get("weight") else None
+    e = {"code": code, "id": f"cis-{code}", "label": label, "start": start, "end": end, "n": s["n_andalucia"], "weight": weight}
     if LIST[code]["kind"] == "andalucia":
         e["title"] = LIST[code]["title"]
     hist.append(e)
 hist.sort(key=lambda x: x["start"])
 est["studies"] = hist + recent
-est["note"] = "Estudios del CIS con microdatos en el ordenador de quien construye el panel: sus entrevistados de Andalucía (CCAA = 1, o las provincias andaluzas en los ficheros sin comunidad), con la ponderación autonómica del CIS cuando el fichero la trae."
+est["note"] = ("Estudios del CIS con microdatos en el ordenador de quien construye el panel: sus entrevistados de Andalucía (CCAA = 1, o las provincias andaluzas en los ficheros sin comunidad). "
+               "weight es el peso que trae el fichero y que usan las estimaciones: la ponderación autonómica (PESOCCAA) o, si no la tiene, el peso general (PESO); null, sin ponderar. "
+               "Los barómetros desde julio de 2023 (los de gen_specs.py) no lo llevan: todos traen PESOCCAA.")
 json.dump(est, open("dashboard/cis/estudios.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 ids = {e["id"]: e for e in hist}
 print(f"{len(hist)} historical CIS studies with at least {MIN_AND} Andalusian respondents")
@@ -204,6 +209,20 @@ SERIES = {
 }
 NEW_CATS = {"ucd": "UCD", "cds": "CDS", "upyd": "UPyD", "pa": "Partido Andalucista (PSA, PA)", "iu": "IU (PCE hasta 1986)", "cs": "Ciudadanos"}
 
+# Waves miscoded in the file for one indicator: PSOE 0,4 % and no PP in
+# November 1981; "otros" 53,8 % and no PSOE or UCD in April 1981.
+EXCLUDE = {"intencion_voto": ("cis-1294",), "cis_intencion_generales": ("cis-1279",)}
+TELEFONO = ("El CIS pasa de la entrevista en persona a la telefónica en abril de 2020: la respuesta intermedia "
+            "(«regular», «ni buena ni mala») cae de cerca del 40 % a poco más del 10 % y el saldo salta. No se compara "
+            "a través de este cambio; la diferencia con el resto de España, medida en la misma encuesta, sí.")
+CIS_BREAKS = {
+    "economia_personal_actual": [{"study": ">=2020-04-01", "note": TELEFONO, "affects": ["*"]}],
+    "cis_economia_espana": [{"study": ">=2020-04-01", "note": TELEFONO, "affects": ["*"]}],
+    "cis_religion": [{"study": "cis-3247", "affects": ["indiferente", "ateo", "agnostico"],
+                      "note": "Desde mayo de 2019 el CIS separa «agnóstico» y «ateo» de «indiferente, no creyente»; antes, todo no creyente iba en esta última."}],
+}
+est_dates = {e["id"]: e.get("start", "") for e in json.load(open("dashboard/cis/estudios.json", encoding="utf-8"))["studies"]}
+
 for (fam, ind_id), (target, build) in SERIES.items():
     spec = json.load(open(f"{SPECS}/{fam}.json", encoding="utf-8"))
     ind = next(i for i in spec["indicators"] if i["id"] == ind_id)
@@ -215,6 +234,17 @@ for (fam, ind_id), (target, build) in SERIES.items():
         ind["series"].append(se)
     se["waves"] = [w for w in se["waves"] if not (w["study"].startswith("cis-") and int(w["study"][4:]) < FIRST_RECENT)]
     se["waves"] = ws + se["waves"]
+    # Waves whose file codes the question otherwise (checked by hand): out.
+    se["waves"] = [w for w in se["waves"] if w["study"] not in EXCLUDE.get(ind_id, ())]
+    # Breaks of the CIS series, written here so that a new run keeps them.
+    ind["breaks"] = [b for b in (ind.get("breaks") or []) if b.get("auto") != "cis_hist"]
+    for b in CIS_BREAKS.get(ind_id, []):
+        study = b["study"]
+        if study.startswith(">="):
+            dates = sorted((est_dates.get(w["study"], ""), w["study"]) for w in se["waves"])
+            study = next((sid for d, sid in dates if d >= study[2:]), None)
+        if study:
+            ind["breaks"].append({"study": study, "note": b["note"], "affects": b["affects"], "auto": "cis_hist"})
     # The parties of earlier periods.
     if target.startswith("voto"):
         have = {c["key"] for c in ind["categories"]}

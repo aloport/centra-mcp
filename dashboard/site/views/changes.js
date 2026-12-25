@@ -4,7 +4,7 @@
 import { d3, el, $, state, f1, f2, fInt, fSigned1, fSigned2, fMonthYear, waveMonth, arr, getJSON, waveIndex, waveName, download, setTitle } from "../lib/core.js";
 import { colourFor, paint } from "../lib/colours.js";
 import { waffle, reasonBars, noiseHistogram, forest, changeCards, isSig } from "../lib/explain.js";
-import { trendBoard } from "../lib/trends.js";
+import { trendBoard, boardItems, answerText } from "../lib/trends.js";
 import { moreInfo } from "../lib/ui.js";
 
 let TRENDS = null;
@@ -12,6 +12,12 @@ const loadTrends = async () => (TRENDS = TRENDS || (await getJSON("data/tendenci
 
 let ALL = null;
 const loadAll = async () => (ALL = ALL || (await getJSON("data/cambios.json")));
+
+// The comparisons of the last survey as the page shows them: answer by
+// answer (a theme band or a party bloc, "b_...", sums answers that are
+// compared one by one), each with its words, never its code.
+const isBand = (c) => String(c.key || "").startsWith("b_");
+const shown = (list) => arr(list).filter((c) => !isBand(c)).map((c) => ({ ...c, label: answerText(c.indicator, c.series, c.key, c.label) }));
 
 function seriesColour(it) {
   const ind = state.meta.indicators.find((i) => i.id === it.indicator);
@@ -70,18 +76,18 @@ export function intervalRows(items, { compact = false, spans = null } = {}) {
 
 // The front page block: what rises and falls most over the last year.
 // The home page shows the long run: what has risen or fallen steadily since the question is asked the same way.
-export async function moversBlock(host, { horizon = "largo", limit = 4 } = {}) {
+export async function moversBlock(host, { horizon = "largo", limit = 4, skip = [] } = {}) {
   const tr = await loadTrends();
   const h = tr && arr(tr.horizons).find((x) => x.id === horizon);
   if (!h || !arr(h.items).length) { host.remove(); return; }
   const board = el("div");
-  const since = h.from ? new Date(`${h.from}T12:00:00`).getFullYear() : null;
+  // Each card says its own window: the long run starts in a different year for each series.
   host.replaceChildren(
     el("div", { class: "section-head" }, el("div", {}, el("h2", { text: horizon === "largo" ? "La tendencia de fondo" : "Qué está cambiando" }),
-      el("p", { class: "sub", text: horizon === "largo" ? `Lo que sube o baja de forma sostenida${since ? ` desde ${since}` : ""}, sin contar los vaivenes de cada oleada.` : "Lo que más sube y más baja en el último año frente al anterior." }))),
+      el("p", { class: "sub", text: horizon === "largo" ? "Lo que sube o baja de forma sostenida en los últimos años, sin contar los vaivenes de cada oleada." : "Lo que más sube y más baja en el último año frente al anterior." }))),
     board,
     el("a", { class: "more", href: `#/cambios?plazo=${horizon}`, text: "Ver todas las tendencias" }));
-  trendBoard(board, h, tr.latest, { limit });
+  trendBoard(board, h, tr.latest, { limit, skip, minChange: tr.min_change });
 }
 
 export async function renderChanges(token) {
@@ -95,20 +101,24 @@ export async function renderChanges(token) {
   const horizons = tr ? arr(tr.horizons) : [];
   const plazo = ["corto", ...horizons.map((h) => h.id)].includes(params.get("plazo")) ? params.get("plazo") : (horizons.find((h) => h.id === "medio") ? "medio" : "corto");
   const lw = ch ? waves.get(ch.latest) : null;
-  const comps = all ? arr(all.comparisons) : [];
+  const comps = all ? shown(all.comparisons) : [];
   const kept = comps.filter((c) => c.kept);
   const sig = kept.filter((c) => c.q_bh != null && c.q_bh < 0.05);
   const excluded = comps.filter((c) => !c.kept);
   // The CIS: its last barometer against the one before, for its own questions.
   const chCis = state.meta.changes_cis;
   const lwCis = chCis ? waves.get(chCis.latest) : null;
-  const sigCis = all ? arr(all.comparisons_cis).filter((c) => c.kept && c.q_bh != null && c.q_bh < 0.05) : [];
-  const keptCis = all ? arr(all.comparisons_cis).filter((c) => c.kept) : [];
+  const compsCis = all ? shown(all.comparisons_cis) : [];
+  const sigCis = compsCis.filter((c) => c.kept && c.q_bh != null && c.q_bh < 0.05);
+  const keptCis = compsCis.filter((c) => c.kept);
   const byReason = d3.group(excluded, (c) => c.reason);
   // The year and the long run first: they rest on many surveys. The last
   // survey against the one before is one survey, with its noise: last.
+  // Each tab counts the cards it shows.
+  const minChange = (tr && tr.min_change) || undefined;
   const tabs = [
-    ...horizons.map((h) => ({ id: h.id, label: h.id === "medio" ? "Último año" : h.label, sub: h.id === "medio" ? "frente al año anterior, oleada a oleada" : "tendencia de fondo de todas las oleadas", n: h.n_found || 0 })),
+    ...horizons.map((h) => ({ id: h.id, label: h.id === "medio" ? "Último año" : h.id === "largo" ? "Últimos años" : h.label,
+      sub: h.id === "medio" ? "frente al año anterior, oleada a oleada" : "tendencia de fondo, sin los vaivenes de cada oleada", n: boardItems(h, [], minChange).length })),
     lw ? { id: "corto", label: "Última encuesta", sub: "una sola encuesta frente a la anterior: más ruido", n: sig.length + sigCis.length } : null,
   ].filter(Boolean);
   const go = (id) => { location.hash = `#/cambios${id === "medio" ? "" : `?plazo=${id}`}`; };
@@ -129,9 +139,9 @@ export async function renderChanges(token) {
     el("p", { class: "lede-sm", text: "Lo que sube y lo que baja en el Barómetro Andaluz y en los barómetros del CIS. Solo aparecen los cambios claros: los que van más allá de lo que las cifras se mueven por azar de una oleada a otra." }),
     tabBar, body,
     moreInfo("Cómo se detectan los cambios",
-      el("p", { text: "Última oleada: cada cifra se compara con la última oleada que hizo la misma pregunta, con la misma empresa de campo. Como las cifras del Barómetro se mueven bastante de una oleada a otra aunque nada cambie, el margen de cada comparación se multiplica por esa variación habitual, y se corrige por el número de comparaciones." }),
-      el("p", { text: "Último año: la media de las oleadas de los últimos doce meses frente a la de los doce anteriores, con el mismo margen." }),
-      el("p", { text: `Tendencia de fondo: si las oleadas posteriores tienden a dar cifras más altas (o más bajas) que las anteriores, con una prueba que no supone una línea recta y da poco peso a una oleada rara (Mann-Kendall); el tamaño es la pendiente mediana entre todas las parejas de oleadas. Solo cuentan las oleadas de ${tr ? tr.firm : "COTESA"}, la empresa de campo con más Barómetros, y las posteriores al último cambio de la pregunta.` }),
+      el("p", { text: "Última oleada: cada cifra se compara con la última oleada que hizo la misma pregunta, con la misma empresa de campo. Como las cifras del Barómetro se mueven bastante de una oleada a otra aunque nada cambie, el margen de cada comparación se multiplica por esa variación habitual, y se corrige por el número de comparaciones. Se compara respuesta a respuesta: los grandes temas de los problemas y los bloques de partidos suman respuestas que ya se comparan una a una." }),
+      el("p", { text: "Último año: la media de las oleadas de los últimos doce meses frente a la de los doce anteriores, con el mismo margen. Una pregunta que no se ha hecho en los últimos seis meses no entra: le falta el último año. Cada tarjeta dice qué oleadas promedia." }),
+      el("p", { text: `Tendencia de fondo: si las oleadas posteriores tienden a dar cifras más altas (o más bajas) que las anteriores, con una prueba que no supone una línea recta y da poco peso a una oleada rara (Mann-Kendall); el tamaño es la pendiente mediana entre todas las parejas de oleadas, y la línea no baja de 0 % ni pasa de 100 %. Solo cuentan las oleadas de ${tr ? tr.firm : "COTESA"}, la empresa de campo con más Barómetros, y las posteriores al último cambio de la pregunta, así que cada serie empieza cuando puede: cada tarjeta dice su periodo.` }),
       el("p", { text: "El CIS entra de dos formas. Sus preguntas propias (la economía de España, el líder preferido, el voto en unas generales...) se leen en sus barómetros mensuales, con su propia variación habitual entre oleadas. Donde el CIS y el Barómetro hacen la misma pregunta, la tendencia se lee en las dos encuestas juntas, con las cifras del CIS puestas en la escala del Barómetro (como el índice conjunto de los gráficos) y cada año pesado por la precisión de cada estimación." }),
       el("p", { text: `En los dos plazos largos se corrige por el número de series, y un cambio solo se muestra si además mueve al menos ${tr ? `${tr.min_change.pct} puntos un porcentaje, ${tr.min_change.saldo} un saldo o ${f1(tr.min_change.nota)} una nota` : "unos puntos"}.` })),
     ch ? moreInfo(`Detalles técnicos de la última oleada (${fInt(comps.length)} comparaciones)`, tech) : null);
@@ -151,7 +161,7 @@ export async function renderChanges(token) {
     if (sig.length) await changeCards(cards, sig, { link, latest: waveMonth(lw) });
     if (sigCis.length) await changeCards(cardsCis, sigCis, { link, latest: waveMonth(lwCis) });
   } else {
-    trendBoard(body, horizons.find((h) => h.id === plazo), tr.latest);
+    trendBoard(body, horizons.find((h) => h.id === plazo), tr.latest, { minChange });
   }
 
   if (ch) {

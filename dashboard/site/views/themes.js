@@ -2,7 +2,7 @@
 // longest first, and what is changing in it.
 import { el, $, state, arr, getJSON, setTitle, familiesByContinuity } from "../lib/core.js";
 import { bigCard, autoCfg } from "../lib/minicards.js";
-import { trendBoard } from "../lib/trends.js";
+import { trendBoard, boardItems } from "../lib/trends.js";
 import { THEME_ALIAS, themeIcon } from "../lib/themes-def.js";
 
 let TRENDS = null;
@@ -57,6 +57,7 @@ export async function renderThemes(id, token) {
   const ids = new Set(g.items.map((i) => i.id));
   const h = tr && arr(tr.horizons).find((x) => x.id === "medio");
   const items = h ? arr(h.items).filter((it) => ids.has(it.indicator)) : [];
-  if (!items.length) { $("#theme-trends").remove(); return; }
+  // Nothing current that moves: no empty section.
+  if (!items.length || !boardItems({ ...h, items }).length) { $("#theme-trends").remove(); return; }
   trendBoard(trendsHost, { ...h, items }, tr.latest, { limit: 3 });
 }

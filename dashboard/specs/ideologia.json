@@ -14723,7 +14723,18 @@
         }
       ],
       "not_asked": [],
-      "breaks": [],
+      "breaks": [
+        {
+          "study": "cis-3247",
+          "note": "Desde mayo de 2019 el CIS separa «agnóstico» y «ateo» de «indiferente, no creyente»; antes, todo no creyente iba en esta última.",
+          "affects": [
+            "indiferente",
+            "ateo",
+            "agnostico"
+          ],
+          "auto": "cis_hist"
+        }
+      ],
       "caveats": [
         "Barómetro del CIS: entrevistados de Andalucía (unos 700 por barómetro), con la ponderación autonómica del CIS (PESOCCAA)."
       ]

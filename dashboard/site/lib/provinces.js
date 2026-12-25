@@ -1,12 +1,19 @@
 // Province exploration for an indicator: the provinces of one wave as dots
 // with their intervals, every wave as a provinces-by-waves grid, and one
 // province's series against the whole of Andalusia.
-import { d3, el, cssVar, fInt, waveIndex } from "./core.js";
+import { d3, el, cssVar, f1, f2, fInt, waveIndex, waveName } from "./core.js";
 import { showTip, hideTip } from "./tooltip.js";
 import { PROVINCES, classPalette } from "./map.js";
 import { lineChart } from "./linechart.js";
 
 const CLASS_TEXT = (c) => (c == null ? "" : c > 0 ? "Por encima del resto de Andalucía" : c < 0 ? "Por debajo del resto de Andalucía" : "Sin diferencia clara con el resto");
+// Axis figures with a decimal comma: as many decimals as the step of the ticks needs.
+const axisFormat = (scale, n) => {
+  const ticks = scale.ticks(n);
+  const stepT = ticks.length > 1 ? Math.abs(ticks[1] - ticks[0]) : 1;
+  const f = stepT >= 1 ? (v) => fInt(Math.round(v)) : stepT >= 0.1 ? f1 : f2;
+  return (v) => (v < 0 ? `\u2212${f(-v)}` : f(v));
+};
 
 // The provinces of the wave shown, as dots with their 95% interval, and the
 // value of Andalusia as a reference line.
@@ -24,7 +31,7 @@ export function provinceDots(host, { values, total, fmt, colour, signed, selecte
     .attr("role", "img").attr("aria-label", `Provincias en la oleada mostrada: ${rows.map((r) => `${r.label} ${fmt(r.x.v[0])}`).join(", ")}`);
   const g = svg.append("g").attr("transform", `translate(${m.l},${m.t})`);
   g.append("g").attr("class", "grid").selectAll("line").data(x.ticks(4)).join("line").attr("x1", (d) => x(d)).attr("x2", (d) => x(d)).attr("y1", 0).attr("y2", ih);
-  g.append("g").attr("class", "axis x").attr("transform", `translate(0,${ih})`).call(d3.axisBottom(x).ticks(4).tickSizeOuter(0)).call((a) => a.select(".domain").remove());
+  g.append("g").attr("class", "axis x").attr("transform", `translate(0,${ih})`).call(d3.axisBottom(x).ticks(4).tickFormat(axisFormat(x, 4)).tickSizeOuter(0)).call((a) => a.select(".domain").remove());
   if (total) {
     g.append("line").attr("class", "pd-total").attr("x1", x(total.v[0])).attr("x2", x(total.v[0])).attr("y1", -6).attr("y2", ih);
     g.append("text").attr("class", "pd-total-label").attr("x", x(total.v[0])).attr("y", -10).attr("text-anchor", "middle").text(`Andalucía ${fmt(total.v[0])}`);
@@ -52,11 +59,20 @@ export function provinceDots(host, { values, total, fmt, colour, signed, selecte
 // Every wave, province by province: the cell colour is the comparison with the
 // rest of Andalusia in that wave, the text the figure. A click on a cell moves
 // the map to that wave; a click on a province name shows its series.
-export function provinceGrid(host, { avail, valuesAt, totalAt, fmt, colour, signed, wave, selected, onWave, onPick }) {
+export function provinceGrid(host, { avail: allWaves, valuesAt, totalAt, fmt, colour, signed, wave, selected, onWave, onPick }) {
   const waves = waveIndex();
   const fill = classPalette(colour, signed);
   const width = Math.max(320, host.clientWidth || 900);
   const m = { t: 34, r: 8, b: 8, l: 92 };
+  // As many waves as fit with their month (22 px a cell): the most recent, or
+  // the stretch around the wave on the map when it is older.
+  const fit = Math.max(6, Math.floor((width - m.l - m.r) / 22));
+  let avail = allWaves;
+  if (allWaves.length > fit) {
+    const wi = allWaves.indexOf(wave);
+    const end = wi >= 0 && wi < allWaves.length - fit ? Math.min(allWaves.length, wi + Math.ceil(fit / 2)) : allWaves.length;
+    avail = allWaves.slice(Math.max(0, end - fit), Math.max(fit, end));
+  }
   const cw = Math.max(14, (width - m.l - m.r) / avail.length), ch = 26;
   const rowsP = [{ key: "_total", label: "Andalucía" }, ...PROVINCES];
   const height = m.t + m.b + rowsP.length * ch + 6;
@@ -64,7 +80,9 @@ export function provinceGrid(host, { avail, valuesAt, totalAt, fmt, colour, sign
   const svg = d3.create("svg").attr("viewBox", `0 0 ${svgW} ${height}`).attr("width", svgW).attr("height", height)
     .attr("role", "img").attr("aria-label", "Cada provincia en cada oleada: el color marca si se separa del resto de Andalucía");
   const g = svg.append("g").attr("transform", `translate(${m.l},${m.t})`);
-  const years = avail.filter((w, i) => i === 0 || waves.get(w).date.getFullYear() !== waves.get(avail[i - 1]).date.getFullYear());
+  // A year is named over its first wave; one with too few waves to hold its name before the next year goes unnamed.
+  const years = avail.filter((w, i) => i === 0 || waves.get(w).date.getFullYear() !== waves.get(avail[i - 1]).date.getFullYear())
+    .filter((w, k, ys) => k === ys.length - 1 || (avail.indexOf(ys[k + 1]) - avail.indexOf(w)) * cw >= 32);
   g.selectAll("text.yr").data(years).join("text").attr("class", "pg-yr").attr("x", (w) => avail.indexOf(w) * cw + 2).attr("y", -18).text((w) => waves.get(w).date.getFullYear());
   g.selectAll("text.mo").data(avail).join("text").attr("class", "pg-mo").attr("x", (w, i) => i * cw + cw / 2).attr("y", -5).attr("text-anchor", "middle")
     .text((w) => (cw >= 22 ? waves.get(w).label.slice(0, 3) : ""));
@@ -84,7 +102,7 @@ export function provinceGrid(host, { avail, valuesAt, totalAt, fmt, colour, sign
         .attr("fill", p.key === "_total" ? cssVar("--chip") : fill(c ?? 0));
       const dark = p.key !== "_total" && c != null && (signed ? c !== 0 : c > 0);
       if (showText) cell.append("text").attr("class", `pg-val${dark ? " on-dark" : ""}`).attr("x", cw / 2).attr("y", ch / 2).attr("dy", "0.35em").attr("text-anchor", "middle").text(fmt(x.v[0]));
-      cell.on("pointermove", (ev) => showTip(ev.clientX, ev.clientY, p.label, `Barómetro de ${waves.get(w).label}`, [{ colour: p.key === "_total" ? "transparent" : fill(c ?? 0), value: fmt(x.v[0]), label: "",
+      cell.on("pointermove", (ev) => showTip(ev.clientX, ev.clientY, p.label, waveName(waves.get(w)), [{ colour: p.key === "_total" ? "transparent" : fill(c ?? 0), value: fmt(x.v[0]), label: "",
         ci: `IC 95 %: ${fmt(x.v[1])} a ${fmt(x.v[2])}${x.n ? ` · ${fInt(x.n)} entrevistas` : ""}`, note: p.key === "_total" ? "" : CLASS_TEXT(c) }], "Pulsa para ver este mapa"))
         .on("pointerleave", hideTip)
         .on("click", () => { onWave(w); if (p.key !== "_total") onPick(p.key); });
@@ -94,7 +112,8 @@ export function provinceGrid(host, { avail, valuesAt, totalAt, fmt, colour, sign
   if (cur >= 0) g.append("rect").attr("class", "pg-current").attr("x", cur * cw).attr("y", -2).attr("width", cw).attr("height", rowsP.length * ch + 10).attr("rx", 4);
   const chart = el("div", { class: "chart prov-grid" });
   chart.append(svg.node());
-  host.replaceChildren(chart);
+  const shownNote = avail.length < allWaves.length ? el("p", { class: "hint", text: `Se ven ${avail.length} de las ${allWaves.length} oleadas, de ${waves.get(avail[0]).label} a ${waves.get(avail[avail.length - 1]).label}; el deslizador del mapa recorre todas.` }) : null;
+  host.replaceChildren(chart, shownNote);
 }
 
 // One province against the whole of Andalusia, over every wave.
@@ -128,7 +147,7 @@ export function groupDots(host, { rows, total, fmt, unit, wave }) {
     .attr("role", "img").attr("aria-label", `${wave}: ${rows.map((r) => `${r.label} ${fmt(r.v[0])}`).join(", ")}`);
   const g = svg.append("g").attr("transform", `translate(${m.l},${m.t})`);
   g.append("g").attr("class", "grid").selectAll("line").data(x.ticks(5)).join("line").attr("x1", (d) => x(d)).attr("x2", (d) => x(d)).attr("y1", 0).attr("y2", ih);
-  g.append("g").attr("class", "axis x").attr("transform", `translate(0,${ih})`).call(d3.axisBottom(x).ticks(5).tickSizeOuter(0)).call((a) => a.select(".domain").remove());
+  g.append("g").attr("class", "axis x").attr("transform", `translate(0,${ih})`).call(d3.axisBottom(x).ticks(5).tickFormat(axisFormat(x, 5)).tickSizeOuter(0)).call((a) => a.select(".domain").remove());
   if (total) {
     g.append("line").attr("class", "pd-total").attr("x1", x(total.v[0])).attr("x2", x(total.v[0])).attr("y1", -6).attr("y2", ih);
     g.append("text").attr("class", "pd-total-label").attr("x", x(total.v[0])).attr("y", -10).attr("text-anchor", "middle").text(`Andalucía ${fmt(total.v[0])}`);

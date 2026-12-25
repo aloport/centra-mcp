@@ -258,6 +258,11 @@ piensa_item <- function(type, kind, series, wdate, form = NULL, breaks = list(),
   nominal <- kind %in% c("categorical", "multiple") && !h %in% c("saldo", "si") && !startsWith(h, "b_")
   plain <- names(out)[!grepl(PIENSA_RESIDUAL, names(out)) & !startsWith(names(out), "b_") & names(out) != "saldo"]
   top <- if (nominal && length(plain) >= 3) utils::head(plain[order(-vapply(plain, function(k) out[[k]]$now[[1]], 0))], 3)
+  # Answers of a scale ("mucho, bastante, poco"), in the scale's order, not by size.
+  scale_words <- "^(muy|mucho|mucha|bastante|algo|poco|poca|nada|ninguna|totalmente|de acuerdo|en desacuerdo|ni )|satisfech|de acuerdo|importante|interesad|preocupad|informad"
+  lab_of <- function(k) labels[[k]] %||% k
+  if (length(top) && mean(grepl(scale_words, vapply(top, lab_of, ""), ignore.case = TRUE)) >= 2 / 3 && length(labels))
+    top <- top[order(match(top, names(labels)))]
   # What a balance subtracts from what.
   sl <- if (!is.null(saldo) && "saldo" %in% names(out)) list(pos = I(unname(unlist(labels[unlist(saldo$pos)]))), neg = I(unname(unlist(labels[unlist(saldo$neg)]))))
   # Only the answers shown are kept.
@@ -307,6 +312,7 @@ build_piensa <- function(data_dir, log) {
   for (t in lecturas$temas %||% list()) for (cl in t$claims %||% list()) for (ck in cl$checks %||% list()) {
     need[[ck$item]] <- c(need[[ck$item]], ck$key, unlist(ck$above))
   }
+  for (h in lecturas$historias %||% list()) for (ck in h$checks %||% list()) need[[ck$item]] <- c(need[[ck$item]], ck$key, unlist(ck$above))
   # The curated indicators.
   for (ind in meta$indicators) {
     if (identical(ind$family, "desgloses")) next
@@ -317,12 +323,15 @@ build_piensa <- function(data_dir, log) {
     # Leaders and other many-series indicators: one item per series is not a
     # question; the first series stands for the indicator.
     series <- if (length(keys) > 1 && !"cis" %in% keys) d$series[1] else d$series
+    # Of several series (one per leader), the first stands for the indicator: named.
+    one_of <- if (length(keys) > 1 && !"cis" %in% keys) (ind$series[[1]]$label %||% keys[1]) else NULL
     labels <- stats::setNames(lapply(ind$categories %||% list(), `[[`, "label"), vapply(ind$categories %||% list(), `[[`, "", "key"))
     for (b in ind$form$bands %||% list()) labels[[paste0("b_", b$key)]] <- b$label
     if (!is.null(ind$saldo)) labels$saldo <- "Saldo"
     it <- tryCatch(piensa_item("i", ind$kind, series, wdate, form = ind$form, breaks = ind$breaks %||% list(), labels = labels, saldo = ind$saldo, need = need[[ind$id]], wfirm = wfirm,
-      regional = grepl(PIENSA_OWN_REGION, paste(ind$title, ind$question), ignore.case = TRUE),
+      regional = any(grepl(PIENSA_OWN_REGION, c(ind$title, ind$question), ignore.case = TRUE)),
       scale = if (ind$kind %in% c("mean", "rating")) piensa_scale(ind$question, ind$unit)), error = function(e) { log(sprintf("piensa %s: %s", ind$id, conditionMessage(e))); NULL })
+    if (!is.null(it)) it$title <- if (!is.null(one_of)) sprintf("%s: %s", ind$title, one_of) else ind$title
     if (!is.null(it)) items[[ind$id]] <- it
   }
   # The questions of the explorer that no indicator measures.
@@ -339,8 +348,8 @@ build_piensa <- function(data_dir, log) {
     if (identical(kind, "mean") && is.null(scale)) next
     labels <- stats::setNames(lapply(d$categories %||% list(), `[[`, "label"), vapply(d$categories %||% list(), `[[`, "", "key"))
     it <- tryCatch(piensa_item("q", if (kind == "multiple") "categorical" else kind, list(main = d$waves), wdate, labels = labels, scale = scale, title = d$title, saldo = d$saldo, need = need[[e$id]], wfirm = wfirm,
-      regional = grepl(PIENSA_OWN_REGION, paste(d$title, unlist(lapply(d$waves, `[[`, "wording"))), ignore.case = TRUE)),
-      error = function(err) NULL)
+      regional = any(grepl(PIENSA_OWN_REGION, c(d$title, unlist(lapply(d$waves, `[[`, "wording"))), ignore.case = TRUE))),
+      error = function(err) { log(sprintf("piensa %s: %s", e$id, conditionMessage(err))); NULL })
     if (is.null(it)) next
     if (kind == "multiple") it$multiple <- TRUE
     items[[e$id]] <- it
@@ -360,6 +369,102 @@ build_piensa <- function(data_dir, log) {
   }
   out <- list(built_at = meta$built_at, items = items, lecturas = lecturas)
   jsonlite::write_json(out, file.path(data_dir, "piensa.json"), auto_unbox = TRUE, digits = NA, null = "null", na = "null")
+  # The stories of the front page: each a few answers of one item over time,
+  # Andalusia (and the rest of Spain where the CIS has it), shown only while
+  # their checks hold.
+  ind_files <- list()
+  read_series <- function(id) {
+    if (!is.null(ind_files[[id]])) return(ind_files[[id]])
+    f <- file.path(data_dir, "ind", paste0(id, ".json"))
+    x <- if (file.exists(f)) jsonlite::read_json(f, simplifyVector = FALSE)$series else NULL
+    ind_files[[id]] <<- x
+    x
+  }
+  historias <- list()
+  for (h in lecturas$historias %||% list()) {
+    res <- lapply(h$checks %||% list(), piensa_check, items = items)
+    if (!length(res) || !all(vapply(res, `[[`, logical(1), "ok"))) {
+      log(sprintf("piensa: story no longer holds: %s", h$id))
+      next
+    }
+    ser <- read_series(h$item)
+    if (is.null(ser)) next
+    sk <- h$series %||% names(ser)[1]
+    s1 <- ser[[sk]]
+    pts <- function(key, resto = FALSE) {
+      ws <- piensa_dates(names(s1), wdate)
+      # The Barómetro's waves by its reference firm, as the checks read them.
+      f <- wfirm[ws]
+      if (any(!is.na(f))) ws <- ws[is.na(f) | f == attr(wfirm, "ref")]
+      if (!is.null(h$from)) ws <- ws[wdate[ws] >= as.Date(h$from)]
+      out <- lapply(ws, function(w) {
+        e <- if (resto) s1[[w]]$resto else s1[[w]]
+        v <- if (!is.null(e)) num(e$v[[key]]) else NULL
+        if (length(v) < 3 || is.na(v[1])) return(NULL)
+        list(format(wdate[w]), round(v[1], 2), round(v[2], 2), round(v[3], 2))
+      })
+      Filter(Negate(is.null), out)
+    }
+    # The figures beside the chart: the same "now" and start as everywhere
+    # else (the last surveys pooled), never the end of the trend line.
+    cis_line <- identical(h$series, "cis") || identical(items[[h$item]]$sp$c, NULL) && any(startsWith(names(s1), "cis-"))
+    fig_of <- function(l) {
+      k <- items[[h$item]]$k[[l$key]]
+      if (is.null(k)) return(NULL)
+      yr <- function(a, b) if (is.null(a)) NULL else if (substr(a, 1, 4) == substr(b, 1, 4)) substr(a, 1, 4) else paste0(substr(a, 1, 4), "-", substr(b, 1, 4))
+      if (isTRUE(l$resto) || (cis_line && !is.null(k$cis))) {
+        j <- if (isTRUE(l$resto)) 2 else 1
+        list(now = k$cis[[j]], now_when = yr(k$cis[[7]], k$cis[[8]]), then = k$cis0[[j]] %||% NULL, then_when = if (!is.null(k$cis0)) yr(k$cis0[[7]], k$cis0[[8]]))
+      } else list(now = k$now[[1]], now_when = yr(k$now[[4]], k$now[[5]]), then = k$first[[1]] %||% NULL, then_when = if (!is.null(k$first)) yr(k$first[[4]], k$first[[5]]))
+    }
+    lines <- lapply(h$lines, function(l) list(key = l$key, label = l$label, resto = isTRUE(l$resto), colour = l$colour, points = pts(l$key, isTRUE(l$resto)), fig = fig_of(l)))
+    historias[[length(historias) + 1]] <- list(id = h$id, kicker = h$kicker, title = h$title, text = h$text, unit = h$unit, item = h$item,
+      from = h$from, lines = Filter(function(l) length(l$points) >= 2, lines), big = h$big)
+  }
+  # The largest gaps with the rest of Spain that hold in three CIS surveys or
+  # more, one answer per question, for the front page; a gap in points (a
+  # balance counts half, a mean on 0-10 times ten).
+  brechas <- list()
+  comparable <- character()
+  todas <- list()
+  for (id in names(items)) {
+    it <- items[[id]]
+    # What people did (their vote) is not what they think.
+    if (grepl("recuerdo de voto|participaci[oó]n (electoral|en las)", it$title %||% "", ignore.case = TRUE)) next
+    # Each question once, by its clearest robust gap (the headline if none).
+    cands <- unique(c(it$h, unlist(it$top)))
+    cands <- cands[vapply(cands, function(kk) !is.null(it$k[[kk]]$cis) && (it$k[[kk]]$cis[[6]] %||% 0) >= 3, logical(1))]
+    if (length(cands) && !grepl("ocupaci[oó]n|poblaci[oó]n activa|consistencia del voto|probabilidad de ir a votar|clase social", it$title %||% id, ignore.case = TRUE)) {
+      scl <- function(kk) if (identical(kk, "saldo")) 0.5 else if (it$kind %in% c("mean", "rating")) 10 / diff(unlist(it$scale) %||% c(0, 10)) else 1
+      sigs <- cands[vapply(cands, function(kk) isTRUE((it$k[[kk]]$cis[[5]] %||% 0) != 0), logical(1))]
+      kk <- if (length(sigs)) sigs[which.max(vapply(sigs, function(z) abs(it$k[[z]]$cis[[3]]) * scl(z), 0))] else if (it$h %in% cands) it$h else cands[1]
+      hk <- it$k[[kk]]
+      sg <- sprintf("%.1f|%.1f", hk$cis[[1]], hk$cis[[2]])
+      if (!sg %in% comparable) {
+        comparable <- c(comparable, sg)
+        sc <- scl(kk)
+        todas[[length(todas) + 1]] <- list(id = id, t = it$t, key = kk, label = it$labels[[kk]] %||% kk, title = it$title, kind = it$kind,
+          and = hk$cis[[1]], resto = hk$cis[[2]], gap = hk$cis[[3]], pts = round(hk$cis[[3]] * sc, 2), se = round(hk$cis[[4]] * sc, 2), sig = hk$cis[[5]], k = hk$cis[[6]])
+      }
+    }
+    keys <- unique(c(it$h, unlist(it$top)))
+    best <- NULL
+    for (key in keys) {
+      k <- it$k[[key]]
+      g <- k$cis
+      if (is.null(g) || is.na(g[[5]] %||% NA) || g[[5]] == 0 || g[[6]] < 3) next
+      sc <- if (identical(key, "saldo")) 0.5 else if (it$kind %in% c("mean", "rating")) 10 / diff(unlist(it$scale) %||% c(0, 10)) else 1
+      size <- abs(g[[3]]) * sc
+      if (is.null(best) || size > best$size) best <- list(id = id, key = key, size = size, t = it$t, kind = it$kind, scale = it$scale, sl = it$sl,
+        label = it$labels[[key]] %||% key, title = it$title, and = g[[1]], resto = g[[2]], gap = g[[3]], k = g[[6]], from = g[[7]], to = g[[8]], two = !is.null(it$sp$c))
+    }
+    if (!is.null(best)) brechas[[length(brechas) + 1]] <- best
+  }
+  brechas <- brechas[order(-vapply(brechas, `[[`, 0, "size"), vapply(brechas, function(b) if (identical(b$t, "i")) 0 else 1, 0))]
+  # The same figures under another name (a CIS question and the indicator
+  # built on it) once, the indicator first; facts about the person out.
+  sig <- vapply(brechas, function(b) sprintf("%.1f|%.1f", b$and, b$resto), "")
+  brechas <- brechas[!duplicated(sig) & !vapply(brechas, function(b) grepl("ocupaci[oó]n|poblaci[oó]n activa|consistencia del voto|recuerdo|probabilidad de ir a votar", b$title %||% b$id, ignore.case = TRUE), logical(1))]
   # The headline needles alone, for the front page.
   home <- Filter(Negate(is.null), lapply(lecturas$agujas %||% list(), function(a) {
     it <- items[[a$item]]
@@ -367,7 +472,7 @@ build_piensa <- function(data_dir, log) {
     if (is.null(k)) return(NULL)
     list(item = a$item, key = a$key %||% it$h, label = a$label, t = it$t, kind = it$kind, scale = it$scale, sl = it$sl, k = k, two = !is.null(it$sp$c))
   }))
-  jsonlite::write_json(list(built_at = meta$built_at, agujas = home), file.path(data_dir, "piensa_portada.json"), auto_unbox = TRUE, digits = NA, null = "null", na = "null")
+  jsonlite::write_json(list(built_at = meta$built_at, agujas = home, historias = historias, brechas = utils::head(brechas, 40), comparables = length(unique(comparable)), todas = todas), file.path(data_dir, "piensa_portada.json"), auto_unbox = TRUE, digits = NA, null = "null", na = "null")
   log(sprintf("piensa: %d items, %d of them against the rest of Spain; %d claims that no longer hold", length(items),
     sum(vapply(items, function(it) any(vapply(it$k, function(k) !is.null(k$cis), logical(1))), logical(1))), failed))
   invisible(out)

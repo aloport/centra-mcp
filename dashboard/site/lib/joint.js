@@ -8,7 +8,8 @@
 //    at the date of every wave: each estimate weighs by its precision (the
 //    inverse of its variance) and by its distance in time (a Gaussian of 60
 //    days), so a point leans on the two or three months around it.
-// Before the CIS joins, the index is the trend of the Barómetro alone.
+// Before the CIS joins, the index is the trend of the Barómetro alone; it
+// starts with the Barómetro (2019): the CIS before it keeps its own line.
 import { waveIndex } from "./core.js";
 
 const DAY = 864e5;
@@ -52,13 +53,13 @@ function local(points, t) {
 
 // The trend at a date: a local linear regression with Gaussian time weights
 // and precision weights (a local mean where the points do not allow a slope).
-function trendAt(points, t) {
+export function trendAt(points, t, bw = JOINT_BANDWIDTH) {
   const rows = [];
   let s0 = 0, s1 = 0, s2 = 0;
   for (const p of points) {
     const d = (p.date - t) / DAY;
-    if (Math.abs(d) > 3 * JOINT_BANDWIDTH) continue;
-    const w = Math.exp(-0.5 * (d / JOINT_BANDWIDTH) ** 2) / (p.se * p.se);
+    if (Math.abs(d) > 3 * bw) continue;
+    const w = Math.exp(-0.5 * (d / bw) ** 2) / (p.se * p.se);
     rows.push({ d, w, p });
     s0 += w; s1 += w * d; s2 += w * d * d;
   }
@@ -113,7 +114,9 @@ export function jointFor(ind, data, key) {
   if (a.length >= 3 && b.length >= 3 && (!pct || (level(a) >= 1.5 && level(b) >= 1.5))) {
     const h = houseOffset(a, b);
     if (h) {
-      const all = [...a, ...b.map((p) => ({ ...p, v: p.v - h.d }))].sort((x, y) => x.date - y.date);
+      // From the first Barómetro on: decades of CIS before it are the CIS's own line.
+      const start = a[0].date - 60 * DAY;
+      const all = [...a, ...b.filter((p) => p.date >= start).map((p) => ({ ...p, v: p.v - h.d }))].sort((x, y) => x.date - y.date);
       const seen = new Set();
       const points = [];
       for (const p of all) {

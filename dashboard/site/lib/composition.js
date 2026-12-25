@@ -10,15 +10,30 @@
 import { d3, el, f1, fInt, fSigned1, waveIndex, waveName } from "./core.js";
 import { showTip, hideTip } from "./tooltip.js";
 
+const YEAR = 365.25 * 864e5;
 const pct = (v) => `${f1(v)} %`;
+// Break numbers of one mark: "1–5" for a run, "2·4" otherwise.
+function runsText(ns) {
+  const xs = [...new Set(ns)].sort((a, b) => a - b);
+  const out = [];
+  for (let i = 0; i < xs.length;) {
+    let j = i;
+    while (j + 1 < xs.length && xs[j + 1] === xs[j] + 1) j++;
+    out.push(j - i >= 2 ? `${xs[i]}\u2013${xs[j]}` : xs.slice(i, j + 1).join("·"));
+    i = j + 1;
+  }
+  return out.join("·");
+}
 const margin = (x) => (x && x.lo != null && x.hi != null && x.lo !== x.hi ? `margen: entre ${f1(x.lo)} y ${f1(x.hi)}` : "");
 
 // segs: [{key, label, colour, at: Map(wave -> {v, lo, hi, n})}] from the low end to the high end.
 // diverging: {pos: [keys, nearest zero first], neg: [keys, nearest zero first], mid: [keys]}.
 // line: {label, at: Map(wave -> {v, lo, hi})} drawn over the columns (the balance, or the headline band).
-export function columnsChart(host, { segs, rest = null, diverging = null, line = null, flags = new Set(), breaks = [], title = "", height = 380, exportName = "reparto" }) {
+// xDomain: the period shown (the waves outside it are left out).
+export function columnsChart(host, { segs, rest = null, diverging = null, line = null, flags = new Set(), breaks = [], title = "", height = 380, exportName = "reparto", xDomain = null }) {
   const waves = waveIndex();
-  const ids = [...new Set(segs.flatMap((s) => [...s.at.keys()]))].filter((w) => waves.get(w)).sort((a, b) => waves.get(a).date - waves.get(b).date);
+  const inPeriod = (w) => { const wv = waves.get(w); return !!wv && (!xDomain || (wv.date >= xDomain[0] && wv.date <= xDomain[1])); };
+  const ids = [...new Set(segs.flatMap((s) => [...s.at.keys()]))].filter(inPeriod).sort((a, b) => waves.get(a).date - waves.get(b).date);
   if (ids.length < 2) { host.replaceChildren(el("p", { class: "hint", text: "No hay oleadas suficientes para este gráfico." })); return null; }
   const width = Math.max(300, host.clientWidth || 800);
   const narrow = width < 640;
@@ -26,8 +41,9 @@ export function columnsChart(host, { segs, rest = null, diverging = null, line =
   const iw = width - m.l - m.r, ih = height - m.t - m.b;
   const dates = ids.map((w) => waves.get(w).date);
   const x = d3.scaleTime().domain(d3.extent(dates)).range([10, iw - 10]);
-  const gaps = dates.slice(1).map((d, i) => x(d) - x(dates[i])).filter((g) => g > 0);
-  const cw = Math.max(3, Math.min(34, 0.72 * (d3.min(gaps) || 20)));
+  // Columns as wide as the usual gap between waves allows (two barometers in one month may touch).
+  const gaps = dates.slice(1).map((d, i) => x(d) - x(dates[i])).filter((g) => g > 0).sort((a, b) => a - b);
+  const cw = Math.max(3, Math.min(34, 0.72 * (gaps.length ? gaps[Math.floor(gaps.length / 2)] : 20)));
   const val = (s, w) => (s.at.get(w) || null);
   const v = (s, w) => (val(s, w) ? val(s, w).v : 0);
   const byKey = new Map(segs.map((s) => [s.key, s]));
@@ -62,18 +78,40 @@ export function columnsChart(host, { segs, rest = null, diverging = null, line =
     .attr("aria-label", `${title}: reparto de las respuestas en cada oleada, de ${waves.get(ids[0]).label} a ${waves.get(ids[ids.length - 1]).label}. Usa las flechas para recorrer las oleadas.`);
   const g = svg.append("g").attr("transform", `translate(${m.l},${m.t})`);
   g.append("g").attr("class", "grid").selectAll("line").data(y.ticks(5)).join("line").attr("x1", 0).attr("x2", iw).attr("y1", (d) => y(d)).attr("y2", (d) => y(d));
-  g.append("g").attr("class", "axis x").attr("transform", `translate(0,${ih})`).call(d3.axisBottom(x).ticks(d3.timeYear.every(1)).tickFormat(d3.timeFormat("%Y")).tickSizeOuter(0));
+  // The same ticks as the line charts: a year, or every 2, 5 or 10 years over
+  // longer periods; on a phone every 10 over 30 years, every 5 over 15, every 2 below.
+  const yearsSpan = (dates[dates.length - 1] - dates[0]) / YEAR;
+  const years = d3.timeYear.range(d3.timeYear.ceil(x.domain()[0]), x.domain()[1]);
+  const base = yearsSpan > 30 ? 10 : yearsSpan > 15 ? 5 : yearsSpan > 7 ? 2 : 1;
+  const step = narrow && yearsSpan <= 15 ? 2 : base;
+  const ticks = step > 1 ? years.filter((d) => d.getFullYear() % step === 0) : years;
+  const xAxis = years.length ? d3.axisBottom(x).tickValues(ticks.length ? ticks : years.slice(0, 1)).tickFormat(d3.timeFormat("%Y"))
+    : d3.axisBottom(x).tickValues(dates).tickFormat((d) => (waves.get(ids[dates.findIndex((z) => +z === +d)]) || {}).label || "");
+  g.append("g").attr("class", "axis x").attr("transform", `translate(0,${ih})`).call(xAxis.tickSizeOuter(0));
   g.append("g").attr("class", "axis y").call(d3.axisLeft(y).ticks(5).tickFormat((d) => (diverging ? `${d > 0 ? "+" : ""}${d}` : `${d} %`)).tickSizeOuter(0)).call((a) => a.select(".domain").remove());
   if (diverging) g.append("line").attr("class", "zero").attr("x1", 0).attr("x2", iw).attr("y1", y(0)).attr("y2", y(0));
-  // Breaks of the question, numbered as in the notes.
-  breaks.forEach((b, i) => {
+  // Breaks of the question, numbered as in the notes: only those of the survey
+  // drawn, and one mark for breaks that would overlap ("1–3").
+  const drawn = new Set(ids.map((w) => waves.get(w).series));
+  const marks = [];
+  const half = (ns) => Math.max(14, runsText(ns).length * 6 + 8) / 2;
+  breaks.map((b, i) => ({ ...b, n: b.n ?? i + 1 })).forEach((b) => {
     const w = waves.get(b.study);
-    if (!w || w.date < dates[0] || w.date > dates[dates.length - 1]) return;
+    if (!w || !drawn.has(w.series) || w.date < dates[0] || w.date > dates[dates.length - 1]) return;
     const bx = x(w.date) - cw / 2 - 3;
-    g.append("line").attr("class", "comp-break").attr("x1", bx).attr("x2", bx).attr("y1", -8).attr("y2", ih);
-    g.append("circle").attr("class", "comp-break-dot").attr("cx", bx).attr("cy", -14).attr("r", 7);
-    g.append("text").attr("class", "comp-break-n").attr("x", bx).attr("y", -14).attr("dy", "0.35em").attr("text-anchor", "middle").text(i + 1);
+    const last = marks[marks.length - 1];
+    if (last && bx - half([b.n]) < last.bx + half(last.ns) + 4) { last.ns.push(b.n); last.notes.push(b); return; }
+    marks.push({ bx, ns: [b.n], notes: [b] });
   });
+  for (const mk of marks) {
+    const label = runsText(mk.ns);
+    const rw = Math.max(14, label.length * 6 + 8);
+    g.append("line").attr("class", "comp-break").attr("x1", mk.bx).attr("x2", mk.bx).attr("y1", -8).attr("y2", ih);
+    if (label.length <= 2) g.append("circle").attr("class", "comp-break-dot").attr("cx", mk.bx).attr("cy", -14).attr("r", 7);
+    else g.append("rect").attr("class", "comp-break-dot").attr("x", mk.bx - rw / 2).attr("y", -21).attr("width", rw).attr("height", 14).attr("rx", 7);
+    g.append("text").attr("class", "comp-break-n").attr("x", mk.bx).attr("y", -14).attr("dy", "0.35em").attr("text-anchor", "middle").text(label)
+      .append("title").text(mk.notes.map((b) => `${b.n}. ${(waves.get(b.study) || { label: b.study }).label}: ${b.note}`).join("\n"));
+  }
   const tipFor = (ev, w, cx, cy) => {
     const wv = waves.get(w);
     const rows = stacks.get(w).slice().sort((a, b) => b.y1 - a.y1).map((d) => {
@@ -102,12 +140,21 @@ export function columnsChart(host, { segs, rest = null, diverging = null, line =
   // The line on top: the balance, or the headline band.
   if (line && lineVals.length) {
     const pts = ids.map((w) => ({ w, p: line.at.get(w) })).filter((d) => d.p);
-    const run = d3.line().defined((d) => d.p).x((d) => x(waves.get(d.w).date)).y((d) => y(d.p.v));
+    const run = d3.line().x((d) => x(waves.get(d.w).date)).y((d) => y(d.p.v));
     const band = d3.area().x((d) => x(waves.get(d.w).date)).y0((d) => y(d.p.lo ?? d.p.v)).y1((d) => y(d.p.hi ?? d.p.v));
-    g.append("path").attr("class", "comp-line-band").attr("d", band(pts));
-    g.append("path").attr("class", "comp-line-halo").attr("d", run(pts));
-    g.append("path").attr("class", "comp-line").attr("d", run(pts));
-    g.selectAll("circle.comp-line-pt").data(pts).join("circle").attr("class", "comp-line-pt").attr("cx", (d) => x(waves.get(d.w).date)).attr("cy", (d) => y(d.p.v)).attr("r", 2.6);
+    // Two years without the question cut the line.
+    const runs = [];
+    for (const d of pts) {
+      const r = runs[runs.length - 1];
+      if (r && waves.get(d.w).date - waves.get(r[r.length - 1].w).date <= 730 * 864e5) r.push(d);
+      else runs.push([d]);
+    }
+    for (const r of runs) {
+      g.append("path").attr("class", "comp-line-band").attr("d", band(r));
+      g.append("path").attr("class", "comp-line-halo").attr("d", run(r));
+      g.append("path").attr("class", "comp-line").attr("d", run(r));
+    }
+    g.selectAll("circle.comp-line-pt").data(pts).join("circle").attr("class", "comp-line-pt").attr("cx", (d) => x(waves.get(d.w).date)).attr("cy", (d) => y(d.p.v)).attr("r", ids.length > 60 ? 1.8 : 2.6);
   }
   // Labels at the right: the last wave.
   const lastW = ids[ids.length - 1];

@@ -15,7 +15,34 @@ export function colourFor(key, index, palette) {
   }
   const n = NEUTRAL.indexOf(key);
   if (n >= 0) return cssVar(`--neutral-${(n % 4) + 1}`);
-  return cssVar(`--slot-${(index % 8) + 1}`);
+  return slotColour(index);
+}
+
+// The categorical slots in order; a slot used a second time takes a deeper
+// tone of its colour and a third time a paler one (never a dash: dashed lines
+// are the rest of Spain).
+export function slotColour(index) {
+  const k = Math.max(0, index | 0);
+  const base = cssVar(`--slot-${(k % 8) + 1}`);
+  const tier = Math.floor(k / 8) % 3;
+  if (!tier || !base) return base;
+  const c = d3.lab(base);
+  const dark = d3.lab(cssVar("--surface") || "#fff").l < 50;
+  const shift = tier === 1 ? (dark ? 18 : -20) : (dark ? -16 : 18);
+  return d3.lab(Math.max(18, Math.min(86, c.l + shift)), c.a * (tier === 2 ? 0.8 : 1), c.b * (tier === 2 ? 0.8 : 1)).formatHex();
+}
+
+// How large each answer gets in any wave of any series of an indicator: with
+// it, paint() gives the first (most distinct) slots to the largest answers, so
+// that the answers drawn first never share a colour.
+export function answerSizes(data) {
+  const best = new Map();
+  for (const byWave of Object.values((data && data.series) || {})) {
+    for (const e of Object.values(byWave || {})) {
+      for (const [k, v] of Object.entries((e && e.v) || {})) if (v && v[0] > (best.get(k) ?? -1)) best.set(k, v[0]);
+    }
+  }
+  return best;
 }
 
 // Categories in display order: parties in the validated order, then the rest
@@ -68,18 +95,20 @@ function ordinalColours(keys) {
 }
 
 // Categories with their colours, in display order: the slots are assigned
-// to the non-party, non-neutral answers in order, so a hidden answer never
+// to the non-party, non-neutral answers in order (or, given the size of each
+// answer from answerSizes(), from the largest down), so a hidden answer never
 // repaints the others; ordered answers take the ordinal colours.
-export function paint(cats) {
-  let slot = 0;
+export function paint(cats, sizes = null) {
   const ordinal = ordinalColours(cats.map((c) => c.key));
+  const free = orderCategories(cats).filter((c) => !PARTY_ORDER.includes(c.key) && !NEUTRAL.includes(c.key));
+  const bySize = sizes ? free.map((c, i) => ({ c, i, s: sizes.get(c.key) ?? -1 })).sort((a, b) => b.s - a.s || a.i - b.i).map((x) => x.c.key) : free.map((c) => c.key);
+  const slotOf = new Map(bySize.map((k, i) => [k, i]));
   return orderCategories(cats).map((c) => {
     if (ordinal && ordinal[c.key]) return { ...c, colour: ordinal[c.key].colour, dashed: !!ordinal[c.key].dashed, ordinal: true };
     const party = PARTY_ORDER.includes(c.key);
     const neutral = NEUTRAL.includes(c.key);
-    const k = party || neutral ? 0 : slot++;
-    const colour = colourFor(c.key, k);
-    return { ...c, colour, dashed: c.key === "aa_coalicion" || (!party && !neutral && k >= 8) };
+    const colour = colourFor(c.key, party || neutral ? 0 : slotOf.get(c.key));
+    return { ...c, colour, dashed: c.key === "aa_coalicion" };
   });
 }
 
@@ -137,10 +166,10 @@ export function formSpec(ind) {
 
 // The answers of an ordered question in the order of its scale, coloured from
 // light to dark; other questions as paint() gives them.
-export function paintForm(ind) {
+export function paintForm(ind, sizes = null) {
   const fs = formSpec(ind);
   const order = ((ind.form || {}).order) || null;
-  if (!fs || fs.type === "valorada" || !order) return paint(ind.categories || []);
+  if (!fs || fs.type === "valorada" || !order) return paint(ind.categories || [], sizes);
   const keys = Array.isArray(order) ? order : [order];
   const r = ramp(cssVar("--ord-pos-strong"));
   const cats = ind.categories || [];

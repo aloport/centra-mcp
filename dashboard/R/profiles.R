@@ -79,7 +79,8 @@ build_profiles <- function(out, indicators, waves, log, months = 15, pool = 4, t
         if (length(tot) < length(use)) next
         v_tot <- mean(vapply(tot, function(t) t[[1]], 0))
         if (unit == "pct" && v_tot < 3) next
-        base <- list(indicator = ind$id, title = ind$title, family = ind$family %||% "", series = s, series_label = series_label(s),
+        base <- list(indicator = ind$id, title = ind$title, family = ind$family %||% "", qfamily = question_family(ind$id, s, indicators),
+          series = s, series_label = series_label(s),
           key = k, label = province_label(ind, k), unit = unit, waves = I(use), from = use[1], to = use[length(use)], total = round(v_tot, 2))
         # The three dimensions, each on its own; infl keeps how much more than
         # sampling error the gaps move from wave to wave, for the profile picker.
@@ -127,6 +128,9 @@ build_profiles <- function(out, indicators, waves, log, months = 15, pool = 4, t
       }
     }
   }
+  # Each list keeps one answer per family of questions and each answer once:
+  # the PP of the closest party once, whether from the Barómetro or from the
+  # Identidad survey; the personal economy once, now, a year ago or next year.
   dims_out <- lapply(dims, function(d) {
     keep <- cap_list(d$cand, top)
     log(sprintf("profiles %s: %d answers with a clear gap, %d kept", d$id, length(d$cand), length(keep)))
